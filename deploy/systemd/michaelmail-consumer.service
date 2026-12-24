@@ -1,0 +1,24 @@
+[Unit]
+Description=Michael Mail event consumer
+Documentation=https://docs.michaelmail.invalid/development/bare-metal/
+After=network-online.target postgresql.service redis.service nats.service michaelmail-backend.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=michaelmail
+Group=michaelmail
+EnvironmentFile=/etc/michaelmail/michaelmail.env
+WorkingDirectory=/opt/michaelmail
+ExecStart=/opt/michaelmail/bin/consumer
+Restart=always
+RestartSec=3
+LimitNOFILE=65536
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/michaelmail
+
+[Install]
+WantedBy=multi-user.target

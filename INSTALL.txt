@@ -1,0 +1,236 @@
+MICHAEL MAIL - VPS INSTALL GUIDE
+Email warmup and campaign platform. Customised by Michael.
+Based on Warmbly (open source, Apache License 2.0). See NOTICE.
+========================================================================
+
+What you get
+- Warmup: your own mailboxes send, open and reply to each other automatically.
+- Campaigns: multi-step email sequences, sent across many mailboxes in turn,
+  with a daily cap per mailbox.
+- One inbox for all replies, plus open and click tracking.
+
+Time needed: about 1 hour for the server, plus the time to connect 50 mailboxes.
+
+------------------------------------------------------------------------
+PART 1. WHAT YOU NEED BEFORE YOU START
+------------------------------------------------------------------------
+1. A VPS running Ubuntu 22.04 or 24.04:
+   - 4 GB RAM or more (8 GB is more comfortable for the first build)
+   - 20 GB free disk or more (the first build uses about 10 GB)
+   - Root or sudo login over SSH
+2. A domain you control, for example yourdomain.com.
+3. Google Workspace admin access for the mailbox domain(s).
+
+In every step below, replace yourdomain.com with your real domain.
+
+------------------------------------------------------------------------
+PART 2. POINT 6 SUBDOMAINS AT THE SERVER
+------------------------------------------------------------------------
+At your DNS provider, add an A record for each name below, all pointing
+to your VPS IP address:
+
+   app.yourdomain.com      (dashboard)
+   admin.yourdomain.com    (admin panel)
+   api.yourdomain.com      (backend API)
+   ws.yourdomain.com       (live updates)
+   t.yourdomain.com        (open and click tracking)
+   forms.yourdomain.com    (hosted forms)
+
+Wait until "ping app.yourdomain.com" answers with your VPS IP.
+
+------------------------------------------------------------------------
+PART 3. INSTALL DOCKER, GIT, MAKE AND CADDY
+------------------------------------------------------------------------
+SSH into the server, then run:
+
+   sudo apt update && sudo apt -y upgrade
+   sudo apt -y install git make curl openssl ca-certificates
+   curl -fsSL https://get.docker.com | sudo sh
+   sudo usermod -aG docker $USER
+
+Log out and SSH in again so the docker group applies. Check:
+
+   docker compose version        (must be 2.24 or newer)
+
+Install Caddy (it handles HTTPS certificates automatically):
+
+   sudo apt -y install debian-keyring debian-archive-keyring apt-transport-https
+   curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/gpg.key' | sudo gpg --dearmor -o /usr/share/keyrings/caddy-stable-archive-keyring.gpg
+   curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt' | sudo tee /etc/apt/sources.list.d/caddy-stable.list
+   sudo apt update && sudo apt -y install caddy
+
+------------------------------------------------------------------------
+PART 4. GET THE CODE
+------------------------------------------------------------------------
+   cd /opt
+   sudo git clone <REPOSITORY URL YOU WERE GIVEN> platform
+   sudo chown -R $USER:$USER /opt/platform
+   cd /opt/platform
+
+(For a private repository, sign in with a GitHub account that has access,
+or use a GitHub personal access token as the password.)
+
+------------------------------------------------------------------------
+PART 5. CREATE THE SETTINGS FILE (.env)
+------------------------------------------------------------------------
+Still in /opt/platform, run this whole block once. It creates random
+secrets for you. Replace yourdomain.com first.
+
+DOMAIN=yourdomain.com
+cat > .env <<ENV
+APP_ENV=prod
+DEPLOYMENT_MODE=self_hosted
+DISABLE_REGISTRATION=invite_only
+EMAIL_BRAND_NAME="Michael Mail"
+EMAIL_NAME="Michael Mail"
+
+AUTH_SECRET=$(openssl rand -base64 32)
+INTERNAL_API_TOKEN=$(openssl rand -hex 24)
+SECRET_KEY_BASE=$(openssl rand -base64 64 | tr -d '\n')
+KMS_LOCAL_MASTER_KEY=$(openssl rand -base64 32)
+CREDENTIALS_ENCRYPTION_KEY=$(openssl rand -hex 32)
+
+APP_URL=https://app.$DOMAIN
+API_PUBLIC_URL=https://api.$DOMAIN
+CORS_ALLOW_ORIGINS=https://app.$DOMAIN,https://admin.$DOMAIN
+WEBSOCKET_URL=wss://ws.$DOMAIN/socket/websocket
+PHX_HOST=ws.$DOMAIN
+TRACKING_DOMAIN=t.$DOMAIN
+TRUSTED_PROXIES=127.0.0.1/32,172.16.0.0/12
+ENV
+
+IMPORTANT - BACK UP THE .env FILE NOW.
+Copy /opt/platform/.env somewhere safe (password manager or offline).
+KMS_LOCAL_MASTER_KEY and CREDENTIALS_ENCRYPTION_KEY unlock every stored
+mailbox password. If you lose them, all mailboxes must be connected again,
+and a database backup without them is useless.
+
+------------------------------------------------------------------------
+PART 6. SET UP HTTPS (CADDY)
+------------------------------------------------------------------------
+Replace yourdomain.com, then run:
+
+DOMAIN=yourdomain.com
+sudo tee /etc/caddy/Caddyfile >/dev/null <<CADDY
+{
+    servers {
+        protocols h1
+    }
+}
+app.$DOMAIN    { reverse_proxy 127.0.0.1:5173 }
+admin.$DOMAIN  { reverse_proxy 127.0.0.1:5174 }
+api.$DOMAIN    { reverse_proxy 127.0.0.1:8080 }
+ws.$DOMAIN     { reverse_proxy 127.0.0.1:4000 }
+t.$DOMAIN      { reverse_proxy 127.0.0.1:3000 }
+forms.$DOMAIN  { reverse_proxy 127.0.0.1:8090 }
+CADDY
+sudo systemctl reload caddy
+
+(The "protocols h1" line keeps live updates working; websockets need HTTP/1.1.)
+
+------------------------------------------------------------------------
+PART 7. BUILD AND START
+------------------------------------------------------------------------
+   cd /opt/platform
+   make up
+
+The first build takes 10 to 30 minutes depending on the server.
+When it finishes it prints a ONE-TIME SETUP LINK. Open it in your browser,
+set a password, and you are the owner and admin.
+Lost the link? Run:  make claim
+
+Check that everything is healthy:
+
+   make status       (backend, forms, postgres, redis, nats show "healthy")
+   make doctor       (prints any failing check)
+
+Open https://app.yourdomain.com and sign in.
+
+------------------------------------------------------------------------
+PART 8. FIREWALL
+------------------------------------------------------------------------
+The included docker-compose.override.yml binds every service to 127.0.0.1,
+so only Caddy can reach them. Check it worked:
+
+   sudo ss -tlnp | grep -E ':(5173|5174|8080|4000|3000|8090|15432|16379|4222)'
+
+Every line must show 127.0.0.1, never 0.0.0.0. Then, at your VPS provider's
+firewall, allow inbound only 22 (SSH), 80 and 443.
+
+------------------------------------------------------------------------
+PART 9. CONNECT THE 50 GOOGLE WORKSPACE MAILBOXES
+------------------------------------------------------------------------
+Two ways. Option A needs no Google Cloud setup.
+
+OPTION A - App passwords + one CSV import (simplest)
+1. Google Admin console (admin.google.com):
+   - Security > Authentication > 2-Step Verification: allow users to turn it on.
+   - Apps > Google Workspace > Gmail > End user access: IMAP access ON.
+2. For each mailbox: sign in, turn on 2-Step Verification, then open
+   https://myaccount.google.com/apppasswords and create an app password
+   (16 letters).
+3. Make a CSV file like this, one row per mailbox:
+      email,app_password
+      sales1@yourdomain.com,abcdabcdabcdabcd
+      sales2@yourdomain.com,efghefghefghefgh
+4. In the dashboard: Accounts > Add account > Import, upload the CSV,
+   review the preview, then connect.
+Note: if a user changes their Google password, Google cancels that app
+password; create a new one and update the mailbox.
+
+OPTION B - "Sign in with Google" (no app passwords)
+1. Google Cloud console (console.cloud.google.com): create a project and
+   enable the Gmail API.
+2. OAuth consent screen: user type INTERNAL. Add the scopes
+      https://mail.google.com/
+      https://www.googleapis.com/auth/gmail.settings.basic
+3. Credentials > Create OAuth client ID > Web application.
+   Authorized redirect URI:
+      https://api.yourdomain.com/addresses/google/callback
+4. Add to /opt/platform/.env:
+      BOX_GOOGLE_CLIENT_ID=<client id>
+      BOX_GOOGLE_CLIENT_SECRET=<client secret>
+      BOX_GOOGLE_OAUTH_CONNECT=true
+   then run:  make up
+5. Google Admin console > Security > Access and data control > API controls
+   > Manage third-party app access: add the client ID, scope "All users",
+   access "Trusted".
+6. In the dashboard: Accounts > Add account > Google > Sign in with Google,
+   once per mailbox.
+
+------------------------------------------------------------------------
+PART 10. CHECK SPF, DKIM AND DMARC FOR THE MAILBOX DOMAIN
+------------------------------------------------------------------------
+In DNS for the domain the mailboxes send from:
+- SPF  (TXT on the root):  v=spf1 include:_spf.google.com ~all
+- DKIM: Google Admin console > Apps > Google Workspace > Gmail >
+        Authenticate email > Generate new record, add it to DNS, then
+        click "Start authentication".
+- DMARC (TXT on _dmarc):  v=DMARC1; p=none; rua=mailto:dmarc@yourdomain.com
+
+------------------------------------------------------------------------
+PART 11. START WARMUP, THEN CAMPAIGNS
+------------------------------------------------------------------------
+1. Accounts: select all mailboxes > Start warmup. Warmup runs only between
+   your own mailboxes on this server and ramps up slowly by itself.
+   This is less effective than a large shared warmup pool and does not
+   guarantee inbox placement. Watch spam and bounce rates closely.
+2. Start each mailbox's daily campaign limit low, then raise it only while
+   bounces and spam complaints stay low. 30 is a ceiling, not a starting point.
+   (50 mailboxes x 30 = about 1,500 campaign emails a day at most.)
+   Google can limit or suspend accounts that send unsolicited email.
+3. Campaigns > New campaign: upload leads (CSV), write the steps and
+   delays, choose the mailboxes, set sending days and hours, then launch.
+   Replies show up in the shared inbox and stop the sequence for that lead.
+
+------------------------------------------------------------------------
+PART 12. DAILY OPERATION
+------------------------------------------------------------------------
+   make status        see what is running
+   make logs          see logs (make logs backend for one service)
+   make up            restart / apply .env changes
+   make doctor        health check
+
+Backups: back up the Postgres data every day, and keep the .env file safe.
+   docker compose -p michaelmail exec -T postgres pg_dumpall -U michaelmail | gzip > backup-$(date +%F).sql.gz
+

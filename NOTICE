@@ -1,0 +1,14 @@
+Michael Mail
+Customised and packaged by Michael.
+
+This product is a modified version of Warmbly
+(https://github.com/warmbly/warmbly, commit 18bc509d3),
+Copyright 2026 Mindroot Ltd, licensed under the Apache License, Version 2.0
+(see LICENSE). The web dashboard (web/) is also available under the MIT
+License, Copyright (c) 2025 Warmbly (see web/LICENSE).
+
+Changes from the original: product name, logos, icons and links replaced;
+the self-hosting notice on the Mailboxes page removed; the iOS app, marketing
+site and CI workflows left out; INSTALL.txt, NOTICE and
+docker-compose.override.yml added; README rewritten; the release check turned
+off by default; the Coolify file takes a configurable image registry.

@@ -1,0 +1,25 @@
+# Added for this delivery.
+# Binds every published port to 127.0.0.1 so only Caddy on this server can
+# reach the services. Without this, Postgres and Redis (default passwords)
+# would be open to the internet. Needs Docker Compose 2.24 or newer.
+services:
+  postgres:
+    ports: !override ["127.0.0.1:15432:5432"]
+  redis:
+    ports: !override ["127.0.0.1:16379:6379"]
+  nats:
+    ports: !override ["127.0.0.1:4222:4222", "127.0.0.1:8222:8222"]
+  backend:
+    ports: !override ["127.0.0.1:8080:8080"]
+  forms:
+    ports: !override ["127.0.0.1:${FORMS_PORT:-8090}:8090"]
+  portal:
+    ports: !override ["127.0.0.1:${PORTAL_PORT:-8095}:8095"]
+  tracking:
+    ports: !override ["127.0.0.1:${TRACKING_PORT:-3000}:3000"]
+  realtime:
+    ports: !override ["127.0.0.1:4000:4000"]
+  web:
+    ports: !override ["127.0.0.1:5173:80"]
+  admin:
+    ports: !override ["127.0.0.1:5174:80"]

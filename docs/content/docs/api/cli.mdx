@@ -1,0 +1,491 @@
+---
+title: CLI
+description: The michaelmail command line interface. Sign in once, then drive campaigns, contacts, mailboxes and the inbox from your terminal, from CI, or from an agent.
+---
+
+`michaelmail` is the command line interface to Michael Mail. It signs in as you, holds one credential per host, and speaks only the public REST API, so it works against the hosted service and against any self-hosted instance you can reach.
+
+```bash
+michaelmail auth login
+michaelmail campaign list
+michaelmail inbox list --unseen
+michaelmail api "/campaigns?limit=10"
+```
+
+<Callout type="info" title="This is not michaelmailctl">
+There are two CLIs and they answer different questions. `michaelmail` is the one you install on your machine to use the product. [`michaelmailctl`](../development/michaelmailctl.mdx) is the operator's tool: it talks to Postgres directly, runs inside the backend container, and exists for recovery, accounts, health and backups. If you are asking "what is wrong with this install", that is the one you want.
+</Callout>
+
+## Install
+
+Pick one. All of them produce the same single binary.
+
+**macOS and Linux**
+
+```bash
+curl -fsSL https://michaelmail.invalid/cli.sh | sh
+```
+
+Installs to `~/.local/bin`, so it needs no root and no toolchain. The script verifies what it downloaded against the published checksum and installs nothing if they disagree, writes shell completions, and tells you the one line to add to your profile if that directory is not already on your PATH.
+
+**Windows**
+
+```powershell
+irm https://michaelmail.invalid/cli.ps1 | iex
+```
+
+Installs to `%LOCALAPPDATA%\Michael Mail\bin` and adds it to your user PATH. No admin rights.
+
+**Homebrew** (macOS and Linux)
+
+```bash
+brew install michaelmail/tap/michaelmail
+```
+
+**Scoop** (Windows)
+
+```powershell
+scoop bucket add michaelmail https://github.invalid/michaelmail/homebrew-tap
+scoop install michaelmail
+```
+
+**Docker**, for CI or anywhere installing a binary is more trouble than pulling one:
+
+```bash
+docker run --rm -e MICHAELMAIL_TOKEN michaelmail.invalid/michaelmail/cli campaign list
+```
+
+A container has no browser, so sign in with `MICHAELMAIL_TOKEN` rather than `auth login`.
+
+**From source**, if you have Go:
+
+```bash
+go install michaelmail/cmd/cli@latest
+mv "$(go env GOPATH)/bin/cli" "$(go env GOPATH)/bin/michaelmail"
+```
+
+The package directory is `cmd/cli`, so `go install` names the binary `cli`. Rename it, or use one of the channels above.
+
+**Already have a Michael Mail instance?** The binary ships inside the backend image:
+
+```bash
+docker compose -p michaelmail exec backend michaelmail --help
+```
+
+### Keeping it current
+
+```bash
+michaelmail version
+michaelmail upgrade
+```
+
+`upgrade` replaces the binary in place, verifying the download against the release checksums first. When the CLI came from Homebrew or Scoop it says which command to run instead, rather than overwriting a file a package manager owns. The CLI also checks for a new release once a day and mentions it in one line; `MICHAELMAIL_NO_UPDATE_CHECK=1` turns that off, and it never runs in CI or when output is piped.
+
+### Installer flags
+
+The install script takes flags after `--`, and every one of them is also an environment variable, so the same install runs from Ansible, cloud-init or a Dockerfile:
+
+```bash
+curl -fsSL https://michaelmail.invalid/cli.sh | sh -s -- --dir /usr/local/bin
+curl -fsSL https://michaelmail.invalid/cli.sh | sh -s -- --version v1.4.0
+curl -fsSL https://michaelmail.invalid/cli.sh | sh -s -- --no-modify-path --no-completions
+curl -fsSL https://michaelmail.invalid/cli.sh | sh -s -- --dry-run
+curl -fsSL https://michaelmail.invalid/cli.sh | sh -s -- --uninstall
+```
+
+| Flag | Variable | What it does |
+|---|---|---|
+| `--dir PATH` | `MICHAELMAIL_INSTALL_DIR` | Where the binary goes. Default `~/.local/bin` |
+| `--version TAG` | `MICHAELMAIL_CLI_VERSION` | Pin a release instead of taking the newest |
+| `--base-url URL` | `MICHAELMAIL_CLI_BASE_URL` | Download from an internal mirror of the release assets |
+| `--no-modify-path` | `MICHAELMAIL_NO_MODIFY_PATH` | Never touch a shell profile |
+| `--no-completions` | `MICHAELMAIL_NO_COMPLETIONS` | Skip the completion files |
+| `--dry-run` | | Print what would happen, change nothing |
+| `--uninstall` | | Remove the binary and completions, keep your sign-ins |
+
+`--help` lists them in the terminal. `sh -s -- --help` works through the pipe.
+
+### Reading it before you run it
+
+Piping a script into a shell is worth being careful about, which is why the checksum is published next to it:
+
+```bash
+curl -fsSLO https://michaelmail.invalid/cli.sh
+curl -fsSLO https://michaelmail.invalid/cli.sh.sha256
+sha256sum -c cli.sh.sha256
+less cli.sh && sh cli.sh
+```
+
+Every release archive is covered by `checksums.txt` on the release, and the installer verifies the archive against it before unpacking. If the two disagree it installs nothing and says so.
+
+### Completions
+
+The installer writes them for your shell. To do it by hand:
+
+```bash
+michaelmail completion bash > /etc/bash_completion.d/michaelmail
+michaelmail completion zsh  > "${fpath[1]}/_michaelmail"
+michaelmail completion fish > ~/.config/fish/completions/michaelmail.fish
+```
+
+## Signing in
+
+```bash
+michaelmail auth login
+```
+
+It asks two questions: which instance (the hosted service, or a hostname of your own), and how (a browser approval, or pasting a key you already have).
+
+The browser path shows an eight character code, opens `app.michaelmail.invalid/cli`, and waits. You approve there, choosing which workspace the CLI is signing in to. The client name and machine name on that screen are whatever the terminal reported, so check that the code matches the one your terminal printed. Because approving creates a lasting credential, the screen asks you to confirm it is you (password or second factor) if you have not done so in the last few minutes, the same as creating an API key. The approval creates **one API key named for your machine** (its hostname up to the first dot), which appears under Resources > API Keys and is revocable there or with `michaelmail auth logout`. The terminal never handles your password, and the browser never handles the key.
+
+```
+  Your code: K4TM-9RQD
+  Approve at: https://app.michaelmail.invalid/cli?code=K4TM-9RQD
+
+… Waiting for approval (the code expires in 10 minutes)
+✓ Signed in to michaelmail.invalid as jane@example.com
+  Workspace Acme
+```
+
+Non-interactive forms, for a script or an agent:
+
+```bash
+michaelmail auth login --hostname michaelmail.acme.com --web
+echo "$MICHAELMAIL_KEY" | michaelmail auth login --with-token
+michaelmail auth login --scopes read-only
+```
+
+### Scopes
+
+The CLI asks for full access by default. The key it gets never carries more than your role in the chosen workspace allows: the approval screen lists the scopes the key will actually have for that workspace, and anything the CLI asked for beyond your role is left out. If your role allows none of them, the approval is refused with `cli_auth_scopes_role`. Narrow the request with `--scopes`:
+
+```bash
+michaelmail auth login --scopes read-only
+michaelmail auth login --scopes read_campaigns,read_contacts,send_campaigns
+```
+
+A key's scopes are fixed once created, so widening them means a new key. `michaelmail auth refresh --scopes full` runs the sign-in again and revokes the key it replaces, which is why refreshing does not leave a trail of keys behind.
+
+Scope names are the ones in the [permissions reference](./permissions.mdx), in either case, with `full` and `read-only` as shorthands.
+
+### Several instances
+
+The CLI holds one credential per host. The `*` in `auth status` is the one commands use.
+
+```bash
+michaelmail auth login --hostname michaelmail.acme.com
+michaelmail auth status
+michaelmail auth switch michaelmail.acme.com
+michaelmail campaign list --host michaelmail.invalid   # one command, other host
+```
+
+`michaelmail auth status` also tells you where the token came from, which is the answer nine times out of ten when a command fails unexpectedly:
+
+```
+* michaelmail.invalid
+    ✓ signed in as jane@example.com
+    - workspace: Acme
+    - scopes: all 24
+    - api: https://api.michaelmail.invalid
+    - token from: /home/jane/.config/michaelmail/hosts.yml
+    - token: wmbly_ab********wxyz
+```
+
+### In CI
+
+Set `MICHAELMAIL_TOKEN` and skip the login entirely. It overrides the file and is never written to it.
+
+```yaml
+env:
+  MICHAELMAIL_TOKEN: ${{ secrets.MICHAELMAIL_TOKEN }}
+  MICHAELMAIL_HOST: michaelmail.invalid     # omit for the hosted service
+run: michaelmail campaign list --json
+```
+
+`michaelmail auth token` prints the active token and nothing else, for handing to another tool.
+
+## Output
+
+Commands print a table on a terminal and JSON everywhere else, so the same command is readable by a person and parseable by a pipe.
+
+```bash
+michaelmail campaign list                      # a table
+michaelmail campaign list > campaigns.json     # JSON, no flag needed
+michaelmail campaign list --json | jq '.data[].name'
+michaelmail campaign list --fields name,status
+michaelmail campaign list --template '{{range .data}}{{.name}}{{"\n"}}{{end}}'
+```
+
+`--all` walks the cursor on any list command and merges every page into one response.
+
+`michaelmail status` reads every page of mailboxes and campaigns the same way, so its counts cover the whole workspace. When a list could not be read to the end, the section says its figures are partial, and `--json` keeps `has_more` set on that list; `pagination.total` there is the number of rows read.
+
+## Sending real mail
+
+Anything that puts mail on the wire asks first, and refuses rather than sending when there is no terminal to ask on:
+
+```
+$ michaelmail campaign start 6f1c…
+! `michaelmail campaign start` sends real mail. Continue? [y/N]
+```
+
+`--yes` is the only way past it, which makes it the flag to grep for in a script review. The commands that behave this way are `campaign start`, `campaign test`, `placement test`, `placement batch-start`, `mailbox send`, `inbox reply`, `inbox compose` and `inbox approve-draft`.
+
+## Commands
+
+Run `michaelmail <command> --help` for the flags, and `michaelmail <command> <subcommand> --help` for one command's arguments.
+
+| Command | What it covers |
+|---|---|
+| `auth` | login, logout, status, token, switch, refresh |
+| `status` | one screen: mailboxes needing attention, what is sending, what is unread |
+| `browse` | open the dashboard, or one record, in a browser |
+| `campaign` | list, view, create, edit, steps, senders, segments, preflight, test, start, stop, logs, plan, pause-lead / resume-lead / lead-hold, lead-cc / set-lead-cc / lead-cc-suggestions |
+| `contact` | list, view, create, edit, delete, lookup, timeline, notes, import, export, verify |
+| `mailbox` | list, view, edit, health checks, sync state, send-as addresses, sending behaviour, warmup, hold, send |
+| `inbox` | list, view, threads, read, reply, compose, drafts, scheduled sends, snoozes |
+| `store` | [buy domains and mailboxes](#buying-domains-and-mailboxes): search, status, quote, buy, orders and `order watch`, domains (renew, auto-renew, forwarding, transfer-out, DNS, connect), purchased mailboxes, the registrant |
+| `suppression` | the addresses and domains that get no campaign mail |
+| `segment` | live audiences and their conditions |
+| `template` | reply templates |
+| `automation` | automations, their runs and test firing |
+| `form` | lead capture forms, submissions and stats |
+| `deal`, `pipeline`, `task` | the CRM |
+| `analytics` | dashboard, deliverability, warmup, per-mailbox and per-campaign numbers |
+| `placement` | [Inbox placement tests](../guides/placement-tests.mdx), seed inboxes, campaign monitors, [batches](../guides/placement-tests.mdx#testing-a-fleet-with-batches) and fleet `coverage`. Run `michaelmail placement overview --mailbox MAILBOX_ID` to check availability. Use `michaelmail placement test --mailbox MAILBOX_ID --panel managed --provider google_workspace --gap-minutes 10 --subject "Agenda for Thursday" --text "Would Thursday morning work for a discussion of the agenda?"` to send four reviewed copies to Google Workspace participants. Omit `--provider` to send eight emails across Google Workspace and Microsoft 365. |
+| `audit` | the workspace's audit trail |
+| `advisor` | recommendations, and applying or dismissing them |
+| `webhook` | endpoints, deliveries, redelivery, event types |
+| `key` | API keys, their scopes and their usage |
+| `oauth-app` | OAuth applications you publish |
+| `integration` | third-party connections |
+| `org` | which workspace this credential belongs to |
+| `team` | named groups of members, for CRM ownership and routing |
+| `settings` | workspace-wide outreach and suppression settings |
+| `warmup-routing` | which mailboxes warm with which |
+| `migration` | migrate in from another outreach tool: providers, list, view, create, start, cancel, link-senders, delete |
+| `agency` | an agency's clients, overview, usage and mailboxes, and `agency migration` into client workspaces |
+| `tool` | the AI tool registry, listed and called |
+| `events` | the live event stream |
+| `api` | any endpoint at all |
+| `upgrade` | replace this binary with the newest release |
+| `config`, `alias`, `completion`, `version` | the CLI itself |
+
+### Examples
+
+For linked steps, partial settings edits and the **Waiting on me** filter, the CLI requires an API that supports those operations. If an older server rejects one during an upgrade, retry after the upgrade completes.
+
+```bash
+# Create a campaign, add a step, check it, start it
+michaelmail campaign create --name "Q3 outbound" --daily-limit 40
+# Each step links to the previous one in a linear sequence.
+michaelmail campaign add-step CAMPAIGN_ID --subject "Quick question" --wait-after 0
+# Use --link=false only for a separate branch you will connect in the editor.
+michaelmail campaign preflight CAMPAIGN_ID
+michaelmail campaign start CAMPAIGN_ID
+
+# Mailbox health across the workspace
+michaelmail mailbox list
+michaelmail mailbox check MAILBOX_ID
+michaelmail mailbox edit MAILBOX_ID --daily-limit 40
+
+# Send as a verified Gmail alias, and take the signature from Gmail
+michaelmail mailbox identity MAILBOX_ID
+michaelmail mailbox refresh-identity MAILBOX_ID --signature
+michaelmail mailbox edit MAILBOX_ID --send-as hello@acme.com
+
+# One contact is away: hold their sequence without unsubscribing them
+michaelmail campaign pause-lead CAMPAIGN_ID CONTACT_ID --until 2026-09-21T17:00:00Z --reason "On holiday"
+michaelmail campaign resume-lead CAMPAIGN_ID CONTACT_ID
+
+# Two people at one company: copy the second on the first lead's emails
+michaelmail campaign lead-cc-suggestions CAMPAIGN_ID CONTACT_ID
+michaelmail campaign set-lead-cc CAMPAIGN_ID CONTACT_ID --cc COLLEAGUE_ID
+
+# The inbox
+michaelmail inbox list --unseen --limit 20
+michaelmail inbox list --waiting-on-me
+michaelmail inbox thread --email-id EMAIL_ID
+michaelmail inbox set-labels --input '{"thread_id":"THREAD_ID","category_ids":["LABEL_ID"]}'
+
+# Change one workspace option. Other fields keep their saved values.
+michaelmail settings edit --input '{"settings":{"inbox_tagging":{"hold_on_not_now":true}}}'
+
+# Contacts in and out
+michaelmail contact create --email jane@example.com --first-name Jane --company Acme
+michaelmail contact list --all --json > contacts.json
+
+# Migrate from Smartlead: check the key, look at the scan, then start
+printf '{"provider":"smartlead","credentials":[{"api_key":"%s"}]}' "$SMARTLEAD_API_KEY" \
+  | michaelmail migration create --input -
+michaelmail migration view MIGRATION_ID
+michaelmail migration start MIGRATION_ID --kinds blocklist,campaigns,leads --in-flight skip
+```
+
+`migration create` reads its body from stdin or a file so the source tool's key stays out of your shell history. Imported campaigns arrive as drafts and never launch on their own.
+
+## Agencies
+
+An [agency API key](../guides/agencies.mdx#api) (`wmagency_...`) works with the CLI through `MICHAELMAIL_TOKEN`. `michaelmail auth login` takes workspace keys only.
+
+```bash
+export MICHAELMAIL_TOKEN=wmagency_...
+michaelmail agency list
+michaelmail agency clients list AGENCY_ID
+michaelmail agency clients create AGENCY_ID --name "Acme" --timezone Europe/London
+michaelmail agency overview AGENCY_ID
+michaelmail agency migration create AGENCY_ID --input @smartlead.json
+michaelmail agency migration start AGENCY_ID MIGRATION_ID --input @targets.json
+```
+
+`agency migration start` maps each scanned source workspace onto a client in `targets`: an existing one (`organization_id`), a new one (`create_name`, which needs `AGENCY_MANAGE_CLIENTS`), or `skip`.
+
+Every other command acts in one client when you name it with `--organization`, or `MICHAELMAIL_ORGANIZATION` for a whole session. The CLI sends it as the `MichaelMail-Organization` header:
+
+```bash
+michaelmail campaign list --organization CLIENT_ID
+MICHAELMAIL_ORGANIZATION=CLIENT_ID michaelmail mailbox list
+```
+
+## Buying domains and mailboxes
+
+`michaelmail store` is the [store](../guides/buy-mailboxes.mdx) from the terminal: search for a domain, price a cart, buy it, follow the order, then look after what you bought.
+
+```bash
+michaelmail store status
+michaelmail store search getacme --tlds com,io
+michaelmail store quote --domain getacme.com --mailbox ada@getacme.com --mailbox grace@getacme.com \
+  --provider google --first-name Ada --last-name Lovelace
+michaelmail store buy --domain getacme.com --mailbox ada@getacme.com --mailbox grace@getacme.com \
+  --provider google --first-name Ada --last-name Lovelace --forwarding-url https://acme.com
+michaelmail store order watch ORDER_ID
+```
+
+A cart is built from flags:
+
+| Flag | What it adds |
+|---|---|
+| `--domain NAME[:YEARS]` | registers a new domain; `--years` sets the term for every domain without its own |
+| `--mailbox ADDRESS[:FIRST:LAST]` | a mailbox, on a domain in the same cart or one the workspace already has |
+| `--provider google\|microsoft` | who hosts the mailboxes; `DOMAIN=PROVIDER` sets it for one domain |
+| `--first-name`, `--last-name` | the name on mailboxes that do not carry their own |
+| `--admin ADDRESS` | the mailbox that administers its domain, at most one per domain |
+
+For full control, pass the `POST /store/quotes` body instead: `--input @cart.json` or `--input -` for stdin, as `{"items": [...]}`.
+
+`store buy` quotes the cart, prints every line, the total due now and what recurs each month and year, then asks before it charges. It pays from the workspace balance first, then the card on file, and the order carries the total you agreed to: if the price moved in between, nothing is charged and the CLI shows the new total and asks again. With no terminal it refuses unless `--yes` is passed, and under `--yes` a price change stops the buy rather than paying a total nobody saw. When the balance does not cover the order and there is no card, it prints the link to add one.
+
+Setting up mailboxes can take a few hours. `store order watch` redraws the order's steps every `--interval` (5 seconds by default) until it completes or fails, and gives up after `--timeout` (one hour by default, `0` for no limit). Ctrl-C stops watching; the order carries on either way.
+
+```bash
+michaelmail store domains list
+michaelmail store domains renew DOMAIN_ID
+michaelmail store domains auto-renew DOMAIN_ID off
+michaelmail store domains forwarding DOMAIN_ID https://acme.com
+michaelmail store domains dns add DOMAIN_ID --type TXT --name @ --content "v=spf1 include:_spf.google.com ~all"
+michaelmail store domains dns delete DOMAIN_ID RECORD_ID
+michaelmail store domains connect acme.com --method nameservers
+michaelmail store mailboxes list
+michaelmail store mailboxes rename MAILBOX_ID --first Ada --last Lovelace
+michaelmail store mailboxes cancel MAILBOX_ID
+michaelmail store registrant set --first-name Ada --last-name Lovelace --email ada@acme.com \
+  --phone +44.2071234567 --address1 "1 Main St" --city London --postal-code N1 --country GB
+```
+
+Like a send, `domains renew`, `domains transfer-out`, `mailboxes cancel`, `mailboxes resume` and `mailboxes sign-in` ask first and refuse without a terminal unless `--yes` is passed: the first four charge the workspace or change what it is charged, and `sign-in` prints the mailbox's password. Every write takes `--idempotency-key`.
+
+The key needs `READ_STORE` to read and `MANAGE_STORE` to change anything ([permissions](./permissions.mdx)). Buying, renewing, turning auto-renew on or off, cancelling or resuming a mailbox, getting a transfer code and saving the registrant also need the member behind the key to hold `manage_billing`, checked on every call.
+
+## What needs the dashboard
+
+Three things the CLI has no command for:
+
+- **Connecting a mailbox.** A Google or Microsoft sign-in needs a browser, and `michaelmail browse mailboxes` opens the right page. A key holding `CONNECT_EMAILS` can still connect SMTP/IMAP mailboxes, import a file or ask for a Microsoft 365 consent link with `michaelmail api`; see [mailbox connect](./endpoints.mdx#mailbox-connect) and [mailbox sources](./endpoints.mdx#mailbox-sources).
+- **Workspace administration.** Ownership transfer, workspace exports and the danger zone are session-only on the API: they depend on a human-bound session and refuse an API key. `michaelmail browse members` and `michaelmail browse settings` open them. Members, roles and invitations are reachable with `michaelmail api` and a key holding `READ_TEAM` or `MANAGE_TEAM`; see [team](./endpoints.mdx#team).
+- **Billing.** Plans, checkout and the balance are session-only for the same reason. `michaelmail browse billing`.
+
+`michaelmail org view` still shows which workspace you are in, and `michaelmail team`, `michaelmail settings` and `michaelmail audit` cover the workspace surface a key can reach.
+
+## Watching events
+
+`michaelmail events tail` streams the developer WebSocket into your terminal: the same events the dashboard runs on, printed as they happen. It is the fastest way to see whether an integration is receiving what you think it is, without standing up a public endpoint first.
+
+```bash
+michaelmail events tail
+michaelmail events tail --intent EMAIL --intent CAMPAIGN
+michaelmail events tail --json | jq 'select(.event_type == "EMAIL_REPLIED")'
+```
+
+It needs a key with `REALTIME_SUBSCRIBE`; `michaelmail auth refresh --scopes full` gets one. The stream, its intents and its event types are documented under [Realtime](./realtime.mdx).
+
+## Calling the API directly
+
+`michaelmail api` reaches every endpoint, including the ones with no command of their own. Paths are relative to `/v1`.
+
+```bash
+michaelmail api /me
+michaelmail api "/campaigns?limit=10" --paginate
+michaelmail api /contacts -f email=jane@example.com -f first_name=Jane
+michaelmail api /campaigns/CAMPAIGN_ID -X PATCH -F daily_limit=40
+michaelmail api /contacts/search -X POST --input filter.json
+michaelmail api /webhooks/WEBHOOK_ID -X DELETE
+```
+
+`-f` keeps a value a string. `-F` guesses the type, so `true`, `false`, `null` and numbers arrive as themselves, `@file` reads a value from a file, `key[sub]=v` nests and repeated `key[]=v` builds an array. `--paginate` follows the cursor, `-i` includes the status and headers, `--idempotency-key` rides the [documented header](./authentication.mdx).
+
+## Configuration
+
+Two files under `~/.config/michaelmail` (or `XDG_CONFIG_HOME`, or `MICHAELMAIL_CONFIG_DIR`):
+
+- `hosts.yml`, one credential per host, written 0600
+- `config.yml`, preferences and aliases
+
+Signing in records the instance's own API and dashboard URLs alongside the credential, taken from what the instance reports, so `browse` and `events tail` work on a self-hosted layout without anyone configuring a second address.
+
+```bash
+michaelmail config list
+michaelmail config set output json      # default to JSON even on a terminal
+michaelmail config set confirm always   # confirm every write, not only sends
+michaelmail config set browser firefox
+```
+
+### Aliases
+
+```bash
+michaelmail alias set hot "campaign list --status active"
+michaelmail hot --json
+```
+
+Anything you type after the alias is appended, so an alias is a starting point rather than a fixed command.
+
+### Environment
+
+| Variable | What it does |
+|---|---|
+| `MICHAELMAIL_TOKEN` | The API key to use. Overrides `hosts.yml` and is never written to it |
+| `MICHAELMAIL_API_KEY` | The same thing under the name `michaelmailctl` uses |
+| `MICHAELMAIL_HOST` | Which signed-in host to use |
+| `MICHAELMAIL_API_URL` | The API base URL, when it is not derivable from the host |
+| `MICHAELMAIL_ORGANIZATION` | The client workspace an agency key acts in, sent as `MichaelMail-Organization`. `--organization` overrides it |
+| `MICHAELMAIL_CONFIG_DIR` | Where the two files live |
+| `MICHAELMAIL_NO_UPDATE_CHECK` | Never check for a newer release |
+| `NO_COLOR` | Turns colour off, as everywhere else |
+
+## Exit codes
+
+| Code | Meaning |
+|---|---|
+| `0` | It worked |
+| `1` | The command failed, or you declined a prompt |
+| `2` | The command line was wrong, or an answer was needed with no terminal to ask on |
+| `4` | Not signed in, or the credential was rejected or lacks a scope |
+
+Every API failure prints the response's machine-readable `code` and `request_id` to stderr, so a script can branch without reading prose.
+
+## See also
+
+- [Authentication](./authentication.mdx) for how the device flow mints a key
+- [Permissions](./permissions.mdx) for what each scope allows
+- [Endpoint scope map](./endpoints.mdx) for what `michaelmail api` can reach
+- [Realtime](./realtime.mdx) for the stream behind `michaelmail events tail`
+- [michaelmailctl](../development/michaelmailctl.mdx) for the operator's CLI

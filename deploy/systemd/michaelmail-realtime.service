@@ -1,0 +1,28 @@
+[Unit]
+Description=Michael Mail realtime service (Phoenix websocket fanout)
+Documentation=https://docs.michaelmail.invalid/development/bare-metal/
+After=network-online.target postgresql.service redis.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=michaelmail
+Group=michaelmail
+EnvironmentFile=/etc/michaelmail/michaelmail.env
+# A mix release only starts its HTTP listener when PHX_SERVER is set.
+Environment=PHX_SERVER=true
+Environment=HOME=/var/lib/michaelmail
+WorkingDirectory=/opt/michaelmail/realtime
+ExecStart=/opt/michaelmail/realtime/bin/realtime start
+ExecStop=/opt/michaelmail/realtime/bin/realtime stop
+Restart=always
+RestartSec=3
+LimitNOFILE=65536
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/michaelmail
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,25 @@
+[Unit]
+Description=Michael Mail worker (send and sync executor)
+Documentation=https://docs.michaelmail.invalid/development/bare-metal/
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=michaelmail
+Group=michaelmail
+# The worker has its own env file: it never sees the database URL or AUTH_SECRET.
+EnvironmentFile=/etc/michaelmail/worker.env
+WorkingDirectory=/opt/michaelmail
+ExecStart=/opt/michaelmail/bin/worker
+Restart=always
+RestartSec=3
+LimitNOFILE=65536
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/michaelmail
+
+[Install]
+WantedBy=multi-user.target

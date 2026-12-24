@@ -1,0 +1,56 @@
+{
+  "uid": "michaelmail_add_to_campaign",
+  "type": "workflow-action",
+  "config": {
+    "actionUrl": "https://api.michaelmail.invalid/api/v1/integrations/hubspot/actions/enroll",
+    "isPublished": true,
+    "supportedClients": [
+      {
+        "client": "WORKFLOWS"
+      }
+    ],
+    "objectTypes": [
+      "CONTACT"
+    ],
+    "inputFields": [
+      {
+        "typeDefinition": {
+          "name": "campaign",
+          "type": "enumeration",
+          "fieldType": "select",
+          "optionsUrl": "https://api.michaelmail.invalid/api/v1/integrations/hubspot/actions/campaigns"
+        },
+        "supportedValueTypes": [
+          "STATIC_VALUE"
+        ],
+        "isRequired": true
+      }
+    ],
+    "outputFields": [
+      {
+        "typeDefinition": {
+          "name": "michaelmail_result",
+          "type": "string",
+          "fieldType": "text"
+        }
+      }
+    ],
+    "labels": {
+      "en": {
+        "actionName": "Add to Michael Mail campaign",
+        "actionDescription": "Enroll the contact in a Michael Mail campaign. Contacts new to Michael Mail are created from their HubSpot record; opted-out contacts are skipped.",
+        "appDisplayName": "Michael Mail",
+        "actionCardContent": "Add to Michael Mail campaign",
+        "inputFieldLabels": {
+          "campaign": "Campaign"
+        },
+        "outputFieldLabels": {
+          "michaelmail_result": "Michael Mail result"
+        },
+        "inputFieldDescriptions": {
+          "campaign": "The Michael Mail campaign to add the contact to. Campaigns that have finished are not listed."
+        }
+      }
+    }
+  }
+}

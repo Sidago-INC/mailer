@@ -1,0 +1,79 @@
+---
+title: Warmup pools
+description: How shared warmup pools work, why pool quality beats pool size, and what "dedicated" should mean.
+---
+
+A warmup pool is a group of mailboxes that send warmup mail to one another. Your mailbox sends a short message to another mailbox in the pool. That mailbox opens it, sometimes replies, and the pattern reverses with mail from another pool member.
+
+<ShortVersion>
+
+- A warmup pool is a group of mailboxes that send warmup mail to one another.
+- Pool quality matters more than size: vetted mailboxes across the major providers beat thousands of throwaways.
+- Free and paid pools are kept apart. Michael Mail has three: the free pool, the Regular pool every paid plan includes, and the Premium pool, a paid add-on for established Google and Microsoft mailboxes that meet a placement bar.
+
+</ShortVersion>
+
+## What a warmup pool is
+
+From a mailbox provider's point of view, the pattern looks like normal individual mailbox activity: low volume, conversational, mixed senders.
+
+<WarmupExchange />
+
+## Why pool quality matters more than size
+
+Some tools advertise "5,000+ inboxes in the pool". Sounds impressive. It almost always isn't.
+
+A pool of 5,000 mailboxes mostly assembled from free-tier signups and throwaway providers gives you essentially zero positive signal. Modern mailbox providers either ignore signals from low-trust addresses entirely, or treat them as negative ("why is this mailbox corresponding with so many disposable inboxes?").
+
+A pool of 500 vetted, warmed, monitored mailboxes across the major receivers is dramatically more useful.
+
+## What a healthy pool looks like
+
+- **Diverse**: spans Gmail, Outlook, Yahoo, iCloud, and a representative share of self-hosted IMAP servers.
+- **Monitored**: every member has spam-score tracking; misbehaviour removes the mailbox from the pool.
+- **Conversational**: reply rate inside the pool ~30%; the pool exchanges threads, not one-off blasts.
+- **Avoidance-aware**: the same two mailboxes don't pair up over and over (recent-partner gap of 7 days or more).
+- **Token-verified**: every message carries a single-use token bound to its recipient, so warmup mail cannot be replayed or redirected, and mail arriving in a mailbox is never held against it.
+
+## Free vs paid pools
+
+Free pools are useful for testing the mechanics but include higher-risk members. Paid pools should:
+
+- Only include warmed mailboxes meeting reputation criteria.
+- Apply stricter quarantine thresholds than free pools.
+- Keep a separate recovery pool for senders coming back from quarantine.
+- Never silently mix free-tier mailboxes into the paid recipient set.
+
+In Michael Mail, the free pool, the Regular pool and the Premium pool are physically separated. The [Premium pool](../guides/warmup.mdx#the-premium-pool) admits healthy Google and Microsoft mailboxes that have been pool members for at least 30 days and land in the inbox at Google, Microsoft and Yahoo at least 90% of the time over a verified sample. A workspace can choose 250 slots or cover every qualifying mailbox with Unlimited. Reserved sending infrastructure does not change these requirements.
+
+Separation has to stay an exchange, though. A tier that only sends into the other and never receives builds nothing: reputation comes from mail arriving, being read and being answered, not from mail leaving. So each crossing Michael Mail allows is mirrored and opened from above: a Regular pool mailbox short of partners outside its own workspace borrows the best proven free mailboxes as recipients, a Premium pool mailbox short of Premium pool partners borrows proven Regular pool mailboxes, and in each case those same mailboxes write back to the mailboxes that wrote to them. Lower tiers leave part of every inbox's daily capacity unused (free senders a quarter, Regular pool senders 15%), so the tiers above are never crowded out of it. Every draw then favours whichever inbox is furthest behind on what it sent, and caps what any inbox receives in a day, so neither tier is starved and neither is flooded.
+
+When a workspace's paid subscription becomes active, Michael Mail records the paid tier on every existing mailbox and moves its active warmup participants to the Regular pool. Mailboxes connected later inherit the same tier. A workspace restricted or suspended for abuse keeps the paid tier on its mailboxes but cannot enter the Regular pool until the restriction clears. Stripe webhook retries are safe, so an interrupted promotion finishes on redelivery without duplicating pool membership. Payment-recovery and cancellation events do not churn existing pool membership.
+
+<PoolTiers />
+
+## What reserved sending means
+
+Plans that include it reserve a worker for your organisation, so your mailboxes always authenticate to their providers from an address no other customer uses. It gives you:
+
+- A predictable sign-in address for every one of your mailboxes.
+- Isolation from another tenant triggering a per-address authentication throttle.
+- The ability to negotiate allowlisting with specific partners.
+
+It does _not_:
+
+- Change the address your recipients see. That belongs to your mailbox provider, not to Michael Mail.
+- Bypass per-mailbox health rules.
+- Let you ignore complaint or bounce thresholds.
+
+## Re-entry after quarantine
+
+A quarantined mailbox shouldn't automatically re-enter the pool just because time elapsed. Re-entry should require:
+
+- Healthy SPF, DKIM, DMARC.
+- No recent complaints or hard-bounce spikes.
+- No recent tampering with received warmup mail.
+- Spam-folder placement under 10% on a probation sample.
+- Gradual ramp on re-entry, starting at 5–10/day warmup.
+
+> Pool quality is shared infrastructure. A platform that lets one bad mailbox keep participating to avoid an awkward support conversation taxes every other paying customer.

@@ -1,0 +1,23 @@
+[Unit]
+Description=Michael Mail tracking service (open pixels and click redirects)
+Documentation=https://docs.michaelmail.invalid/development/bare-metal/
+After=network-online.target nats.service michaelmail-backend.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=michaelmail
+Group=michaelmail
+EnvironmentFile=/etc/michaelmail/michaelmail.env
+WorkingDirectory=/opt/michaelmail
+ExecStart=/opt/michaelmail/bin/tracking
+Restart=always
+RestartSec=3
+LimitNOFILE=65536
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
