@@ -143,7 +143,7 @@ export default function StoreSignature({ cart, dispatch }: { cart: Cart; dispatc
                                 </div>
                             </div>
                             <p className="text-[11px] text-slate-400 leading-snug">
-                                Set in Michael Mail and on the Google account. Microsoft 365 has no signature API, so those sign in Michael Mail only. Edit it later in the mailbox&apos;s settings.
+                                Set in Sidago Mail and on the Google account. Microsoft 365 has no signature API, so those sign in Sidago Mail only. Edit it later in the mailbox&apos;s settings.
                             </p>
                         </>
                     )}

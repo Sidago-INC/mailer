@@ -11,7 +11,7 @@ import (
 	"michaelmail/internal/models"
 )
 
-// Person keys a Michael Mail field can map to besides custom field codes.
+// Person keys a Sidago Mail field can map to besides custom field codes.
 const (
 	keyFirstName = "first_name"
 	keyLastName  = "last_name"
@@ -28,7 +28,7 @@ var standardPersonKeys = []models.CRMProperty{
 	{Name: keyOrgName, Label: "Organization", Type: "org", GroupName: "Person"},
 }
 
-// mappableTypes are the custom field types a Michael Mail text value can be
+// mappableTypes are the custom field types a Sidago Mail text value can be
 // written to as is.
 var mappableTypes = map[string]bool{"varchar": true, "varchar_auto": true, "text": true, "phone": true, "double": true, "date": true}
 
@@ -106,7 +106,7 @@ func labelByName(labels []models.CRMOption, names ...string) string {
 	return ""
 }
 
-// ensureFields makes sure the Michael Mail person fields exist and returns their
+// ensureFields makes sure the Sidago Mail person fields exist and returns their
 // codes. Best-effort: a company where the connected user may not add fields
 // still syncs, without the fields. Only a complete set is remembered.
 func (s *Service) ensureFields(ctx context.Context, o *org) michaelmailFieldSet {
@@ -151,7 +151,7 @@ func (s *Service) ensureFields(ctx context.Context, o *org) michaelmailFieldSet 
 		}
 	}
 	if failure != nil {
-		log.Info().Err(failure).Str("org_id", o.ID.String()).Msg("pipedrive: could not add the Michael Mail person fields")
+		log.Info().Err(failure).Str("org_id", o.ID.String()).Msg("pipedrive: could not add the Sidago Mail person fields")
 		s.recordRun(ctx, o, "fields", nil, failure)
 	} else {
 		s.recordRun(ctx, o, "fields", ptrNow(), nil)
@@ -172,7 +172,7 @@ func ptrNow() *time.Time {
 	return &now
 }
 
-// michaelmailValues turns Michael Mail field values into custom_fields, skipping any
+// michaelmailValues turns Sidago Mail field values into custom_fields, skipping any
 // field the company does not have.
 func (s *Service) michaelmailValues(ctx context.Context, o *org, values map[string]string) map[string]any {
 	if !o.Config.WriteProperties || len(values) == 0 {

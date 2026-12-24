@@ -176,7 +176,7 @@ export interface InstanceSettings {
         enforce_domain_auth: boolean;
         auth_grace_hours: number;
     };
-    // Whether an inbox vendor that can sign in for Michael Mail reconnects its
+    // Whether an inbox vendor that can sign in for Sidago Mail reconnects its
     // Google mailboxes without full mail access on its own. Optional so an
     // older backend that does not send the section reads as on, its default.
     mailbox_signin?: {

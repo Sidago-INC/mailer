@@ -812,7 +812,7 @@ type Health struct {
 	Billing             *LoopState               `json:"billing"`
 	Counts              models.StoreAdminCounts  `json:"counts"`
 	Alerts              []Alert                  `json:"alerts"`
-	// Uncollected are mailboxes whose GraphKit period started without Michael Mail having collected it. Should stay empty.
+	// Uncollected are mailboxes whose GraphKit period started without Sidago Mail having collected it. Should stay empty.
 	Uncollected []UncollectedMailbox `json:"uncollected"`
 }
 

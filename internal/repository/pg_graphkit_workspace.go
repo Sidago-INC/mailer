@@ -12,7 +12,7 @@ import (
 	"michaelmail/internal/models"
 )
 
-var ErrGraphKitWorkspaceConflict = errors.New("check the connected GraphKit and Michael Mail workspaces before connecting again")
+var ErrGraphKitWorkspaceConflict = errors.New("check the connected GraphKit and Sidago Mail workspaces before connecting again")
 
 type GraphKitWorkspaces struct{ Pool *pgxpool.Pool }
 

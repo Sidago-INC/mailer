@@ -29,7 +29,7 @@ test("a reseller's customer signs in to a managed workspace", async ({ page, pro
   await expect(page).toHaveURL(/\/app\//, { timeout: 30_000 });
   await page.goto("/app/emails");
   await expect(page.getByText(/GraphKit/).first()).toBeVisible({ timeout: 30_000 });
-  await proof.chapter("Managed workspace", "A reseller's customer, signed in from the reseller's portal with no Michael Mail password");
+  await proof.chapter("Managed workspace", "A reseller's customer, signed in from the reseller's portal with no Sidago Mail password");
   await proof.dwell();
   await proof.shot("partner-workspace", { caption: "The reseller's customer lands in their own workspace; buying happens in the reseller's portal, so the store is hidden" });
 

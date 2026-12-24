@@ -102,9 +102,9 @@ type VendorAuthorization struct {
 	Note string
 	// Domain marks an answer that holds for every row on the domain, so it is asked once per domain.
 	Domain bool
-	// SigningIn is a vendor signing in as the mailbox itself; it connects when Google returns to Michael Mail.
+	// SigningIn is a vendor signing in as the mailbox itself; it connects when Google returns to Sidago Mail.
 	SigningIn bool
-	// Trusting is a vendor adding Michael Mail as a trusted app on the domain, ahead of signing in.
+	// Trusting is a vendor adding Sidago Mail as a trusted app on the domain, ahead of signing in.
 	Trusting bool
 }
 

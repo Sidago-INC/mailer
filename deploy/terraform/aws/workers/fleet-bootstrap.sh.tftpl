@@ -1,5 +1,5 @@
 #!/bin/sh
-# Joins this instance to the Michael Mail fleet as a worker. The join token is read
+# Joins this instance to the Sidago Mail fleet as a worker. The join token is read
 # from Parameter Store at boot and never written to disk.
 set -eu
 
@@ -86,7 +86,7 @@ WATCH
   chmod 0755 /usr/local/sbin/michaelmail-lifecycle-watch
   cat > /etc/systemd/system/michaelmail-lifecycle-watch.service <<'UNIT'
 [Unit]
-Description=Stop the Michael Mail worker when Auto Scaling terminates this instance
+Description=Stop the Sidago Mail worker when Auto Scaling terminates this instance
 After=network-online.target
 
 [Service]

@@ -1,6 +1,6 @@
 ---
 name: michaelmail-ui-review
-description: Review Michael Mail changes for user-visible defects before opening any pull request and again before merging or enabling auto-merge. Use for UI bug fixes, changed interactions, shared controls, and backend changes that affect what people see or can do.
+description: Review Sidago Mail changes for user-visible defects before opening any pull request and again before merging or enabling auto-merge. Use for UI bug fixes, changed interactions, shared controls, and backend changes that affect what people see or can do.
 ---
 
 # Review the user journey

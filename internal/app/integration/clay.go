@@ -19,7 +19,7 @@ import (
 	"michaelmail/internal/models"
 )
 
-// ClayEvents are the Michael Mail events the Clay page offers to send back to a
+// ClayEvents are the Sidago Mail events the Clay page offers to send back to a
 // Clay table: the outcomes a Clay workflow branches on.
 var ClayEvents = []string{
 	string(models.WebhookEventCampaignReplyReceived),

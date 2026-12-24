@@ -9,7 +9,7 @@ export const AGENCY_PLAN_FEATURES: Record<string, string[]> = {
     ],
     "Agency Pro": [
         "Everything in Agency",
-        "No \"Powered by Michael Mail\" on client pages",
+        "No \"Powered by Sidago Mail\" on client pages",
         "Sending kept apart from other customers",
         "1,000 Premium pool slots included",
         "Extra sends when you need them: 50,000 for $60",

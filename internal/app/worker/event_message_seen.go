@@ -23,7 +23,7 @@ func (w *WorkerService) HandleMessageSeen(ctx context.Context, action models.Mes
 	mail, exists := w.loadedMailbox(ctx, action.EmailID)
 	if !exists {
 		// The mailbox is not loaded here (a restart, or it moved worker mid
-		// flight). The read state is already correct in Michael Mail; only the
+		// flight). The read state is already correct in Sidago Mail; only the
 		// provider's copy misses out.
 		log.Warn().Str("email_id", action.EmailID.String()).Msg("Mailbox not loaded; read state not relayed to the provider")
 		return nil

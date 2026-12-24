@@ -502,7 +502,7 @@ func persistSendPause(ctx context.Context, tx pgx.Tx, mailboxID uuid.UUID, resul
 		}
 		return applySendPause(ctx, tx, mailboxID, kind, retryAt, observed, detail)
 	case kind.Held():
-		// A refusal the owner may fix outside Michael Mail is re-probed on a backoff; a sign-in refusal waits for a reconnect.
+		// A refusal the owner may fix outside Sidago Mail is re-probed on a backoff; a sign-in refusal waits for a reconnect.
 		_, err := tx.Exec(ctx, `UPDATE email_accounts SET send_recovery_hold = true, send_recovery_task_id = $2,
 			send_recovery_reason = $3, send_cooldown_provider = provider::text, send_pause_detail = $4,
 			send_recovery_probe_at = CASE WHEN $3 IN ('permanent','domain_auth')

@@ -23,7 +23,7 @@ const (
 	CodeCloudflareInUse             = "cloudflare_in_use"
 	CodeConnectionUnchangeable      = "connection_unchangeable"
 	// CodeCloudflareConnectRequired refuses adding by hand the records of a domain whose DNS is in
-	// Cloudflare: the workspace connects its Cloudflare account and Michael Mail writes them there.
+	// Cloudflare: the workspace connects its Cloudflare account and Sidago Mail writes them there.
 	CodeCloudflareConnectRequired = "cloudflare_connect_required"
 	// CodeConnectMethodUnavailable refuses records added by hand for any other domain: the
 	// workspace changes the nameservers or connects the Cloudflare account that holds the DNS. Its
@@ -31,7 +31,7 @@ const (
 	CodeConnectMethodUnavailable = "connect_method_unavailable"
 )
 
-// DNSProvider is who serves a domain's DNS. Connect is "cloudflare" when Michael Mail can write the
+// DNSProvider is who serves a domain's DNS. Connect is "cloudflare" when Sidago Mail can write the
 // records there itself; HelpURL is the provider's guide to adding a record.
 type DNSProvider struct {
 	ID      string  `json:"id"`
@@ -90,7 +90,7 @@ func recordsCheckView(c *graphkit.RecordsCheck) *RecordsCheck {
 	return &RecordsCheck{Status: c.Status, Missing: c.Missing, CheckedAt: c.CheckedAt}
 }
 
-// cloudflareAccountID is a GraphKit DNS connection's Michael Mail id: stable and scoped to the workspace.
+// cloudflareAccountID is a GraphKit DNS connection's Sidago Mail id: stable and scoped to the workspace.
 func cloudflareAccountID(orgID uuid.UUID, graphkitID string) uuid.UUID {
 	return uuid.NewSHA1(orgID, []byte("dns-connection:"+graphkitID))
 }

@@ -301,7 +301,7 @@ func recentlyCreated(d *Object) bool {
 }
 
 // mirrorDeal writes one deal. mirrored is false when its stage is not one
-// Michael Mail knows (a pipeline the workspace chose not to mirror).
+// Sidago Mail knows (a pipeline the workspace chose not to mirror).
 func (s *Service) mirrorDeal(ctx context.Context, o *org, d *Object, contactID *uuid.UUID) (created, mirrored bool, err error) {
 	stage, err := s.d.Repo.GetLinkByExternal(ctx, o.ID, provider, models.CRMObjectStage, d.Prop("dealstage"))
 	if err != nil || stage == nil {
@@ -343,7 +343,7 @@ func (s *Service) mirrorDeal(ctx context.Context, o *org, d *Object, contactID *
 	return created, err == nil, err
 }
 
-// localContacts maps HubSpot contact ids to Michael Mail contacts, linking any
+// localContacts maps HubSpot contact ids to Sidago Mail contacts, linking any
 // unlinked ones that match by email.
 func (s *Service) localContacts(ctx context.Context, o *org, ext []string) (map[string]uuid.UUID, error) {
 	out := map[string]uuid.UUID{}
@@ -393,7 +393,7 @@ func (s *Service) localContacts(ctx context.Context, o *org, ext []string) (map[
 }
 
 // pullTasks mirrors the tasks owned by HubSpot users who are workspace members:
-// each member's HubSpot task list appears on their Michael Mail Tasks page.
+// each member's HubSpot task list appears on their Sidago Mail Tasks page.
 func (s *Service) pullTasks(ctx context.Context, o *org) {
 	owners, err := s.d.Repo.ListOwners(ctx, o.ID, provider)
 	if err != nil {
@@ -545,7 +545,7 @@ func firstTime(ts ...*time.Time) *time.Time {
 	return &now
 }
 
-// pullContacts reads contacts changed in HubSpot and updates the ones Michael Mail
+// pullContacts reads contacts changed in HubSpot and updates the ones Sidago Mail
 // has: owner, lifecycle stage, lead status, opt-out and mapped fields.
 func (s *Service) pullContacts(ctx context.Context, o *org) {
 	cursor, err := s.d.Repo.GetCursor(ctx, o.ID, provider, cursorContacts)
@@ -553,7 +553,7 @@ func (s *Service) pullContacts(ctx context.Context, o *org) {
 		return
 	}
 	if cursor == nil {
-		// Nothing to catch up on: contacts link as Michael Mail meets them.
+		// Nothing to catch up on: contacts link as Sidago Mail meets them.
 		now := time.Now()
 		s.recordRun(ctx, o, cursorContacts, &now, nil)
 		return
@@ -609,7 +609,7 @@ func (s *Service) pullContacts(ctx context.Context, o *org) {
 }
 
 // applyContact stores a pulled contact, copies the fields HubSpot owns onto
-// the Michael Mail contact, and runs the exit rules on what changed.
+// the Sidago Mail contact, and runs the exit rules on what changed.
 func (s *Service) applyContact(ctx context.Context, o *org, contactID uuid.UUID, c *Object) error {
 	rec, prev, err := s.storeContactRecord(ctx, o, contactID, c)
 	if err != nil {
@@ -806,7 +806,7 @@ func (s *Service) refreshObject(ctx context.Context, o *org, objectType, ext str
 			return err
 		}
 		if known == nil && mapped == nil {
-			// Not a member's task and not one Michael Mail shows: nothing to mirror.
+			// Not a member's task and not one Sidago Mail shows: nothing to mirror.
 			return nil
 		}
 		local, err := s.localContacts(ctx, o, t.Associated("contacts"))

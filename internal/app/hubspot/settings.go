@@ -48,7 +48,7 @@ func (s *Service) Settings(ctx context.Context, orgID uuid.UUID) (*models.CRMSet
 		}
 	}
 	if out.Provider == provider && out.Account == nil {
-		// The HubSpot connection was removed: the CRM is Michael Mail's again.
+		// The HubSpot connection was removed: the CRM is Sidago Mail's again.
 		out.Provider = models.CRMProviderNative
 	}
 	return out, nil
@@ -77,7 +77,7 @@ func accountView(conn *models.IntegrationConnection) *models.CRMAccount {
 }
 
 // UpdateSettings switches the workspace's CRM and stores its choices. Choosing
-// HubSpot prepares the portal (the Michael Mail property group) and starts the
+// HubSpot prepares the portal (the Sidago Mail property group) and starts the
 // first pull, so the dashboard has data by the time the wizard closes.
 func (s *Service) UpdateSettings(ctx context.Context, orgID uuid.UUID, upd *models.UpdateCRMSettings) (*models.CRMSettings, *errx.Error) {
 	row, err := s.d.Repo.GetSettings(ctx, orgID)

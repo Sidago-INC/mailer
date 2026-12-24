@@ -31,6 +31,6 @@ export interface MailboxOAuthAppInput {
 
 export interface MailboxOAuthAppsResult {
     data: MailboxOAuthApp[];
-    /** Michael Mail's own callback per provider, to register unless you forward from your own domain. */
+    /** Sidago Mail's own callback per provider, to register unless you forward from your own domain. */
     callbacks: Partial<Record<MailboxOAuthProvider, string>>;
 }

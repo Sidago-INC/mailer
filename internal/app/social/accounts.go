@@ -13,7 +13,7 @@ import (
 	"michaelmail/internal/repository"
 )
 
-// Account is a social account as /v1/social shows it: GraphKit's view plus Michael Mail's billing.
+// Account is a social account as /v1/social shows it: GraphKit's view plus Sidago Mail's billing.
 type Account struct {
 	ID                       uuid.UUID                            `json:"id"`
 	Channel                  string                               `json:"channel"`
@@ -45,7 +45,7 @@ type Account struct {
 	UpdatedAt                time.Time                            `json:"updated_at"`
 }
 
-// Billing is how a seat is paid: by Michael Mail's balance ("store") or the customer's GraphKit plan ("linked").
+// Billing is how a seat is paid: by Sidago Mail's balance ("store") or the customer's GraphKit plan ("linked").
 type Billing struct {
 	Mode          string     `json:"mode"`
 	MonthlyMicros *int64     `json:"monthly_micros"`
@@ -136,7 +136,7 @@ func (s *Service) record(ctx context.Context, orgID uuid.UUID, source repository
 	return got[0], nil
 }
 
-// owned is the workspace's account by Michael Mail id; nil with errNotFound otherwise.
+// owned is the workspace's account by Sidago Mail id; nil with errNotFound otherwise.
 func (s *Service) owned(ctx context.Context, orgID, id uuid.UUID) (*models.SocialAccount, error) {
 	a, err := s.Repo.GetAccount(ctx, orgID, id)
 	if err != nil {
@@ -350,7 +350,7 @@ func (s *Service) RemoveAccount(ctx context.Context, orgID, id uuid.UUID) (*mode
 	return a, nil
 }
 
-// graphkitAccount resolves an optional Michael Mail account id to the GraphKit one, checking it is the workspace's.
+// graphkitAccount resolves an optional Sidago Mail account id to the GraphKit one, checking it is the workspace's.
 func (s *Service) graphkitAccount(ctx context.Context, orgID uuid.UUID, id *uuid.UUID) (*string, error) {
 	if id == nil {
 		return nil, nil

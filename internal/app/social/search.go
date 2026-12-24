@@ -34,7 +34,7 @@ const (
 	aiEstimate = models.Micro(5_000)
 )
 
-// Marks is what Michael Mail knows about a hit.
+// Marks is what Sidago Mail knows about a hit.
 type Marks struct {
 	ContactID       *uuid.UUID                 `json:"contact_id"`
 	Campaigns       []models.SocialCampaignRef `json:"campaigns"`
@@ -42,7 +42,7 @@ type Marks struct {
 	CompanyContacts int                        `json:"company_contacts"`
 }
 
-// Hit is one search result with Michael Mail's marks.
+// Hit is one search result with Sidago Mail's marks.
 type Hit struct {
 	graphkit.Hit
 	MichaelMail *Marks `json:"michaelmail"`

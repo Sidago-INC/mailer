@@ -10,7 +10,7 @@
 # The part worth reading is the two policies. A control-plane credential mints
 # and opens data keys and reads and writes the bucket; a node credential should
 # be able to do neither, and it is the one that ends up on machines in a
-# datacentre you share. Michael Mail's brokered providers mean a node normally needs
+# datacentre you share. Sidago Mail's brokered providers mean a node normally needs
 # no AWS credential at all (KMS_PROVIDER=brokered, BLOB_PROVIDER=brokered), so
 # --with-node-user is off by default and exists for the deliberate exception.
 set -eu
@@ -30,7 +30,7 @@ die()  { printf 'error: %s\n' "$*" >&2; exit 1; }
 
 usage() {
   cat <<'USAGE'
-Create the AWS resources a split Michael Mail deployment needs.
+Create the AWS resources a split Sidago Mail deployment needs.
 
   --domain <d>        Your domain, used to verify an SES identity.      (required)
   --region <r>        AWS region. Put it next to your container host.   (required)
@@ -99,7 +99,7 @@ create_kms() {
     return 0
   fi
   key_id=$(aws kms create-key \
-    --description "Michael Mail per-organization data keys" \
+    --description "Sidago Mail per-organization data keys" \
     --region "$REGION" \
     --query 'KeyMetadata.KeyId' --output text)
   aws kms create-alias --alias-name "$KEY_ALIAS" --target-key-id "$key_id" --region "$REGION"

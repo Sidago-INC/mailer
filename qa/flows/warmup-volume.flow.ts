@@ -26,9 +26,9 @@ test("choose automatic or manual warmup volume for a mailbox", async ({ page, pr
   const auto = volume.getByRole("radio", { name: /^Automatic/ });
   const manual = volume.getByRole("radio", { name: /^Manual/ });
   await expect(auto).toHaveAttribute("aria-checked", "true");
-  await expect(page.getByText("The ramp below is set by Michael Mail. Choose Manual to change it.")).toBeVisible();
-  await proof.chapter("Warmup volume", "Automatic by default: Michael Mail runs the ramp and leaves campaigns the slots they need");
-  await proof.shot("warmup-volume-automatic", { caption: "A mailbox on the recommended ramp reads as Automatic; the ramp numbers are Michael Mail's." });
+  await expect(page.getByText("The ramp below is set by Sidago Mail. Choose Manual to change it.")).toBeVisible();
+  await proof.chapter("Warmup volume", "Automatic by default: Sidago Mail runs the ramp and leaves campaigns the slots they need");
+  await proof.shot("warmup-volume-automatic", { caption: "A mailbox on the recommended ramp reads as Automatic; the ramp numbers are Sidago Mail's." });
 
   await manual.click();
   await expect(manual).toHaveAttribute("aria-checked", "true");
@@ -47,7 +47,7 @@ test("choose automatic or manual warmup volume for a mailbox", async ({ page, pr
   answer = saved();
   await page.getByRole("button", { name: "Save changes", exact: true }).click();
   expect((await (await answer).json()).warmup_volume_mode).toBe("auto");
-  await expect(page.getByText("The ramp below is set by Michael Mail. Choose Manual to change it.")).toBeVisible();
+  await expect(page.getByText("The ramp below is set by Sidago Mail. Choose Manual to change it.")).toBeVisible();
 });
 
 test("start warmup on several mailboxes with automatic volume", async ({ page, proof }) => {
@@ -59,7 +59,7 @@ test("start warmup on several mailboxes with automatic volume", async ({ page, p
   const volume = dialog.getByRole("radiogroup", { name: "Warmup volume" });
   await expect(volume.getByRole("radio", { name: /^Automatic/ })).toHaveAttribute("aria-checked", "true");
   await proof.chapter("Start warmup", "The bulk dialog offers the same choice, Automatic first");
-  await proof.shot("bulk-warmup-automatic", { caption: "Automatic sends no ramp numbers, so the selected mailboxes run Michael Mail's ramp." });
+  await proof.shot("bulk-warmup-automatic", { caption: "Automatic sends no ramp numbers, so the selected mailboxes run Sidago Mail's ramp." });
 
   await volume.getByRole("radio", { name: /^Manual/ }).click();
   await expect(dialog.getByText("Maximum", { exact: true })).toBeVisible();

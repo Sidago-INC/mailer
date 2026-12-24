@@ -1,5 +1,5 @@
 [Unit]
-Description=Michael Mail forms service (hosted form pages, embeds and submissions)
+Description=Sidago Mail forms service (hosted form pages, embeds and submissions)
 Documentation=https://docs.michaelmail.invalid/development/bare-metal/
 After=network-online.target michaelmail-backend.service
 Wants=network-online.target

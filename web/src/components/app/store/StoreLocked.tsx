@@ -11,7 +11,7 @@ import StorePaused from "./StorePaused";
 export const STORE_SETUP_DOCS = "https://docs.michaelmail.invalid/guides/buy-mailboxes/#self-hosted-instances";
 
 /** The note a member sends their operator; plain text so it pastes anywhere. */
-export const OPERATOR_MESSAGE = `Hi, could you connect our Michael Mail instance to GraphKit? It lets us buy domains at cost and ready-to-send Google or Microsoft mailboxes that connect and start warming on their own. It is the Connect GraphKit button in the admin panel under Setup and health > Integrations: ${STORE_SETUP_DOCS}`;
+export const OPERATOR_MESSAGE = `Hi, could you connect our Sidago Mail instance to GraphKit? It lets us buy domains at cost and ready-to-send Google or Microsoft mailboxes that connect and start warming on their own. It is the Connect GraphKit button in the admin panel under Setup and health > Integrations: ${STORE_SETUP_DOCS}`;
 
 const BENEFITS = [
     "Domains at cost, registered next to your main one",

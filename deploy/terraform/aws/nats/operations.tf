@@ -166,7 +166,7 @@ resource "aws_ssm_association" "operations" {
 
 resource "aws_cloudwatch_metric_alarm" "backup" {
   alarm_name          = "${var.name}-nats-backup-overdue"
-  namespace           = "Michael Mail/NATS"
+  namespace           = "Sidago Mail/NATS"
   metric_name         = "BackupAgeSeconds"
   dimensions          = { Node = "nats1" }
   comparison_operator = "GreaterThanThreshold"
@@ -181,7 +181,7 @@ resource "aws_cloudwatch_metric_alarm" "backup" {
 resource "aws_cloudwatch_metric_alarm" "certificate" {
   for_each            = local.nodes
   alarm_name          = "${var.name}-${each.key}-certificate-expiring"
-  namespace           = "Michael Mail/NATS"
+  namespace           = "Sidago Mail/NATS"
   metric_name         = "CertificateDaysRemaining"
   dimensions          = { Node = each.key }
   comparison_operator = "LessThanThreshold"

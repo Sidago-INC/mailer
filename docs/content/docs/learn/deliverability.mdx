@@ -88,7 +88,7 @@ Microsoft does not publish a complaint threshold; their position is that Exchang
 
 Reputation does not live at the worker. It lives at the IP, the domain, and the From mailbox. A worker that holds 200 mailboxes is 200 reputations, not one. Reasoning about a worker as a unit (`worker.cap = 5000`) ignores where the actual reputation signal accrues.
 
-Michael Mail's defaults reflect this: the cold-send cap is per mailbox (50/day by default; the setting accepts up to 5,000/day for genuinely high-capacity mailboxes, but anything past 100 warrants positive reputation evidence) and the per-send gap is per mailbox (600 seconds). A worker's outbound budget is computed as `Σ mailbox.coldBudget` over its assigned mailboxes. The system surfaces a concentration warning when a shared worker holds more than ~10 actively-sending cold mailboxes at default settings (~500 cold sends/day), because past that point a single bad mailbox poisons the worker's IP for everyone else on it.
+Sidago Mail's defaults reflect this: the cold-send cap is per mailbox (50/day by default; the setting accepts up to 5,000/day for genuinely high-capacity mailboxes, but anything past 100 warrants positive reputation evidence) and the per-send gap is per mailbox (600 seconds). A worker's outbound budget is computed as `Σ mailbox.coldBudget` over its assigned mailboxes. The system surfaces a concentration warning when a shared worker holds more than ~10 actively-sending cold mailboxes at default settings (~500 cold sends/day), because past that point a single bad mailbox poisons the worker's IP for everyone else on it.
 
 Scaling volume up means adding mailboxes, not raising per-mailbox caps. A campaign that wants 5,000 cold sends/day should be assigned to 100+ healthy mailboxes at the 50/day default, not 5 mailboxes pushed to 1,000/day. The first plan is invisible to any anomaly heuristic; the second is the textbook example.
 
@@ -129,9 +129,9 @@ Per-mailbox first, then aggregated. Workspace averages hide failures: a workspac
 | Positive-reply rate | Strips OOO, unsubscribe, negative noise |
 | Suppression growth | As a share of contacted recipients |
 
-Inbox placement is the headline metric but the hardest to measure without probes. Michael Mail's warmup pool double-serves here: when a partner mailbox in the pool receives a warmup message, it reports the folder (Inbox/Spam/Promotions) along with a verification token, which feeds the placement signal for the sending mailbox. The probe sample size matters: act on the **watch** band only after at least 20 deliveries to the same sender in the past 7 days, otherwise you over-react to noise.
+Inbox placement is the headline metric but the hardest to measure without probes. Sidago Mail's warmup pool double-serves here: when a partner mailbox in the pool receives a warmup message, it reports the folder (Inbox/Spam/Promotions) along with a verification token, which feeds the placement signal for the sending mailbox. The probe sample size matters: act on the **watch** band only after at least 20 deliveries to the same sender in the past 7 days, otherwise you over-react to noise.
 
-Complaint rate has two sources: ARF feedback loops (Yahoo, Comcast, AOL, Apple) arrive as RFC 5965 messages, and Google's "Spam-Marked" rate which is only visible through Postmaster Tools at the domain or IP level. Michael Mail aggregates both into a single per-mailbox complaint score.
+Complaint rate has two sources: ARF feedback loops (Yahoo, Comcast, AOL, Apple) arrive as RFC 5965 messages, and Google's "Spam-Marked" rate which is only visible through Postmaster Tools at the domain or IP level. Sidago Mail aggregates both into a single per-mailbox complaint score.
 
 ## What not to measure
 
@@ -149,7 +149,7 @@ Vendor "deliverability scores" without a published formula are unauditable and g
 
 ## When you spot a problem
 
-The trigger to run this playbook is any one of: spam placement above 10% on a 20-delivery rolling window, complaint rate above 0.03% on at least 100 delivered messages, hard bounce rate above 1%, or repeated tampering with received warmup mail (Michael Mail attributes deleting or spam-flagging warmup mail to the mailbox that received it, since only its owner can do that).
+The trigger to run this playbook is any one of: spam placement above 10% on a 20-delivery rolling window, complaint rate above 0.03% on at least 100 delivered messages, hard bounce rate above 1%, or repeated tampering with received warmup mail (Sidago Mail attributes deleting or spam-flagging warmup mail to the mailbox that received it, since only its owner can do that).
 
 1. Pause campaigns from the affected mailbox immediately.
 2. Check the mailbox health band. If "watch" or worse, do not resume yet.

@@ -27,7 +27,7 @@ if [ "$node" = nats1 ]; then
   if [ -f /var/lib/nats-backup/last-success ]; then age=$(( $(date +%s) - $(stat -c %Y /var/lib/nats-backup/last-success) )); fi
   metrics=$(jq -c --argjson age "$age" '. + [{MetricName:"BackupAgeSeconds",Value:$age,Unit:"Seconds",Dimensions:[{Name:"Node",Value:"nats1"}]}]' <<< "$metrics")
 fi
-aws cloudwatch put-metric-data --region us-east-1 --namespace Michael Mail/NATS --metric-data "$metrics"
+aws cloudwatch put-metric-data --region us-east-1 --namespace Sidago Mail/NATS --metric-data "$metrics"
 HEALTH
 chmod 700 /usr/local/sbin/nats-health
 /usr/local/sbin/nats-health

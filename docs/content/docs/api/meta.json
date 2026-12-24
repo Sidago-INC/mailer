@@ -1,6 +1,6 @@
 {
   "title": "API Reference",
-  "description": "Build on the Michael Mail API",
+  "description": "Build on the Sidago Mail API",
   "root": true,
   "pages": [
     "index",

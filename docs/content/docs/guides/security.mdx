@@ -3,7 +3,7 @@ title: "Security"
 description: "Two-factor authentication, passkeys, and sessions."
 ---
 
-**Settings > Security** is where you protect how you sign in to Michael Mail: two-factor authentication, passkeys and your signed-in devices.
+**Settings > Security** is where you protect how you sign in to Sidago Mail: two-factor authentication, passkeys and your signed-in devices.
 
 ## Secure your account
 
@@ -65,9 +65,9 @@ For authenticating the domains you send from (SPF, DKIM, DMARC), see [Deliverabi
 
 A first sign-in with a new address via Google or Apple creates your account, workspace, and free trial automatically.
 
-If the address already has a Michael Mail account with a password, the first Google, Apple or single sign-on with it asks for that password before the provider is attached to the account. The provider confirms the address is yours; the password confirms the account is. Once linked, later sign-ins with that provider go straight through. An account that never set a password (created through a provider or an invitation) is linked on the first sign-in.
+If the address already has a Sidago Mail account with a password, the first Google, Apple or single sign-on with it asks for that password before the provider is attached to the account. The provider confirms the address is yours; the password confirms the account is. Once linked, later sign-ins with that provider go straight through. An account that never set a password (created through a provider or an invitation) is linked on the first sign-in.
 
-In the iOS app, the email and password fields offer a password you saved for the Michael Mail Cloud dashboard in Apple Passwords or another password manager, so you can sign in with the same one you use on the web.
+In the iOS app, the email and password fields offer a password you saved for the Sidago Mail Cloud dashboard in Apple Passwords or another password manager, so you can sign in with the same one you use on the web.
 
 When the server asks for the emailed code only on new devices, the code step in the iOS app can offer **Remember this device for 30 days**. It is off until you turn it on. It skips only the emailed code on that device. Your password, two-factor code and the server's other checks still apply, and the app never stores your password. Logging out of the app makes it forget the device.
 
@@ -75,22 +75,22 @@ Accounts created through an external sign-in provider have no password initially
 
 ### Move from Google or Apple sign-in to email sign-in
 
-To stop using a provider (for example when an Apple ID or a Google Workspace account is being retired) while keeping the same Michael Mail account, workspaces, roles and plan:
+To stop using a provider (for example when an Apple ID or a Google Workspace account is being retired) while keeping the same Sidago Mail account, workspaces, roles and plan:
 
 1. While you can still sign in, open **Settings > Security** and choose **Email me a link** under **Password**. The link goes to the email address on your account.
 2. Open the link within one hour and choose a password. This signs out every device.
-3. Sign in with your email and the new password. Michael Mail can also email a 6-digit code to that address, for example when you sign in on a new device.
+3. Sign in with your email and the new password. Sidago Mail can also email a 6-digit code to that address, for example when you sign in on a new device.
 4. Optionally add a passkey or turn on two-factor authentication on the same page.
-5. Under **Sign-in methods**, choose **Remove** next to the provider. Michael Mail asks you to confirm it is you first, refuses if the provider is still your only way in, and signs out every other device that signed in with it.
+5. Under **Sign-in methods**, choose **Remove** next to the provider. Sidago Mail asks you to confirm it is you first, refuses if the provider is still your only way in, and signs out every other device that signed in with it.
 
-Michael Mail never removes your last way in. A provider or passkey can only be removed while a password, another passkey or another provider remains.
+Sidago Mail never removes your last way in. A provider or passkey can only be removed while a password, another passkey or another provider remains.
 
-The address on the account does not change, so it must keep receiving mail (a forward is fine): sign-in codes and password reset links are sent there. If you signed up with Apple's **Hide My Email**, the address is an `@privaterelay.appleid.com` relay that only forwards while Michael Mail stays connected to your Apple ID, so do not disconnect Michael Mail on Apple's side. With any other address, you can also disconnect Michael Mail in your Apple ID or Google account settings after removing the provider here.
+The address on the account does not change, so it must keep receiving mail (a forward is fine): sign-in codes and password reset links are sent there. If you signed up with Apple's **Hide My Email**, the address is an `@privaterelay.appleid.com` relay that only forwards while Sidago Mail stays connected to your Apple ID, so do not disconnect Sidago Mail on Apple's side. With any other address, you can also disconnect Sidago Mail in your Apple ID or Google account settings after removing the provider here.
 
-Signing in to Michael Mail is separate from any Gmail, Workspace or iCloud mailbox you connected for sending; removing a sign-in method does not affect it, and retiring that mailbox affects its sending and sync, not your sign-in. See [mailboxes](./mailboxes.mdx).
+Signing in to Sidago Mail is separate from any Gmail, Workspace or iCloud mailbox you connected for sending; removing a sign-in method does not affect it, and retiring that mailbox affects its sending and sync, not your sign-in. See [mailboxes](./mailboxes.mdx).
 
 <Callout type="info" title="Passwordless by design">
-A passkey is tied to your device and unlocked with biometrics or a PIN, so it already proves both something you have and something you are or know. That is why it skips the emailed code. Michael Mail requires that unlock: a security key with no PIN set cannot be added, and cannot sign in, until you set one on the key.
+A passkey is tied to your device and unlocked with biometrics or a PIN, so it already proves both something you have and something you are or know. That is why it skips the emailed code. Sidago Mail requires that unlock: a security key with no PIN set cannot be added, and cannot sign in, until you set one on the key.
 </Callout>
 
 </Fold>
@@ -104,14 +104,14 @@ A passkey is tied to your device and unlocked with biometrics or a PIN, so it al
 **Set up** walks through three steps:
 
 1. **Scan.** Point your authenticator at the QR code. If you cannot scan (a desktop password manager, say), open **Can't scan it? Enter the key manually** and copy the setup key; the account, issuer, digit count, interval and algorithm are listed beside it for apps that ask.
-2. **Verify.** Type the 6-digit code the app now shows for Michael Mail. It verifies as soon as the sixth digit lands, and a wrong code clears the field so you can try the next one.
+2. **Verify.** Type the 6-digit code the app now shows for Sidago Mail. It verifies as soon as the sixth digit lands, and a wrong code clears the field so you can try the next one.
 3. **Save codes.** Ten recovery codes appear once. **Download** saves them as a text file, **Copy** puts them on the clipboard, and **Print** opens a printable sheet. The wizard cannot be closed until you confirm you have saved them.
 
 <Callout type="warn" title="Recovery codes are shown only once">
 Each works once, and they are your way back in if you lose your authenticator. Store them in a password manager before closing the wizard. With no codes and no authenticator you are locked out of your account.
 </Callout>
 
-In the iOS app, copied codes and setup keys stay on that device's clipboard and leave it after two minutes. **Save to Files** writes every code to a plain-text file, and **Print** uses the system print sheet. Each asks first, and printing appears only where the device supports it. A saved file or printed page holds every code, so keep it somewhere only you can reach and delete copies you don't need. Michael Mail can't remove a copy once you save, print or paste it elsewhere.
+In the iOS app, copied codes and setup keys stay on that device's clipboard and leave it after two minutes. **Save to Files** writes every code to a plain-text file, and **Print** uses the system print sheet. Each asks first, and printing appears only where the device supports it. A saved file or printed page holds every code, so keep it somewhere only you can reach and delete copies you don't need. Sidago Mail can't remove a copy once you save, print or paste it elsewhere.
 
 Once 2FA is on, the Security page shows when it was enabled and how many recovery codes are left. **Regenerate** issues a fresh set of ten after a current code; every previous code stops working the moment the new ones are shown. The row turns amber when three or fewer remain.
 
@@ -119,7 +119,7 @@ At sign-in, the code submits automatically once six digits are in. Without your 
 
 Each code works once. An authenticator code stays valid for about a minute so a slow connection still works, but once it has signed you in, that same code is spent and cannot be used again.
 
-The website and admin panel on the same instance share your authenticator enrollment and the single-use rule. After using a code on one, wait for the next code before using the other. A self-host and Michael Mail Cloud have separate enrollments, even when you use the same email address. Choose the authenticator entry for the instance you are signing in to, and keep your device's date and time automatic.
+The website and admin panel on the same instance share your authenticator enrollment and the single-use rule. After using a code on one, wait for the next code before using the other. A self-host and Sidago Mail Cloud have separate enrollments, even when you use the same email address. Choose the authenticator entry for the instance you are signing in to, and keep your device's date and time automatic.
 
 An authenticator step at or before the last accepted step answers `two_fa_code_used` with instructions to wait for a new code. Reauthentication can also succeed with a valid password when a supplied authenticator step is used or superseded. The website and admin confirmation dialogs show that guidance and distinguish unavailable verification from a mismatch. A verification service failure answers a server error with a request ID rather than saying the code did not match. The instance's operator can use that ID to investigate and run `michaelmailctl keys status` to check whether its configured keys can open existing enrollments. Preserve the existing MFA key and any read keys when upgrading.
 
@@ -135,16 +135,16 @@ Wrong codes are limited three ways: five per sign-in attempt, after which you si
 
 A passkey signs you in with your device or a security key. Your password manager can sync it across devices. The passkey is tied to the site where you registered it. Current Chrome, Safari, Edge and Firefox support passkeys.
 
-In the iOS app, **Create a passkey** and **Sign in with a passkey** are available on Michael Mail Cloud when the server supports them. Passkeys for a self-hosted instance belong to its own domain. Use the instance's dashboard to create one or sign in with one.
+In the iOS app, **Create a passkey** and **Sign in with a passkey** are available on Sidago Mail Cloud when the server supports them. Passkeys for a self-hosted instance belong to its own domain. Use the instance's dashboard to create one or sign in with one.
 
 **Add a passkey** prompts your device to confirm, then asks you to name it ("MacBook Touch ID", "YubiKey"). Add one per device you sign in from. A passkey syncing through iCloud Keychain or Google Password Manager is marked **Synced** and works on your other signed-in devices.
 
-If your device refuses because it already has a passkey for your account, Michael Mail tells you instead of silently dismissing enrollment. Keep using the existing passkey, or choose another device to add one.
+If your device refuses because it already has a passkey for your account, Sidago Mail tells you instead of silently dismissing enrollment. Keep using the existing passkey, or choose another device to add one.
 
 Each entry shows when it was added and last used, and can be renamed or removed.
 
 <Callout type="info" title="No passkey on this device?">
-Unsynced passkeys live only on the device that created them. On a device without one, Michael Mail says none was found and you sign in with your password, then add a passkey there.
+Unsynced passkeys live only on the device that created them. On a device without one, Sidago Mail says none was found and you sign in with your password, then add a passkey there.
 </Callout>
 
 </Fold>
@@ -170,7 +170,7 @@ Some changes ask you to confirm it is you even though you are already signed in:
 The prompt offers only what your account can actually use:
 
 - **a passkey**, if you have added one
-- **Continue with Google, Apple or your single sign-on**, if you sign in that way. A small window opens at your provider, and the account you pick there has to be the one linked to Michael Mail. Allow pop-ups for the dashboard if your browser blocks the window
+- **Continue with Google, Apple or your single sign-on**, if you sign in that way. A small window opens at your provider, and the account you pick there has to be the one linked to Sidago Mail. Allow pop-ups for the dashboard if your browser blocks the window
 - **your password**, if your account has one
 - **a code from your authenticator** or a recovery code, if two-factor authentication is on
 
@@ -192,7 +192,7 @@ Every signed-in device appears under **Sessions** with its device (`Chrome on ma
 
 Session validation reads the current session from the database on every request. If the database cannot verify the session, the request is refused. Redis availability does not determine whether a revoked session can authenticate.
 
-A session renews itself in the background for up to 180 days from the sign-in that started it; after that you sign in again on that device. Each renewal replaces the credential that keeps it alive. If an old one is ever presented, a copy of it exists somewhere else, so Michael Mail ends that session on the spot and you sign in once more on that device.
+A session renews itself in the background for up to 180 days from the sign-in that started it; after that you sign in again on that device. Each renewal replaces the credential that keeps it alive. If an old one is ever presented, a copy of it exists somewhere else, so Sidago Mail ends that session on the spot and you sign in once more on that device.
 
 <Callout type="warn" title="If something looks wrong">
 Sign out the session, change your password, and make sure 2FA is on. Signing out other sessions is the fastest way to cut off access.
@@ -215,7 +215,7 @@ Members who manage settings or API keys can review authorizations for the whole 
 
 Delete your account from **Settings > Danger zone** in the dashboard, or from **Profile > Delete account** in the iOS app. Type your email address to confirm, then confirm it is you (see [Confirming sensitive changes](#confirming-sensitive-changes)).
 
-If a partner referred you to Michael Mail Cloud, permanent deletion also starts removal of your name and email from the Tolt customer record. Billing references remain available for partner commissions and refunds.
+If a partner referred you to Sidago Mail Cloud, permanent deletion also starts removal of your name and email from the Tolt customer record. Billing references remain available for partner commissions and refunds.
 
 Deleting your account also deletes every workspace you own. What you added to a workspace someone else owns, such as contact notes, CRM tasks and invitations you sent, stays with that workspace without your name on it. Deletion cannot be scheduled while you still have mailboxes, contacts, campaigns, campaign attachments, reply templates, API keys, apps or shared assistant conversations in a workspace you do not own, or while a workspace or [agency](./agencies.mdx) you own has a subscription that will renew: remove those, or cancel the subscription, first. If one of them comes back during the 30 days, the deletion waits and is checked again daily, and nothing is removed until it completes. Nothing is removed straight away: the account stays as it is for 30 days, with reminder emails along the way, and you can cancel from the same place at any time before then. After the 30 days it is removed for good and cannot be recovered. Export a workspace first if you want to keep its data (see [Workspace export and import](./workspace-export-import.mdx)).
 
@@ -237,7 +237,7 @@ Repeated wrong passwords are counted per account, not just per device, so guessi
 
 ## Names
 
-Your name and your workspace's name appear in emails Michael Mail sends to other people, such as invitations. They are plain text only: a name that contains a link, a web address, an email address or invisible formatting characters is refused, and the field tells you why. The full rules are in [Name refusals](../api/error-codes.mdx#name-refusals).
+Your name and your workspace's name appear in emails Sidago Mail sends to other people, such as invitations. They are plain text only: a name that contains a link, a web address, an email address or invisible formatting characters is refused, and the field tells you why. The full rules are in [Name refusals](../api/error-codes.mdx#name-refusals).
 
 </Fold>
 
@@ -273,7 +273,7 @@ Nothing here refuses a signup on its own. A single weak signal is wrong too ofte
 
 A hijacked workspace owns warmed mailboxes and decryptable sending credentials, so it is worth more to an attacker than an ordinary account. Sign-in alerts tell you after the fact; this stops the sign-in.
 
-Michael Mail keeps a short window of where your account was recently used and compares each new sign-in against the last. When the two could not physically be the same person travelling, faster than about `1000` km/h, the sign-in has to pass an emailed code even from a browser you have used before. That is exactly the case a remembered device cannot catch, because an attacker holding your cookie looks like a familiar device.
+Sidago Mail keeps a short window of where your account was recently used and compares each new sign-in against the last. When the two could not physically be the same person travelling, faster than about `1000` km/h, the sign-in has to pass an emailed code even from a browser you have used before. That is exactly the case a remembered device cannot catch, because an attacker holding your cookie looks like a familiar device.
 
 What it deliberately does not do:
 

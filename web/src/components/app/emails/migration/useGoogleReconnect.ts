@@ -1,5 +1,5 @@
 // useGoogleReconnect: renews a Google sign-in mailbox's consent in place, the
-// move off the older Google sign-in once the Workspace admin trusts Michael Mail.
+// move off the older Google sign-in once the Workspace admin trusts Sidago Mail.
 import React from "react";
 import toast from "react-hot-toast/headless";
 import { useQueryClient } from "@tanstack/react-query";

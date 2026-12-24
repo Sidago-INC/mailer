@@ -8,8 +8,8 @@ afterEach(() => { cleanup(); vi.clearAllMocks(); });
 
 describe("DashboardImage", () => {
     it("renders local assets directly", () => {
-        render(<DashboardImage src="/logo.svg" alt="Michael Mail" />);
-        expect(screen.getByAltText("Michael Mail")).toHaveAttribute("src", "/logo.svg");
+        render(<DashboardImage src="/logo.svg" alt="Sidago Mail" />);
+        expect(screen.getByAltText("Sidago Mail")).toHaveAttribute("src", "/logo.svg");
         expect(acquire).not.toHaveBeenCalled();
     });
     it("uses temporary display URLs without exposing the remote source", async () => {

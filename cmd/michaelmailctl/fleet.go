@@ -18,7 +18,7 @@ import (
 )
 
 func fleetUsage(w *os.File) {
-	fmt.Fprint(w, `Manage the machines running Michael Mail.
+	fmt.Fprint(w, `Manage the machines running Sidago Mail.
 
   michaelmailctl fleet join-token          Issue a join token (--ttl, default 168h). Shown once.
   michaelmailctl fleet list                Every node: role, version, liveness, usage.

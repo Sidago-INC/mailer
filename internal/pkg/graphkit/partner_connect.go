@@ -182,7 +182,7 @@ func (f *fakePartnerConnect) ExchangeConnectCode(_ context.Context, sessionID, c
 	}
 	s.used = true
 	out := &PartnerConnectToken{APIKey: "gk_test_sim_" + randomHex(16)}
-	out.Key.ID, out.Key.Name = "key_sim_"+randomHex(6), "Michael Mail (simulator)"
+	out.Key.ID, out.Key.Name = "key_sim_"+randomHex(6), "Sidago Mail (simulator)"
 	out.Organization.Name = "Simulator"
 	return out, nil
 }

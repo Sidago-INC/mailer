@@ -285,10 +285,10 @@ const partnerSignInRoute = standalone("auth/partner", () => import("./app/auth/p
 const cloudOAuthDoneRoute = standalone("cloud-oauth/done", () => import("./app/cloud-oauth/done/page"), "Mailbox connected");
 // Where a sign-in window without an opener hands its result to the waiting dashboard tab.
 const oauthReturnRoute = standalone("oauth-return", () => import("./app/oauth-return/page"), "Signing in");
-// Where the Michael Mail app in Slack sends a member to link their account.
+// Where the Sidago Mail app in Slack sends a member to link their account.
 const slackLinkRoute = standalone("slack/link", () => import("./app/slack/link/page"), "Link Slack");
 // First-run claim link printed by the backend on an empty database.
-const setupRoute = standalone("setup", () => import("./app/setup/page"), "Set up Michael Mail");
+const setupRoute = standalone("setup", () => import("./app/setup/page"), "Set up Sidago Mail");
 
 const oauthRoute = createRoute({
     getParentRoute: () => rootRoute,

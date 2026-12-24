@@ -53,7 +53,7 @@ function useWarmupPreference<V extends "mailbox_import" | "mailbox_warmup_days">
             queryClient.setQueryData(queryKey, result.preferences);
         },
         onError: () => {
-            toast.error("Michael Mail couldn't save your warmup preferences for next time.");
+            toast.error("Sidago Mail couldn't save your warmup preferences for next time.");
         },
     });
 

@@ -3,7 +3,7 @@ title: HubSpot
 description: "Run your workspace's CRM on HubSpot: deals, tasks and notes written through, outreach logged on the timeline, and campaigns that stop when HubSpot says a contact has moved on."
 ---
 
-HubSpot mode makes HubSpot your workspace's CRM. The deals, pipelines, tasks and notes you see in Michael Mail are HubSpot's records, and your outreach is logged on each contact's HubSpot timeline.
+HubSpot mode makes HubSpot your workspace's CRM. The deals, pipelines, tasks and notes you see in Sidago Mail are HubSpot's records, and your outreach is logged on each contact's HubSpot timeline.
 
 ## Switch to HubSpot
 
@@ -37,7 +37,7 @@ Finish the wizard. The dashboard fills in as the first pull runs, usually within
 
 ## Good to know
 
-- Every change you make in Michael Mail is written to HubSpot first. If HubSpot refuses it, nothing is saved.
+- Every change you make in Sidago Mail is written to HubSpot first. If HubSpot refuses it, nothing is saved.
 - A deal opened in HubSpot, a lifecycle stage you choose or an email opt-out holds the contact's campaigns.
 - Pipelines and stages are managed in HubSpot only.
 - It works with free HubSpot.
@@ -47,7 +47,7 @@ Finish the wizard. The dashboard fills in as the first pull runs, usually within
 
 ## How HubSpot mode works
 
-A workspace can use Michael Mail's own CRM or HubSpot. In **HubSpot mode**, HubSpot is the system of record. The deals, pipelines, tasks and notes you see in Michael Mail are HubSpot's records, mirrored into Michael Mail so lists, search and the board stay fast, and every change you make in Michael Mail goes to HubSpot first. Your outreach is logged on each contact's HubSpot timeline, and HubSpot can stop a campaign when a contact becomes a deal or a customer.
+A workspace can use Sidago Mail's own CRM or HubSpot. In **HubSpot mode**, HubSpot is the system of record. The deals, pipelines, tasks and notes you see in Sidago Mail are HubSpot's records, mirrored into Sidago Mail so lists, search and the board stay fast, and every change you make in Sidago Mail goes to HubSpot first. Your outreach is logged on each contact's HubSpot timeline, and HubSpot can stop a campaign when a contact becomes a deal or a customer.
 
 The basic HubSpot connection (a contact upsert from an [automation](./automations.mdx#actions) or **Push to CRM**) works without HubSpot mode. This page covers the full mode.
 
@@ -57,9 +57,9 @@ The basic HubSpot connection (a contact upsert from an [automation](./automation
 
 ## What HubSpot mode does
 
-- **Deals, pipelines, tasks and notes are HubSpot's.** A deal you create, move or edit in Michael Mail is written to HubSpot before it is saved here. If HubSpot refuses it (a required property, a missing permission), you see HubSpot's reason and nothing is saved.
+- **Deals, pipelines, tasks and notes are HubSpot's.** A deal you create, move or edit in Sidago Mail is written to HubSpot before it is saved here. If HubSpot refuses it (a required property, a missing permission), you see HubSpot's reason and nothing is saved.
 - **Your outreach lands on the HubSpot timeline.** Sends and replies are logged as email activities, bounces and unsubscribes are recorded, and booked meetings become HubSpot meetings.
-- **A "Michael Mail" property group** on HubSpot contacts carries each contact's outreach status, so HubSpot users can filter lists, build reports and trigger workflows on it.
+- **A "Sidago Mail" property group** on HubSpot contacts carries each contact's outreach status, so HubSpot users can filter lists, build reports and trigger workflows on it.
 - **HubSpot can stop outreach.** A deal opened in HubSpot, a lifecycle stage you choose or an email opt-out holds the contact's campaigns.
 - **The contact panel shows HubSpot's side.** In the contact drawer and the inbox, a contact shows its HubSpot owner, lifecycle stage, lead status, company and any properties you choose, and you can edit the owner, lifecycle stage and lead status in place.
 
@@ -70,8 +70,8 @@ The basic HubSpot connection (a contact upsert from an [automation](./automation
 ## Connect and set up
 
 1. Open **Integrations > HubSpot** and select **Connect**. Sign in to HubSpot, pick the account, and approve the permissions. Connecting takes someone who can install apps in that HubSpot account.
-2. The setup wizard opens. Every question has a default that works, so you can finish it without changing anything and adjust later. It asks which activity to log, whether Michael Mail may create contacts and companies, what a positive reply does, which rules stop outreach, which deal pipelines to mirror, and how contact fields map.
-3. Finish the wizard. Michael Mail creates the Michael Mail property group in HubSpot and starts the first pull: owners, pipelines, then recent deals and tasks. The dashboard fills in as it runs, usually within a minute or two.
+2. The setup wizard opens. Every question has a default that works, so you can finish it without changing anything and adjust later. It asks which activity to log, whether Sidago Mail may create contacts and companies, what a positive reply does, which rules stop outreach, which deal pipelines to mirror, and how contact fields map.
+3. Finish the wizard. Sidago Mail creates the Sidago Mail property group in HubSpot and starts the first pull: owners, pipelines, then recent deals and tasks. The dashboard fills in as it runs, usually within a minute or two.
 
 After setup the same page holds the settings and the [sync health](#sync-health-and-fixing-errors) panel. Changing them needs the `manage_settings` permission.
 
@@ -87,24 +87,24 @@ Earlier HubSpot connections only asked for contact access. HubSpot mode also nee
 
 | Record | Direction | How |
 | --- | --- | --- |
-| Deals | Both ways | Michael Mail writes through to HubSpot. Changes in HubSpot are pulled every minute |
-| Pipelines and stages | HubSpot to Michael Mail | Managed in HubSpot only. Pulled every 30 minutes, and sooner when a deal arrives in a stage Michael Mail has not seen |
-| Tasks | Both ways | Michael Mail writes through. Tasks owned by matched members are pulled every minute |
-| Notes | Both ways | Michael Mail writes through. A contact's HubSpot notes are pulled when you open the contact |
-| Task types | HubSpot to Michael Mail | Fixed to HubSpot's: To-do, Call, Email, LinkedIn |
-| Owners | HubSpot to Michael Mail | Pulled every 30 minutes and matched to members by email |
+| Deals | Both ways | Sidago Mail writes through to HubSpot. Changes in HubSpot are pulled every minute |
+| Pipelines and stages | HubSpot to Sidago Mail | Managed in HubSpot only. Pulled every 30 minutes, and sooner when a deal arrives in a stage Sidago Mail has not seen |
+| Tasks | Both ways | Sidago Mail writes through. Tasks owned by matched members are pulled every minute |
+| Notes | Both ways | Sidago Mail writes through. A contact's HubSpot notes are pulled when you open the contact |
+| Task types | HubSpot to Sidago Mail | Fixed to HubSpot's: To-do, Call, Email, LinkedIn |
+| Owners | HubSpot to Sidago Mail | Pulled every 30 minutes and matched to members by email |
 | Contacts | Both ways, per field | Owner, lifecycle stage, lead status, company, opt-out and the fields you map. See [contacts and field mapping](#contacts-and-field-mapping) |
-| Outreach activity | Michael Mail to HubSpot | See [activity logged to HubSpot](#activity-logged-to-hubspot) |
+| Outreach activity | Sidago Mail to HubSpot | See [activity logged to HubSpot](#activity-logged-to-hubspot) |
 
-Michael Mail pulls only what changed since the last pull, so the minute-by-minute pull stays light. Opening a contact in Michael Mail also refreshes that contact's HubSpot record, deals, tasks and notes on the spot.
+Sidago Mail pulls only what changed since the last pull, so the minute-by-minute pull stays light. Opening a contact in Sidago Mail also refreshes that contact's HubSpot record, deals, tasks and notes on the spot.
 
 ### Deals and pipelines
 
-The Pipelines page lists only your HubSpot pipelines, and creating, renaming or deleting a pipeline or stage is refused with `crm_managed_externally`: make the change in HubSpot and it appears in Michael Mail within minutes. In the wizard you can limit the mirror to some pipelines; deals in the others are not mirrored.
+The Pipelines page lists only your HubSpot pipelines, and creating, renaming or deleting a pipeline or stage is refused with `crm_managed_externally`: make the change in HubSpot and it appears in Sidago Mail within minutes. In the wizard you can limit the mirror to some pipelines; deals in the others are not mirrored.
 
-Deals in a pipeline that only exists in Michael Mail are hidden from the deal table and board while HubSpot is your CRM. They are not deleted: [copy them into HubSpot](#copying-your-michaelmail-crm-into-hubspot) or [switch back](#switching-back-and-disconnecting) to see them again.
+Deals in a pipeline that only exists in Sidago Mail are hidden from the deal table and board while HubSpot is your CRM. They are not deleted: [copy them into HubSpot](#copying-your-michaelmail-crm-into-hubspot) or [switch back](#switching-back-and-disconnecting) to see them again.
 
-In HubSpot, won and lost are stages rather than a status. Marking a deal won or lost in Michael Mail moves it to the pipeline's first closed-won or closed-lost stage, and moving it to a closed stage sets its status. Stages carry HubSpot's closed flag, won flag and probability. A deal owned by someone in HubSpot who is not a workspace member shows that owner's name.
+In HubSpot, won and lost are stages rather than a status. Marking a deal won or lost in Sidago Mail moves it to the pipeline's first closed-won or closed-lost stage, and moving it to a closed stage sets its status. Stages carry HubSpot's closed flag, won flag and probability. A deal owned by someone in HubSpot who is not a workspace member shows that owner's name.
 
 Deals created by an automation's **Create deal** or **Move deal stage** action reach HubSpot too, through the [sync queue](#sync-health-and-fixing-errors) rather than at once.
 
@@ -112,13 +112,13 @@ Deals created by an automation's **Create deal** or **Move deal stage** action r
 
 The Tasks page shows the HubSpot tasks owned by HubSpot users who are matched to workspace members. The first pull brings in tasks changed in the last 90 days. A contact's own tasks are pulled when you open the contact, whoever owns them.
 
-| Michael Mail | HubSpot |
+| Sidago Mail | HubSpot |
 | --- | --- |
 | Priority `low`, `medium`, `high`, `urgent` | `Low`, `Medium`, `High` (`urgent` is written as `High`) |
 | Status `pending`, `in progress`, `completed`, `cancelled` | `Not started`, `In progress`, `Completed`, `Deferred` |
 | Assignee | Task owner. A member with no matched HubSpot owner cannot be assigned (`crm_owner_unmapped`) |
 
-Creating, editing or deleting a task type is refused with `crm_managed_externally`, because HubSpot's task types are fixed. Tasks Michael Mail opens by itself, such as [follow-up tasks from replies](./contacts-crm.mdx#follow-up-tasks-from-replies) and an automation's **Create a task**, are written to HubSpot as well.
+Creating, editing or deleting a task type is refused with `crm_managed_externally`, because HubSpot's task types are fixed. Tasks Sidago Mail opens by itself, such as [follow-up tasks from replies](./contacts-crm.mdx#follow-up-tasks-from-replies) and an automation's **Create a task**, are written to HubSpot as well.
 
 </Fold>
 
@@ -126,19 +126,19 @@ Creating, editing or deleting a task type is refused with `crm_managed_externall
 
 ## Contacts and field mapping
 
-A Michael Mail contact is linked to a HubSpot contact by email address. Linking happens when Michael Mail emails the contact, when you open it, when HubSpot changes a contact whose address Michael Mail has, and after an [import from a HubSpot list](#importing-from-hubspot-lists).
+A Sidago Mail contact is linked to a HubSpot contact by email address. Linking happens when Sidago Mail emails the contact, when you open it, when HubSpot changes a contact whose address Sidago Mail has, and after an [import from a HubSpot list](#importing-from-hubspot-lists).
 
-When Michael Mail emails someone HubSpot does not have, it creates the HubSpot contact (on by default). With company creation on (also the default), the new contact is associated with the company on its email domain, and a company is created when HubSpot has none. Free mail domains such as `gmail.com` never become companies. With creating contacts off, a contact HubSpot does not have is simply not logged there.
+When Sidago Mail emails someone HubSpot does not have, it creates the HubSpot contact (on by default). With company creation on (also the default), the new contact is associated with the company on its email domain, and a company is created when HubSpot has none. Free mail domains such as `gmail.com` never become companies. With creating contacts off, a contact HubSpot does not have is simply not logged there.
 
 Each mapped field has a direction:
 
 | Direction | What happens |
 | --- | --- |
-| Push | Michael Mail writes the field to HubSpot when the contact is edited in Michael Mail and each time it emails them |
-| Pull | A change in HubSpot is copied onto the Michael Mail contact |
-| Both | The most recent change wins: an edit in HubSpot is copied onto the Michael Mail contact, and an edit in Michael Mail is written to HubSpot |
+| Push | Sidago Mail writes the field to HubSpot when the contact is edited in Sidago Mail and each time it emails them |
+| Pull | A change in HubSpot is copied onto the Sidago Mail contact |
+| Both | The most recent change wins: an edit in HubSpot is copied onto the Sidago Mail contact, and an edit in Sidago Mail is written to HubSpot |
 
-The defaults map first name, last name, company and phone to `firstname`, `lastname`, `company` and `phone`, all **Both**. A custom field maps as `custom:<key>`. A blank value in HubSpot never blanks a Michael Mail field, and the email address is never overwritten from HubSpot.
+The defaults map first name, last name, company and phone to `firstname`, `lastname`, `company` and `phone`, all **Both**. A custom field maps as `custom:<key>`. A blank value in HubSpot never blanks a Sidago Mail field, and the email address is never overwritten from HubSpot.
 
 You can also pick up to 40 extra HubSpot properties to show on the contact panel.
 
@@ -148,7 +148,7 @@ You can also pick up to 40 extra HubSpot properties to show on the contact panel
 
 ## Activity logged to HubSpot
 
-| In Michael Mail | In HubSpot | Default |
+| In Sidago Mail | In HubSpot | Default |
 | --- | --- | --- |
 | A campaign email is sent | An outgoing email activity with the subject and body | On |
 | The contact replies | An incoming email activity | On |
@@ -166,21 +166,21 @@ Opens and clicks are off by default because mail privacy proxies and security sc
 
 <Fold>
 
-## The Michael Mail property group
+## The Sidago Mail property group
 
-Michael Mail creates a **Michael Mail** group of contact properties in HubSpot when you switch, and keeps it up to date (on by default; turning it off stops every property write, including opens and clicks). Properties you or your HubSpot admins already changed are left as they are.
+Sidago Mail creates a **Sidago Mail** group of contact properties in HubSpot when you switch, and keeps it up to date (on by default; turning it off stops every property write, including opens and clicks). Properties you or your HubSpot admins already changed are left as they are.
 
 | Property | Holds |
 | --- | --- |
 | `michaelmail_status` | `contacted`, `replied`, `interested`, `not_interested`, `meeting_booked`, `bounced` or `unsubscribed`. A later send never moves a contact back from a reply status to `contacted` |
 | `michaelmail_last_campaign` | The name of the last campaign that emailed the contact |
-| `michaelmail_last_contacted_at` | When Michael Mail last emailed the contact |
+| `michaelmail_last_contacted_at` | When Sidago Mail last emailed the contact |
 | `michaelmail_last_replied_at` | When the contact last replied |
-| `michaelmail_reply_intent` | How Michael Mail classified the latest reply |
+| `michaelmail_reply_intent` | How Sidago Mail classified the latest reply |
 | `michaelmail_last_opened_at` | Last open, when open logging is on |
 | `michaelmail_last_clicked_at` | Last click, when click logging is on |
-| `michaelmail_unsubscribed` | Set when the contact unsubscribes from Michael Mail outreach |
-| `michaelmail_link` | A link that opens the contact in Michael Mail |
+| `michaelmail_unsubscribed` | Set when the contact unsubscribes from Sidago Mail outreach |
+| `michaelmail_link` | A link that opens the contact in Sidago Mail |
 
 </Fold>
 
@@ -192,8 +192,8 @@ HubSpot's owners (its users) are matched to workspace members by email address. 
 
 - whose tasks appear on the Tasks page
 - who owns the email activity a mailbox logs
-- which HubSpot owner a deal or task gets when you assign it to a member in Michael Mail
-- who the [Michael Mail card](#working-from-inside-hubspot) acts as, and so what a HubSpot user can do from it
+- which HubSpot owner a deal or task gets when you assign it to a member in Sidago Mail
+- who the [Sidago Mail card](#working-from-inside-hubspot) acts as, and so what a HubSpot user can do from it
 
 </Fold>
 
@@ -201,7 +201,7 @@ HubSpot's owners (its users) are matched to workspace members by email address. 
 
 ## Positive replies
 
-When a reply is classified as interested, Michael Mail can:
+When a reply is classified as interested, Sidago Mail can:
 
 - set the contact's **lead status** (default `In progress`)
 - set its **lifecycle stage** (off by default). HubSpot refuses to move a lifecycle stage backwards; the lead status is still set when it does
@@ -240,22 +240,22 @@ Guards decide who an [import from a HubSpot list](#importing-from-hubspot-lists)
 
 ## Working from inside HubSpot
 
-Two things put Michael Mail inside HubSpot itself, so a rep never has to switch tabs to act on a contact:
+Two things put Sidago Mail inside HubSpot itself, so a rep never has to switch tabs to act on a contact:
 
-- **The Michael Mail card** on every contact record shows the contact's Michael Mail status, each campaign they are in with its step, and why a lead is paused. From the card you can add the contact to a campaign, pause or resume all of their campaigns, and open them in Michael Mail. Resume leaves [external reply pauses](./campaigns.mdx#mark-a-lead-as-replied) in place. A contact new to Michael Mail is created from the HubSpot record when you add them.
-- **The "Add to Michael Mail campaign" workflow action** enrolls a workflow's contacts in the campaign you pick, so a HubSpot list, form or lifecycle change can feed outreach on its own. Contacts who opted out of email in HubSpot are skipped, and the action reports what happened in its output for the next step of the workflow.
+- **The Sidago Mail card** on every contact record shows the contact's Sidago Mail status, each campaign they are in with its step, and why a lead is paused. From the card you can add the contact to a campaign, pause or resume all of their campaigns, and open them in Sidago Mail. Resume leaves [external reply pauses](./campaigns.mdx#mark-a-lead-as-replied) in place. A contact new to Sidago Mail is created from the HubSpot record when you add them.
+- **The "Add to Sidago Mail campaign" workflow action** enrolls a workflow's contacts in the campaign you pick, so a HubSpot list, form or lifecycle change can feed outreach on its own. Contacts who opted out of email in HubSpot are skipped, and the action reports what happened in its output for the next step of the workflow.
 
-The card acts as the Michael Mail member matched to the HubSpot user viewing it (see [owners](#owners)), with that member's role:
+The card acts as the Sidago Mail member matched to the HubSpot user viewing it (see [owners](#owners)), with that member's role:
 
 | On the card | The member needs |
 | --- | --- |
-| See the contact's Michael Mail status and campaigns | View campaigns and view contacts |
+| See the contact's Sidago Mail status and campaigns | View campaigns and view contacts |
 | Add to campaign | Manage campaigns and manage contacts |
 | Pause or resume campaigns | Manage campaigns |
 
 A HubSpot user with no matched member, or whose member is still invited, is banned from signing in, or lacks the permission, sees why on the card and changes nothing. The workflow action has no viewer: it is set up by whoever can edit HubSpot workflows, and it acts as the workspace owner.
 
-The card and the workflow action need the HubSpot account to be in HubSpot mode in exactly one Michael Mail workspace. When more than one workspace has it connected in HubSpot mode, both refuse until only one does.
+The card and the workflow action need the HubSpot account to be in HubSpot mode in exactly one Sidago Mail workspace. When more than one workspace has it connected in HubSpot mode, both refuse until only one does.
 
 </Fold>
 
@@ -273,14 +273,14 @@ List import needs HubSpot's list permission, which is optional. A connection wit
 
 <Fold>
 
-## Copying your Michael Mail CRM into HubSpot
+## Copying your Sidago Mail CRM into HubSpot
 
-When a workspace that used Michael Mail's CRM switches, its own deals, tasks and notes are not in HubSpot yet. The HubSpot page counts them and copies the kinds you pick, once:
+When a workspace that used Sidago Mail's CRM switches, its own deals, tasks and notes are not in HubSpot yet. The HubSpot page counts them and copies the kinds you pick, once:
 
 - **Deals** move onto your first HubSpot pipeline. Each keeps its stage when HubSpot has a stage with the same name, and otherwise goes to the first stage that matches its status (open, won or lost)
 - **Tasks** and **notes** are created in HubSpot with their contact and deal
 
-A record already in HubSpot is never copied twice, so running it again only picks up what was missed. A Michael Mail deal, task or note you edit after switching is also created in HubSpot at that moment.
+A record already in HubSpot is never copied twice, so running it again only picks up what was missed. A Sidago Mail deal, task or note you edit after switching is also created in HubSpot at that moment.
 
 </Fold>
 
@@ -294,13 +294,13 @@ Changes you make in the dashboard go to HubSpot while you wait. Activity logging
 
 | You see | What to do |
 | --- | --- |
-| Reconnect HubSpot | HubSpot revoked Michael Mail's access or a permission is missing. Reconnect from **Integrations** and approve every permission |
+| Reconnect HubSpot | HubSpot revoked Sidago Mail's access or a permission is missing. Reconnect from **Integrations** and approve every permission |
 | HubSpot refused the change | HubSpot's own rule, shown in its words (for example a required deal property). Fix it in HubSpot or on the record, then retry |
 | This record no longer exists in HubSpot | It was deleted in HubSpot. Discard the item |
 | That member is not a HubSpot user yet | Match the member to a HubSpot owner in [owners](#owners) |
 | HubSpot did not answer | HubSpot was slow or down. It retries by itself |
 
-Michael Mail keeps its calls under HubSpot's limit for each HubSpot account (about 90 requests every 10 seconds, shared across every Michael Mail process), and waits and retries when HubSpot asks it to slow down.
+Sidago Mail keeps its calls under HubSpot's limit for each HubSpot account (about 90 requests every 10 seconds, shared across every Sidago Mail process), and waits and retries when HubSpot asks it to slow down.
 
 </Fold>
 
@@ -308,13 +308,13 @@ Michael Mail keeps its calls under HubSpot's limit for each HubSpot account (abo
 
 In the [iOS app](./mobile.mdx), open **CRM > CRM provider and sync** to check the connection, sync health and failures, field mapping and enrollment rules. Applying sync and enrollment rules asks you to confirm first. Pipelines and stages are managed in HubSpot, and **Edit in HubSpot** opens them there.
 
-On a contact, choose **Contact tools > Connected CRM** to see the linked HubSpot record. With permission to manage contacts, you can change its owner, lifecycle stage and lead status, or set **No owner**. The app asks before it updates the record in HubSpot. Editing the Michael Mail contact itself is a separate action. An opt-out in HubSpot shows on that record.
+On a contact, choose **Contact tools > Connected CRM** to see the linked HubSpot record. With permission to manage contacts, you can change its owner, lifecycle stage and lead status, or set **No owner**. The app asks before it updates the record in HubSpot. Editing the Sidago Mail contact itself is a separate action. An opt-out in HubSpot shows on that record.
 
 <Fold>
 
 ## Switching back and disconnecting
 
-Choosing **Michael Mail** as the CRM again, or disconnecting HubSpot, stops the sync and the activity logging. Nothing is deleted on either side: the deals, pipelines, tasks and notes that were mirrored stay in Michael Mail as ordinary records you can edit, the hidden MichaelMail-only pipelines come back, and HubSpot keeps everything that was written there. Switching back to the same HubSpot account later picks up the same records rather than duplicating them.
+Choosing **Sidago Mail** as the CRM again, or disconnecting HubSpot, stops the sync and the activity logging. Nothing is deleted on either side: the deals, pipelines, tasks and notes that were mirrored stay in Sidago Mail as ordinary records you can edit, the hidden MichaelMail-only pipelines come back, and HubSpot keeps everything that was written there. Switching back to the same HubSpot account later picks up the same records rather than duplicating them.
 
 </Fold>
 
@@ -328,7 +328,7 @@ A self-hosted instance uses its own HubSpot app. Create one in a HubSpot develop
 2. Add the required scopes: `oauth`, `crm.objects.contacts.read`, `crm.objects.contacts.write`, `crm.objects.companies.read`, `crm.objects.companies.write`, `crm.objects.deals.read`, `crm.objects.deals.write`, `crm.objects.owners.read`, `crm.schemas.contacts.read` and `crm.schemas.contacts.write`. Add `crm.lists.read` and `sales-email-read` as optional scopes.
 3. Set `HUBSPOT_OAUTH_CLIENT_ID` and `HUBSPOT_OAUTH_CLIENT_SECRET` on the backend and the consumer, and set `APP_URL` so the `michaelmail_link` property points at your dashboard. See [configuration](../development/configuration.mdx#integrations).
 
-The consumer runs the minute-by-minute pull and the sync queue, so HubSpot mode needs no inbound traffic from HubSpot. Webhooks are optional: subscribe the app to `contact.creation`, `contact.propertyChange`, `contact.deletion`, `deal.creation`, `deal.propertyChange` and `deal.deletion` with the target URL `<backend>/api/v1/integrations/hubspot/webhooks`, and a change is picked up within seconds instead of within the minute. Deliveries are verified with HubSpot's `X-HubSpot-Signature-v3` signature over `BACKEND_PUBLIC_URL` and only make the next read come sooner; Michael Mail always reads the record from HubSpot itself, and removes a deal or task only when HubSpot answers that it is gone.
+The consumer runs the minute-by-minute pull and the sync queue, so HubSpot mode needs no inbound traffic from HubSpot. Webhooks are optional: subscribe the app to `contact.creation`, `contact.propertyChange`, `contact.deletion`, `deal.creation`, `deal.propertyChange` and `deal.deletion` with the target URL `<backend>/api/v1/integrations/hubspot/webhooks`, and a change is picked up within seconds instead of within the minute. Deliveries are verified with HubSpot's `X-HubSpot-Signature-v3` signature over `BACKEND_PUBLIC_URL` and only make the next read come sooner; Sidago Mail always reads the record from HubSpot itself, and removes a deal or task only when HubSpot answers that it is gone.
 
 </Fold>
 
@@ -336,7 +336,7 @@ The consumer runs the minute-by-minute pull and the sync queue, so HubSpot mode 
 
 ## Moving a workspace
 
-A [workspace export](./workspace-export-import.mdx) carries the CRM mode, its setup choices, the owner matches, which Michael Mail record is which HubSpot record, and each contact's HubSpot details, so the destination keeps updating the same HubSpot records instead of creating duplicates. The sync queue and the pull checkpoints stay behind; the destination starts its own pull. Reconnect HubSpot on the destination unless it uses the same HubSpot app and the archive carried credentials.
+A [workspace export](./workspace-export-import.mdx) carries the CRM mode, its setup choices, the owner matches, which Sidago Mail record is which HubSpot record, and each contact's HubSpot details, so the destination keeps updating the same HubSpot records instead of creating duplicates. The sync queue and the pull checkpoints stay behind; the destination starts its own pull. Reconnect HubSpot on the destination unless it uses the same HubSpot app and the archive carried credentials.
 
 </Fold>
 
@@ -346,13 +346,13 @@ A [workspace export](./workspace-export-import.mdx) carries the CRM mode, its se
 
 **Does it work with free HubSpot?** Yes. Contacts, companies, deals, tasks, notes, owners and custom contact properties are all part of HubSpot's free CRM. The list and email-reading permissions are optional, so an account that cannot grant them still connects; only list import is unavailable without the list permission.
 
-**Which permissions does Michael Mail ask for?** Read and write on contacts, companies and deals, read on owners, and read and write on the contact schema (for the Michael Mail property group). Lists and email reading are asked for as optional.
+**Which permissions does Sidago Mail ask for?** Read and write on contacts, companies and deals, read on owners, and read and write on the contact schema (for the Sidago Mail property group). Lists and email reading are asked for as optional.
 
 **Why are opens off?** Mail privacy proxies and security scanners open and click automatically, so opens are a weak signal and would bury the timeline. Turned on, they only update `michaelmail_last_opened_at` and `michaelmail_last_clicked_at`.
 
-**What happens to my data when I disconnect?** Everything that was mirrored stays in Michael Mail as ordinary records, and nothing is removed from HubSpot. See [switching back and disconnecting](#switching-back-and-disconnecting).
+**What happens to my data when I disconnect?** Everything that was mirrored stays in Sidago Mail as ordinary records, and nothing is removed from HubSpot. See [switching back and disconnecting](#switching-back-and-disconnecting).
 
-**Can I edit pipelines in Michael Mail?** No, while HubSpot is your CRM. Edit them in HubSpot and they update in Michael Mail within minutes.
+**Can I edit pipelines in Sidago Mail?** No, while HubSpot is your CRM. Edit them in HubSpot and they update in Sidago Mail within minutes.
 
 **Does every member need a HubSpot seat?** No. Members without a matched owner still see deals, tasks and notes; they cannot be assigned HubSpot deals or tasks, and their mailboxes log email under the contact's owner.
 

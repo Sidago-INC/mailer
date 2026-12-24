@@ -13,7 +13,7 @@ import (
 func (d Deps) registerInstanceTools(r *Registry) {
 	r.Register(Tool{
 		Name: "get_instance_info",
-		Description: "Which Michael Mail this is: self_hosted, and on a self-hosted instance its version and commit, " +
+		Description: "Which Sidago Mail this is: self_hosted, and on a self-hosted instance its version and commit, " +
 			"so you know which tools and fields to expect. Hosted Cloud answers self_hosted false and nothing else.",
 		InputSchema: objectSchema(map[string]any{}),
 		Risk:        generation.RiskRead,

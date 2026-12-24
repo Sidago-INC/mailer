@@ -24,12 +24,12 @@ const METHODS: { key: ConnectMethod; title: string; note: string }[] = [
     {
         key: "cloudflare",
         title: "Connect Cloudflare",
-        note: "Your DNS stays in Cloudflare. Michael Mail adds and keeps the records there for you.",
+        note: "Your DNS stays in Cloudflare. Sidago Mail adds and keeps the records there for you.",
     },
     {
         key: "nameservers",
         title: "Change nameservers",
-        note: "Two values at your registrar. Michael Mail keeps every record right from then on.",
+        note: "Two values at your registrar. Sidago Mail keeps every record right from then on.",
     },
 ];
 
@@ -63,7 +63,7 @@ export default function OwnDomainPanel({
     const lookup = useStoreDomainLookup(settled && looksLikeDomain(settled) ? settled : "");
     const found = lookup.data && lookup.data.domain === domain ? lookup.data : undefined;
     const onCloudflare = found?.dns_provider?.connect === "cloudflare";
-    // Cloudflare is offered when the DNS is there (Michael Mail writes the records through the account); nameservers always.
+    // Cloudflare is offered when the DNS is there (Sidago Mail writes the records through the account); nameservers always.
     const methods = METHODS.filter((m) => m.key !== "cloudflare" || onCloudflare || picked === "cloudflare");
     const recommended: ConnectMethod = found?.recommended_method ?? "nameservers";
     const method: ConnectMethod = picked && methods.some((m) => m.key === picked) ? picked : recommended;
@@ -264,7 +264,7 @@ function DetectedHost({ lookup, onOpen }: { lookup: DomainLookup; onOpen: (id: s
     return (
         <p className="mt-1.5 text-[11.5px] text-slate-600">
             {p.connect === "cloudflare"
-                ? `The DNS for ${lookup.domain} is in Cloudflare. Connect your Cloudflare account and Michael Mail adds the records itself.`
+                ? `The DNS for ${lookup.domain} is in Cloudflare. Connect your Cloudflare account and Sidago Mail adds the records itself.`
                 : `The DNS for ${lookup.domain} is hosted at ${p.name}.`}
         </p>
     );

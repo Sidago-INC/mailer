@@ -1,9 +1,9 @@
 ---
 title: "Deliverability"
-description: "Bounce, complaint, and spam-placement health, with the thresholds Michael Mail acts on."
+description: "Bounce, complaint, and spam-placement health, with the thresholds Sidago Mail acts on."
 ---
 
-Deliverability is whether your mail reaches the inbox instead of bouncing, getting marked as spam, or landing in junk. Michael Mail tracks it per mailbox and per campaign, and acts automatically when a mailbox looks risky.
+Deliverability is whether your mail reaches the inbox instead of bouncing, getting marked as spam, or landing in junk. Sidago Mail tracks it per mailbox and per campaign, and acts automatically when a mailbox looks risky.
 
 ![The deliverability dashboard: score, bounce and complaint rates over time, and where warmup mail lands](/guides/deliverability.webp)
 
@@ -31,7 +31,7 @@ If a rate looks off, switch the chart to that metric and find the day it spiked.
 
 <Step>
 
-Read the at-risk lists to see which mailboxes and campaigns Michael Mail is already acting on.
+Read the at-risk lists to see which mailboxes and campaigns Sidago Mail is already acting on.
 
 </Step>
 
@@ -39,10 +39,10 @@ Read the at-risk lists to see which mailboxes and campaigns Michael Mail is alre
 
 ## Good to know
 
-- Each mailbox sits in a health band (Healthy, Watch, Throttled, Quarantine or Blocked) that controls how Michael Mail treats it.
+- Each mailbox sits in a health band (Healthy, Watch, Throttled, Quarantine or Blocked) that controls how Sidago Mail treats it.
 - Spam placement never goes past Throttled. It slows the mailbox down and lifts on its own.
 - A complaint rate of `0.10%` or a bounce rate of `5%` quarantines a mailbox: out of the shared paid warmup pool for `7 days`, with cold sending paused.
-- Michael Mail suppresses a recipient automatically on a bounce, a spam complaint, or an unsubscribe, and no campaign emails them again.
+- Sidago Mail suppresses a recipient automatically on a bounce, a spam complaint, or an unsubscribe, and no campaign emails them again.
 - A domain that stays Failing on SPF or DMARC past the grace period (`72 hours` by default) stops cold campaign and warmup sending. Your own replies always go out.
 
 <Fold>
@@ -51,7 +51,7 @@ Read the at-risk lists to see which mailboxes and campaigns Michael Mail is alre
 
 Browsing filters, searches and view choices are [remembered in your browser tab](./browsing.mdx) across refreshes and navigation, separately for each user and workspace.
 
-Deliverability is whether your mail reaches the inbox instead of bouncing, getting marked as spam, or landing in junk. Michael Mail tracks it per mailbox and per campaign, and acts automatically when a mailbox looks risky.
+Deliverability is whether your mail reaches the inbox instead of bouncing, getting marked as spam, or landing in junk. Sidago Mail tracks it per mailbox and per campaign, and acts automatically when a mailbox looks risky.
 
 These defaults are deliberately stricter than the point where Google or Microsoft start penalizing senders, so action happens before provider enforcement hits your reputation.
 
@@ -80,12 +80,12 @@ Use **Customize** to pick which sections show. Your choices and time window pers
 On [iPhone and iPad](./mobile.mdx), open **Analytics** and pick **Deliverability** from the menu, or open **Workspace tools > Analytics > Deliverability**. A link to the Deliverability page opens the same screen. It needs full workspace access and the View analytics permission. Tap **Customize** under the score to show or hide the same six sections, or **Show all cards** to bring them back. The score, the rates, reply intent, suppressions and warnings always show. In the app these choices and the chart's series last until you sign out and stay with the workspace and role you made them in.
 
 <Callout type="info" title="Placement needs a sample">
-Seed placement figures appear once a dedicated test has results in the window. Read managed reports on each individual test. Small samples carry more uncertainty. Michael Mail waits for a meaningful sample before acting.
+Seed placement figures appear once a dedicated test has results in the window. Read managed reports on each individual test. Small samples carry more uncertainty. Sidago Mail waits for a meaningful sample before acting.
 </Callout>
 
 **Inspect seed placement by provider before scaling a campaign.** An aggregate can hide differences between Gmail and Outlook.com. Those differences warrant investigation, but do not establish a cause. Historical fractional rates include copies not observed by the timeout in their denominator; a timeout does not prove refusal, deferral, or non-arrival. Run a test from **Placement tests**, or let a campaign's monitor run one on a schedule; see [inbox placement tests](./placement-tests.mdx) for how copies are sent, found and classified, and how to read one test against several.
 
-**First conversations** isolates the first warmup opener between two mailboxes in the selected UTC window and provider group. Michael Mail checks retained warmup and managed test records in both directions, including earlier dates. The table shows the original folder and counts unobserved sends separately. Repeat partners, replies and on-demand tests are excluded. [See how the check works](./placement-tests.mdx#automatic-insights).
+**First conversations** isolates the first warmup opener between two mailboxes in the selected UTC window and provider group. Sidago Mail checks retained warmup and managed test records in both directions, including earlier dates. The table shows the original folder and counts unobserved sends separately. Repeat partners, replies and on-demand tests are excluded. [See how the check works](./placement-tests.mdx#automatic-insights).
 
 **Warmup placement is a controlled observation.** Seed tests and partner mailboxes measure those test recipients, not real-customer inbox probability. Connector acceptance records a submission, not receipt or inbox placement. Click a mailbox in **Warmup inbox placement** to inspect its history.
 
@@ -107,7 +107,7 @@ Google, Microsoft, and Yahoo family totals are not interchangeable with their co
 
 ## Health bands
 
-Each mailbox sits in a band, shown as a colored chip. The band controls how Michael Mail treats it. Watch and throttled are amber warnings on Emails, not red errors, unless a separate account problem is present. A warming mailbox in either band still counts under **Warming** in the Accounts list header (shown as slowed), not under **Needs attention**, because it keeps warming and the band lifts on its own; the same goes for a warming mailbox whose only warning is a low inbox rate. They do not apply a flat health-score deduction on top of the inbox-rate cap. Mailbox health is a score out of 100, not an inbox percentage.
+Each mailbox sits in a band, shown as a colored chip. The band controls how Sidago Mail treats it. Watch and throttled are amber warnings on Emails, not red errors, unless a separate account problem is present. A warming mailbox in either band still counts under **Warming** in the Accounts list header (shown as slowed), not under **Needs attention**, because it keeps warming and the band lifts on its own; the same goes for a warming mailbox whose only warning is a low inbox rate. They do not apply a flat health-score deduction on top of the inbox-rate cap. Mailbox health is a score out of 100, not an inbox percentage.
 
 | Band | Spam placement | Complaint rate | Bounce rate | Other triggers |
 | --- | --- | --- | --- | --- |
@@ -133,7 +133,7 @@ Placement decisions and the headline inbox rate use the same seven UTC dates: to
 Spam placement is judged at Google, Microsoft and Yahoo only. Other mail hosts run their own filters, so their spam folders are shown and never held against a mailbox; see [how spam placement is judged](./warmup.mdx#how-spam-placement-is-judged).
 
 <Callout type="info" title="Different metrics, different failure modes">
-Michael Mail never acts on the composite score alone. Complaint rate, spam placement, and bounce rate are tracked separately because they fail for different reasons, so any one can move a mailbox even while the score still looks fine.
+Sidago Mail never acts on the composite score alone. Complaint rate, spam placement, and bounce rate are tracked separately because they fail for different reasons, so any one can move a mailbox even while the score still looks fine.
 </Callout>
 
 ### Re-entry after a block
@@ -146,7 +146,7 @@ Time elapsing is not enough. A blocked mailbox must requalify: SPF, DKIM, and DM
 
 ## Domain authentication
 
-SPF, DKIM, and DMARC requirements depend on the provider and sending context. Michael Mail checks DNS records about once a day and on demand from the mailbox. This is record discovery, not actual-route alignment.
+SPF, DKIM, and DMARC requirements depend on the provider and sending context. Sidago Mail checks DNS records about once a day and on demand from the mailbox. This is record discovery, not actual-route alignment.
 
 - **Passing**: SPF and DMARC both present, the two records readable authoritatively from DNS.
 - **Failing**: SPF or DMARC missing.
@@ -156,7 +156,7 @@ A record is only reported missing once the domain's own nameservers agree. When 
 
 DKIM is reported separately as **Found** or **Not verified**, never as missing. A DKIM key lives at a selector its owner chose, and DNS has no way to list the selectors under a domain, so nothing answering proves nothing. The check does better than guessing blindly: it reads the domain's own SPF and MX records, which name the provider handling its mail, and probes the selectors that provider publishes, on top of a default set covering the common ones. Providers that mint a random per-account selector, Amazon SES among them, cannot be found this way.
 
-When DNS finds no key, delivered mail can still prove signing. If a Michael Mail worker has cryptographically verified an aligned DKIM signature on warmup mail from the domain in the last 14 days, DKIM reads **Found**, with the selector that signature carried.
+When DNS finds no key, delivered mail can still prove signing. If a Sidago Mail worker has cryptographically verified an aligned DKIM signature on warmup mail from the domain in the last 14 days, DKIM reads **Found**, with the selector that signature carried.
 
 So DNS discovery can be Passing with DKIM unverified. Missing selector discovery does not prevent sending. Confirm signing in your provider's console and inspect the receiving provider's own trusted message-authentication diagnostics. A copied header or arbitrary `Authentication-Results` value is not proof of authentication.
 
@@ -196,7 +196,7 @@ If a campaign has already been paused because every one of its mailboxes was gat
 
 **Pre-send verification** checks every address before a campaign sends to it and skips the undeliverable ones, keeping bad addresses from becoming the hard bounces that drive the `5%` and `10%` thresholds above. There is nothing to run: new contacts are checked in the background within a minute of being added, each contact carries its verdict (a small mark next to the email), and Settings > Sending shows the whole workspace at a glance. See [address verification](#address-verification) below for how verdicts are produced and what to do when one is wrong.
 
-**Suppression** is the safety net: a suppressed recipient is never emailed again by any campaign. Michael Mail suppresses automatically on a bounce, a spam complaint, or an unsubscribe, because once someone has bounced or complained the safest response is to stop, not to keep collecting negative signals. A bounce suppresses only when it clearly says the address cannot receive mail. Michael Mail reads the bounce's status code and the receiving server's own reply, whether the refusal came back as a failure notice or during the send itself (a refusal at send time keeps the server's reply, bounded and with any address in it masked):
+**Suppression** is the safety net: a suppressed recipient is never emailed again by any campaign. Sidago Mail suppresses automatically on a bounce, a spam complaint, or an unsubscribe, because once someone has bounced or complained the safest response is to stop, not to keep collecting negative signals. A bounce suppresses only when it clearly says the address cannot receive mail. Sidago Mail reads the bounce's status code and the receiving server's own reply, whether the refusal came back as a failure notice or during the send itself (a refusal at send time keeps the server's reply, bounded and with any address in it masked):
 
 | The bounce says | Examples | Shown as | Address suppressed | Lead dropped from its campaign |
 |---|---|---|---|---|
@@ -218,11 +218,11 @@ The list is held per workspace, and the check runs against the sending campaign'
 
 Bounces are detected from the delivery-status report the recipient's server sends back. That includes the internationalized form (RFC 6533, `message/global-delivery-status`) that servers such as Postfix write for mail with non-ASCII addresses or headers. Only permanent failures (`5.x.x`) record a bounce, and only those the table above says are about the address suppress; temporary ones (`4.x.x`, such as greylisting) never do. This works the same for Gmail and Microsoft Graph mailboxes, where the send reports success and the bounce arrives later. Some failure notices carry no status code at all, such as Gmail's notice when a Google Group refuses a post. Those are read from the failed-recipient header the notice carries, and count as permanent unless the notice says delivery is still being retried.
 
-For Microsoft Graph mailboxes, Michael Mail reads the original delivery-status report when Graph's rendered message is missing the status or original message ID. An ordinary reply or a notice about a temporary failure does not count as a bounce.
+For Microsoft Graph mailboxes, Sidago Mail reads the original delivery-status report when Graph's rendered message is missing the status or original message ID. An ordinary reply or a notice about a temporary failure does not count as a bounce.
 
-**Spam complaints** arrive the same way. When a recipient presses "mark as spam", their provider mails an abuse report back to the sending mailbox. Michael Mail reads those reports, resolves them to the campaign send they name, and records a complaint: the recipient is suppressed and the number reaches your complaint rate. Providers that redact who complained still identify the message, so the right lead is suppressed anyway. Only genuine abuse reports count. A "not spam" report, where someone rescued your email from junk, is not recorded as a complaint. Who gets suppressed is always taken from the send the report names, never from an address written in the report, so a forged report cannot reach a contact that send never went to. This works for IMAP, Gmail and Microsoft Graph mailboxes. Graph syncs only a report's rendered notice, so for a message that looks like a report, the worker reads its raw message from Graph to find the parts that name the send. Temporary Graph failures leave the message pending for a later sync rather than losing the complaint. A missing or oversized raw message does not prevent other mail from syncing. The raw fetch is limited to 1 MiB and 15 seconds; parsing is limited to 16 nesting levels, 64 parts and 1 MiB of decoded report content. Malformed or over-limit reports are not counted as complaints.
+**Spam complaints** arrive the same way. When a recipient presses "mark as spam", their provider mails an abuse report back to the sending mailbox. Sidago Mail reads those reports, resolves them to the campaign send they name, and records a complaint: the recipient is suppressed and the number reaches your complaint rate. Providers that redact who complained still identify the message, so the right lead is suppressed anyway. Only genuine abuse reports count. A "not spam" report, where someone rescued your email from junk, is not recorded as a complaint. Who gets suppressed is always taken from the send the report names, never from an address written in the report, so a forged report cannot reach a contact that send never went to. This works for IMAP, Gmail and Microsoft Graph mailboxes. Graph syncs only a report's rendered notice, so for a message that looks like a report, the worker reads its raw message from Graph to find the parts that name the send. Temporary Graph failures leave the message pending for a later sync rather than losing the complaint. A missing or oversized raw message does not prevent other mail from syncing. The raw fetch is limited to 1 MiB and 15 seconds; parsing is limited to 16 nesting levels, 64 parts and 1 MiB of decoded report content. Malformed or over-limit reports are not counted as complaints.
 
-**Domain authentication refusals** are separated from ordinary failures. When a receiving server refuses a message because your sending domain failed its checks (Microsoft's `5.7.515`, Gmail's `5.7.26`), that is not a bad recipient and not an outage: every send from that domain fails the same way until its DNS is fixed. Michael Mail says so in the campaign's activity feed rather than blaming the address, does not suppress the recipient, and brings that domain's authentication check forward so the [domain authentication](./deliverability.mdx#domain-authentication) state reflects it.
+**Domain authentication refusals** are separated from ordinary failures. When a receiving server refuses a message because your sending domain failed its checks (Microsoft's `5.7.515`, Gmail's `5.7.26`), that is not a bad recipient and not an outage: every send from that domain fails the same way until its DNS is fixed. Sidago Mail says so in the campaign's activity feed rather than blaming the address, does not suppress the recipient, and brings that domain's authentication check forward so the [domain authentication](./deliverability.mdx#domain-authentication) state reflects it.
 
 </Fold>
 
@@ -240,7 +240,7 @@ Verdicts come from the following sources, and the source is shown on the contact
 - **MailVeri**: connect an API key under Integrations to verify new contacts and re-check existing ones with your MailVeri credits, one per address; checks that end unknown are free. The balance shows on the connection, and the built-in check takes over when the credits run out or the key stops working. See [setup instructions](./integrations.mdx#connect-mailveri).
 
 A workspace uses one of these at a time. Connecting a second service is refused until the first is disconnected, so a check never moves to a different bill on its own.
-- **Results you already have.** A list verified with another service (ZeroBounce, MillionVerifier, CleanMyList, MailVeri, NeverBounce, Bouncer, Kickbox, Emailable, DeBounce, Clearout, EmailListVerify, or a Michael Mail export) can bring its status column along. The import recognises the column from its header or its values, maps it to **Verification status**, and reads each service's own words (`catch-all`, `do_not_mail`, `ok_for_all`, and so on). Those verdicts are kept as they are; the built-in check leaves them alone. The same field is accepted when [creating contacts through the API](../api/reference/contacts.mdx#create-contacts).
+- **Results you already have.** A list verified with another service (ZeroBounce, MillionVerifier, CleanMyList, MailVeri, NeverBounce, Bouncer, Kickbox, Emailable, DeBounce, Clearout, EmailListVerify, or a Sidago Mail export) can bring its status column along. The import recognises the column from its header or its values, maps it to **Verification status**, and reads each service's own words (`catch-all`, `do_not_mail`, `ok_for_all`, and so on). Those verdicts are kept as they are; the built-in check leaves them alone. The same field is accepted when [creating contacts through the API](../api/reference/contacts.mdx#create-contacts).
 
 ### What real mail teaches the check
 
@@ -262,7 +262,7 @@ Open a contact and press **Re-verify** on its Deliverability card, or select sev
 
 A re-verify runs ahead of every other check, whatever the contact's history: a recent verdict, recent mail, or a verdict a teammate set by hand. The current verdict stays in force until the new one lands, so campaigns keep routing on it meanwhile, and the card shows **Re-verifying with MillionVerifier** until the result appears on its own. If the connected verifier cannot be used at that moment (no credits left, a rejected key), the toast and the card say so and the built-in check runs instead.
 
-The Deliverability card always says who produced the verdict and when: **Verified with MillionVerifier**, **Checked by Michael Mail's built-in check**, **Imported from ZeroBounce**, or **Marked by a teammate**. When real mail decided otherwise, it also says what the check itself answered.
+The Deliverability card always says who produced the verdict and when: **Verified with MillionVerifier**, **Checked by Sidago Mail's built-in check**, **Imported from ZeroBounce**, or **Marked by a teammate**. When real mail decided otherwise, it also says what the check itself answered.
 
 A campaign never quietly finishes because of verification. When every remaining lead has been refused, the campaign shows **needs verification** and pauses, with two buttons on it: **Re-verify leads** checks them again and resumes sending automatically as soon as any pass, and **Send anyway** marks them deliverable and resumes at once. The [launch check](./campaigns.mdx#adding-leads) likewise offers **Launch anyway** when a list is refused for its projected bounce rate, for a list verified elsewhere.
 
@@ -310,7 +310,7 @@ If your workspace is restricted or suspended and you believe it is wrong, reply 
 1. Start with the headline numbers. Bounce at `5%` and complaints at `0.1%` are the highlighted danger lines.
 2. If a rate looks off, switch the chart to that metric and find the spike day. It usually points at one campaign or one imported list.
 3. Check placement by provider, and the hosts inside each one, to see whether mail actually reaches inboxes.
-4. Read the at-risk lists. The chips show which senders Michael Mail is already acting on.
+4. Read the at-risk lists. The chips show which senders Sidago Mail is already acting on.
 5. Slow down anything in Watch and let it recover. Leave Quarantine and Blocked out of sending until they requalify.
 
 The habit that matters: keep complaint rate and spam placement low. A clean reputation at modest volume beats high volume with rising complaints every time.

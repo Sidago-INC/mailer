@@ -146,7 +146,7 @@ func (s *session) Campaigns(ctx context.Context, ws outreachsource.Workspace) ([
 
 var dialect = func() outreachsource.Dialect {
 	f := outreachsource.CommonFields()
-	f["click"] = ""    // a bare click-tracking marker; Michael Mail tracks links itself
+	f["click"] = ""    // a bare click-tracking marker; Sidago Mail tracks links itself
 	f["city"] = "city" // Woodpecker keeps city apart from state and country
 	return outreachsource.Dialect{Fields: f, Spin: []string{"SPINTAX"}}
 }()
@@ -267,7 +267,7 @@ func mapSequence(camp *outreachsource.Campaign, full wpCampaign) {
 			names = append(names, d)
 		}
 		sort.Strings(names)
-		camp.UnmappedNotes = append(camp.UnmappedNotes, "Removed merge tokens Michael Mail fills itself: "+strings.Join(names, ", ")+".")
+		camp.UnmappedNotes = append(camp.UnmappedNotes, "Removed merge tokens Sidago Mail fills itself: "+strings.Join(names, ", ")+".")
 	}
 }
 

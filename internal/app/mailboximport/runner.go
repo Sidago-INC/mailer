@@ -608,7 +608,7 @@ func authorizingMessage(auth VendorAuthorization, signinCause, domain string) st
 	}
 	switch {
 	case auth.SigningIn:
-		msg := "Signing in: " + vendor + " is signing in to this mailbox to approve Michael Mail"
+		msg := "Signing in: " + vendor + " is signing in to this mailbox to approve Sidago Mail"
 		if auth.Stage != "" {
 			msg += " (" + vendor + " status: " + auth.Stage + ")"
 		}
@@ -618,17 +618,17 @@ func authorizingMessage(auth VendorAuthorization, signinCause, domain string) st
 		}
 		return msg + " The mailbox connects on its own when it is done. To connect it sooner, use Sign in on this row. If it is not done within 6 hours, the row switches to Sign in."
 	case auth.Trusting:
-		msg := "Authorizing: " + vendor + " is adding Michael Mail as a trusted app on " + domain
+		msg := "Authorizing: " + vendor + " is adding Sidago Mail as a trusted app on " + domain
 		if auth.Stage != "" {
 			msg += " (" + vendor + " status: " + auth.Stage + ")"
 		}
-		msg += ". Then it signs in to each mailbox to approve Michael Mail."
+		msg += ". Then it signs in to each mailbox to approve Sidago Mail."
 		if auth.Note != "" {
 			msg += " " + auth.Note
 		}
 		return msg + " The mailbox connects on its own. To connect it sooner, use Sign in on this row. If the domain is not done within 2 hours, the row switches to Sign in."
 	}
-	msg := vendor + " is authorizing Michael Mail on " + domain
+	msg := vendor + " is authorizing Sidago Mail on " + domain
 	if auth.Stage != "" {
 		msg += " (" + vendor + " status: " + auth.Stage + ")"
 	}

@@ -181,7 +181,7 @@ actions are ever printed.
 `tls_recovery_evidence_writer` is a separate hosted-only opt-in, defaulting to
 `false`. It creates the dedicated `michaelmail-production-tls-recovery-evidence` role
 and one conditional private S3 upload policy, with no read, delete or deployment
-access. It requires the production account, bucket and name, the Michael Mail
+access. It requires the production account, bucket and name, the Sidago Mail
 repository and `terraform_ci`. Every managed change to this role or its policy
 requires `aws-infrastructure-approval`, including creation. Its optional output
 is `tls_recovery_evidence_role_arn`. Provisioning does not enable recovery; the

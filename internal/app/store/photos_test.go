@@ -63,7 +63,7 @@ func (b *memBlobs) has(key string) bool {
 	return ok
 }
 
-// memAvatars records the photos the dashboard was handed, by Michael Mail mailbox.
+// memAvatars records the photos the dashboard was handed, by Sidago Mail mailbox.
 type memAvatars struct {
 	mu    sync.Mutex
 	saved map[uuid.UUID]int

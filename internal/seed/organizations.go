@@ -19,8 +19,8 @@ func seedOrganizations(ctx context.Context, pool *pgxpool.Pool, r *Result) error
 	// Slugs are namespaced "michaelmail-..." to avoid colliding with main's
 	// seedRich, which uses bare "acme"/"beta"/"gamma".
 	orgs := []org{
-		{OrgAcmeID, "Michael Mail Pro Demo", "michaelmail-pro-demo", UserOwnerID, "pro"},
-		{OrgGlobexID, "Michael Mail Trial Demo", "michaelmail-trial-demo", UserFounderID, "free-trial"},
+		{OrgAcmeID, "Sidago Mail Pro Demo", "michaelmail-pro-demo", UserOwnerID, "pro"},
+		{OrgGlobexID, "Sidago Mail Trial Demo", "michaelmail-trial-demo", UserFounderID, "free-trial"},
 	}
 
 	for _, o := range orgs {

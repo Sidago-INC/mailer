@@ -365,7 +365,7 @@ type QueryValue struct {
 	Exclude bool   `json:"exclude,omitempty"`
 }
 
-// Query is a lead search; it travels between Michael Mail and GraphKit as raw JSON so no field is lost.
+// Query is a lead search; it travels between Sidago Mail and GraphKit as raw JSON so no field is lost.
 type Query struct {
 	Source   string                  `json:"source"`
 	Keywords string                  `json:"keywords,omitempty"`

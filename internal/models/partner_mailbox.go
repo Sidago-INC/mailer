@@ -28,7 +28,7 @@ func (e PartnerEnablement) Warmup() bool {
 }
 
 // Partner mailbox sources: bought through the partner's infrastructure, an outside mailbox the
-// partner connected, or one connected inside Michael Mail.
+// partner connected, or one connected inside Sidago Mail.
 const (
 	PartnerSourceInfrastructure = "graphkit_infrastructure"
 	PartnerSourcePartner        = "partner"

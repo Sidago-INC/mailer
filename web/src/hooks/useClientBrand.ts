@@ -16,7 +16,7 @@ export function useWorkspaceAgency(): { agency?: NonNullable<Organization["agenc
     return { agency, staff };
 }
 
-// useClientBrand is the brand a client sees instead of Michael Mail's: the
+// useClientBrand is the brand a client sees instead of Sidago Mail's: the
 // workspace's own, else its agency's. Restricted members see it when one is
 // set; members of an agency client who are not agency staff always see their
 // agency. On an agency's portal domain everyone sees that agency. Null for everyone else.

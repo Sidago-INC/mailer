@@ -56,7 +56,7 @@ const createCampaign = {
   display: {
     label: 'Create Campaign',
     description:
-      'Creates a draft campaign. Add sequence steps, senders, and leads in Michael Mail, then start it.',
+      'Creates a draft campaign. Add sequence steps, senders, and leads in Sidago Mail, then start it.',
   },
   operation: {
     inputFields: [

@@ -11,9 +11,9 @@ import (
 // writes `{{name}}` with an optional fallback after a pipe, and some spell
 // spintax as a token (`{{RANDOM | a | b}}`); that is what Translate reads.
 type Dialect struct {
-	// Fields maps a provider token, normalised with FieldKey, to the Michael Mail
+	// Fields maps a provider token, normalised with FieldKey, to the Sidago Mail
 	// field it means: "FirstName", "Sender.Name". A token mapped to "" is
-	// dropped, for things Michael Mail adds itself (a signature). Anything not here
+	// dropped, for things Sidago Mail adds itself (a signature). Anything not here
 	// becomes the custom field of the same normalised name.
 	Fields map[string]string
 	// Spin names the token that holds spintax ("random"), normalised.
@@ -35,7 +35,7 @@ func CommonFields() map[string]string {
 		"sender_last_name": "Sender.LastName", "sender_email": "Sender.Email",
 		"signature": "", "sender_signature": "", "account_signature": "",
 		"unsubscribe_link": "unsubscribe_link", "unsubscribe": "unsubscribe_link",
-		// Lead fields Michael Mail stores as custom fields, under the keys the
+		// Lead fields Sidago Mail stores as custom fields, under the keys the
 		// migration writes them to (see LeadCustomKeys).
 		"website": "website", "company_website": "website", "company_url": "website",
 		"linkedin": "linkedin", "linkedin_profile": "linkedin", "linkedin_url": "linkedin", "linked_in_url": "linkedin",
@@ -47,19 +47,19 @@ func CommonFields() map[string]string {
 
 var tokenRE = regexp.MustCompile(`\{\{\s*([^{}]*?)\s*\}\}`)
 
-// Translated is a template rewritten for Michael Mail, with what could not carry over.
+// Translated is a template rewritten for Sidago Mail, with what could not carry over.
 type Translated struct {
 	Text string
 	// Fields are the custom field keys the text now references.
 	Fields []string
-	// Dropped are tokens removed because Michael Mail adds them itself.
+	// Dropped are tokens removed because Sidago Mail adds them itself.
 	Dropped []string
 }
 
-// Translate rewrites a provider's merge tokens into Michael Mail's syntax:
+// Translate rewrites a provider's merge tokens into Sidago Mail's syntax:
 // `{{firstName|there}}` becomes `{{.FirstName | default "there"}}` and
 // `{{RANDOM | Hi | Hey}}` becomes `{Hi|Hey}`. Single-brace spintax is already
-// Michael Mail's and is left alone.
+// Sidago Mail's and is left alone.
 func Translate(text string, d Dialect) Translated {
 	sep := d.FallbackSep
 	if sep == "" {
@@ -83,7 +83,7 @@ func Translate(text string, d Dialect) Translated {
 		inner := html.UnescapeString(tokenRE.FindStringSubmatch(tok)[1])
 		inner = strings.ReplaceAll(inner, " ", " ")
 		if strings.HasPrefix(strings.TrimSpace(inner), ".") {
-			return park(tok) // already Michael Mail syntax
+			return park(tok) // already Sidago Mail syntax
 		}
 		parts := strings.Split(inner, sep)
 		name := strings.TrimSpace(parts[0])

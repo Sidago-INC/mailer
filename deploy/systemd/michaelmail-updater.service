@@ -1,5 +1,5 @@
 [Unit]
-Description=Michael Mail updater (one-click update from the admin panel)
+Description=Sidago Mail updater (one-click update from the admin panel)
 Documentation=https://docs.michaelmail.invalid/development/updates/
 After=network-online.target
 Wants=network-online.target

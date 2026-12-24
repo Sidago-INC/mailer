@@ -171,7 +171,7 @@ func permanentSendFailure(err *errx.MailError) bool {
 }
 
 // providerThrottle is a temporary limit imposed by the mailbox provider. It
-// must not be raised as Michael Mail's anti-abuse RATE_LIMIT_EXCEEDED event, which
+// must not be raised as Sidago Mail's anti-abuse RATE_LIMIT_EXCEEDED event, which
 // deactivates the mailbox and removes it from warmup.
 func providerThrottle(err *errx.MailError) bool {
 	if err == nil {

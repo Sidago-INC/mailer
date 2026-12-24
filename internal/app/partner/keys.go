@@ -1,4 +1,4 @@
-// Package partner is the reseller side of Michael Mail: partners, their keys, the workspaces they create
+// Package partner is the reseller side of Sidago Mail: partners, their keys, the workspaces they create
 // and manage through /v1/partner, the people they sign in, and the events they receive. It is
 // unrelated to package partners, which reports partner-program referrals to Tolt.
 package partner

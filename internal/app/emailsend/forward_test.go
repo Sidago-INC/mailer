@@ -237,7 +237,7 @@ func (f *fakeTicketRepo) QuotedDestination(_ context.Context, id, _ uuid.UUID, _
 	return f.links[id], nil
 }
 
-// A forwarded Michael Mail send must not credit the new recipient's clicks to the
+// A forwarded Sidago Mail send must not credit the new recipient's clicks to the
 // original send, so its tickets go back to their destinations.
 func TestUntrackForwardedRestoresDestinations(t *testing.T) {
 	known, unknown, script := uuid.New(), uuid.New(), uuid.New()

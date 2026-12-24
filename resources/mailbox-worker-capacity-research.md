@@ -4,7 +4,7 @@ Date: 2026-09-17
 
 ## Question
 
-What actually limits a Michael Mail worker that connects to customer mailboxes, and should the worker's public IP define how many mailboxes it can carry?
+What actually limits a Sidago Mail worker that connects to customer mailboxes, and should the worker's public IP define how many mailboxes it can carry?
 
 This note covers ordinary authenticated mailbox access through the Gmail API, Microsoft Graph, SMTP submission, and IMAP. It does not treat a worker as a bulk mail transfer agent and does not recommend ways to evade provider abuse controls.
 
@@ -12,11 +12,11 @@ This note covers ordinary authenticated mailbox access through the Gmail API, Mi
 
 The current flat worker-capacity model has no sound provider-side basis. Google and Microsoft enforce the important limits per mailbox, per user, per tenant, or per API project. Their published limits do not turn 88 separate mailboxes on one worker into 88 connections against one mailbox's quota.
 
-For Gmail API and Microsoft Graph mailboxes, the worker makes HTTPS calls and the provider sends the message from its own outbound mail infrastructure. For authenticated SMTP submission, the worker submits to the mailbox provider, which then relays the message. The recipient-facing SMTP peer is therefore the provider's outbound server. Its IP reputation matters, but Michael Mail does not own or select that IP.
+For Gmail API and Microsoft Graph mailboxes, the worker makes HTTPS calls and the provider sends the message from its own outbound mail infrastructure. For authenticated SMTP submission, the worker submits to the mailbox provider, which then relays the message. The recipient-facing SMTP peer is therefore the provider's outbound server. Its IP reputation matters, but Sidago Mail does not own or select that IP.
 
 The worker's public IP still matters in a different role. Google, Microsoft, and custom mailbox providers can see it as the client that signs in, opens IMAP connections, or submits through SMTP. It can affect authentication challenges, conditional access, IP allowlists, and provider-side throttling. Stable placement and measured backoff are useful for those reasons. That worker IP should not be presented as the recipient-facing sending reputation or converted into a fixed mailbox ceiling.
 
-A worker should be sized from resources Michael Mail actually consumes: assigned mailbox state, live sockets, concurrent sync and send work, memory, file descriptors, CPU, network traffic, and observed provider throttles. Sending budgets and pacing belong primarily to the mailbox, domain, provider tenant, and API credential scopes.
+A worker should be sized from resources Sidago Mail actually consumes: assigned mailbox state, live sockets, concurrent sync and send work, memory, file descriptors, CPU, network traffic, and observed provider throttles. Sending budgets and pacing belong primarily to the mailbox, domain, provider tenant, and API credential scopes.
 
 ## What providers actually limit
 
@@ -50,11 +50,11 @@ Exchange Online publishes these mailbox sending limits:
 
 Microsoft calls the per-user recipient and message rates hard service limits and can also restrict a user when it detects outbound spam. It explicitly recommends a specialized service when an organization needs bulk or high-volume external email. These hard limits are upper service bounds, not safe campaign targets. Source: [Troubleshoot outbound sending limits in Exchange Online](https://learn.microsoft.com/en-us/defender-office-365/outbound-spam-sending-limits-troubleshoot) and [Exchange Online limits](https://learn.microsoft.com/en-us/office365/servicedescriptions/exchange-online-service-description/exchange-online-limits).
 
-For SMTP AUTH, Microsoft permits up to three concurrent submission connections per mailbox. It also applies the 30 messages-per-minute and 10,000 recipients-per-day mailbox limits. The three-connection limit is not a three-connection limit for an entire Michael Mail worker. A serialized send lane for each mailbox remains well below it. Source: [Message storage and concurrent connection throttling for SMTP Authenticated Submission](https://learn.microsoft.com/en-us/troubleshoot/exchange/send-emails/smtp-submission-improvements).
+For SMTP AUTH, Microsoft permits up to three concurrent submission connections per mailbox. It also applies the 30 messages-per-minute and 10,000 recipients-per-day mailbox limits. The three-connection limit is not a three-connection limit for an entire Sidago Mail worker. A serialized send lane for each mailbox remains well below it. Source: [Message storage and concurrent connection throttling for SMTP Authenticated Submission](https://learn.microsoft.com/en-us/troubleshoot/exchange/send-emails/smtp-submission-improvements).
 
 For Microsoft Graph's Outlook resources, throttling is scoped to an app ID and mailbox combination. Microsoft publishes 10,000 requests per 10 minutes, four concurrent requests, and 150 MB of uploads per five minutes for that combination, and explicitly says that exceeding the limit for one mailbox does not affect another mailbox. Source: [Microsoft Graph service-specific throttling limits](https://learn.microsoft.com/en-us/graph/throttling-limits#outlook-service-limits).
 
-Microsoft publishes configurable IMAP connection limits for self-managed Exchange Server, including a default of 16 connections per user, but that documentation does not establish a universal Exchange Online or generic IMAP-host ceiling. Custom IMAP servers can apply per-user, per-source-IP, and server-wide limits of their own. Michael Mail should use one serialized IMAP session per mailbox, respect server errors, and learn from observed throttling rather than encoding an Exchange Server default as a global worker capacity. Source: [Set connection limits for IMAP4 in Exchange Server](https://learn.microsoft.com/en-us/exchange/set-connection-limits-for-imap4-exchange-2013-help) and [Microsoft guidance on IMAP migration connection limits](https://learn.microsoft.com/en-us/exchange/mailbox-migration/migrating-imap-mailboxes/optimizing-imap-migrations).
+Microsoft publishes configurable IMAP connection limits for self-managed Exchange Server, including a default of 16 connections per user, but that documentation does not establish a universal Exchange Online or generic IMAP-host ceiling. Custom IMAP servers can apply per-user, per-source-IP, and server-wide limits of their own. Sidago Mail should use one serialized IMAP session per mailbox, respect server errors, and learn from observed throttling rather than encoding an Exchange Server default as a global worker capacity. Source: [Set connection limits for IMAP4 in Exchange Server](https://learn.microsoft.com/en-us/exchange/set-connection-limits-for-imap4-exchange-2013-help) and [Microsoft guidance on IMAP migration connection limits](https://learn.microsoft.com/en-us/exchange/mailbox-migration/migrating-imap-mailboxes/optimizing-imap-migrations).
 
 ## Which IP has recipient-facing reputation
 
@@ -68,11 +68,11 @@ The resulting distinction is:
 
 | Role | IP that matters | Who controls it | What it affects |
 | --- | --- | --- | --- |
-| Worker to mailbox provider | Worker egress IP | Michael Mail operator | Sign-in risk, conditional access, relay allowlists, connection and authentication throttles |
+| Worker to mailbox provider | Worker egress IP | Sidago Mail operator | Sign-in risk, conditional access, relay allowlists, connection and authentication throttles |
 | Provider to recipient MX | Google, Microsoft, or custom provider outbound IP | Mailbox provider | Recipient-side IP reputation, SPF evaluation, receiver rate limits |
-| Direct delivery to recipient MX | Application host IP | Application operator | Recipient-side IP reputation and SPF, but Michael Mail's mailbox send paths do not use this architecture |
+| Direct delivery to recipient MX | Application host IP | Application operator | Recipient-side IP reputation and SPF, but Sidago Mail's mailbox send paths do not use this architecture |
 
-Saying that IP never matters is too broad. Google explicitly tracks sending-IP and domain reputation. In Michael Mail's hosted-mailbox architecture, however, the recipient-facing sending IP is normally the mailbox provider's IP, not the Michael Mail worker's egress IP. That is the important correction to the current capacity discussion.
+Saying that IP never matters is too broad. Google explicitly tracks sending-IP and domain reputation. In Sidago Mail's hosted-mailbox architecture, however, the recipient-facing sending IP is normally the mailbox provider's IP, not the Sidago Mail worker's egress IP. That is the important correction to the current capacity discussion.
 
 ## Campaign pacing implications
 
@@ -133,7 +133,7 @@ The fleet page should expose quantities with concrete units:
 
 Recent sends are useful activity telemetry. They are not the denominator for how many idle or lightly active mailboxes a worker can own.
 
-## What the previous Michael Mail numbers meant
+## What the previous Sidago Mail numbers meant
 
 The `32.75 / 1.00` display was an artifact of two different synthetic calculations:
 

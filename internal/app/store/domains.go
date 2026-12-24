@@ -17,7 +17,7 @@ import (
 )
 
 // domainDetails is the display state store_domains.details keeps. Conflicts
-// hold GraphKit's record ids, which only ever leave as Michael Mail record ids.
+// hold GraphKit's record ids, which only ever leave as Sidago Mail record ids.
 type domainDetails struct {
 	Nameservers       []string               `json:"nameservers"`
 	ForwardingStatus  string                 `json:"forwarding_status"`
@@ -70,7 +70,7 @@ func sourceOf(d *graphkit.Domain) string {
 	return models.StoreDomainConnected
 }
 
-// recordID is a GraphKit record's Michael Mail id: stable, opaque, and scoped to the domain.
+// recordID is a GraphKit record's Sidago Mail id: stable, opaque, and scoped to the domain.
 func recordID(domainID uuid.UUID, graphkitID string) uuid.UUID {
 	return uuid.NewSHA1(domainID, []byte(graphkitID))
 }
@@ -339,7 +339,7 @@ func (s *Service) ConnectDomain(ctx context.Context, orgID uuid.UUID, in Connect
 		// A lookup that names Cloudflare keeps its own answer, so a client can offer the account.
 		if l, lerr := s.api().LookupDomain(ctx, externalID(orgID), name); lerr == nil && l.DNSProvider.CanConnectCloudflare() {
 			return nil, errx.NewWithIdentifier(errx.Unprocessable, CodeCloudflareConnectRequired,
-				"The DNS for "+name+" is in Cloudflare. Connect your Cloudflare account and Michael Mail adds the records there for you.")
+				"The DNS for "+name+" is in Cloudflare. Connect your Cloudflare account and Sidago Mail adds the records there for you.")
 		}
 		return nil, errx.NewWithIdentifier(errx.Unprocessable, CodeConnectMethodUnavailable,
 			"Adding records by hand is no longer offered. Change the domain's nameservers, or connect the Cloudflare account that holds its DNS.")
@@ -523,7 +523,7 @@ func (s *Service) AddDNSRecord(ctx context.Context, orgID, id uuid.UUID, in DNSR
 	return &out, nil
 }
 
-// record finds the GraphKit record behind a Michael Mail record id.
+// record finds the GraphKit record behind a Sidago Mail record id.
 func (s *Service) record(ctx context.Context, d *models.StoreDomain, id uuid.UUID) (*graphkit.DNSRecord, error) {
 	recs, gerr := s.api().ListDNS(ctx, d.GraphKitDomainID)
 	if gerr != nil {
@@ -548,7 +548,7 @@ func (s *Service) UpdateDNSRecord(ctx context.Context, orgID, id, rid uuid.UUID,
 		return nil, err
 	}
 	if r.Managed {
-		return nil, errx.NewWithIdentifier(errx.Conflict, CodeDNSRecordManaged, "Michael Mail keeps this record for mail delivery, so it can't be changed here.")
+		return nil, errx.NewWithIdentifier(errx.Conflict, CodeDNSRecordManaged, "Sidago Mail keeps this record for mail delivery, so it can't be changed here.")
 	}
 	var patch graphkit.DNSRecordPatch
 	if in.Name != nil {
@@ -595,7 +595,7 @@ func (s *Service) DeleteDNSRecord(ctx context.Context, orgID, id, rid uuid.UUID)
 		return err
 	}
 	if r.Managed {
-		return errx.NewWithIdentifier(errx.Conflict, CodeDNSRecordManaged, "Michael Mail keeps this record for mail delivery, so it can't be deleted.")
+		return errx.NewWithIdentifier(errx.Conflict, CodeDNSRecordManaged, "Sidago Mail keeps this record for mail delivery, so it can't be deleted.")
 	}
 	if gerr := s.api().DeleteDNS(ctx, d.GraphKitDomainID, r.ID, opKey("dns.delete", rid)); gerr != nil && graphkit.CodeOf(gerr) != graphkit.CodeNotFound {
 		return s.upstream(ctx, "dns.delete", gerr)

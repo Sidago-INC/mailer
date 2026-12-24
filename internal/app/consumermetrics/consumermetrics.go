@@ -21,7 +21,7 @@ import (
 
 // Namespace and BacklogMetric are the contract with the scaling alarms in deploy/terraform/aws/runtime.
 const (
-	Namespace = "Michael Mail/Consumer"
+	Namespace = "Sidago Mail/Consumer"
 	// BacklogMetric is worker events published and not yet taken by any consumer task.
 	BacklogMetric = "WorkerEventBacklog"
 	interval      = time.Minute

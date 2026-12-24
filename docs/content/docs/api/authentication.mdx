@@ -3,7 +3,7 @@ title: Authentication
 description: Authenticate with an OAuth access token or a scoped API key.
 ---
 
-Use [OAuth](./oauth.mdx) to let a member authorize an app, or a scoped API key for your own scripts. [GraphKit](../guides/integrations.mdx#connect-michaelmail-to-graphkit) and [compatible MCP clients](./mcp.mdx#connect-from-the-dashboard) can open the Michael Mail approval page without asking you to register an app or supply a key.
+Use [OAuth](./oauth.mdx) to let a member authorize an app, or a scoped API key for your own scripts. [GraphKit](../guides/integrations.mdx#connect-michaelmail-to-graphkit) and [compatible MCP clients](./mcp.mdx#connect-from-the-dashboard) can open the Sidago Mail approval page without asking you to register an app or supply a key.
 
 API responses use `Cache-Control: no-store` by default to instruct browsers and intermediaries not to retain private data. Public uploaded assets keep their explicit caching policy.
 
@@ -15,7 +15,7 @@ API keys follow this format:
 wmbly_<43-character-random-string>
 ```
 
-The `wmbly_` prefix identifies the key as a Michael Mail key. The remaining 43 characters are 32 random bytes encoded as base64url (no padding): 256 bits of entropy, so brute-forcing a valid key is computationally infeasible.
+The `wmbly_` prefix identifies the key as a Sidago Mail key. The remaining 43 characters are 32 random bytes encoded as base64url (no padding): 256 bits of entropy, so brute-forcing a valid key is computationally infeasible.
 
 Keys are stored as a SHA-256 hash; the plaintext is shown exactly once on creation. To help you spot a key in the dashboard without exposing the secret, we store the first 8 characters (`key_prefix`, e.g. `wmbly_ab`) and the last 4 characters (`key_suffix`, e.g. `wxyz`). Render them as `wmbly_ab…wxyz`.
 
@@ -55,9 +55,9 @@ curl -X GET "https://api.michaelmail.invalid/v1/api-keys" \
   -H "Content-Type: application/json"
 ```
 
-For mutation retries, include an `Idempotency-Key` header with a unique value per logical operation. Michael Mail stores completed mutation responses for 24 hours per organization and key, then replays matching retries instead of performing the operation again. A key belongs to the credential and the exact request that first used it, resource ids included; see [retry safety](./endpoints.mdx#retry-safety) for how refusals and server errors are handled.
+For mutation retries, include an `Idempotency-Key` header with a unique value per logical operation. Sidago Mail stores completed mutation responses for 24 hours per organization and key, then replays matching retries instead of performing the operation again. A key belongs to the credential and the exact request that first used it, resource ids included; see [retry safety](./endpoints.mdx#retry-safety) for how refusals and server errors are handled.
 
-A provider API key is separate from a Michael Mail credential. For [CompanyEnrich](../guides/companyenrich.mdx), save the provider key in an integration connection, then call Michael Mail with a scoped Michael Mail API key or OAuth token. Querying requires `INTEGRATIONS`; enriching a contact also requires `WRITE_CONTACTS`. Do not pass the CompanyEnrich key in query or enrichment request bodies.
+A provider API key is separate from a Sidago Mail credential. For [CompanyEnrich](../guides/companyenrich.mdx), save the provider key in an integration connection, then call Sidago Mail with a scoped Sidago Mail API key or OAuth token. Querying requires `INTEGRATIONS`; enriching a contact also requires `WRITE_CONTACTS`. Do not pass the CompanyEnrich key in query or enrichment request bodies.
 
 ### Recent confirmation
 
@@ -110,7 +110,7 @@ An [agency](../guides/agencies.mdx) is a workspace that holds other workspaces a
 
 - **Creating one.** An owner or admin of the agency creates it under Agency > API keys in the dashboard, or with `POST /v1/agency/:agencyId/api-keys` from a signed-in session that confirmed it is them in the last few minutes. The secret is in that response only and is stored as a SHA-256 hash. Agency keys are managed from a session only: an API key cannot create, edit or revoke one.
 - **Who it acts for.** The key acts for the staff member who created it, through the Admin membership the agency gives them in each client workspace, and within the key's bits. It stops working, with `401` `agency_key_holder_left`, when that person is no longer an owner or admin of the agency, when their password is changed or reset, or when they are banned.
-- **Which workspace.** A request to a workspace endpoint names one client workspace in the `MichaelMail-Organization` header. Before anything else runs, Michael Mail checks that this workspace is a client of the key's agency at that moment, then treats the request exactly like a workspace key in that workspace. A missing or malformed header answers `400` `agency_key_organization_required`; a workspace that is not a client (or no longer is: detaching a client cuts the key off on its next request) answers `403` `agency_key_not_client`.
+- **Which workspace.** A request to a workspace endpoint names one client workspace in the `MichaelMail-Organization` header. Before anything else runs, Sidago Mail checks that this workspace is a client of the key's agency at that moment, then treats the request exactly like a workspace key in that workspace. A missing or malformed header answers `400` `agency_key_organization_required`; a workspace that is not a client (or no longer is: detaching a client cuts the key off on its next request) answers `403` `agency_key_not_client`.
 - **Agency endpoints.** `/v1/agency/:agencyId/...` takes no header. The key reaches its own agency only (any other answers `404` `agency_not_found`), through the [agency bits](./permissions.mdx#agency). See [which agency endpoints accept a key](./endpoints.mdx#agencies).
 - **Limits.** An agency key carries an IP allowlist and its own per-minute rate limit (60 by default) with the same `X-RateLimit-*` headers as a workspace key. `Idempotency-Key` works on both kinds of endpoint; on agency endpoints it is scoped to the agency.
 - **What it cannot do.** It cannot manage workspace API keys or OAuth apps, open the realtime websocket, or reach a session-only route; those answer `403` `agency_key_not_allowed`. It can call the [MCP server](./mcp.mdx#agencies), across clients or in the one its `MichaelMail-Organization` header names. Agency checkout, top-ups and the billing portal open a browser page, so they stay with a session. There are no OAuth apps for agencies yet.
@@ -308,7 +308,7 @@ After expiration, the key returns `401 Unauthorized`.
 
 ## Using a credential with MCP
 
-An [MCP client](./mcp.mdx) (Claude Code, Claude Desktop, Cursor) authenticates to Michael Mail with either an OAuth sign-in (the one-command path, no key to paste) or a static API key. For a key, send it as a bearer token to `https://api.michaelmail.invalid/v1/mcp`; the client then sees exactly the tools the credential's scopes allow. See the [MCP server](./mcp.mdx) page for both paths.
+An [MCP client](./mcp.mdx) (Claude Code, Claude Desktop, Cursor) authenticates to Sidago Mail with either an OAuth sign-in (the one-command path, no key to paste) or a static API key. For a key, send it as a bearer token to `https://api.michaelmail.invalid/v1/mcp`; the client then sees exactly the tools the credential's scopes allow. See the [MCP server](./mcp.mdx) page for both paths.
 
 ## Error responses
 

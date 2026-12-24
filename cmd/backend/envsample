@@ -23,7 +23,7 @@ APPLE_KEY_SECRET=""
 APPLE_REDIRECT_URI=""
 
 # Config
-NOTIFY_NAME="Michael Mail Notifications"
+NOTIFY_NAME="Sidago Mail Notifications"
 NOTIFY_ADDRESS="noreply@michaelmail.invalid"
 TRACKING_DOMAIN="track.example.com"
 WEBSOCKET_URL="ws://localhost:4000"
@@ -53,7 +53,7 @@ TURNSTILE_SECRET=""
 # Changing the RP ID invalidates every enrolled passkey — keep it stable.
 # WEBAUTHN_RP_ID="app.michaelmail.invalid"
 # WEBAUTHN_RP_ORIGINS="https://app.michaelmail.invalid"
-# WEBAUTHN_RP_DISPLAY_NAME="Michael Mail"
+# WEBAUTHN_RP_DISPLAY_NAME="Sidago Mail"
 
 # Amazon AWS
 AWS_ACCESS_KEY_ID=AKIAxxxxxxxxxxxx

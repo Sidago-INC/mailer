@@ -1,4 +1,4 @@
-// Store domains, bought through Michael Mail or connected from elsewhere: renewals, forwarding, the connection, DNS and transfer-out.
+// Store domains, bought through Sidago Mail or connected from elsewhere: renewals, forwarding, the connection, DNS and transfer-out.
 import React from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import toast from "react-hot-toast/headless";
@@ -60,7 +60,7 @@ const STATUS_LABEL: Record<string, string> = {
 const CONNECTION_LABEL: Record<string, { text: string; tone: "slate" | "amber" | "red" | "sky" | "emerald" }> = {
     pending: { text: "Waiting for DNS", tone: "sky" },
     active: { text: "Connected · registered elsewhere", tone: "slate" },
-    moved: { text: "DNS moved away from Michael Mail", tone: "red" },
+    moved: { text: "DNS moved away from Sidago Mail", tone: "red" },
     expired: { text: "Connection instructions expired", tone: "amber" },
 };
 
@@ -124,7 +124,7 @@ function useDomainActions(onCode: (id: string, code: string) => void) {
 
     const transferOut = (d: StoreDomain) =>
         confirm.show(
-            `Transfer ${d.name} away from Michael Mail? It is unlocked and you get the code your new registrar asks for. Its mailboxes keep working until the transfer completes, then mail stops unless you set it up again there.`,
+            `Transfer ${d.name} away from Sidago Mail? It is unlocked and you get the code your new registrar asks for. Its mailboxes keep working until the transfer completes, then mail stops unless you set it up again there.`,
             async () => {
                 try {
                     const { auth_code } = await transfer.mutateAsync({ id: d.id, idempotencyKey: crypto.randomUUID() });
@@ -139,7 +139,7 @@ function useDomainActions(onCode: (id: string, code: string) => void) {
 
     const removeDomain = (d: StoreDomain, after?: () => void) =>
         confirm.show(
-            `Remove ${d.name} from Michael Mail? It stays registered where it is, and the records Michael Mail set up stop being looked after.`,
+            `Remove ${d.name} from Sidago Mail? It stays registered where it is, and the records Sidago Mail set up stop being looked after.`,
             async () => {
                 try {
                     await remove.mutateAsync(d.id);
@@ -601,10 +601,10 @@ function DomainDrawer({
                         <p className="text-[11px] text-slate-500">
                             {d.tracking_host ? (
                                 <>
-                                    Opens and clicks are tracked on <span className="font-mono text-slate-700">{d.tracking_host}</span>, set up by Michael Mail.
+                                    Opens and clicks are tracked on <span className="font-mono text-slate-700">{d.tracking_host}</span>, set up by Sidago Mail.
                                 </>
                             ) : (
-                                "Michael Mail sets up an open and click tracking host on this domain once its DNS is in place."
+                                "Sidago Mail sets up an open and click tracking host on this domain once its DNS is in place."
                             )}
                         </p>
                     </section>
@@ -624,8 +624,8 @@ function DomainDrawer({
                                         {d.mailbox_count > 0
                                             ? `It has ${d.mailbox_count} ${d.mailbox_count === 1 ? "mailbox" : "mailboxes"}. Cancel ${d.mailbox_count === 1 ? "it" : "them"} first, then it can be removed.`
                                             : parentOf(d)
-                                              ? `Stops Michael Mail looking after its records in the DNS of ${parentOf(d)}.`
-                                              : "Stops Michael Mail looking after its records. The domain stays registered where it is."}
+                                              ? `Stops Sidago Mail looking after its records in the DNS of ${parentOf(d)}.`
+                                              : "Stops Sidago Mail looking after its records. The domain stays registered where it is."}
                                     </div>
                                 </div>
                                 <PressButton

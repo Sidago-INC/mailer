@@ -124,7 +124,7 @@ function AuthorizedApps({ entries, query }: {
                                 type="button"
                                 onClick={() => confirm.show(
                                     workspace
-                                        ? `Disconnect both workspaces for ${subject}? This ends agent access and campaign sync. Social accounts linked this way leave Michael Mail, and imported mailboxes using this connection stop signing in. Your accounts stay in GraphKit.`
+                                        ? `Disconnect both workspaces for ${subject}? This ends agent access and campaign sync. Social accounts linked this way leave Sidago Mail, and imported mailboxes using this connection stop signing in. Your accounts stay in GraphKit.`
                                         : `This ends every connection to "${app.name}" for ${subject} in this workspace. The app loses access immediately.`,
                                     async () => {
                                         await toast.promise(revoke(), {

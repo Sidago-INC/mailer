@@ -1,5 +1,5 @@
 // The workspace's Cloudflare accounts: pick one, or connect one by signing in or with a scoped API token.
-// Michael Mail then writes a connected domain's records there itself, so nothing is added by hand.
+// Sidago Mail then writes a connected domain's records there itself, so nothing is added by hand.
 import React from "react";
 import { CheckIcon, ExternalLinkIcon, KeyRoundIcon, Loader2Icon, PlusIcon } from "lucide-react";
 import { FieldError, TextInput } from "@/components/ui/field";
@@ -222,7 +222,7 @@ function ConnectForm({
                     Use the <span className="font-medium text-slate-800">Edit zone DNS</span> template. Under Zone Resources, pick{" "}
                     <span className="font-mono text-slate-800">{domain || "your domain"}</span> or All zones.
                 </li>
-                <li>Create the token, copy it, and paste it here. Michael Mail only uses it to add and update this domain's records.</li>
+                <li>Create the token, copy it, and paste it here. Sidago Mail only uses it to add and update this domain's records.</li>
             </ol>
             <div>
                 <label htmlFor="cf-token" className="text-[10px] uppercase tracking-[0.14em] text-slate-400 font-medium">

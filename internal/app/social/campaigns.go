@@ -54,7 +54,7 @@ const actionTTL = 72 * time.Hour
 // Allow GraphKit's request and retries to finish before treating an empty lookup as final.
 const dispatchWindow = 3 * time.Minute
 
-// Skip reasons Michael Mail records itself, before GraphKit is asked.
+// Skip reasons Sidago Mail records itself, before GraphKit is asked.
 const (
 	skipNoHandle       = "no_handle"
 	skipConsentMissing = "consent_missing"

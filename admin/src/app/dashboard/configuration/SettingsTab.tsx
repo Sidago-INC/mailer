@@ -135,7 +135,7 @@ const RETENTION_FIELDS = [
         setting: "warmup_mail_days",
         label: "Warmup mail in mailboxes (days)",
         min: 3,
-        help: "How long warmup mail stays in each mailbox before Michael Mail deletes it, wherever the mailbox's filing setting keeps it (Trash on Gmail), with the stored copy of its body. A mailbox may set its own window in its drawer; this is the one every other mailbox follows. The floor leaves room for the engagement and a reply in the thread to finish.",
+        help: "How long warmup mail stays in each mailbox before Sidago Mail deletes it, wherever the mailbox's filing setting keeps it (Trash on Gmail), with the stored copy of its body. A mailbox may set its own window in its drawer; this is the one every other mailbox follows. The floor leaves room for the engagement and a reply in the thread to finish.",
     },
     {
         key: "warmupEventDays",
@@ -1159,7 +1159,7 @@ export function SettingsTab({ onDirtyChange, onSwitchTab }: SettingsTabProps) {
 
                     <SettingsGroup
                         title="Sending-domain authentication"
-                        description="Gmail, Yahoo, and Outlook reject or spam-filter mail from a domain without SPF and DMARC, and one unauthenticated sender damages the reputation of every mailbox in the shared warmup pool. Michael Mail checks each sending domain daily and can stop cold sending and warmup from a domain that keeps failing. The grace period is how long a domain may keep failing first, so a DNS outage cannot stop a customer's campaigns and the owner is warned throughout it."
+                        description="Gmail, Yahoo, and Outlook reject or spam-filter mail from a domain without SPF and DMARC, and one unauthenticated sender damages the reputation of every mailbox in the shared warmup pool. Sidago Mail checks each sending domain daily and can stop cold sending and warmup from a domain that keeps failing. The grace period is how long a domain may keep failing first, so a DNS outage cannot stop a customer's campaigns and the owner is warned throughout it."
                     >
                         <SettingsRow
                             label="Stop sending from unauthenticated domains"
@@ -1185,11 +1185,11 @@ export function SettingsTab({ onDirtyChange, onSwitchTab }: SettingsTabProps) {
 
                     <SettingsGroup
                         title="Mailbox sign-in"
-                        description="Google mailboxes imported from InboxKit or Zapmail can be reconnected in place with full mail access by the vendor itself: it marks Michael Mail trusted on the domain and signs in as each mailbox. The mailbox, its history, campaigns and warmup stay the same, and one that cannot be reconnected keeps working on its current sign-in."
+                        description="Google mailboxes imported from InboxKit or Zapmail can be reconnected in place with full mail access by the vendor itself: it marks Sidago Mail trusted on the domain and signs in as each mailbox. The mailbox, its history, campaigns and warmup stay the same, and one that cannot be reconnected keeps working on its current sign-in."
                     >
                         <SettingsRow
                             label="Reconnect vendor mailboxes automatically"
-                            description="On, Michael Mail asks the vendor on its own for each linked Google Workspace mailbox on an app password, the older Google sign-in or a legacy domain grant, at most once a week per mailbox. Off leaves it to a member to click Reconnect."
+                            description="On, Sidago Mail asks the vendor on its own for each linked Google Workspace mailbox on an app password, the older Google sign-in or a legacy domain grant, at most once a week per mailbox. Off leaves it to a member to click Reconnect."
                         >
                             <Switch
                                 checked={form.autoVendorReconnect}

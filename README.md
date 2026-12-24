@@ -1,4 +1,4 @@
-# Michael Mail
+# Sidago Mail
 
 Email warmup and campaign platform. Customised and packaged by Michael, based on
 the open-source project [Warmbly](https://github.com/warmbly/warmbly).

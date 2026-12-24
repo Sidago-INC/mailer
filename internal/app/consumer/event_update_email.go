@@ -97,7 +97,7 @@ func (s *JobsService) HandleUpdateEmail(ctx context.Context, e *models.JobEventE
 
 // HandleFolderUpdate files a message where the provider moved it. Like a full
 // rescan, it only moves the stored folder when the provider's own placement
-// changed, so a message filed in Michael Mail stays filed.
+// changed, so a message filed in Sidago Mail stays filed.
 func (s *JobsService) HandleFolderUpdate(ctx context.Context, e *models.JobEventFolderUpdate) error {
 	if !models.ValidFolder(e.Folder) {
 		return nil

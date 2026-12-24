@@ -8,7 +8,7 @@ import (
 
 // Only an app build that does not declare the change step is told to finish on the web.
 func TestAppCannotChangePassword(t *testing.T) {
-	const appUA = "Michael Mail/412 CFNetwork/3826.500.131 Darwin/25.0.0"
+	const appUA = "Sidago Mail/412 CFNetwork/3826.500.131 Darwin/25.0.0"
 	const safariUA = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
 	proof := &appattest.Proof{KeyID: "k", Assertion: "a", Challenge: "c"}
 	cases := []struct {

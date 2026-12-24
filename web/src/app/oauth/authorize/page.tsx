@@ -20,7 +20,7 @@ import type { OAuthConsentInfo } from "@/lib/api/models/app/oauth/OAuthApp";
 import AppIdentity from "./AppIdentity";
 import RequestedAccess from "./RequestedAccess";
 
-const REVIEW_UNAVAILABLE = "Michael Mail can’t confirm the workspace right now. Review the request again in a moment.";
+const REVIEW_UNAVAILABLE = "Sidago Mail can’t confirm the workspace right now. Review the request again in a moment.";
 
 function errText(e: unknown, fallback: string): string {
     const o = e as { error_description?: string; message?: string };
@@ -203,10 +203,10 @@ function ConsentRequest({ params }: { params: Record<string, string> }) {
     const selected = info?.organization_id ?? review.workspace;
     const picker = workspaces.length > 1 || (!info && workspaces.length > 0) ? (
         <div className="w-full text-left">
-            <p className="mb-1.5 text-[12px] font-medium">Michael Mail workspace</p>
+            <p className="mb-1.5 text-[12px] font-medium">Sidago Mail workspace</p>
             <SelectMenu
                 fullWidth
-                aria-label="Michael Mail workspace"
+                aria-label="Sidago Mail workspace"
                 placeholder={info?.organization_name ?? "Choose a workspace"}
                 value={selected}
                 options={workspaces.map((org) => ({ value: org.id, label: org.name }))}
@@ -255,11 +255,11 @@ function ConsentRequest({ params }: { params: Record<string, string> }) {
                     <div className="mb-4 flex gap-2.5 rounded-lg border border-amber-200 bg-amber-50 p-3 text-[13px] leading-normal text-amber-800">
                         <ShieldAlertIcon aria-hidden className="mt-0.5 size-4 shrink-0" />
                         <div>
-                            <p className="mb-1 font-semibold text-amber-900">Not affiliated with Michael Mail</p>
+                            <p className="mb-1 font-semibold text-amber-900">Not affiliated with Sidago Mail</p>
                             <p>
                                 {info.self_registered
-                                    ? "This app registered itself and chose its own name, so Michael Mail cannot say who made it."
-                                    : "Someone outside Michael Mail made this app, and Michael Mail has not reviewed it."}{" "}
+                                    ? "This app registered itself and chose its own name, so Sidago Mail cannot say who made it."
+                                    : "Someone outside Sidago Mail made this app, and Sidago Mail has not reviewed it."}{" "}
                                 Approve only if you started this connection yourself.
                             </p>
                         </div>
@@ -270,12 +270,12 @@ function ConsentRequest({ params }: { params: Record<string, string> }) {
                     <div className="mb-4 grid gap-2 rounded-lg border border-amber-200 bg-amber-50 p-3 text-[13px] text-amber-900" role="alert">
                         {workspaces.some((org) => org.id === expected) ? (
                             <>
-                                <p>This link is for another Michael Mail workspace.</p>
+                                <p>This link is for another Sidago Mail workspace.</p>
                                 <button type="button" className="min-h-9 rounded-md border border-amber-300 px-3 text-left font-semibold hover:bg-amber-100" onClick={() => void selectWorkspace(expected)} disabled={submitting}>
                                     Switch to {workspaces.find((org) => org.id === expected)?.name}
                                 </button>
                             </>
-                        ) : "Sign in with access to the Michael Mail workspace where you started this connection."}
+                        ) : "Sign in with access to the Sidago Mail workspace where you started this connection."}
                     </div>
                 )}
                 <RequestedAccess info={info} graphKit={graphKit} launch={grantLaunch} onLaunchChange={setLaunch} submitting={submitting} />

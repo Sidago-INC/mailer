@@ -138,7 +138,7 @@ func (s *Service) TaskTypes(ctx context.Context, orgID uuid.UUID) []models.CRMTa
 	return out
 }
 
-// activityKey picks the Pipedrive activity type for a Michael Mail task type name.
+// activityKey picks the Pipedrive activity type for a Sidago Mail task type name.
 func (s *Service) activityKey(ctx context.Context, o *org, name string) string {
 	n := strings.ToLower(strings.TrimSpace(name))
 	for _, t := range s.activityTypes(ctx, o) {
@@ -160,7 +160,7 @@ func (s *Service) activityKey(ctx context.Context, o *org, name string) string {
 	}
 }
 
-// activityName is the Michael Mail task type name for a Pipedrive activity type.
+// activityName is the Sidago Mail task type name for a Pipedrive activity type.
 func (s *Service) activityName(ctx context.Context, o *org, key string) string {
 	for _, t := range s.activityTypes(ctx, o) {
 		if t.KeyString == key {
@@ -173,22 +173,22 @@ func (s *Service) activityName(ctx context.Context, o *org, key string) string {
 	return strings.ToUpper(key[:1]) + key[1:]
 }
 
-// ---------- the Michael Mail person fields ----------
+// ---------- the Sidago Mail person fields ----------
 
-// The Michael Mail fields on Pipedrive persons: what people filter on, build
+// The Sidago Mail fields on Pipedrive persons: what people filter on, build
 // reports and automations from. Matched by name, created when missing.
 const (
-	fieldStatus        = "Michael Mail status"
-	fieldLastCampaign  = "Michael Mail last campaign"
-	fieldLastContacted = "Michael Mail last contacted"
-	fieldLastReplied   = "Michael Mail last replied"
-	fieldReplyIntent   = "Michael Mail reply intent"
-	fieldLastOpened    = "Michael Mail last opened"
-	fieldLastClicked   = "Michael Mail last clicked"
-	fieldLink          = "Open in Michael Mail"
+	fieldStatus        = "Sidago Mail status"
+	fieldLastCampaign  = "Sidago Mail last campaign"
+	fieldLastContacted = "Sidago Mail last contacted"
+	fieldLastReplied   = "Sidago Mail last replied"
+	fieldReplyIntent   = "Sidago Mail reply intent"
+	fieldLastOpened    = "Sidago Mail last opened"
+	fieldLastClicked   = "Sidago Mail last clicked"
+	fieldLink          = "Open in Sidago Mail"
 )
 
-// Values of the Michael Mail status field.
+// Values of the Sidago Mail status field.
 const (
 	statusContacted    = "Contacted"
 	statusReplied      = "Replied"
@@ -220,7 +220,7 @@ var michaelmailFields = []fieldDef{
 	{Name: fieldLink, Type: "varchar"},
 }
 
-// michaelmailFieldSet maps a Michael Mail field name to its Pipedrive field code, and
+// michaelmailFieldSet maps a Sidago Mail field name to its Pipedrive field code, and
 // the status options to their ids.
 type michaelmailFieldSet struct {
 	Codes   map[string]string `json:"codes"`
@@ -235,7 +235,7 @@ var (
 	reBlank = regexp.MustCompile(`\n{3,}`)
 )
 
-// htmlToText flattens Pipedrive rich text (notes, activity notes) for Michael Mail.
+// htmlToText flattens Pipedrive rich text (notes, activity notes) for Sidago Mail.
 func htmlToText(s string) string {
 	s = reBreak.ReplaceAllString(s, "\n")
 	s = reTag.ReplaceAllString(s, "")
@@ -244,7 +244,7 @@ func htmlToText(s string) string {
 	return strings.TrimSpace(reBlank.ReplaceAllString(s, "\n\n"))
 }
 
-// textToHTML renders Michael Mail plain text for Pipedrive's rich text fields.
+// textToHTML renders Sidago Mail plain text for Pipedrive's rich text fields.
 func textToHTML(s string) string {
 	lines := strings.Split(strings.ReplaceAll(s, "\r\n", "\n"), "\n")
 	for i, l := range lines {

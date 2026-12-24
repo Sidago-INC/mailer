@@ -525,7 +525,7 @@ export default function BillingSettingsPage() {
                                 >
                                     <Row
                                         label="Payment method"
-                                        description="Cards are held by Stripe and never touch Michael Mail, so they are read and changed in the portal."
+                                        description="Cards are held by Stripe and never touch Sidago Mail, so they are read and changed in the portal."
                                     >
                                         <button
                                             type="button"

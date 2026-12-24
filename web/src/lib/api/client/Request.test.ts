@@ -41,7 +41,7 @@ describe("Request", () => {
         });
     });
 
-    it("retries a CompanyEnrich request refused by Michael Mail authentication before the handler", async () => {
+    it("retries a CompanyEnrich request refused by Sidago Mail authentication before the handler", async () => {
         const error = { status: 401, message: "Request refused" };
         const result = { data: { name: "Example" }, credits_consumed: 1 };
         vi.mocked(Client.request).mockRejectedValueOnce(error).mockResolvedValueOnce({ data: result });

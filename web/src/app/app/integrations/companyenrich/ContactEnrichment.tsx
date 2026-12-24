@@ -45,7 +45,7 @@ export default function ContactEnrichment({ connectionId, enabled }: { connectio
         <div className="space-y-4 rounded-md border border-slate-200 p-4 sm:p-5">
             <fieldset disabled={!enabled || enrich.isPending} className="space-y-4 disabled:opacity-60">
                 <div className="max-w-md">
-                    <p className="mb-1.5 text-[12px] font-medium text-slate-700">Michael Mail contact</p>
+                    <p className="mb-1.5 text-[12px] font-medium text-slate-700">Sidago Mail contact</p>
                     <PopoverMenu open={open} onOpenChange={setOpen}>
                         <PopoverMenuTrigger asChild><SelectButton disabled={!enabled || enrich.isPending} aria-label="Choose an existing contact" icon={<UserRoundIcon className="size-3.5" />} label={contact ? `${contactLabel(contact)} · ${contact.email}` : "Choose an existing contact"} className="w-full" /></PopoverMenuTrigger>
                         <PopoverMenuContent minWidth={280} matchTriggerWidth className="p-1">

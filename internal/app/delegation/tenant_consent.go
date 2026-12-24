@@ -17,7 +17,7 @@ import (
 	"michaelmail/internal/models"
 )
 
-// PurchasedConsentStatePrefix marks a purchased mailbox's Microsoft 365 tenant consent, which runs with no Michael Mail session.
+// PurchasedConsentStatePrefix marks a purchased mailbox's Microsoft 365 tenant consent, which runs with no Sidago Mail session.
 const PurchasedConsentStatePrefix = "mpc_"
 
 // PurchasedConsentTTL is how long a tenant consent link stays usable.
@@ -37,7 +37,7 @@ func IsPurchasedConsentState(state string) bool {
 
 // TenantConsentMessage is what the owner of a mailbox waiting on its tenant's consent reads.
 func TenantConsentMessage(domain string) string {
-	return "Approve Michael Mail in Microsoft 365 for " + domain + " with the domain's admin mailbox."
+	return "Approve Sidago Mail in Microsoft 365 for " + domain + " with the domain's admin mailbox."
 }
 
 func errTenantConsent(domain string) *errx.Error {

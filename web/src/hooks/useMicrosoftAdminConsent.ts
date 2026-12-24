@@ -1,4 +1,4 @@
-// useMicrosoftAdminConsent: a Global Administrator approves Michael Mail for a whole
+// useMicrosoftAdminConsent: a Global Administrator approves Sidago Mail for a whole
 // Microsoft 365 tenant in a popup; the callback's {state, code} finishes it.
 
 import React from "react";

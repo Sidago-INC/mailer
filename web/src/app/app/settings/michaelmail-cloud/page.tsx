@@ -35,7 +35,7 @@ export default function MichaelMailCloudSettingsPage() {
     if (!canManage) return <NoAccess feature="Hosted Cloud" permissionLabel="Manage settings" />;
     if (authConfig.data && !authConfig.data.self_hosted) {
         return (
-            <SectionShell title="Linked instances" description="Self-hosted Michael Mail instances that warm their mailboxes in this workspace's pool.">
+            <SectionShell title="Linked instances" description="Self-hosted Sidago Mail instances that warm their mailboxes in this workspace's pool.">
                 <Section eyebrow="Instances" description="Each instance enrolls its own mailboxes. Unlinking stops Cloud warmup for its mailboxes and releases their links; Cloud-managed mailboxes keep their settings and history.">
                     <LinkedInstances />
                 </Section>
@@ -44,7 +44,7 @@ export default function MichaelMailCloudSettingsPage() {
     }
     if (!instanceAdmin.allowed) {
         return (
-            <SectionShell title="Hosted Cloud" description="Warm your mailboxes in the Michael Mail pool while everything else stays on this server.">
+            <SectionShell title="Hosted Cloud" description="Warm your mailboxes in the Sidago Mail pool while everything else stays on this server.">
                 <Section eyebrow="Connection">
                     <p className="text-[12.5px] text-slate-500 leading-relaxed">
                         {instanceAdmin.holdsAdmin
@@ -66,7 +66,7 @@ function SelfHostedCloud() {
 
     if (status.isLoading || !status.data) {
         return (
-            <SectionShell title="Hosted Cloud" description="Warm your mailboxes in the Michael Mail pool while everything else stays on this server.">
+            <SectionShell title="Hosted Cloud" description="Warm your mailboxes in the Sidago Mail pool while everything else stays on this server.">
                 <div className="py-10 flex justify-center text-slate-400">
                     <Loader2Icon className="w-4 h-4 animate-spin" />
                 </div>
@@ -82,7 +82,7 @@ function SelfHostedCloud() {
     return (
         <SectionShell
             title="Hosted Cloud"
-            description="Warm your mailboxes in the Michael Mail pool while everything else stays on this server."
+            description="Warm your mailboxes in the Sidago Mail pool while everything else stays on this server."
             actions={
                 st.connected ? (
                     <button
@@ -196,7 +196,7 @@ function PlanCard({ plan }: { plan: PoolLinkPlan }) {
                         {premium
                             ? "Your mailboxes warm in the Regular pool, with reputation protection and priority matching."
                             : closed
-                              ? "Mailboxes already in Hosted Cloud keep warming. New ones warm on this instance, which is not effective, unless the workspace moves to a paid plan. Self-hosted instances get no support from Michael Mail."
+                              ? "Mailboxes already in Hosted Cloud keep warming. New ones warm on this instance, which is not effective, unless the workspace moves to a paid plan. Self-hosted instances get no support from Sidago Mail."
                               : atLimit
                               ? `Every free pool mailbox is in use. ${WARMUP_PLAN_PITCH}`
                               : `Up to ${limit ?? 10} mailboxes in the free pool. ${WARMUP_PLAN_PITCH}`}

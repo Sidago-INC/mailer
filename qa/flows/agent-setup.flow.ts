@@ -125,7 +125,7 @@ test("the menu shows the agent once it signs in", async ({ page, context, proof 
   }
 });
 
-test("copy the Michael Mail server URL and review GraphKit access", async ({ page, proof }) => {
+test("copy the Sidago Mail server URL and review GraphKit access", async ({ page, proof }) => {
   test.setTimeout(120_000);
   await page.goto("/app/settings/oauth-apps");
   await expect(page.getByRole("button", { name: "Copy URL" })).toBeVisible();
@@ -168,7 +168,7 @@ test("copy the Michael Mail server URL and review GraphKit access", async ({ pag
   await permissions.getByRole("button", { name: "Close" }).click();
   await expect(permissions).toBeHidden();
   if (process.env.QA_VIEWER_WORKSPACE) {
-    const workspace = page.getByRole("button", { name: "Michael Mail workspace" });
+    const workspace = page.getByRole("button", { name: "Sidago Mail workspace" });
     await expect(workspace).toBeVisible();
     const owner = await workspace.innerText();
     await workspace.click();

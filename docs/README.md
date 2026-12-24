@@ -1,4 +1,4 @@
-# Michael Mail docs
+# Sidago Mail docs
 
 The documentation site served at [docs.michaelmail.invalid](https://docs.michaelmail.invalid), built with Next.js and [Fumadocs](https://fumadocs.dev). Content lives in `content/docs/` as MDX, split into three sidebar sections:
 

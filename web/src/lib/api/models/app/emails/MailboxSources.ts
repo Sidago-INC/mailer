@@ -188,7 +188,7 @@ export interface MailboxSignin {
         vendor: { connection_id: string; vendor: string; label: string } | null;
         grant: { id: string; domain: string } | null;
     };
-    /** Michael Mail reconnects it through its vendor without a click. */
+    /** Sidago Mail reconnects it through its vendor without a click. */
     auto_switch: boolean;
     switch: { status: ReconnectStatus; message?: string; automatic: boolean; at: string } | null;
 }

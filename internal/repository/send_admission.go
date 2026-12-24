@@ -747,7 +747,7 @@ func logReleasedCampaignSend(ctx context.Context, tx pgx.Tx, task, mailbox, camp
 	code := SendAdmissionCode(reason)
 	metadata := map[string]any{"level": "error", "code": code, "contact_id": contact.String(), "sequence_id": sequence.String(), "account_id": mailbox.String(), "task_id": task.String(), "error": reason.Error(), "will_retry": true}
 	eventType, msg := "email_failed", models.AdmissionDeniedLogPrefix+", will retry: "+reason.Error()
-	// Nothing left Michael Mail and the send is retried, so a postponement is not something to act on.
+	// Nothing left Sidago Mail and the send is retried, so a postponement is not something to act on.
 	var recipient string
 	if err := tx.QueryRow(ctx, `SELECT email FROM contacts WHERE id=$1`, contact).Scan(&recipient); err != nil && !errors.Is(err, pgx.ErrNoRows) {
 		return err

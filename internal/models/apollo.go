@@ -13,7 +13,7 @@ type ApolloList struct {
 	Count int    `json:"count"`
 }
 
-// ApolloImportSource is a saved Apollo list that feeds contacts into Michael Mail.
+// ApolloImportSource is a saved Apollo list that feeds contacts into Sidago Mail.
 type ApolloImportSource struct {
 	ID              uuid.UUID        `json:"id"`
 	OrganizationID  uuid.UUID        `json:"organization_id"`
@@ -79,7 +79,7 @@ const (
 	ApolloEnrichmentError   = "error"
 )
 
-// ApolloEnrichmentRun is one background request to enrich Michael Mail contacts
+// ApolloEnrichmentRun is one background request to enrich Sidago Mail contacts
 // through Apollo's people match.
 type ApolloEnrichmentRun struct {
 	ID                uuid.UUID   `json:"id"`

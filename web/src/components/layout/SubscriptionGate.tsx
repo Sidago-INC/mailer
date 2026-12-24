@@ -11,7 +11,7 @@ import SubscriptionLockedScreen from "./SubscriptionLockedScreen";
 
 const OPEN_PREFIXES = ["/app/emails", "/app/settings", "/app/select-org", "/app/slack", "/app/agency"];
 
-// The Partnership plan drives Michael Mail through its API and tests placement from its own mailboxes.
+// The Partnership plan drives Sidago Mail through its API and tests placement from its own mailboxes.
 const PARTNER_PREFIXES = ["/app/api-keys", "/app/placement"];
 
 const FEATURE_BY_PREFIX: [string, string][] = [

@@ -61,7 +61,7 @@ func (c *Client) ListSendAs(ctx context.Context) ([]SendAs, error) {
 	return out, nil
 }
 
-// SendAsIdentities narrows the provider's rows to what Michael Mail stores.
+// SendAsIdentities narrows the provider's rows to what Sidago Mail stores.
 // Addresses are lowercased because that is what every comparison against them
 // does, and a blank row is dropped rather than stored as an empty identity.
 func SendAsIdentities(rows []SendAs) []models.SendAsIdentity {

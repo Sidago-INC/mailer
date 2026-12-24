@@ -1,9 +1,9 @@
 ---
 title: Clay
-description: "Send enriched rows from a Clay table into Michael Mail as contacts, and send replies, bounces, meetings and other Michael Mail events back into a Clay table."
+description: "Send enriched rows from a Clay table into Sidago Mail as contacts, and send replies, bounces, meetings and other Sidago Mail events back into a Clay table."
 ---
 
-The Clay integration works in both directions. A Clay table sends rows to Michael Mail, which become contacts and can go straight into a campaign. Michael Mail sends events back to a Clay table, so a Clay workflow can act on a reply, a bounce or a booked meeting.
+The Clay integration works in both directions. A Clay table sends rows to Sidago Mail, which become contacts and can go straight into a campaign. Sidago Mail sends events back to a Clay table, so a Clay workflow can act on a reply, a bounce or a booked meeting.
 
 Clay has no app to install and needs no Clay API key. Both directions use URLs.
 
@@ -11,7 +11,7 @@ On [iPhone and iPad](./mobile.mdx#connect-a-service), open your connection and c
 
 ## Connect Clay
 
-Open **Integrations > Clay > Connect**. Michael Mail makes a URL for this connection and opens the Clay page with it.
+Open **Integrations > Clay > Connect**. Sidago Mail makes a URL for this connection and opens the Clay page with it.
 
 <Callout type="warn" title="Copy the URL when it is shown">
 The URL works like a password, so it is shown once. If you lose it, choose **Make a new URL** on the Clay page. The old one stops working at once.
@@ -68,7 +68,7 @@ Run the column on a few rows and check the result, then turn on auto-run.
 | `company`, `phone` | Those contact fields |
 | `tags` | Labels, as a list or a comma-separated string. Added to the connection's default labels |
 | `subscribed` | `false` adds the contact unsubscribed |
-| `campaign_id` | A Michael Mail campaign id. The contact goes to that campaign instead of the default |
+| `campaign_id` | A Sidago Mail campaign id. The contact goes to that campaign instead of the default |
 | `custom_fields` | An object of custom fields |
 | anything else | A custom field with that key, usable as a variable in your emails |
 
@@ -96,7 +96,7 @@ Clay can map the response into columns. A single-row request answers with that r
 
 `status` is `created`, `updated`, `skipped` (for example, already a contact with **Leave it alone** chosen, or suppressed) or `failed`. A skipped or failed row carries a `reason`. A request for many rows has the same counts and one entry per row in `results`.
 
-A URL Michael Mail does not know answers `404` and a disconnected connection `403`. Neither goes away on a retry: fix the URL in the column or reconnect Clay, then rerun the rows. More than 600 requests a minute on one connection answer `429` with `Retry-After`, and a Michael Mail error answers `500`. Those are worth retrying, so turn on retries in the HTTP API column's settings and include `429` and `500` in the statuses it retries.
+A URL Sidago Mail does not know answers `404` and a disconnected connection `403`. Neither goes away on a retry: fix the URL in the column or reconnect Clay, then rerun the rows. More than 600 requests a minute on one connection answer `429` with `Retry-After`, and a Sidago Mail error answers `500`. Those are worth retrying, so turn on retries in the HTTP API column's settings and include `429` and `500` in the statuses it retries.
 
 ### What rows become
 

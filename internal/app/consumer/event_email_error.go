@@ -146,7 +146,7 @@ func (s *JobsService) HandleEmailDisabled(ctx context.Context, event models.Emai
 // HandleEmailRateLimited handles rate limit exceeded errors (anti-abuse)
 func (s *JobsService) HandleEmailRateLimited(ctx context.Context, event models.EmailErrorEvent) error {
 	// Older workers grouped provider 429/quota responses onto this topic. Only
-	// Michael Mail's own abuse and fair-use decisions may deactivate a mailbox.
+	// Sidago Mail's own abuse and fair-use decisions may deactivate a mailbox.
 	switch errx.MailErrorCode(event.ErrorCode) {
 	case errx.MailErrorCodeRateLimitExceeded,
 		errx.MailErrorCodeSyncFlood,

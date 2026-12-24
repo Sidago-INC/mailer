@@ -443,7 +443,7 @@ func (s *JobsService) isKnownWarmupEmail(ctx context.Context, e *models.JobEvent
 // subject, and a reply typed by hand at a partner mailbox carries none of
 // those: Gmail and Outlook compose a fresh id, prepend "Re:" and copy no
 // custom header. What it does carry is In-Reply-To naming the warmup send,
-// and that is enough. A pool partner is another Michael Mail mailbox (on a
+// and that is enough. A pool partner is another Sidago Mail mailbox (on a
 // self-hosted instance, usually the owner's own), so whoever typed it, the
 // thread is warmup traffic and stays out of the unibox.
 //
@@ -890,7 +890,7 @@ func (s *JobsService) notifyActionRequired(orgID uuid.UUID, mailbox string, m *m
 		}
 		s.Notifier.NotifyOrgAboutMessage(ctx, orgID, models.PermManageEmails|models.PermAccessUnibox, m.ID,
 			models.NotifInboxActionRequired, title,
-			"An incoming message was marked for review. Its claims are unverified. This is an inbox notice, not a Michael Mail connection check. Review it in the inbox.",
+			"An incoming message was marked for review. Its claims are unverified. This is an inbox notice, not a Sidago Mail connection check. Review it in the inbox.",
 			advanced.UniboxThreadLink(m.ThreadID), map[string]any{
 				"email_account_id": m.EmailID.String(),
 				"thread_id":        m.ThreadID,

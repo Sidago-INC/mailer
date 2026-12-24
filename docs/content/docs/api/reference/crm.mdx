@@ -1055,7 +1055,7 @@ Auth: **Scope** `WRITE_CRM` · **Org permission** `manage_contacts`
 
 ## CRM provider mode
 
-A workspace can run its CRM on [HubSpot](../../guides/hubspot.mdx) or [Pipedrive](../../guides/pipedrive.mdx) instead of Michael Mail's own. In provider mode the endpoints above keep their shapes, and the records they return are the provider's, mirrored into Michael Mail. In HubSpot mode:
+A workspace can run its CRM on [HubSpot](../../guides/hubspot.mdx) or [Pipedrive](../../guides/pipedrive.mdx) instead of Sidago Mail's own. In provider mode the endpoints above keep their shapes, and the records they return are the provider's, mirrored into Sidago Mail. In HubSpot mode:
 
 - a create, update or delete of a deal, task or note is written to HubSpot before it is saved. A refusal from HubSpot comes back as an error and nothing is saved; see [CRM provider refusals](../error-codes.mdx#crm-provider-refusals)
 - creating, updating or deleting a pipeline, stage or task type answers `409 crm_managed_externally`. `GET /crm/pipelines` lists only HubSpot pipelines, and `GET /crm/task-types` returns HubSpot's four types (To-do, Call, Email, LinkedIn)
@@ -1064,7 +1064,7 @@ A workspace can run its CRM on [HubSpot](../../guides/hubspot.mdx) or [Pipedrive
 
 In Pipedrive mode the same holds, with Pipedrive's model:
 
-- tasks are Pipedrive activities. `GET /crm/task-types` returns the company's activity types; a task's `status` is written as done (`completed`, `cancelled`) or not done, and its `priority` stays in Michael Mail
+- tasks are Pipedrive activities. `GET /crm/task-types` returns the company's activity types; a task's `status` is written as done (`completed`, `cancelled`) or not done, and its `priority` stays in Sidago Mail
 - a deal's `status` is Pipedrive's own deal status, so `won` and `lost` keep the deal's stage. `lost_reason` is written with a `lost` status. `assigned_to` must be a member matched to a Pipedrive user (`400 crm_owner_unmapped`)
 - Pipedrive has no lifecycle stage or lead status. A contact's `lifecycle_stage` is its first person label (an id, as in `GET /crm/metadata`), and `lead_status` is always empty
 
@@ -1144,7 +1144,7 @@ Auth: **Scope** `READ_CRM` · **Org permission** `view_contacts`
 
 `PUT /crm/settings`
 
-Choose the CRM and store the setup choices. Switching to HubSpot creates the Michael Mail contact property group in HubSpot (when `write_properties` is on) and starts the first pull in the background. Switching to Pipedrive fills the label rules from the company's own labels when no `config` is sent, then adds the Michael Mail person fields, registers the change notifications and starts the first pull. Switching from one provider to the other replaces it, and stored choices made for the other provider are reset to the new one's defaults. Naturally safe to retry: it writes an end state.
+Choose the CRM and store the setup choices. Switching to HubSpot creates the Sidago Mail contact property group in HubSpot (when `write_properties` is on) and starts the first pull in the background. Switching to Pipedrive fills the label rules from the company's own labels when no `config` is sent, then adds the Sidago Mail person fields, registers the change notifications and starts the first pull. Switching from one provider to the other replaces it, and stored choices made for the other provider are reset to the new one's defaults. Naturally safe to retry: it writes an end state.
 
 Auth: **Scope** `INTEGRATIONS` · **Org permission** `manage_settings`
 
@@ -1157,7 +1157,7 @@ Auth: **Scope** `INTEGRATIONS` · **Org permission** `manage_settings`
 | `config` | object | no | The whole set of choices, replacing the stored one. Shape as in the response above. |
 | `complete_setup` | boolean | no | Mark the setup wizard as finished. |
 
-`config` is validated before it is stored: `field_map` keys are `first_name`, `last_name`, `email`, `company`, `phone` or `custom:<key>`; each `field_direction` entry is `push`, `pull` or `both` and names a mapped field; `deal_pipelines` (provider pipeline ids, empty for all) holds at most 50 entries, `display_properties` at most 40, `field_map` at most 100, and each lifecycle stage list at most 20. `positive_reply.create_deal` needs `deal_pipeline_id` and `deal_stage_id`, which are Michael Mail's ids for a mirrored pipeline and stage.
+`config` is validated before it is stored: `field_map` keys are `first_name`, `last_name`, `email`, `company`, `phone` or `custom:<key>`; each `field_direction` entry is `push`, `pull` or `both` and names a mapped field; `deal_pipelines` (provider pipeline ids, empty for all) holds at most 50 entries, `display_properties` at most 40, `field_map` at most 100, and each lifecycle stage list at most 20. `positive_reply.create_deal` needs `deal_pipeline_id` and `deal_stage_id`, which are Sidago Mail's ids for a mirrored pipeline and stage.
 
 ```json
 {
@@ -1312,11 +1312,11 @@ Auth: **Scope** `INTEGRATIONS` · **Org permission** `manage_settings`
 { "affected": 3 }
 ```
 
-## Copy Michael Mail CRM data into the provider
+## Copy Sidago Mail CRM data into the provider
 
 `GET /crm/backfill` · `POST /crm/backfill`
 
-`GET` counts the deals, tasks and notes that live only in Michael Mail, in no connected CRM (records mirrored from a CRM the workspace used before are left out). `POST` copies the kinds you pick, once, in the background: deals move onto the first mirrored pipeline, keeping a stage of the same name or else taking the first stage that matches their status (in Pipedrive, the first stage, with the deal's status kept). A copied record is never copied twice, and a second `POST` while one runs is folded into it.
+`GET` counts the deals, tasks and notes that live only in Sidago Mail, in no connected CRM (records mirrored from a CRM the workspace used before are left out). `POST` copies the kinds you pick, once, in the background: deals move onto the first mirrored pipeline, keeping a stage of the same name or else taking the first stage that matches their status (in Pipedrive, the first stage, with the deal's status kept). A copied record is never copied twice, and a second `POST` while one runs is folded into it.
 
 Auth: **Scope** `INTEGRATIONS` · **Org permission** `manage_settings`
 
@@ -1338,13 +1338,13 @@ At least one must be `true`.
 
 `GET /crm/contacts/:id`
 
-Return the provider's side of a Michael Mail contact as last mirrored: owner, lifecycle stage (a label in Pipedrive), lead status, company (organization in Pipedrive), opt-out and the properties chosen in `display_properties`. A contact not linked to the provider returns `linked: false` and nothing else.
+Return the provider's side of a Sidago Mail contact as last mirrored: owner, lifecycle stage (a label in Pipedrive), lead status, company (organization in Pipedrive), opt-out and the properties chosen in `display_properties`. A contact not linked to the provider returns `linked: false` and nothing else.
 
 Auth: **Scope** `READ_CRM` · **Org permission** `view_contacts`
 
 | Parameter | In | Type | Description |
 | --- | --- | --- | --- |
-| `id` | path | uuid | Michael Mail contact ID. |
+| `id` | path | uuid | Sidago Mail contact ID. |
 
 ### Response
 

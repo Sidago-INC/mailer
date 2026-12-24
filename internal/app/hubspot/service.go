@@ -30,7 +30,7 @@ type Tokens interface {
 	MarkConnectionHealth(ctx context.Context, connID uuid.UUID, status models.IntegrationStatus, health models.IntegrationHealth, detail string)
 }
 
-// Contacts reads Michael Mail contacts.
+// Contacts reads Sidago Mail contacts.
 type Contacts interface {
 	GetByIDsAndOrganization(ctx context.Context, organizationID uuid.UUID, ids []uuid.UUID) ([]models.Contact, *errx.Error)
 	GetByEmailAndOrganization(ctx context.Context, organizationID uuid.UUID, email string) (*models.Contact, *errx.Error)
@@ -69,7 +69,7 @@ type Deps struct {
 	Leads    Leads
 	Realtime Realtime
 	Cache    *cache.Cache
-	// AppURL is the dashboard origin, for the "Open in Michael Mail" property.
+	// AppURL is the dashboard origin, for the "Open in Sidago Mail" property.
 	AppURL string
 	// ClientSecret verifies HubSpot webhook signatures (HUBSPOT_OAUTH_CLIENT_SECRET).
 	ClientSecret string
@@ -233,7 +233,7 @@ func (s *Service) userError(ctx context.Context, o *org, err error) *errx.Error 
 					"HubSpot refused the token or a permission is missing: reconnect required")
 			}
 			return errx.NewWithIdentifier(errx.Conflict, "crm_reauth_required",
-				"Reconnect HubSpot: Michael Mail's access was revoked or is missing a permission.")
+				"Reconnect HubSpot: Sidago Mail's access was revoked or is missing a permission.")
 		case ae.Retryable():
 			return errx.NewWithIdentifier(errx.ServiceUnavailable, "crm_unavailable", "HubSpot did not answer. Try again in a moment.")
 		case ae.NotFound():
@@ -243,7 +243,7 @@ func (s *Service) userError(ctx context.Context, o *org, err error) *errx.Error 
 		}
 	}
 	if strings.Contains(err.Error(), "token refresh failed") || strings.Contains(err.Error(), "connection not found") {
-		return errx.NewWithIdentifier(errx.Conflict, "crm_reauth_required", "Reconnect HubSpot: Michael Mail's access was revoked or is missing a permission.")
+		return errx.NewWithIdentifier(errx.Conflict, "crm_reauth_required", "Reconnect HubSpot: Sidago Mail's access was revoked or is missing a permission.")
 	}
 	log.Warn().Err(err).Msg("hubspot: call failed")
 	return errx.NewWithIdentifier(errx.ServiceUnavailable, "crm_unavailable", "HubSpot did not answer. Try again in a moment.")

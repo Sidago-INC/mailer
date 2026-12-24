@@ -367,7 +367,7 @@ func (w *WorkerService) runGraphWarmupActions(ctx context.Context, mail *wmail.W
 
 	// A Graph message id changes whenever the message is moved (copy+delete), so
 	// resolve the live id from the immutable RFC Message-ID before acting. This
-	// leg may run after an earlier leg already moved the message to Michael Mail.
+	// leg may run after an earlier leg already moved the message to Sidago Mail.
 	msgID := action.GmailID
 	if action.RFCMessageID != "" {
 		if resolved, err := client.ResolveMessageID(ctx, action.RFCMessageID); err != nil {

@@ -802,7 +802,7 @@ function DeveloperApps() {
     return (
         <SectionShell
             title="OAuth apps"
-            description="Apps that connect to Michael Mail on a user's behalf via OAuth2."
+            description="Apps that connect to Sidago Mail on a user's behalf via OAuth2."
             actions={
                 tab === "apps" ? (
                     <button
@@ -867,7 +867,7 @@ function DeveloperApps() {
                             ) : list.length === 0 ? (
                                 <EmptyBlock
                                     title="No OAuth apps yet"
-                                    body="Register an app to let it request scoped access to Michael Mail accounts via OAuth2."
+                                    body="Register an app to let it request scoped access to Sidago Mail accounts via OAuth2."
                                 />
                             ) : (
                                 <div className="space-y-2">

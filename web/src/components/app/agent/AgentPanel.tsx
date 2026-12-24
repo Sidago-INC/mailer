@@ -200,7 +200,7 @@ export default function AgentPanel() {
         el.style.height = Math.min(el.scrollHeight, 128) + "px";
     }, []);
 
-    // ?agent_session=<id> (the "Open in Michael Mail" link from Slack) opens that
+    // ?agent_session=<id> (the "Open in Sidago Mail" link from Slack) opens that
     // conversation, then leaves the URL as it was without the parameter.
     React.useEffect(() => {
         const params = new URLSearchParams(location.searchStr);

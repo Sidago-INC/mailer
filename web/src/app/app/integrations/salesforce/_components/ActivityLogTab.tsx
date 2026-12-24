@@ -1,4 +1,4 @@
-// Activity log: every event Michael Mail queued for Salesforce, its outcome, the
+// Activity log: every event Sidago Mail queued for Salesforce, its outcome, the
 // Salesforce error when it failed, and retry for failed or skipped ones.
 
 import React from "react";

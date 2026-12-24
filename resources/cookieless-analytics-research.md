@@ -167,7 +167,7 @@ Session replay, heatmaps, surveys and feature flags each store or record more
 than a cookieless pageview and would need their own decision. Session replay in
 particular would record mailbox and contact screens.
 
-Self-hosted Michael Mail loads none of this: the code path exists in the image, and
+Self-hosted Sidago Mail loads none of this: the code path exists in the image, and
 without a key it is never initialised. See `docs/content/docs/development/data-control.mdx`.
 
 ## Sources

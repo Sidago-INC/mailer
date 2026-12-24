@@ -32,7 +32,7 @@ const (
 	mailVeriRateLimitAttempts = 3
 	mailVeriRateLimitBackoff  = 250 * time.Millisecond
 	// mailVeriMaxInFlight is the API's limit on concurrent checks per
-	// account. Michael Mail's paid-provider concurrency is higher, so checks for
+	// account. Sidago Mail's paid-provider concurrency is higher, so checks for
 	// one key queue here instead of being refused with 429.
 	mailVeriMaxInFlight = 5
 )
@@ -129,7 +129,7 @@ func (m *MailVeri) Account(ctx context.Context) (*int, error) {
 }
 
 func (m *MailVeri) request(ctx context.Context, method, path string, body []byte, out *mailVeriResponse) error {
-	// Verification allows 5 checks in flight per account, fewer than Michael Mail's
+	// Verification allows 5 checks in flight per account, fewer than Sidago Mail's
 	// paid-provider concurrency, so a 429 is retried briefly before it counts
 	// as a failure.
 	for attempt := 1; ; attempt++ {

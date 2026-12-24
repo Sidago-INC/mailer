@@ -3,7 +3,7 @@ title: Migrate from another tool
 description: "Bring your blocklist, mailboxes, campaigns and leads over from Smartlead, Instantly, lemlist, Reply.io, Woodpecker, Mailshake, Saleshandy, Snov.io, Apollo or QuickMail with an API key."
 ---
 
-**Migrate from another tool** reads your old outreach tool through its API and rebuilds what it holds in Michael Mail: the blocklist, the mailboxes, the campaigns with their steps and the leads in them. You paste an API key, see what Michael Mail found, and choose what comes over. Michael Mail only reads from the other tool and never changes anything there.
+**Migrate from another tool** reads your old outreach tool through its API and rebuilds what it holds in Sidago Mail: the blocklist, the mailboxes, the campaigns with their steps and the leads in them. You paste an API key, see what Sidago Mail found, and choose what comes over. Sidago Mail only reads from the other tool and never changes anything there.
 
 On [iPhone and iPad](./mobile.mdx#move-workspace-data), open **Workspace tools > Migrate** and select **Start a migration**.
 
@@ -31,7 +31,7 @@ Open **Settings**, then **Migrate from another tool**, and choose **Start a migr
 
 <Step>
 
-**Preview**: Michael Mail reads the account and shows, for each source workspace, how many mailboxes, campaigns, leads and blocklist entries it holds, with every campaign listed. Choose what to bring over, which campaigns, whether to **Skip finished campaigns**, whether to **Start warmup on connected mailboxes**, and what happens to [leads part way through a sequence](#leads-part-way-through-a-sequence). Nothing changes in Michael Mail until you start.
+**Preview**: Sidago Mail reads the account and shows, for each source workspace, how many mailboxes, campaigns, leads and blocklist entries it holds, with every campaign listed. Choose what to bring over, which campaigns, whether to **Skip finished campaigns**, whether to **Start warmup on connected mailboxes**, and what happens to [leads part way through a sequence](#leads-part-way-through-a-sequence). Nothing changes in Sidago Mail until you start.
 
 </Step>
 
@@ -45,7 +45,7 @@ Open **Settings**, then **Migrate from another tool**, and choose **Start a migr
 
 ## Good to know
 
-- Campaigns arrive as drafts and never launch on their own. Pause each campaign in the old tool before you launch it in Michael Mail, so nobody is emailed twice.
+- Campaigns arrive as drafts and never launch on their own. Pause each campaign in the old tool before you launch it in Sidago Mail, so nobody is emailed twice.
 - The blocklist is applied first, so nobody who opted out in the old tool is enrolled by a later step. Then come mailboxes, campaigns and leads, in that order.
 - Leads who replied, were interested or not interested, booked a meeting, bounced or unsubscribed are imported as contacts and never enrolled.
 - Every imported contact is filed under a contact category named after the tool, such as **From Smartlead**.
@@ -54,7 +54,7 @@ Open **Settings**, then **Migrate from another tool**, and choose **Start a migr
 
 ## What comes over
 
-| Kind | What Michael Mail does with it |
+| Kind | What Sidago Mail does with it |
 |------|---------------------------|
 | Blocklist | Blocked addresses and domains join the workspace's [suppression list](./unsubscribe.mdx), with the reason **Imported from** and the tool's name |
 | Mailboxes | SMTP and IMAP mailboxes connect with their saved passwords when the tool returns them. Every other mailbox is listed for you to connect again |
@@ -74,18 +74,18 @@ Google and Microsoft mailboxes always sign in again, and so does every mailbox w
 
 ### Campaigns
 
-Each campaign keeps its name and becomes a draft. Michael Mail adds the mailboxes it sent from as its senders, matching them by address. A sender that is not connected in Michael Mail yet is listed under the campaign as missing. Once you have connected those mailboxes, choose **Link senders again** on the migration and they are added to the campaigns that named them. Running it again changes nothing more.
+Each campaign keeps its name and becomes a draft. Sidago Mail adds the mailboxes it sent from as its senders, matching them by address. A sender that is not connected in Sidago Mail yet is listed under the campaign as missing. Once you have connected those mailboxes, choose **Link senders again** on the migration and they are added to the campaigns that named them. Running it again changes nothing more.
 
-Merge fields and spintax are rewritten into Michael Mail's syntax: `{{firstName|there}}` becomes `{{.FirstName | default "there"}}` and a token like `{{RANDOM | Hi | Hey}}` becomes `{Hi|Hey}`. A field Michael Mail has no built-in name for becomes a custom field of the same name, filled from the lead's custom fields. Signature tokens are removed, because Michael Mail adds the sending mailbox's own signature. See [Personalization](./expressions.mdx) for the syntax.
+Merge fields and spintax are rewritten into Sidago Mail's syntax: `{{firstName|there}}` becomes `{{.FirstName | default "there"}}` and a token like `{{RANDOM | Hi | Hey}}` becomes `{Hi|Hey}`. A field Sidago Mail has no built-in name for becomes a custom field of the same name, filled from the lead's custom fields. Signature tokens are removed, because Sidago Mail adds the sending mailbox's own signature. See [Personalization](./expressions.mdx) for the syntax.
 
-A few things are adjusted to fit Michael Mail. Each change is listed under **Did not carry over**, starting with the campaign's name:
+A few things are adjusted to fit Sidago Mail. Each change is listed under **Did not carry over**, starting with the campaign's name:
 
 - non-email steps, such as LinkedIn, call and task steps, are not created
 - a merge field that could not be read is removed from the copy
 - waits between steps are rounded up to whole days, and shortened to 60 days at most
-- a minimum gap between sends is not copied, because Michael Mail sets the gap on each mailbox
+- a minimum gap between sends is not copied, because Sidago Mail sets the gap on each mailbox
 - an end date already in the past is left off
-- a time zone Michael Mail does not know is replaced by the workspace's
+- a time zone Sidago Mail does not know is replaced by the workspace's
 
 Check each draft before you launch it. Where a tool does not share the email copy through its API, the draft has its steps and settings but the emails have to be written again.
 
@@ -102,7 +102,7 @@ Choose what happens to a lead the old tool had already sent some of the sequence
 | **Import without enrolling** | The lead is imported as a contact and left out of the campaign. This is the default |
 | **Restart from step one** | The lead is enrolled from the first step and is sent the whole sequence again |
 
-Picking up a lead at the step it reached in the old tool is not available: Michael Mail would have to treat emails it never sent as sent. Import without enrolling is the safe default, because no one receives an email twice. Saleshandy prospects are never enrolled, whichever you choose. Leads that were not enrolled are filed under the tool's category (**From Smartlead**, for example), so you can find them and add them to a new campaign once the old one has finished with them.
+Picking up a lead at the step it reached in the old tool is not available: Sidago Mail would have to treat emails it never sent as sent. Import without enrolling is the safe default, because no one receives an email twice. Saleshandy prospects are never enrolled, whichever you choose. Leads that were not enrolled are filed under the tool's category (**From Smartlead**, for example), so you can find them and add them to a new campaign once the old one has finished with them.
 
 ## The tools
 
@@ -144,7 +144,7 @@ In lemlist, open **Settings**, then **Integrations**, and generate an API key.
 
 - Each lemlist team has its own API key, so an agency adds one key per client team.
 - Only email steps are brought over. LinkedIn, call, WhatsApp, manual task and condition steps are listed so you can rebuild them.
-- Mailbox passwords are not available through the lemlist API, so each mailbox is connected again in Michael Mail.
+- Mailbox passwords are not available through the lemlist API, so each mailbox is connected again in Sidago Mail.
 - Unsubscribed LinkedIn URLs and phone numbers are not brought over, only addresses and domains.
 
 ### Reply.io
@@ -153,7 +153,7 @@ In Reply.io, open **Settings**, then **API Key**, and create or copy a key. A pe
 
 - A Reply.io key reads one team, so an agency adds one key per client team. Organization keys are not supported.
 - Only email steps are brought over. LinkedIn, call, SMS, WhatsApp, task and condition steps are listed so you can rebuild them.
-- Mailbox passwords are not available through the Reply.io API, so each mailbox is connected again in Michael Mail.
+- Mailbox passwords are not available through the Reply.io API, so each mailbox is connected again in Sidago Mail.
 - Reply.io's own global blacklist rules are not brought over, only your team's.
 
 ### Woodpecker
@@ -162,7 +162,7 @@ In Woodpecker, open **Add-ons**, then **API & Integrations**, then **API keys**,
 
 - LinkedIn steps are not brought over.
 - Woodpecker's API cannot read campaigns with IF conditions, a scheduled start or manual task steps, so their emails are not brought over.
-- Mailbox passwords are not available through the API, so SMTP mailboxes are connected again in Michael Mail.
+- Mailbox passwords are not available through the API, so SMTP mailboxes are connected again in Sidago Mail.
 - Templates refer to custom snippets by number (`snippet_1` to `snippet_15`), as Woodpecker's API returns them.
 - Wildcard domain patterns in the blacklist are not brought over.
 
@@ -173,7 +173,7 @@ In Mailshake, open **Extensions**, then **API**, and create a key.
 - Mailshake's API returns each email's subject but not its body, delay or sending hours, so campaigns need their emails written before they start.
 - Drip and on-click emails are not brought over.
 - The unsubscribe list cannot be read through Mailshake's API. Export it in Mailshake and upload the CSV as [suppressions](./unsubscribe.mdx).
-- Senders are connected again in Michael Mail.
+- Senders are connected again in Sidago Mail.
 - Mailshake meters its API by the hour, so a large team can take a few hours to read.
 
 ### Saleshandy
@@ -188,7 +188,7 @@ In Saleshandy, open **Settings**, then **API Keys**, and generate a key.
 
 ### Snov.io
 
-In Snov.io, open **Account settings**, then **API**, and copy the client ID and the client secret. Michael Mail asks for both.
+In Snov.io, open **Account settings**, then **API**, and copy the client ID and the client secret. Sidago Mail asks for both.
 
 - LinkedIn steps are not brought over.
 - Where a sequence branches on a condition, only the path for leads who did not meet it is brought over.
@@ -201,8 +201,8 @@ In Snov.io, open **Account settings**, then **API**, and copy the client ID and 
 
 In Apollo, open **Settings**, then **Integrations**, then **API Keys**, and create a master key, or a scoped key allowed to search sequences, contacts, outreach emails, email accounts, schedules and custom fields.
 
-- Apollo's API does not return a sequence's steps or email copy, so sequences come over with their settings and their emails are written again in Michael Mail.
-- Apollo mailboxes are linked Google or Microsoft accounts, so each one is connected again in Michael Mail.
+- Apollo's API does not return a sequence's steps or email copy, so sequences come over with their settings and their emails are written again in Sidago Mail.
+- Apollo mailboxes are linked Google or Microsoft accounts, so each one is connected again in Sidago Mail.
 - Apollo has no readable blocklist. Contacts marked unsubscribed in Apollo come over unsubscribed.
 - Apollo's contact search stops at 50,000 contacts, so a larger account brings over the first 50,000.
 
@@ -213,7 +213,7 @@ This is separate from the [Apollo integration](./apollo.mdx), which keeps import
 In QuickMail, open your agency settings, find **API Keys** and create an agency API key. API access has to be included in your QuickMail plan.
 
 - One QuickMail key reads every workspace in the agency.
-- QuickMail does not return mailbox passwords, so every inbox is connected again in Michael Mail.
+- QuickMail does not return mailbox passwords, so every inbox is connected again in Sidago Mail.
 - QuickMail's API does not say which workspace an inbox belongs to, so the agency's inboxes are listed for every workspace.
 - QuickMail's API does not return a campaign's sending schedule, inboxes or tracking settings; set them on the imported campaign.
 - QuickMail's API does not say how far each lead got in a campaign, so leads already in a campaign are restarted or skipped, never continued.
@@ -240,7 +240,7 @@ Up to 5 migrations can be in progress in one workspace or agency at a time.
 
 ## Your API keys
 
-The key you paste is checked with the tool before anything else happens; a key the tool refuses stops the migration at the **Connect** step with that tool's own explanation. Michael Mail stores the key encrypted only while the migration needs it, and deletes it when the migration finishes, is canceled or is removed from the list. A migration that sits untouched for 7 days has its key deleted too. The key is never shown again, in the dashboard or through the API.
+The key you paste is checked with the tool before anything else happens; a key the tool refuses stops the migration at the **Connect** step with that tool's own explanation. Sidago Mail stores the key encrypted only while the migration needs it, and deletes it when the migration finishes, is canceled or is removed from the list. A migration that sits untouched for 7 days has its key deleted too. The key is never shown again, in the dashboard or through the API.
 
 ## After the migration
 
@@ -272,7 +272,7 @@ Pause the campaign in the old tool.
 
 <Step>
 
-[Launch](./campaigns.mdx#start-and-stop) it in Michael Mail.
+[Launch](./campaigns.mdx#start-and-stop) it in Sidago Mail.
 
 </Step>
 

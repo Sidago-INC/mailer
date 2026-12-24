@@ -169,7 +169,7 @@ func TestLocateWarmupMessage(t *testing.T) {
 
 	t.Run("the filing leg acts where the mail arrived", func(t *testing.T) {
 		stub := &searchStub{}
-		box, uid, _ := w.locateWarmupMessage(context.Background(), stub, warmupAction(), junk, true, "Michael Mail", inboxName, "Sent")
+		box, uid, _ := w.locateWarmupMessage(context.Background(), stub, warmupAction(), junk, true, "Sidago Mail", inboxName, "Sent")
 		if box != "Junk" || uid != 41 {
 			t.Fatalf("got (%q, %d), want (Junk, 41)", box, uid)
 		}
@@ -181,12 +181,12 @@ func TestLocateWarmupMessage(t *testing.T) {
 	t.Run("the delayed leg follows the message into the destination", func(t *testing.T) {
 		// This is the case the delayed leg used to get wrong: the UID it carries
 		// belongs to the arrival folder, which no longer has the message.
-		stub := &searchStub{found: map[string]uint32{"Michael Mail": 7}}
-		box, uid, _ := w.locateWarmupMessage(context.Background(), stub, warmupAction(), junk, false, "Michael Mail", inboxName, "Sent")
-		if box != "Michael Mail" || uid != 7 {
-			t.Fatalf("got (%q, %d), want (Michael Mail, 7)", box, uid)
+		stub := &searchStub{found: map[string]uint32{"Sidago Mail": 7}}
+		box, uid, _ := w.locateWarmupMessage(context.Background(), stub, warmupAction(), junk, false, "Sidago Mail", inboxName, "Sent")
+		if box != "Sidago Mail" || uid != 7 {
+			t.Fatalf("got (%q, %d), want (Sidago Mail, 7)", box, uid)
 		}
-		if len(stub.asked) == 0 || stub.asked[0] != "Michael Mail" {
+		if len(stub.asked) == 0 || stub.asked[0] != "Sidago Mail" {
 			t.Fatalf("destination should be searched first, asked %v", stub.asked)
 		}
 	})
@@ -203,15 +203,15 @@ func TestLocateWarmupMessage(t *testing.T) {
 
 	t.Run("a message nobody moved keeps its arrival folder and UID", func(t *testing.T) {
 		stub := &searchStub{}
-		box, uid, _ := w.locateWarmupMessage(context.Background(), stub, warmupAction(), junk, false, "Michael Mail", inboxName, "Sent")
+		box, uid, _ := w.locateWarmupMessage(context.Background(), stub, warmupAction(), junk, false, "Sidago Mail", inboxName, "Sent")
 		if box != "Junk" || uid != 41 {
 			t.Fatalf("got (%q, %d), want the arrival folder and UID", box, uid)
 		}
 	})
 
 	t.Run("a folder that refuses a search does not end the hunt", func(t *testing.T) {
-		stub := &searchStub{fail: map[string]bool{"Michael Mail": true}, found: map[string]uint32{"INBOX": 3}}
-		box, uid, _ := w.locateWarmupMessage(context.Background(), stub, warmupAction(), junk, false, "Michael Mail", inboxName, "Sent")
+		stub := &searchStub{fail: map[string]bool{"Sidago Mail": true}, found: map[string]uint32{"INBOX": 3}}
+		box, uid, _ := w.locateWarmupMessage(context.Background(), stub, warmupAction(), junk, false, "Sidago Mail", inboxName, "Sent")
 		if box != "INBOX" || uid != 3 {
 			t.Fatalf("got (%q, %d), want (INBOX, 3)", box, uid)
 		}
@@ -219,11 +219,11 @@ func TestLocateWarmupMessage(t *testing.T) {
 
 	t.Run("no source folder and nothing found is nothing to act on", func(t *testing.T) {
 		stub := &searchStub{}
-		box, uid, _ := w.locateWarmupMessage(context.Background(), stub, warmupAction(), nil, false, "Michael Mail", inboxName, "Sent")
+		box, uid, _ := w.locateWarmupMessage(context.Background(), stub, warmupAction(), nil, false, "Sidago Mail", inboxName, "Sent")
 		if box != "" || uid != 0 {
 			t.Fatalf("got (%q, %d), want an empty answer", box, uid)
 		}
-		if got := strings.Join(stub.asked, ","); got != "Michael Mail,INBOX,Sent" {
+		if got := strings.Join(stub.asked, ","); got != "Sidago Mail,INBOX,Sent" {
 			t.Fatalf("searched %q, want the destination, the inbox and Sent in that order", got)
 		}
 	})
@@ -232,7 +232,7 @@ func TestLocateWarmupMessage(t *testing.T) {
 		// The filing leg for a sent copy, on a worker whose folder list does not
 		// yet carry the UIDVALIDITY the event was published with.
 		stub := &searchStub{found: map[string]uint32{"Sent": 19}}
-		box, uid, _ := w.locateWarmupMessage(context.Background(), stub, warmupAction(), nil, true, "Michael Mail", inboxName, "Sent")
+		box, uid, _ := w.locateWarmupMessage(context.Background(), stub, warmupAction(), nil, true, "Sidago Mail", inboxName, "Sent")
 		if box != "Sent" || uid != 19 {
 			t.Fatalf("got (%q, %d), want (Sent, 19)", box, uid)
 		}
@@ -249,10 +249,10 @@ func TestLocateWarmupMessage(t *testing.T) {
 	})
 
 	t.Run("an event with no Message-ID cannot be relocated", func(t *testing.T) {
-		stub := &searchStub{found: map[string]uint32{"Michael Mail": 7}}
+		stub := &searchStub{found: map[string]uint32{"Sidago Mail": 7}}
 		action := warmupAction()
 		action.RFCMessageID = ""
-		box, uid, _ := w.locateWarmupMessage(context.Background(), stub, action, junk, false, "Michael Mail", inboxName, "Sent")
+		box, uid, _ := w.locateWarmupMessage(context.Background(), stub, action, junk, false, "Sidago Mail", inboxName, "Sent")
 		if box != "Junk" || uid != 41 {
 			t.Fatalf("got (%q, %d), want the arrival folder and UID", box, uid)
 		}

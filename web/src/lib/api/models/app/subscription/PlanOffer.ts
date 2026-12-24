@@ -1,4 +1,4 @@
-/** GET /subscription/offers: a private plan Michael Mail has offered this workspace. */
+/** GET /subscription/offers: a private plan Sidago Mail has offered this workspace. */
 export default interface PlanOffer {
     plan_id: string;
     name: string;

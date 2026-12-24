@@ -24,7 +24,7 @@ func reportable(err error) bool {
 	if !errors.As(err, &mailErr) {
 		return true
 	}
-	// Throttles the loop rides out and credential refusals only the owner can fix; Michael Mail's own deactivations stay reportable.
+	// Throttles the loop rides out and credential refusals only the owner can fix; Sidago Mail's own deactivations stay reportable.
 	switch mailErr.Code {
 	case errx.MailErrorCodeSendingTooFast,
 		errx.MailErrorCodeQuotaExceeded,

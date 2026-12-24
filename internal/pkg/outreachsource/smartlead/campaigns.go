@@ -203,12 +203,12 @@ func mapCampaign(c campaign, seqs []sequence, senders []account, parentName stri
 	}
 	switch strings.ToUpper(c.StopLead) {
 	case "OPENED_EMAIL":
-		notes = append(notes, "Smartlead stopped a lead once they opened an email; Michael Mail stops on reply.")
+		notes = append(notes, "Smartlead stopped a lead once they opened an email; Sidago Mail stops on reply.")
 	case "CLICKED_LINK":
-		notes = append(notes, "Smartlead stopped a lead once they clicked a link; Michael Mail stops on reply.")
+		notes = append(notes, "Smartlead stopped a lead once they clicked a link; Sidago Mail stops on reply.")
 	}
 	if p := c.FollowUpPct.Int(); c.FollowUpPct != "" && p < 100 {
-		notes = append(notes, fmt.Sprintf("Smartlead sent follow-ups to %d%% of leads; in Michael Mail every lead gets them.", p))
+		notes = append(notes, fmt.Sprintf("Smartlead sent follow-ups to %d%% of leads; in Sidago Mail every lead gets them.", p))
 	}
 
 	sort.SliceStable(seqs, func(i, j int) bool { return seqs[i].SeqNumber.Int() < seqs[j].SeqNumber.Int() })
@@ -257,7 +257,7 @@ func mapCampaign(c campaign, seqs []sequence, senders []account, parentName stri
 		out.Steps = append(out.Steps, step)
 	}
 	if len(dropped) > 0 {
-		notes = append(notes, "Removed placeholders Michael Mail fills itself or has no match for: "+strings.Join(dropped, ", ")+".")
+		notes = append(notes, "Removed placeholders Sidago Mail fills itself or has no match for: "+strings.Join(dropped, ", ")+".")
 	}
 	if len(kept) > 0 {
 		notes = append(notes, "Some conditions could not be converted and are left as written; edit them before launching: "+strings.Join(kept, ", ")+".")

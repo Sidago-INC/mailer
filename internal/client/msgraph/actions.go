@@ -45,7 +45,7 @@ func (c *Client) AddFlag(ctx context.Context, messageID string) error {
 // nothing was moved.
 //
 // The Junk check is the point: engagementPlan runs move_to_michaelmail first, so by
-// the time this runs the message is usually in the untracked Michael Mail folder.
+// the time this runs the message is usually in the untracked Sidago Mail folder.
 // Moving it unconditionally would undo that foldering and drop it back into the
 // tracked Inbox under a new id, where live sync reads it as new mail. The IMAP
 // path guards the same way with IsSpamMailbox.

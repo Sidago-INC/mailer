@@ -1,9 +1,9 @@
 ---
 title: Webhooks
-description: Subscribe to Michael Mail platform events and receive HMAC-signed delivery callbacks at your own HTTPS endpoints.
+description: Subscribe to Sidago Mail platform events and receive HMAC-signed delivery callbacks at your own HTTPS endpoints.
 ---
 
-Webhooks let your systems react to Michael Mail activity in real time. You register one or more HTTPS endpoints, optionally filter them to specific event types, and Michael Mail POSTs a signed JSON payload to each matching endpoint whenever a subscribed event fires. Every delivery is signed with HMAC-SHA256 and carries a unique event id so you can verify authenticity and dedupe replays. Failed deliveries are retried with exponential backoff and their history is queryable for debugging.
+Webhooks let your systems react to Sidago Mail activity in real time. You register one or more HTTPS endpoints, optionally filter them to specific event types, and Sidago Mail POSTs a signed JSON payload to each matching endpoint whenever a subscribed event fires. Every delivery is signed with HMAC-SHA256 and carries a unique event id so you can verify authenticity and dedupe replays. Failed deliveries are retried with exponential backoff and their history is queryable for debugging.
 
 All webhook management endpoints are org-scoped and share one auth gate: **Scope** `WEBHOOKS` · **Org permission** `manage_settings`. The signing secret is server-generated and only returned at create and rotate time, so capture it immediately.
 
@@ -46,7 +46,7 @@ Returns an object with the configured `endpoints` array. This is not a `data` + 
 
 `GET /webhooks/event-types`
 
-Returns the canonical catalog of every event Michael Mail can emit. Use this to build an event-type picker or validate `event_types` values before writing them.
+Returns the canonical catalog of every event Sidago Mail can emit. Use this to build an event-type picker or validate `event_types` values before writing them.
 
 Auth: **Scope** `WEBHOOKS` · **Org permission** `manage_settings`.
 
@@ -75,7 +75,7 @@ Auth: **Scope** `WEBHOOKS` · **Org permission** `manage_settings`.
 
 `firehose: true` means the event is high-volume. An endpoint with an empty `event_types` list does **not** receive firehose events automatically. To receive them you must list each one explicitly in `event_types`. See [Firehose events](#firehose-events) for details.
 
-`deprecated: true` means Michael Mail never delivers the event. It stays a valid `event_types` value and automation trigger, so an existing subscription keeps saving, but nothing arrives for it and an empty `event_types` list does not include it. Its `description` names what to use instead. See [Deprecated events](#deprecated-events).
+`deprecated: true` means Sidago Mail never delivers the event. It stays a valid `event_types` value and automation trigger, so an existing subscription keeps saving, but nothing arrives for it and an empty `event_types` list does not include it. Its `description` names what to use instead. See [Deprecated events](#deprecated-events).
 
 ## Create a webhook endpoint
 
@@ -208,7 +208,7 @@ Auth: **Scope** `WEBHOOKS` · **Org permission** `manage_settings`.
 
 ### Challenge request
 
-Michael Mail sends a `POST` to the endpoint URL with `X-MichaelMail-Event: webhook.test` and a body of:
+Sidago Mail sends a `POST` to the endpoint URL with `X-MichaelMail-Event: webhook.test` and a body of:
 
 ```json
 {
@@ -216,7 +216,7 @@ Michael Mail sends a `POST` to the endpoint URL with `X-MichaelMail-Event: webho
   "data": {
     "challenge": "whcg_...",
     "endpoint_id": "a3f1c2e4-5b6d-7e8f-9a0b-1c2d3e4f5a6b",
-    "message": "This is a Michael Mail webhook verification request."
+    "message": "This is a Sidago Mail webhook verification request."
   }
 }
 ```
@@ -377,7 +377,7 @@ There is no `version` field in the payload. If an event's payload ever changes i
 
 `ai_kind` and `ai_intent` are empty strings when tagging was not confident enough to act on them, and the six keys are absent when tagging never judged the message. See [Automations](../../guides/automations.mdx#filtering-replies-on-inbox-tagging) for what each holds.
 
-`inbox.reply_received` carries the same fields with `trigger` set to `inbox_reply`. It fires once per message, when a person (not an out-of-office or other automatic reply) answers an email the workspace sent through Michael Mail: a campaign step, or a message written in the inbox. The reply's `In-Reply-To` has to name that email, so a reply to mail sent from your own mail client, warmup mail and a fresh message from a contact do not raise it. Like `campaign.reply_received`, it fires only while reply handling is on in the workspace's outreach settings (the default).
+`inbox.reply_received` carries the same fields with `trigger` set to `inbox_reply`. It fires once per message, when a person (not an out-of-office or other automatic reply) answers an email the workspace sent through Sidago Mail: a campaign step, or a message written in the inbox. The reply's `In-Reply-To` has to name that email, so a reply to mail sent from your own mail client, warmup mail and a fresh message from a contact do not raise it. Like `campaign.reply_received`, it fires only while reply handling is on in the workspace's outreach settings (the default).
 
 ### Thread archived payload
 
@@ -385,7 +385,7 @@ There is no `version` field in the payload. If an event's payload ever changes i
 
 Filing a message while another remains in Inbox raises no event. Filing an extra copy after the conversation was archived raises no second event. Reopening the conversation and archiving it again starts a new event.
 
-Michael Mail queues the event when it saves the move. If the backend restarts before it can create deliveries, the event stays queued. The usual dispatch limits apply. Use the event `id` to recognize a retried delivery.
+Sidago Mail queues the event when it saves the move. If the backend restarts before it can create deliveries, the event stays queued. The usual dispatch limits apply. Use the event `id` to recognize a retried delivery.
 
 ### Campaign completed payload
 
@@ -426,7 +426,7 @@ Each delivery carries these request headers:
 
 ## Verifying signatures
 
-Michael Mail signs every delivery with HMAC-SHA256 using the endpoint's signing secret. The `X-MichaelMail-Signature` header has the form `t=<unix-timestamp>,v1=<hex-digest>`. The signed string is the timestamp, a literal `.`, then the exact raw request body.
+Sidago Mail signs every delivery with HMAC-SHA256 using the endpoint's signing secret. The `X-MichaelMail-Signature` header has the form `t=<unix-timestamp>,v1=<hex-digest>`. The signed string is the timestamp, a literal `.`, then the exact raw request body.
 
 To verify:
 
@@ -463,7 +463,7 @@ def verify(secret: str, header: str, raw_body: bytes) -> bool:
     return hmac.compare_digest(expected, v1)
 ```
 
-Use `X-MichaelMail-Event-Id` (or the payload `id` field) as an idempotency key to dedupe replays. The same event id can arrive more than once if a retry fires before Michael Mail receives your `2xx`.
+Use `X-MichaelMail-Event-Id` (or the payload `id` field) as an idempotency key to dedupe replays. The same event id can arrive more than once if a retry fires before Sidago Mail receives your `2xx`.
 
 ## Retries and backoff
 
@@ -519,7 +519,7 @@ The full catalog is available at `GET /webhooks/event-types`. Below is the compl
 | `template.updated` | An email template changes. | |
 | `template.deleted` | An email template is deleted. | |
 | `campaign.email_sent` | A campaign email is handed to its mailbox's worker. A send the worker then holds back before it starts can fire this once and again when it goes out later, so deduplicate on `campaign_id`, `contact_id` and `sequence_id`. | yes |
-| `campaign.email_delivered` | **Deprecated, never delivered.** Michael Mail cannot observe delivery. Use `campaign.email_sent` and `campaign.email_bounced`. | yes |
+| `campaign.email_delivered` | **Deprecated, never delivered.** Sidago Mail cannot observe delivery. Use `campaign.email_sent` and `campaign.email_bounced`. | yes |
 | `campaign.email_opened` | A person opens a tracked email. The payload carries `origin` when the open said anything about itself: the mail client, app or webmail, device and location, as on a [contact timeline](./contacts.mdx#list-a-contacts-timeline) event. Automated opens (mail privacy proxies, fetches inside seconds of the send) do not fire it. | yes |
 | `campaign.email_clicked` | A person clicks a tracked link. The payload carries the `url`, the link's `link_label`, and `origin` with the device and browser the link opened in. Automated clicks (security gateways walking the links) do not fire it. | yes |
 | `campaign.email_bounced` | A campaign email bounces. | |
@@ -646,7 +646,7 @@ These events are in the catalog with `deprecated: true` and are never delivered.
 
 | Event | Why | Use instead |
 | --- | --- | --- |
-| `campaign.email_delivered` | Michael Mail hands mail to the sender's own mailbox provider and cannot see the recipient's server accept it. | `campaign.email_sent`, then `campaign.email_bounced` if it bounces |
+| `campaign.email_delivered` | Sidago Mail hands mail to the sender's own mailbox provider and cannot see the recipient's server accept it. | `campaign.email_sent`, then `campaign.email_bounced` if it bounces |
 | `campaign.action` | It names the trigger of an automation a campaign step runs, not something that happens on its own. | `automation.run`, or a Fire event step's `custom.event` |
 | `inbox.email_updated` | Per-message changes (read state, labels, moves) have no single source that reports each one once. | `inbox.email_received`, `inbox.reply_received` |
 | `inbox.email_deleted` | As above. | `inbox.email_received`, `inbox.reply_received` |
@@ -660,7 +660,7 @@ Each grant has one callback. To verify or delete it, GraphKit sends that grant's
 
 GraphKit saves its signing secret before requesting the signed challenge. If the registration response is lost, retrying with the same unverified destination replaces the secret on that endpoint. Only the current challenge can verify the registration or change its health. Rechecking an already verified callback keeps its existing verification and queued deliveries.
 
-If repeated failures cause Michael Mail to disable the endpoint, its queued deliveries pause without using up attempts. Michael Mail does not queue new events for a disabled endpoint. In GraphKit, open the connection's **Webhook** tab and choose **Verify webhook**. Only this connection can request a new signed challenge. Michael Mail resumes delivery when GraphKit echoes the current challenge successfully. The endpoint ID, signing secret and delivery history stay in place.
+If repeated failures cause Sidago Mail to disable the endpoint, its queued deliveries pause without using up attempts. Sidago Mail does not queue new events for a disabled endpoint. In GraphKit, open the connection's **Webhook** tab and choose **Verify webhook**. Only this connection can request a new signed challenge. Sidago Mail resumes delivery when GraphKit echoes the current challenge successfully. The endpoint ID, signing secret and delivery history stay in place.
 
 Each delivery requires an active grant and a member with workspace-wide access and all required permissions for that grant. Withdrawing optional email sending leaves delivery enabled. If the member loses required permissions or an operator temporarily blocks their sign-in, queued deliveries wait without using up attempts. Restoring access resumes delivery on an enabled endpoint while the grant is still valid. An auto-disabled endpoint also needs a successful challenge.
 
@@ -670,7 +670,7 @@ These endpoints include `managed_by: "graphkit"` and omit the private query stri
 
 ## OAuth app-level subscriptions
 
-OAuth apps can receive events without registering per-org endpoints manually. Set `webhook_url` and `webhook_events` on the app once, and Michael Mail automatically materializes a managed endpoint for every org that authorizes the app. Events are gated by the intersection of the app's declared events and the org's granted scopes. The app signs all deliveries with a single shared `whsec_` secret, verifiable with the same scheme documented in [Verifying signatures](#verifying-signatures).
+OAuth apps can receive events without registering per-org endpoints manually. Set `webhook_url` and `webhook_events` on the app once, and Sidago Mail automatically materializes a managed endpoint for every org that authorizes the app. Events are gated by the intersection of the app's declared events and the org's granted scopes. The app signs all deliveries with a single shared `whsec_` secret, verifiable with the same scheme documented in [Verifying signatures](#verifying-signatures).
 
 Four management endpoints let you inspect and maintain the app-level delivery pipeline: reveal the secret, rotate it, list per-org endpoints with health, and page through the cross-org delivery log. All four require **Scope** `API_KEYS` and **org permission** `manage_api_keys`. See [OAuth: receiving events as an app](../oauth.mdx#receiving-events-as-an-app-webhooks) for the full reference, including the scope-to-event gating table and a comparison with the realtime gateway.
 

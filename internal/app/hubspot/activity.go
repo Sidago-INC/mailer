@@ -81,7 +81,7 @@ func (s *Service) OnEvent(ctx context.Context, orgID uuid.UUID, eventType models
 		// One property write per contact per hour is plenty for "last opened".
 		job.DedupeKey = fmt.Sprintf("%s:%s:%d", job.Payload["event"], email, time.Now().Unix()/3600)
 	case models.WebhookEventContactUpdated:
-		// A Michael Mail edit is the most recent change: two-way and push fields go
+		// A Sidago Mail edit is the most recent change: two-way and push fields go
 		// to HubSpot. HubSpot's own edits arrive through the pull, which writes
 		// the contact without emitting this event, so nothing loops.
 		if str(m, "entity_type") != string(models.AuditEntityContact) {
@@ -140,7 +140,7 @@ func str(m map[string]any, k string) string {
 	return strings.TrimSpace(fmt.Sprint(v))
 }
 
-// jobContact resolves the Michael Mail contact a job is about. create allows a
+// jobContact resolves the Sidago Mail contact a job is about. create allows a
 // HubSpot contact to be created for them (sends and replies, never opens).
 func (s *Service) jobContact(ctx context.Context, o *org, p map[string]any, create bool) (uuid.UUID, string, *models.CRMContactRecord, error) {
 	var contactID uuid.UUID
@@ -167,7 +167,7 @@ func (s *Service) jobContact(ctx context.Context, o *org, p map[string]any, crea
 }
 
 // logEmail writes a send or a reply as a HubSpot email activity, attached to
-// the contact, its company and its open deals, and updates the Michael Mail
+// the contact, its company and its open deals, and updates the Sidago Mail
 // properties.
 //
 // A retry never logs the same email twice: the logged email is linked to the
@@ -326,7 +326,7 @@ func (s *Service) rememberStatus(ctx context.Context, o *org, contactID uuid.UUI
 	_ = s.d.Repo.UpsertContactRecord(ctx, rec)
 }
 
-// pushOnlyProperties are the mapped fields Michael Mail owns outright.
+// pushOnlyProperties are the mapped fields Sidago Mail owns outright.
 func pushOnlyProperties(o *org, c *models.Contact) map[string]string {
 	all := pushProperties(o, c, false)
 	for field, prop := range o.Config.FieldMap {
@@ -465,7 +465,7 @@ func (s *Service) logEvent(ctx context.Context, o *org, p map[string]any) error 
 		props[propStatus] = statusUnsubscribed
 		props[propUnsubscribed] = "true"
 		if o.Config.Activity.Unsubscribes {
-			note := map[string]string{"hs_note_body": "Unsubscribed from Michael Mail outreach.", "hs_timestamp": at}
+			note := map[string]string{"hs_note_body": "Unsubscribed from Sidago Mail outreach.", "hs_timestamp": at}
 			if _, err := o.Client.Create(ctx, "notes", note, []Assoc{{ToID: ext, TypeID: assocNoteToContact}}); err != nil {
 				return err
 			}
@@ -538,7 +538,7 @@ func truncateRunes(s string, max int) string {
 	return string(r[:max])
 }
 
-// pushContactFields writes a Michael Mail contact's two-way and push fields to its
+// pushContactFields writes a Sidago Mail contact's two-way and push fields to its
 // linked HubSpot record. Contacts not in HubSpot are left alone.
 func (s *Service) pushContactFields(ctx context.Context, o *org, p map[string]any) error {
 	contactID, err := uuid.Parse(str(p, "contact_id"))

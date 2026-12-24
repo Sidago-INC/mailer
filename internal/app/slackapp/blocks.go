@@ -79,7 +79,7 @@ func blocks(in ...Block) []Block {
 	return out
 }
 
-// linkPrompt asks an unlinked Slack member to connect their Michael Mail account.
+// linkPrompt asks an unlinked Slack member to connect their Sidago Mail account.
 func linkPrompt(linkURL, lead string) Message {
 	return linkPromptFor(linkURL, lead, false)
 }
@@ -87,10 +87,10 @@ func linkPrompt(linkURL, lead string) Message {
 // linkPromptFor is linkPrompt; held says a question waits for the link.
 func linkPromptFor(linkURL, lead string, held bool) Message {
 	if lead == "" {
-		lead = "Link your Michael Mail account so I can answer as you, with your workspace permissions."
+		lead = "Link your Sidago Mail account so I can answer as you, with your workspace permissions."
 	}
 	if linkURL == "" {
-		return Message{Text: lead, Blocks: blocks(sectionBlock(lead + " Ask your Michael Mail admin to set the dashboard address (APP_URL) for this instance."))}
+		return Message{Text: lead, Blocks: blocks(sectionBlock(lead + " Ask your Sidago Mail admin to set the dashboard address (APP_URL) for this instance."))}
 	}
 	expiry := "The link works once and expires in 15 minutes."
 	if held {
@@ -100,7 +100,7 @@ func linkPromptFor(linkURL, lead string, held bool) Message {
 		Text: lead,
 		Blocks: blocks(
 			sectionBlock(lead),
-			buttonsBlock(urlButton("Link your Michael Mail account", linkURL)),
+			buttonsBlock(urlButton("Link your Sidago Mail account", linkURL)),
 			contextBlock(expiry),
 		),
 	}

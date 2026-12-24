@@ -1,6 +1,6 @@
-# Michael Mail Web App
+# Sidago Mail Web App
 
-React + TypeScript frontend for Michael Mail.
+React + TypeScript frontend for Sidago Mail.
 
 ## Stack
 

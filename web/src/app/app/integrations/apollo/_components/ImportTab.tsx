@@ -1,4 +1,4 @@
-// Imports: saved Apollo lists that bring people into Michael Mail, once or every hour.
+// Imports: saved Apollo lists that bring people into Sidago Mail, once or every hour.
 
 import React from "react";
 import {
@@ -56,7 +56,7 @@ export default function ImportTab({ connectionId, disabled }: { connectionId: st
         <div className="space-y-4 max-w-5xl">
             <div className="flex flex-wrap items-center gap-3">
                 <p className="text-[12px] text-slate-600 flex-1 min-w-[240px]">
-                    Bring people in from a saved Apollo list. Anyone already in Michael Mail is updated, never duplicated.
+                    Bring people in from a saved Apollo list. Anyone already in Sidago Mail is updated, never duplicated.
                 </p>
                 <button
                     type="button"
@@ -154,7 +154,7 @@ function SourceRow({
         );
     }
     function remove() {
-        confirm.show(`Delete the import “${s.name}”? Contacts it already brought in stay in Michael Mail.`, async () => {
+        confirm.show(`Delete the import “${s.name}”? Contacts it already brought in stay in Sidago Mail.`, async () => {
             try {
                 await del.mutateAsync({ connectionId, sourceId: s.id });
                 toast.success("Import deleted");

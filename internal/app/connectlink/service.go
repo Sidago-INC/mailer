@@ -1,6 +1,6 @@
 // Package connectlink lets a workspace member hand a client a link through
 // which the client connects their own mailboxes, by Google or Microsoft
-// sign-in or by server details, without a Michael Mail account and without sharing
+// sign-in or by server details, without a Sidago Mail account and without sharing
 // a password with the workspace. Every connect goes through the same email
 // service paths the dashboard uses, in the name of the member who made the link.
 package connectlink

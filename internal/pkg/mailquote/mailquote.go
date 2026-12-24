@@ -144,7 +144,7 @@ func block(attribution, quotedHTML string) string {
 	return h.String()
 }
 
-// clickTicket matches a click ticket on any host; the destination callback decides whether the host is Michael Mail's.
+// clickTicket matches a click ticket on any host; the destination callback decides whether the host is Sidago Mail's.
 var clickTicket = regexp.MustCompile(`https?://([^\s"'<>/]+)/c/([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})`)
 
 // maxTickets bounds the ticket lookups one quote can cost.

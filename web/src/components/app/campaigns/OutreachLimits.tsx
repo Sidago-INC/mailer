@@ -23,7 +23,7 @@ export default function OutreachLimits({ maxPerCompany, excludeContacted, onChan
             />
             <SettingRow
                 title="Maximum leads per company"
-                description="Count distinct people reached across the workspace. Set 1 for one person per company or 0 for no limit. Michael Mail uses a company ID, work domain or company name when available."
+                description="Count distinct people reached across the workspace. Set 1 for one person per company or 0 for no limit. Sidago Mail uses a company ID, work domain or company name when available."
                 control={
                     <>
                         <label htmlFor={id} className="sr-only">Maximum leads per company</label>

@@ -1,5 +1,5 @@
-// Package clay connects Clay tables to Michael Mail in both directions: rows a
-// Clay HTTP API column posts become contacts, and Michael Mail events are sent to
+// Package clay connects Clay tables to Sidago Mail in both directions: rows a
+// Clay HTTP API column posts become contacts, and Sidago Mail events are sent to
 // a Clay table's webhook source.
 package clay
 
@@ -39,7 +39,7 @@ var (
 	// ErrRateLimited means the connection sent too many requests this minute.
 	ErrRateLimited = errors.New("too many requests from this Clay table; Clay will retry")
 	// ErrNotActive means the connection is not usable.
-	ErrNotActive = errors.New("this Clay connection is not active in Michael Mail")
+	ErrNotActive = errors.New("this Clay connection is not active in Sidago Mail")
 )
 
 // Deps is everything the Clay integration talks to.

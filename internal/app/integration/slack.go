@@ -10,7 +10,7 @@ import (
 	"michaelmail/internal/models"
 )
 
-// SlackBotScopes are the bot scopes the Michael Mail Slack app requests. The app
+// SlackBotScopes are the bot scopes the Sidago Mail Slack app requests. The app
 // manifest (internal/app/slackapp) lists the same set.
 var SlackBotScopes = []string{
 	"app_mentions:read",

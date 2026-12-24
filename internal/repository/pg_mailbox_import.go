@@ -54,7 +54,7 @@ type ImportWorkRow struct {
 	ImportCreatedAt time.Time
 }
 
-// ParkedVendorCause is the cause of a row waiting on its vendor to authorize Michael Mail; its import is not finished.
+// ParkedVendorCause is the cause of a row waiting on its vendor to authorize Sidago Mail; its import is not finished.
 const ParkedVendorCause = "vendor_authorizing"
 
 // FinishedImport is an import the last row of which just settled.

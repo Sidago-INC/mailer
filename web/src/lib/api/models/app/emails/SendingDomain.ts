@@ -50,7 +50,7 @@ export interface RedirectReach {
     status: RedirectReachStatus;
     hint?: RedirectReachHint;
     detail?: string;
-    /** The web server that answered in Michael Mail's place, when it could be told: traefik, nginx, caddy, ... */
+    /** The web server that answered in Sidago Mail's place, when it could be told: traefik, nginx, caddy, ... */
     proxy?: string;
     checked_at?: Date | null;
 }

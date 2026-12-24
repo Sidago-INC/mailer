@@ -165,7 +165,7 @@ func TestPriceRiseIsAnnouncedAndCharged(t *testing.T) {
 	for _, x := range h.repo.mailboxes {
 		m = x
 	}
-	// GraphKit's next period goes from $2.00 to $2.50; Michael Mail's $1.00 margin is kept.
+	// GraphKit's next period goes from $2.00 to $2.50; Sidago Mail's $1.00 margin is kept.
 	h.fake.SetNextMonthlyPrice(m.GraphKitMailboxID, 2_500_000)
 	if err := h.s.Reconcile(ctx); err != nil {
 		t.Fatal(err)

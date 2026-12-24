@@ -7,7 +7,7 @@ import (
 	"github.com/google/uuid"
 )
 
-// SlackUserLink binds a Slack member to a Michael Mail member of the workspace that
+// SlackUserLink binds a Slack member to a Sidago Mail member of the workspace that
 // installed the Slack app. Anything the bot does for that Slack member runs as
 // UserID with the member's current organization permissions.
 type SlackUserLink struct {
@@ -123,13 +123,13 @@ type SlackLinkPreview struct {
 	// linked, read from Slack when the preview is built; either may be empty.
 	SlackUserName   string `json:"slack_user_name"`
 	SlackUserAvatar string `json:"slack_user_avatar"`
-	// EmailMatches: the Slack account's email is the caller's Michael Mail email,
+	// EmailMatches: the Slack account's email is the caller's Sidago Mail email,
 	// which confirming requires.
 	EmailMatches bool      `json:"email_matches"`
 	ExpiresAt    time.Time `json:"expires_at"`
 }
 
-// SlackLinkEmailMatches reports whether a Slack profile email and a Michael Mail
+// SlackLinkEmailMatches reports whether a Slack profile email and a Sidago Mail
 // account email name the same address. An empty side never matches.
 func SlackLinkEmailMatches(slackEmail, userEmail string) bool {
 	a, b := strings.TrimSpace(slackEmail), strings.TrimSpace(userEmail)

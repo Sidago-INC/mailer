@@ -213,7 +213,7 @@ function Body({
                     )}
                 </Section>
 
-                <Section title="In Michael Mail">
+                <Section title="In Sidago Mail">
                     <div className="grid gap-1.5 text-[12px] text-slate-700">
                         <p>{contactId ? "Already a contact in this workspace." : "Not a contact yet."}</p>
                         {campaigns.length > 0 && <p>In {campaigns.map((c) => c.name).join(", ")}.</p>}

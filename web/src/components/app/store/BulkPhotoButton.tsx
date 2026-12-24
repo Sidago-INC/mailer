@@ -1,5 +1,5 @@
 // The mailboxes selection bar's "Set profile photo": one photo for every selected mailbox, shown only when all of
-// them were bought through Michael Mail, because only those have a provider photo Michael Mail can set.
+// them were bought through Sidago Mail, because only those have a provider photo Sidago Mail can set.
 import { CameraIcon, Loader2Icon } from "lucide-react";
 import toast from "react-hot-toast/headless";
 import { useSetStoreMailboxPhoto, useStoreEnabled, useStoreMailboxes } from "@/lib/api/hooks/app/store/useStore";

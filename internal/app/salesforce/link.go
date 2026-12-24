@@ -754,7 +754,7 @@ func (s *Service) upsertFromEvent(ctx context.Context, orgID, connID uuid.UUID, 
 	return s.syncOne(ctx, c, ct, c.settings.Matching.CreateAs, overrides)
 }
 
-// upsertBare finds or creates someone who is not a Michael Mail contact (a meeting
+// upsertBare finds or creates someone who is not a Sidago Mail contact (a meeting
 // invitee, a form or webhook lead) from the event's own fields. Nothing is
 // linked, because there is no contact to link.
 func (s *Service) upsertBare(ctx context.Context, c *conn, data map[string]any, overrides map[string]any) error {

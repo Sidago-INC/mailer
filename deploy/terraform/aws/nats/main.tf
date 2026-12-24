@@ -168,7 +168,7 @@ data "aws_iam_policy_document" "node" {
     condition {
       test     = "StringEquals"
       variable = "cloudwatch:namespace"
-      values   = ["Michael Mail/NATS"]
+      values   = ["Sidago Mail/NATS"]
     }
   }
 }
@@ -237,7 +237,7 @@ resource "aws_cloudwatch_metric_alarm" "health" {
   comparison_operator = "LessThanThreshold"
   evaluation_periods  = 3
   metric_name         = "Healthy"
-  namespace           = "Michael Mail/NATS"
+  namespace           = "Sidago Mail/NATS"
   period              = 60
   statistic           = "Minimum"
   threshold           = 1
@@ -252,7 +252,7 @@ resource "aws_cloudwatch_metric_alarm" "disk" {
   comparison_operator = "LessThanThreshold"
   evaluation_periods  = 3
   metric_name         = "DiskFreePercent"
-  namespace           = "Michael Mail/NATS"
+  namespace           = "Sidago Mail/NATS"
   period              = 60
   statistic           = "Minimum"
   threshold           = 20

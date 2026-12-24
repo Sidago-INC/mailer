@@ -99,7 +99,7 @@ test.describe("agency", () => {
     const signIn = page.getByText("Where clients sign in").first();
     await signIn.evaluate((el) => el.scrollIntoView({ block: "center" }));
     await proof.dwell(600);
-    await proof.shot("agency-sign-in-setting", { caption: "Where clients sign in: on the agency's domain, or on a branded Michael Mail page" });
+    await proof.shot("agency-sign-in-setting", { caption: "Where clients sign in: on the agency's domain, or on a branded Sidago Mail page" });
 
     await page.goto("/app/agency/api-keys");
     await expect(page.getByRole("main").getByRole("button", { name: "Create key" }).first()).toBeVisible();

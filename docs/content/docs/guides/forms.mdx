@@ -138,7 +138,7 @@ The **Share** tab has four ways to use a published form:
 - **Popup.** The same script plus any element with a `data-michaelmail-popup` attribute. Clicking it opens the form in an overlay, which closes on Escape, on the backdrop, and shortly after a successful submit.
 - **Plain iframe.** For site builders that strip scripts. Fixed height, so set the `height` attribute to fit your form.
 
-These work in WordPress, Elementor, Webflow, Shopify, Framer and anywhere else custom HTML is allowed. The form itself always runs on the Michael Mail origin, so the host page's CSS cannot break it and no visitor data flows through the host page. The script also fires a `michaelmail:submitted` DOM event on the host page after each successful submit, if you want to run your own tracking.
+These work in WordPress, Elementor, Webflow, Shopify, Framer and anywhere else custom HTML is allowed. The form itself always runs on the Sidago Mail origin, so the host page's CSS cannot break it and no visitor data flows through the host page. The script also fires a `michaelmail:submitted` DOM event on the host page after each successful submit, if you want to run your own tracking.
 
 ### Personalized links
 
@@ -165,11 +165,11 @@ A forms domain belongs to one workspace on an instance. Once a workspace has ver
 
 On your domain only your own workspace's forms are served. Any other form's link opened there answers like an unknown form, with a 404. The shared host serves every workspace's forms as before.
 
-Verification reports the same outcomes as a tracking domain: verified, no record yet, points at something else, the ownership record is missing, or nothing to point at when the install has no forms host. Until it verifies, links keep working on the shared host, so an unverified domain never breaks a form. Michael Mail re-checks hourly, so a record that finishes propagating starts being used on its own, and one that later stops pointing here stops being used instead of quietly serving links from a host that no longer answers.
+Verification reports the same outcomes as a tracking domain: verified, no record yet, points at something else, the ownership record is missing, or nothing to point at when the install has no forms host. Until it verifies, links keep working on the shared host, so an unverified domain never breaks a form. Sidago Mail re-checks hourly, so a record that finishes propagating starts being used on its own, and one that later stops pointing here stops being used instead of quietly serving links from a host that no longer answers.
 
 A visitor who opens the domain itself, with no form in the path, gets a short page saying the address serves forms and that each one has its own link. No form is listed there, and nothing on it identifies your workspace, so a customer who types the domain out of curiosity sees something deliberate rather than an error.
 
-Verification proves DNS, not HTTPS. Michael Mail Cloud and a self-hosted instance installed with the bundled Caddy both obtain the certificate for your domain on their own, the first time a page on it is loaded. Behind an operator's own proxy it is that proxy's job, so a domain that verifies here but serves a certificate warning is something to raise with the operator.
+Verification proves DNS, not HTTPS. Sidago Mail Cloud and a self-hosted instance installed with the bundled Caddy both obtain the certificate for your domain on their own, the first time a page on it is loaded. Behind an operator's own proxy it is that proxy's job, so a domain that verifies here but serves a certificate warning is something to raise with the operator.
 
 Links already sent keep resolving on whichever host they were built with. Only new links pick up a change.
 

@@ -18,7 +18,7 @@ import (
 // target campaign or categories are not in the organization.
 var ErrApolloSourceRefs = errors.New("import source, connection, campaign or category not found")
 
-// ApolloContactRef is the slice of a Michael Mail contact enrichment reads.
+// ApolloContactRef is the slice of a Sidago Mail contact enrichment reads.
 type ApolloContactRef struct {
 	ID           uuid.UUID
 	Email        string

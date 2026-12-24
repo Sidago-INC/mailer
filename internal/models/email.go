@@ -215,7 +215,7 @@ func (m WarmupVolumeMode) Valid() bool {
 	return m == WarmupVolumeAuto || m == WarmupVolumeManual
 }
 
-// WarmupAuto reports whether Michael Mail manages this mailbox's warmup volume.
+// WarmupAuto reports whether Sidago Mail manages this mailbox's warmup volume.
 func (e *Email) WarmupAuto() bool {
 	return e != nil && e.WarmupVolumeMode == WarmupVolumeAuto
 }
@@ -361,8 +361,8 @@ func (e *Email) ReceivesAt(address string) bool {
 
 // SendAsIdentity is one address the provider has verified this mailbox to send
 // as, as the provider last reported it. Primary is the mailbox's own address;
-// Default is the one the provider composes from by default, which Michael Mail
-// reports but does not follow: which alias Michael Mail sends from is the
+// Default is the one the provider composes from by default, which Sidago Mail
+// reports but does not follow: which alias Sidago Mail sends from is the
 // workspace's choice and lives in Email.SendAsEmail.
 type SendAsIdentity struct {
 	Email     string `json:"email"`
@@ -379,7 +379,7 @@ type SendAsIdentity struct {
 // Unrelated to SignatureSync, which decides whether the signature is appended
 // to outgoing mail.
 const (
-	// SignatureSourceManual: written in Michael Mail.
+	// SignatureSourceManual: written in Sidago Mail.
 	SignatureSourceManual = "manual"
 	// SignatureSourceProvider: imported from the mailbox provider.
 	SignatureSourceProvider = "provider"
@@ -835,7 +835,7 @@ type VendorConsentRequest struct {
 }
 
 // VendorConsentState is a Google sign-in an inbox vendor completes for one import
-// row with no Michael Mail session. It lives server-side, single use, under its own key.
+// row with no Sidago Mail session. It lives server-side, single use, under its own key.
 type VendorConsentState struct {
 	OrganizationID uuid.UUID `json:"organization_id"`
 	UserID         uuid.UUID `json:"user_id"`

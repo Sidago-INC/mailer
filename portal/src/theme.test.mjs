@@ -40,7 +40,7 @@ test("a full brand keeps every valid field", () => {
     icon_url: "https://cdn.example.com/icon.png",
     accent_color: "#7C3AED",
     website_url: "https://northwind.example",
-    powered_by: { name: "Michael Mail", url: "https://michaelmail.invalid" },
+    powered_by: { name: "Sidago Mail", url: "https://michaelmail.invalid" },
     theme: {
       font: "serif", corners: "round", appearance: "dark",
       support_email: "help@northwind.example",
@@ -55,7 +55,7 @@ test("a full brand keeps every valid field", () => {
   assert.equal(b.iconURL, "https://cdn.example.com/icon.png");
   assert.equal(b.accent, "#7c3aed");
   assert.equal(b.websiteURL, "https://northwind.example/");
-  assert.deepEqual(b.poweredBy, { name: "Michael Mail", url: "https://michaelmail.invalid/" });
+  assert.deepEqual(b.poweredBy, { name: "Sidago Mail", url: "https://michaelmail.invalid/" });
   assert.deepEqual(b.theme, {
     font: "serif", corners: "round", appearance: "dark",
     supportEmail: "help@northwind.example",

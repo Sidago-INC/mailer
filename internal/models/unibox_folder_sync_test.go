@@ -26,7 +26,7 @@ func TestResolveFolderSync(t *testing.T) {
 			wantFolder: FolderInbox, wantProvider: FolderInbox, wantChanged: false,
 		},
 		{
-			name:         "a flag scan does not undo a message filed in Michael Mail",
+			name:         "a flag scan does not undo a message filed in Sidago Mail",
 			storedFolder: FolderTrash, storedProvider: FolderInbox, reported: FolderInbox,
 			wantFolder: FolderTrash, wantProvider: FolderInbox, wantChanged: false,
 		},

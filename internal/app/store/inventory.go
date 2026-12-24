@@ -475,7 +475,7 @@ func (s *Service) payMonth(ctx context.Context, m *models.StoreMailbox) (string,
 		return key, nil
 	}
 	if errCode(err) == CodePaymentProcessing {
-		return "", errx.NewWithIdentifier(errx.Conflict, CodePaymentProcessing, "Payment is processing. Michael Mail will retry the mailbox resume after it clears.")
+		return "", errx.NewWithIdentifier(errx.Conflict, CodePaymentProcessing, "Payment is processing. Sidago Mail will retry the mailbox resume after it clears.")
 	}
 	bg := context.WithoutCancel(ctx)
 	if prior, perr := s.Credits.ChargeOf(bg, m.OrganizationID, key); perr != nil || prior != nil {

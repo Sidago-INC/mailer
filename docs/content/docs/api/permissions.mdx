@@ -1,9 +1,9 @@
 ---
 title: Permissions reference
-description: Complete reference for the 34 workspace and 5 agency API permissions available in Michael Mail.
+description: Complete reference for the 34 workspace and 5 agency API permissions available in Sidago Mail.
 ---
 
-Michael Mail uses a bitmask system for API permissions. Each permission is one bit in a `uint64`, so a single integer can express any combination of the permissions below.
+Sidago Mail uses a bitmask system for API permissions. Each permission is one bit in a `uint64`, so a single integer can express any combination of the permissions below.
 
 These same permissions are the [OAuth](./oauth.mdx) scopes, lowercased: `READ_EMAILS` is the scope `read_emails`. An OAuth access token carries a bitmask of granted permissions and is checked through the identical gates as an API key.
 
@@ -59,7 +59,7 @@ Bits 26 to 29 and bit 31 exist only on [agency API keys](./authentication.mdx#ag
 
 To replace warmup days on existing mailboxes during a [mailbox import](./endpoints.mdx#mailbox-imports), include `WRITE_EMAILS`. For file, paste and administrator grant imports, this is in addition to `CONNECT_EMAILS`. The same rule applies to row fixes on those imports. Full access includes both scopes.
 
-`CONNECT_EMAILS` is the only scope that lets a key hand Michael Mail a mailbox password or another mailbox credential. It gates the [mailbox connect](./endpoints.mdx#mailbox-connect) routes, which take SMTP/IMAP credentials and mint Google and Microsoft sign-in links, on every plan. It also gates uploading and fixing a [mailbox import](./endpoints.mdx#mailbox-imports), saving an [inbox vendor](./endpoints.mdx#inbox-vendors) key, sending a credential in a vendor import, proving a Google Workspace domain, minting a Microsoft 365 consent link and connecting a grant's users ([administrator grants](./endpoints.mdx#administrator-grants)), and saving the workspace's own OAuth apps, which are part of the [Partnership plan](../guides/partnership.mdx). It is in the Full access preset. An OAuth app can request it, and the consent screen tells the member it adds mailboxes with their passwords; an app never reads a password back. An agency key can never hold it.
+`CONNECT_EMAILS` is the only scope that lets a key hand Sidago Mail a mailbox password or another mailbox credential. It gates the [mailbox connect](./endpoints.mdx#mailbox-connect) routes, which take SMTP/IMAP credentials and mint Google and Microsoft sign-in links, on every plan. It also gates uploading and fixing a [mailbox import](./endpoints.mdx#mailbox-imports), saving an [inbox vendor](./endpoints.mdx#inbox-vendors) key, sending a credential in a vendor import, proving a Google Workspace domain, minting a Microsoft 365 consent link and connecting a grant's users ([administrator grants](./endpoints.mdx#administrator-grants)), and saving the workspace's own OAuth apps, which are part of the [Partnership plan](../guides/partnership.mdx). It is in the Full access preset. An OAuth app can request it, and the consent screen tells the member it adds mailboxes with their passwords; an app never reads a password back. An agency key can never hold it.
 
 `BULK_CAMPAIGNS` gates the bulk campaign routes, alongside the scope the single route takes: `POST /campaigns/bulk/start` and `/bulk/stop` with `SEND_CAMPAIGNS`, and `POST /campaigns/bulk/delete` and `/campaigns/:id/leads/bulk/pause`, `/resume` and `/external-reply` with `WRITE_CAMPAIGNS`. See [campaigns](./endpoints.mdx#campaigns-and-sequences).
 
@@ -163,7 +163,7 @@ Every workspace permission, `CONNECT_EMAILS`, `MANAGE_TEAM` and `GRAPHKIT` inclu
 ((1 << 26) - 1) | (1 << 30) | (1 << 32) | (1 << 33) | (1 << 34) | (1 << 35) | (1 << 36) | (1 << 37) | (1 << 38) = 546601697279
 ```
 
-A full access key can hand Michael Mail mailbox passwords, change workspace membership and use the key creator's linked GraphKit tools. Pick individual scopes when the integration needs less access.
+A full access key can hand Sidago Mail mailbox passwords, change workspace membership and use the key creator's linked GraphKit tools. Pick individual scopes when the integration needs less access.
 
 ### Agency key presets
 

@@ -187,9 +187,9 @@ func (s *Service) domainNoticeFor(ctx context.Context, typ string, row *models.S
 		if row.Source != models.StoreDomainConnected {
 			return
 		}
-		body := name + " now points at Michael Mail. You can buy mailboxes on it."
+		body := name + " now points at Sidago Mail. You can buy mailboxes on it."
 		if d.Connection == graphkit.ConnectionCloudflare {
-			body = "Michael Mail writes the records for " + name + " in your Cloudflare account from now on. You can buy mailboxes on it."
+			body = "Sidago Mail writes the records for " + name + " in your Cloudflare account from now on. You can buy mailboxes on it."
 		}
 		s.notifyMailboxes(ctx, orgID, models.NotifDomainAuth, name+" is connected", body, domainLink(row.ID, false), group+"_connected")
 	case graphkit.EventDomainDisconnected:
@@ -198,7 +198,7 @@ func (s *Service) domainNoticeFor(ctx context.Context, typ string, row *models.S
 		}
 		switch d.ConnectionStatus {
 		case graphkit.ConnectionMoved:
-			s.notifyMailboxes(ctx, orgID, models.NotifDomainAuth, name+" stopped pointing at Michael Mail",
+			s.notifyMailboxes(ctx, orgID, models.NotifDomainAuth, name+" stopped pointing at Sidago Mail",
 				"The nameservers or records for "+name+" changed, so its mail records may stop working. Put them back as shown on the domain.", domainsLink, group+"_moved")
 		case graphkit.ConnectionExpired:
 			s.notifyMailboxes(ctx, orgID, models.NotifDomainAuth, "Connecting "+name+" timed out",

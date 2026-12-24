@@ -1,4 +1,4 @@
-// Every store refusal in Michael Mail's own words, in one place. A code not listed gets the generic sentence,
+// Every store refusal in Sidago Mail's own words, in one place. A code not listed gets the generic sentence,
 // never the server's raw message, so nothing from behind the store reaches the screen.
 import type { AppError } from "@/lib/api/client/normalizeError";
 import type { Quote } from "@/lib/api/models/app/store/Store";
@@ -46,11 +46,11 @@ const COPY: Record<string, string> = {
     invalid_name: "That name cannot be used. Use a plain name, without links or addresses.",
     idempotency_conflict: "This was already submitted. Refresh to see where it stands.",
     not_found: "That could not be found. It may belong to another workspace.",
-    plan_required: "Buying domains and mailboxes needs a Michael Mail plan. Choose a plan to continue.",
+    plan_required: "Buying domains and mailboxes needs a Sidago Mail plan. Choose a plan to continue.",
     domain_registered_elsewhere: "This domain is registered elsewhere, so renewals and transfers happen at its registrar.",
-    domain_registered_here: "This domain was bought through Michael Mail. Transfer it out instead of removing it.",
+    domain_registered_here: "This domain was bought through Sidago Mail. Transfer it out instead of removing it.",
     domain_in_use: "This domain still has mailboxes or subdomains. Cancel the mailboxes and remove the subdomains first.",
-    dns_record_managed: "Michael Mail keeps that record for mail delivery, so it cannot be changed.",
+    dns_record_managed: "Sidago Mail keeps that record for mail delivery, so it cannot be changed.",
     dns_record_conflict: "That record clashes with one mail needs. Remove or change the clashing record first.",
     dns_record_invalid: "That record is not valid. Check the name and the value.",
     dns_not_hosted: "Your DNS provider holds this domain's records. Change them there.",
@@ -59,7 +59,7 @@ const COPY: Record<string, string> = {
     cloudflare_sign_in_unavailable: "Signing in with Cloudflare is not available right now. Connect with an API token instead.",
     cloudflare_in_use: "A domain is still connected through this Cloudflare account. Remove that domain first.",
     connection_unchangeable: "This domain cannot switch that way now. Refresh to see where it stands.",
-    cloudflare_connect_required: "The DNS for this domain is in Cloudflare. Connect your Cloudflare account and Michael Mail adds the records there for you.",
+    cloudflare_connect_required: "The DNS for this domain is in Cloudflare. Connect your Cloudflare account and Sidago Mail adds the records there for you.",
     connect_method_unavailable: "Adding records by hand is no longer offered. Change the domain's nameservers, or connect the Cloudflare account that holds its DNS.",
     sign_in_unavailable: "This mailbox has no sign-in to show.",
     store_managed_by_partner: "This workspace's domains and mailboxes are bought through its partner.",
@@ -86,7 +86,7 @@ export function unavailableReason(err: unknown): string | undefined {
 
 const UNAVAILABLE_REASON: Record<string, string> = {
     already_added: "This domain is already in this workspace.",
-    registered: "This domain was bought through Michael Mail, so it cannot be added again.",
+    registered: "This domain was bought through Sidago Mail, so it cannot be added again.",
     connected_elsewhere: "Another workspace is already using this domain.",
 };
 

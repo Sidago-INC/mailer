@@ -115,7 +115,7 @@ func (p *httpReach) fetch(ctx context.Context, raw, domain, target string) hit {
 	if res.StatusCode >= 300 && res.StatusCode < 400 {
 		if loc, err := res.Location(); err == nil && !sameSite(loc.Hostname(), domain) {
 			out.location = loc.String()
-			// Michael Mail's own redirect reaches the visitor; a changed target reaches the tracking cache within minutes.
+			// Sidago Mail's own redirect reaches the visitor; a changed target reaches the tracking cache within minutes.
 			if !tracking && !sameTarget(out.location, target) {
 				out.hint = models.RedirectHintWrongTarget
 			}
@@ -243,7 +243,7 @@ func combineHits(domain, target string, plain, secure hit) models.RedirectReach 
 				Detail: fmt.Sprintf("Cloudflare received the visit to %s (error %s) but has not activated the domain for the tracking host yet.", domain, h.edgeCode)}
 		}
 	}
-	// A proxy answering in Michael Mail's place is the most useful thing to report, whichever scheme showed it.
+	// A proxy answering in Sidago Mail's place is the most useful thing to report, whichever scheme showed it.
 	for _, h := range []hit{plain, secure} {
 		switch h.hint {
 		case models.RedirectHintNotRouted:
@@ -252,10 +252,10 @@ func combineHits(domain, target string, plain, secure hit) models.RedirectReach 
 				by = " from " + name
 			}
 			return models.RedirectReach{Status: models.RedirectReachNotReaching, Hint: h.hint,
-				Detail: fmt.Sprintf("Opening %s answered %d%s without sending the visit to Michael Mail.", h.url, h.status, by)}
+				Detail: fmt.Sprintf("Opening %s answered %d%s without sending the visit to Sidago Mail.", h.url, h.status, by)}
 		case models.RedirectHintHostHeader:
 			return models.RedirectReach{Status: models.RedirectReachNotReaching, Hint: h.hint,
-				Detail: fmt.Sprintf("Michael Mail's tracking service received the visit to %s under a different hostname, so it did not recognise the domain.", domain)}
+				Detail: fmt.Sprintf("Sidago Mail's tracking service received the visit to %s under a different hostname, so it did not recognise the domain.", domain)}
 		case models.RedirectHintWrongTarget:
 			return models.RedirectReach{Status: models.RedirectReachNotReaching, Hint: h.hint,
 				Detail: fmt.Sprintf("%s redirects to %s, not to %s.", domain, h.location, target)}
@@ -264,10 +264,10 @@ func combineHits(domain, target string, plain, secure hit) models.RedirectReach 
 	switch {
 	case plain.transient || secure.transient:
 		return models.RedirectReach{Status: models.RedirectReachUnreachable,
-			Detail: fmt.Sprintf("Opening %s got an answer, but the service behind it could not respond just now, which is usually Michael Mail restarting. It is checked again later.", domain)}
+			Detail: fmt.Sprintf("Opening %s got an answer, but the service behind it could not respond just now, which is usually Sidago Mail restarting. It is checked again later.", domain)}
 	case plain.hint == models.RedirectHintSettling || secure.hint == models.RedirectHintSettling:
 		return models.RedirectReach{Status: models.RedirectReachUnreachable, Hint: models.RedirectHintSettling,
-			Detail: fmt.Sprintf("Michael Mail's tracking service received the visit to %s but has not picked up the redirect yet. It is checked again in a few minutes.", domain)}
+			Detail: fmt.Sprintf("Sidago Mail's tracking service received the visit to %s but has not picked up the redirect yet. It is checked again in a few minutes.", domain)}
 	case secure.hint == models.RedirectHintCertificate && (plain.ok() || plain.hint == models.RedirectHintCertificate):
 		// Also when http only upgrades to https: the visitor still meets the certificate.
 		return models.RedirectReach{Status: models.RedirectReachHTTPSError, Hint: models.RedirectHintCertificate,
@@ -286,7 +286,7 @@ func combineHits(domain, target string, plain, secure hit) models.RedirectReach 
 			Detail: fmt.Sprintf("Nothing listens on ports 80 and 443 at %s's address, so visitors get no answer.", domain)}
 	}
 	return models.RedirectReach{Status: models.RedirectReachUnreachable, Hint: models.RedirectHintNoListener,
-		Detail: fmt.Sprintf("Michael Mail could not open %s from this server to confirm it.", domain)}
+		Detail: fmt.Sprintf("Sidago Mail could not open %s from this server to confirm it.", domain)}
 }
 
 func firstNonEmpty(v ...string) string {

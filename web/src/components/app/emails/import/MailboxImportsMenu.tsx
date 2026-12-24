@@ -65,7 +65,7 @@ function jobState(job: MailboxImport): JobState {
     if (authorizing > 0) {
         return {
             text: `Authorizing ${plural(authorizing, "mailbox", "mailboxes")}`,
-            hint: `${vendorLabel(job.vendor) || "The inbox vendor"} is approving Michael Mail, signing in to each Google mailbox where it can. This can take up to an hour and they connect on their own; open it to connect them sooner.`,
+            hint: `${vendorLabel(job.vendor) || "The inbox vendor"} is approving Sidago Mail, signing in to each Google mailbox where it can. This can take up to an hour and they connect on their own; open it to connect them sooner.`,
             tone: "waiting",
         };
     }

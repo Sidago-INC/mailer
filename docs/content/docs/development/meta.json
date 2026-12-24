@@ -1,6 +1,6 @@
 {
   "title": "Development",
-  "description": "Self-host, deploy, and develop Michael Mail",
+  "description": "Self-host, deploy, and develop Sidago Mail",
   "root": true,
   "pages": [
     "---Self-hosting---",

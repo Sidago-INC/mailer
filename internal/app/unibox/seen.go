@@ -68,7 +68,7 @@ func (s *uniboxService) MarkSeenBulk(ctx context.Context, orgID uuid.UUID, data 
 }
 
 // relaySeen carries a read/unread change out to the mailboxes themselves, so
-// a thread read in Michael Mail is read in Gmail too.
+// a thread read in Sidago Mail is read in Gmail too.
 //
 // Detached and best-effort. The store is the customer's view and has already
 // been written, so this must not hold the response open behind a slow broker,

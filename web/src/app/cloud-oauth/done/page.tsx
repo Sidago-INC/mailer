@@ -53,7 +53,7 @@ export default function CloudOAuthDonePage() {
                     {delivered
                         ? "This window closes on its own."
                         : status === "ok"
-                          ? "Go back to the Michael Mail tab; the mailbox is being added there."
+                          ? "Go back to the Sidago Mail tab; the mailbox is being added there."
                           : message || error || "Try again from Add account."}
                 </p>
                 {!delivered && (

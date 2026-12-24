@@ -1,6 +1,6 @@
 // The guided setup of a new admin grant, one wizard step per task. Google:
-// authorize Michael Mail in the Admin console, then prove the domain is yours.
-// Microsoft: a Global Administrator approves Michael Mail once. The draft and the
+// authorize Sidago Mail in the Admin console, then prove the domain is yours.
+// Microsoft: a Global Administrator approves Sidago Mail once. The draft and the
 // popups live in GrantImportWizard, so moving between steps loses nothing.
 import React from "react";
 import toast from "react-hot-toast/headless";
@@ -85,8 +85,8 @@ export function GoogleAuthorizeStep({ config, onCancel }: { config: GrantConfig 
             {onCancel && <CancelSetup label="Back to connected domains" onClick={onCancel} />}
             <StepHeader
                 provider="google"
-                title="Authorize Michael Mail in Google Admin"
-                sub="A super admin of the domain does this once. It lets Michael Mail act for the mailboxes you pick, with no app passwords."
+                title="Authorize Sidago Mail in Google Admin"
+                sub="A super admin of the domain does this once. It lets Sidago Mail act for the mailboxes you pick, with no app passwords."
             />
             <ol className="space-y-3">
                 <Instruction n={1}>
@@ -407,7 +407,7 @@ export function GoogleVerifyStep({
     );
 }
 
-/** The one step of a Microsoft organization: a Global Administrator approves Michael Mail. */
+/** The one step of a Microsoft organization: a Global Administrator approves Sidago Mail. */
 export function MicrosoftConsentStep({
     consent,
     error,
@@ -425,7 +425,7 @@ export function MicrosoftConsentStep({
             {onCancel && <CancelSetup label="Back to connected organizations" onClick={onCancel} />}
             <StepHeader
                 provider="microsoft"
-                title="A Global Administrator approves Michael Mail"
+                title="A Global Administrator approves Sidago Mail"
                 sub="One approval covers the whole organization. Nobody else has to approve anything, and there are no passwords."
             />
             <ol className="space-y-3">
@@ -444,7 +444,7 @@ export function MicrosoftConsentStep({
                 </Instruction>
             </ol>
             <div className="rounded-md border border-slate-200 p-3 space-y-1.5 text-[11.5px] text-slate-600 leading-relaxed">
-                <SectionLabel>What Michael Mail gets</SectionLabel>
+                <SectionLabel>What Sidago Mail gets</SectionLabel>
                 <p className="flex items-start gap-1.5">
                     <ShieldCheckIcon className="w-3 h-3 text-slate-400 mt-0.5 shrink-0" />
                     <span>Read, write and send mail for the mailboxes you pick next.</span>
@@ -454,7 +454,7 @@ export function MicrosoftConsentStep({
                     <span>Read the organization&apos;s user list, so you can pick those mailboxes.</span>
                 </p>
                 <p>
-                    To hold Michael Mail to specific mailboxes, an Exchange administrator can add an{" "}
+                    To hold Sidago Mail to specific mailboxes, an Exchange administrator can add an{" "}
                     <a
                         href={MS_ACCESS_POLICY_DOCS}
                         target="_blank"

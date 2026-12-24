@@ -21,7 +21,7 @@ import (
 )
 
 // Pipedrive allows at least 80 requests per two seconds per token on every
-// plan and 10 searches; Michael Mail stays well under both, shared through Redis.
+// plan and 10 searches; Sidago Mail stays well under both, shared through Redis.
 const (
 	requestsPerWindow = 30
 	searchesPerWindow = 4

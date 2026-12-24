@@ -1,11 +1,11 @@
 ---
 title: OAuth
-description: Let third-party apps act on behalf of a Michael Mail workspace with the authorization-code flow.
+description: Let third-party apps act on behalf of a Sidago Mail workspace with the authorization-code flow.
 ---
 
-API keys are for your own scripts. When you build an app that other people connect their Michael Mail workspace to, use OAuth instead: the user grants your app scoped access on a consent screen, and you receive tokens that act on their behalf. You never see their password or API key.
+API keys are for your own scripts. When you build an app that other people connect their Sidago Mail workspace to, use OAuth instead: the user grants your app scoped access on a consent screen, and you receive tokens that act on their behalf. You never see their password or API key.
 
-Michael Mail implements the OAuth 2.1 authorization-code flow with PKCE. Confidential apps (registered in the dashboard) hold a client secret; public clients (native, mobile, and CLI apps, including MCP clients that self-register) use PKCE with no secret. The implicit and password grants are not supported.
+Sidago Mail implements the OAuth 2.1 authorization-code flow with PKCE. Confidential apps (registered in the dashboard) hold a client secret; public clients (native, mobile, and CLI apps, including MCP clients that self-register) use PKCE with no secret. The implicit and password grants are not supported.
 
 ## Connect without registering an app
 
@@ -15,7 +15,7 @@ Members can [connect GraphKit](../guides/integrations.mdx#connect-michaelmail-to
 
 The two services exchange credentials on the server. Members with the appropriate roles can use the linked social accounts and mailboxes. Only the connecting member gets [the other app's agent tools](./mcp.mdx#work-across-both-apps). Those tools can act directly, including spending money or deleting records. Select a self-hosted server only if you trust its operator. The workspace grant manages its own [campaign callback](./reference/webhooks.mdx#graphkit-connection-webhooks). Choosing **Reconnect GraphKit** issues a fresh grant for the selected services. Refreshing a token or retrying setup with the existing grant keeps unlinked services off.
 
-The narrower connections remain available. Michael Mail Cloud and self-hosted instances include the public client `wmcid_graphkit`. It uses S256 PKCE, returns only to `https://api.graphkit.com/email-oauth/michaelmail/callback` and needs all six scopes together (`read_campaigns`, `write_campaigns`, `read_contacts`, `write_contacts`, `bulk_contacts`, `webhooks`). Its [webhook access](./reference/webhooks.mdx#graphkit-connection-webhooks) is limited to the connection being authorized. There is no launch permission. A separate approval creates a separate grant.
+The narrower connections remain available. Sidago Mail Cloud and self-hosted instances include the public client `wmcid_graphkit`. It uses S256 PKCE, returns only to `https://api.graphkit.com/email-oauth/michaelmail/callback` and needs all six scopes together (`read_campaigns`, `write_campaigns`, `read_contacts`, `write_contacts`, `bulk_contacts`, `webhooks`). Its [webhook access](./reference/webhooks.mdx#graphkit-connection-webhooks) is limited to the connection being authorized. There is no launch permission. A separate approval creates a separate grant.
 
 The optional **GraphKit Mailboxes** client (`wmcid_graphkit_mailboxes`) uses the same callback and S256 PKCE. It requires both `read_emails` and `write_emails` in the same workspace you connected. It can start warmup, which sends email. It has no campaign launch, inbox or webhook scope. Approving or revoking mailbox access leaves the campaign grant and webhook in place.
 
@@ -23,7 +23,7 @@ The optional **GraphKit Mailboxes** client (`wmcid_graphkit_mailboxes`) uses the
 
 In the dashboard, open **Settings -> OAuth apps** and register an application. You provide:
 
-- a **name**, optional description, logo, and website (shown on the consent screen). The name follows the [naming rules](./error-codes.mdx#name-refusals) and cannot include Michael Mail, spaced out or spelled with look-alike characters included, because people would take the app for Michael Mail's own. An app that already had such a name keeps it until the name is changed,
+- a **name**, optional description, logo, and website (shown on the consent screen). The name follows the [naming rules](./error-codes.mdx#name-refusals) and cannot include Sidago Mail, spaced out or spelled with look-alike characters included, because people would take the app for Sidago Mail's own. An app that already had such a name keeps it until the name is changed,
 - one or more **redirect URIs** (where users are sent back after they approve), matched exactly and required to be HTTPS, except loopback URLs for native apps,
 - the **scopes** your app may request (any permission except `API_KEYS` and `MANAGE_TEAM`, which stay with people and API keys because a key or a member an app created would outlast revoking it),
 - optionally, **allowed webhook domains** (see below).
@@ -36,9 +36,9 @@ You receive a **client ID** and a **client secret**, shown only once. Keep the s
 
 ### App logo
 
-The logo works like the workspace logo: upload it to the app, and Michael Mail stores it and sets it.
+The logo works like the workspace logo: upload it to the app, and Sidago Mail stores it and sets it.
 
-- `POST /oauth/applications/{id}/logo` takes a multipart `file`: PNG or JPG, at most 2 MB, between 32 and 1,024 pixels on each side. Michael Mail decodes the image and stores a fresh copy of it, so nothing but the pixels is kept (no camera or location metadata, and no extra bytes after the image). The response is the updated app, and the previous logo is deleted.
+- `POST /oauth/applications/{id}/logo` takes a multipart `file`: PNG or JPG, at most 2 MB, between 32 and 1,024 pixels on each side. Sidago Mail decodes the image and stores a fresh copy of it, so nothing but the pixels is kept (no camera or location metadata, and no extra bytes after the image). The response is the updated app, and the previous logo is deleted.
 - `DELETE /oauth/applications/{id}/logo` removes it.
 
 Both need **Scope** `API_KEYS` and **org permission** `manage_api_keys`, like the rest of the app. A logo is shown to every workspace that sees the consent screen or the directory, so `logo_url` in the create and update bodies only accepts an address this instance issued for your workspace; any other address is refused with `400` `invalid_logo`. An update without `logo_url` keeps the current logo.
@@ -81,7 +81,7 @@ curl -X POST "https://api.michaelmail.invalid/v1/oauth/register" \
 
 The registration endpoint is open (unauthenticated) and rate-limited per source IP. Registering grants no access on its own: a human still signs in and approves scopes at the consent screen. Redirect URIs may be HTTPS, loopback (`http://127.0.0.1` or `localhost`, any port), or a private-use scheme (`myapp://`), matched exactly at authorize and token time. Self-registered clients can never request `SEND_CAMPAIGNS` or `API_KEYS`. The member can still give one `SEND_CAMPAIGNS` at consent (see [Launching campaigns](#launching-campaigns)).
 
-Nobody vouches for a self-registered client, so the consent screen shows only what Michael Mail can stand behind. `client_uri` and `logo_uri` are ignored, so the screen shows no website or logo for it. Its `client_name` is cleaned rather than refused: a bracketed part that names Michael Mail is dropped (`Claude Code (michaelmail)` is shown as `Claude Code`), and a name that still names Michael Mail, or breaks the naming rules, is shown as `MCP client`.
+Nobody vouches for a self-registered client, so the consent screen shows only what Sidago Mail can stand behind. `client_uri` and `logo_uri` are ignored, so the screen shows no website or logo for it. Its `client_name` is cleaned rather than refused: a bracketed part that names Sidago Mail is dropped (`Claude Code (michaelmail)` is shown as `Claude Code`), and a name that still names Sidago Mail, or breaks the naming rules, is shown as `MCP client`.
 
 For a public client the token exchange sends no `client_secret`, only the PKCE `code_verifier`. Everything else in the flow below is identical. If you are connecting an AI assistant, you do not run any of this by hand: see the [MCP server](./mcp.mdx) page for the one-command setup.
 
@@ -103,7 +103,7 @@ Serve a JSON document directly at a public HTTPS URL with a path, such as `https
 }
 ```
 
-The `client_id` must match the document URL exactly. Each redirect must match a listed URI. The optional `scope` can narrow the available permissions. The same approval, PKCE, naming and launch rules apply as for other self-registered clients. Michael Mail reads the document when preparing consent and caches it for one hour. If the preview expires, review the request again.
+The `client_id` must match the document URL exactly. Each redirect must match a listed URI. The optional `scope` can narrow the available permissions. The same approval, PKCE, naming and launch rules apply as for other self-registered clients. Sidago Mail reads the document when preparing consent and caches it for one hour. If the preview expires, review the request again.
 
 ## Scopes
 
@@ -150,15 +150,15 @@ Verify `state` on return. Public clients must include `code_challenge` and `code
 
 ### 2. The user approves
 
-Michael Mail shows the app, the workspace, the requested permissions and the destination of the code. Under **Requested access**, select the permission count to see the exact OAuth scope names. Permissions outside your role appear under **Not included**. Switching workspaces refreshes the list for your role there.
+Sidago Mail shows the app, the workspace, the requested permissions and the destination of the code. Under **Requested access**, select the permission count to see the exact OAuth scope names. Permissions outside your role appear under **Not included**. Switching workspaces refreshes the list for your role there.
 
-The built-in GraphKit integration and apps featured in the [community directory](#publish-to-the-community-directory) are verified. Other apps carry an **Unverified app** notice. Approve only a connection you started yourself. Michael Mail asks for confirmation if you have not signed in or re-authenticated recently.
+The built-in GraphKit integration and apps featured in the [community directory](#publish-to-the-community-directory) are verified. Other apps carry an **Unverified app** notice. Approve only a connection you started yourself. Sidago Mail asks for confirmation if you have not signed in or re-authenticated recently.
 
 The dashboard's `GET /oauth/authorize/details` response includes `organization_id` and `issuer`. An app that needs the complete permission set also has `requires_all_scopes: true`, so a role missing any requested permission cannot approve it.
 
 The dashboard posts the reviewed `organization_id` and `issuer` to `POST /oauth/authorize` with the authorization parameters and selected permissions inside `consent`. If the active workspace or issuer changes, choose **Review again**. An empty scope on the initial request previews the app's registered permissions. The dashboard always names at least one permission at approval.
 
-An older dashboard can still submit a flat request for an existing registered client. GraphKit and clients identified by a metadata URL require workspace confirmation. During an upgrade, if Michael Mail cannot confirm the workspace, finish updating the dashboard and API servers and start again.
+An older dashboard can still submit a flat request for an existing registered client. GraphKit and clients identified by a metadata URL require workspace confirmation. During an upgrade, if Sidago Mail cannot confirm the workspace, finish updating the dashboard and API servers and start again.
 
 For a launch-only approval, the dashboard sends `scope: "send_campaigns"` and `launch_campaigns: true`. A self-registered client receives only `send_campaigns`, even if its metadata changes during review. It cannot request this permission itself. If a server running v0.9.28 declines this approval during an upgrade, choose **Review again** once all API servers are up to date.
 
@@ -209,11 +209,11 @@ curl "https://api.michaelmail.invalid/v1/campaigns" \
 
 Access tokens last one hour. Exchange the refresh token for a new pair before or after expiry. Refresh tokens **rotate**: each exchange issues a new pair, so always store the latest one.
 
-Each built-in GraphKit client requires workspace-wide access and its required permissions (sending is optional for GraphKit Workspace) on every refresh, including retries. If the member loses any of them, Michael Mail returns `invalid_grant` without rotating the current token. Restore the member's permissions and retry with the current token while it is still valid. Expiry and revocation require a new authorization.
+Each built-in GraphKit client requires workspace-wide access and its required permissions (sending is optional for GraphKit Workspace) on every refresh, including retries. If the member loses any of them, Sidago Mail returns `invalid_grant` without rotating the current token. Restore the member's permissions and retry with the current token while it is still valid. Expiry and revocation require a new authorization.
 
 For 30 seconds after an exchange, an authorized retry from the same client with the replaced refresh token returns the same access and refresh tokens. Two workers refreshing at once or a client retrying after a lost response can share that pair. The `expires_in` value counts down from the original exchange.
 
-While a member's sign-in is blocked, Michael Mail refuses refreshes, including retries. A retry within those 30 seconds leaves the grant in place. The block does not extend the window. After access returns, use the latest refresh token or authorize again if the latest pair was lost and the window has closed.
+While a member's sign-in is blocked, Sidago Mail refuses refreshes, including retries. A retry within those 30 seconds leaves the grant in place. The block does not extend the window. After access returns, use the latest refresh token or authorize again if the latest pair was lost and the window has closed.
 
 Outside that window, presenting a refresh token that was already exchanged **revokes the grant**, so the user has to authorize again ([RFC 9700 section 4.14.2](https://www.rfc-editor.org/rfc/rfc9700#section-4.14.2)). Only the token the latest exchange replaced gets the window; an older one is refused with `invalid_grant`. Keep refreshes for one grant close together or serialized, and share the newest refresh token between sessions.
 
@@ -303,7 +303,7 @@ The list is enforced at endpoint registration time and re-checked at delivery ti
 
 ## Receiving events as an app (webhooks)
 
-Instead of holding one WebSocket connection per installed workspace, your app can declare a single webhook configuration and let Michael Mail deliver events to it automatically for every org that authorizes the app. This is the GitHub/Slack-app model: configure once on the app, receive from all installs.
+Instead of holding one WebSocket connection per installed workspace, your app can declare a single webhook configuration and let Sidago Mail deliver events to it automatically for every org that authorizes the app. This is the GitHub/Slack-app model: configure once on the app, receive from all installs.
 
 ### App webhook config
 
@@ -328,7 +328,7 @@ The signing secret is server-generated and shared across the whole app: one secr
 
 ### Automatic, scope-gated delivery
 
-When an org authorizes your app, Michael Mail automatically creates a managed webhook endpoint for that org and starts delivering the subscribed events. When the org revokes the app, that endpoint is removed.
+When an org authorizes your app, Sidago Mail automatically creates a managed webhook endpoint for that org and starts delivering the subscribed events. When the org revokes the app, that endpoint is removed.
 
 Events are gated by the intersection of what your app declared in `webhook_events` and what the org's granted scopes permit. An event family is only delivered if both the app holds the matching scope and the org granted it. The scope-to-event mapping:
 
@@ -373,7 +373,7 @@ Issues a new signing secret and returns it once. Update your verification logic 
 
 `GET /oauth/applications/{id}/webhook-endpoints`
 
-Returns the managed per-org endpoints that Michael Mail materialized for this app, with their current health.
+Returns the managed per-org endpoints that Sidago Mail materialized for this app, with their current health.
 
 ```json
 {
@@ -415,7 +415,7 @@ The [realtime gateway](./realtime.mdx) and app-level webhooks deliver the same e
 | --- | --- | --- |
 | Transport | WebSocket (persistent connection) | HTTP POST (stateless delivery) |
 | Best for | Live UI, presence, low-latency dashboards | Durable processing, pipelines, serverless receivers |
-| Connection model | One connection per install | No persistent connection; Michael Mail pushes to your URL |
+| Connection model | One connection per install | No persistent connection; Sidago Mail pushes to your URL |
 | Delivery guarantees | Lossy on disconnect (resume/replay available) | Retried with exponential backoff, inspectable log |
 | Scope gating | Per-connection intents | Per-app scope, enforced per org grant |
 
@@ -433,7 +433,7 @@ A published listing has a `status`:
 
 Any change to the listing, or to the app's name, logo, website or scopes, returns a `featured` listing to `published`. A save that changes nothing keeps its status, and a `hidden` listing stays hidden when edited.
 
-Install in the directory opens your `install_url`. Start the authorization-code flow from there with your own `state`, so the user lands on Michael Mail's consent screen the same way they would from your site.
+Install in the directory opens your `install_url`. Start the authorization-code flow from there with your own `state`, so the user lands on Sidago Mail's consent screen the same way they would from your site.
 
 All three endpoints require **Scope** `API_KEYS` and **org permission** `manage_api_keys`.
 

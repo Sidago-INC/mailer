@@ -1,4 +1,4 @@
-// "<Page> | Michael Mail Admin" on every navigation. The nav model is the source
+// "<Page> | Sidago Mail Admin" on every navigation. The nav model is the source
 // for list pages; detail routes get a small map here. Anything unmapped is
 // "Not found", which is what the catch-all route renders anyway.
 
@@ -6,7 +6,7 @@ import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { flatPages, NAV_GROUPS } from "@/components/layout/nav";
 
-const BRAND = "Michael Mail Admin";
+const BRAND = "Sidago Mail Admin";
 
 const NAV_TITLES: Record<string, string> = Object.fromEntries(flatPages(NAV_GROUPS).map((p) => [p.to, p.title]));
 

@@ -33,7 +33,7 @@ func (s *Service) WireCloud(c CloudRedirects) { s.cloud = c }
 
 const unlinkedMessage = "This instance is no longer connected to Hosted Cloud. Reconnect it in Settings, or serve the redirect from this server."
 
-const pendingCloudMessage = "Hosted Cloud has not confirmed this redirect yet. Michael Mail keeps trying by itself."
+const pendingCloudMessage = "Hosted Cloud has not confirmed this redirect yet. Sidago Mail keeps trying by itself."
 
 // cloudOrphanGrace is how old a Cloud row with no row here must be before the sweep releases it, so a save in flight is never undone.
 const cloudOrphanGrace = 15 * time.Minute

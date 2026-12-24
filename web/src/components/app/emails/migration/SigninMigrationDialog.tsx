@@ -1,6 +1,6 @@
 // SigninMigrationDialog: every mailbox still on the older per-mailbox Google
 // sign-in, by domain, with the move that fits it. A Workspace mailbox
-// reconnects with the new Google sign-in once its admin trusts Michael Mail, or
+// reconnects with the new Google sign-in once its admin trusts Sidago Mail, or
 // switches to an app password; a domain that already holds an admin grant
 // moves onto it in one click; a personal address switches to an app password.
 // Every move keeps the mailbox, its history, campaigns and warmup.
@@ -200,7 +200,7 @@ export default function SigninMigrationDialog({
                                             {signinGroups && (
                                                 <div className="rounded-md border border-slate-200 px-3 py-2.5 space-y-2">
                                                     <p className="text-[12px] font-medium text-slate-900">
-                                                        Before reconnecting, your Workspace admin trusts Michael Mail, once per domain
+                                                        Before reconnecting, your Workspace admin trusts Sidago Mail, once per domain
                                                     </p>
                                                     <TrustedAppSteps clientId={clientId} />
                                                 </div>
@@ -271,7 +271,7 @@ function GroupCard({
         route === "grant"
             ? "This domain already has an admin grant. Moving signs each mailbox in through it."
             : route === "signin"
-              ? "Reconnect each mailbox with the new Google sign-in once your admin trusts Michael Mail, or switch it to an app password."
+              ? "Reconnect each mailbox with the new Google sign-in once your admin trusts Sidago Mail, or switch it to an app password."
               : "A personal address moves to an app password, one mailbox at a time.";
 
     return (

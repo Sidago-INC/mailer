@@ -28,7 +28,7 @@ describe("verification provider attribution", () => {
     });
 
     it("names the built-in check and an imported vocabulary", () => {
-        expect(verificationSourceLabel("probe", "builtin")).toBe("checked by Michael Mail's built-in check");
+        expect(verificationSourceLabel("probe", "builtin")).toBe("checked by Sidago Mail's built-in check");
         expect(verificationSourceLabel("imported", "zerobounce", "ZeroBounce")).toBe("imported from ZeroBounce");
         expect(verificationSourceLabel("", "")).toBe("");
     });

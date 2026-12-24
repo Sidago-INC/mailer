@@ -232,7 +232,7 @@ function PremiumPoolBody({ st }: { st: PremiumPoolStatus }) {
             <p className="text-[11px] text-slate-400 leading-relaxed inline-flex items-start gap-1.5">
                 <InfoIcon className="w-3 h-3 mt-0.5 shrink-0" />
                 <span>
-                    Michael Mail checks eligibility every 15 minutes. Healthy Google and Microsoft mailboxes qualify after 30 days
+                    Sidago Mail checks eligibility every 15 minutes. Healthy Google and Microsoft mailboxes qualify after 30 days
                     in a warmup pool with at least a 90% inbox rate across Google, Microsoft and Yahoo over 20 or more verified
                     deliveries in the past seven days. The exit threshold is 85%. No warmup pool guarantees inbox placement.
                 </span>

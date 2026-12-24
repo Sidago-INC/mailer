@@ -105,7 +105,7 @@ var (
 
 	// Re-authentication through a linked identity.
 	ErrReauthIdentityMismatch = NewWithIdentifier(BadRequest, "reauth_identity_mismatch",
-		"That account is not the one linked to this Michael Mail account. Continue with the account you sign in with.")
+		"That account is not the one linked to this Sidago Mail account. Continue with the account you sign in with.")
 	ErrReauthExpired = NewWithIdentifier(BadRequest, "reauth_expired",
 		"That confirmation expired or was already used. Try again.")
 
@@ -157,7 +157,7 @@ var (
 	// per-leg timeout, where a worker did answer and names the server that
 	// stayed silent, is built in the email service under the same code.
 	ErrEmailValidation = NewWithIdentifier(BadRequest, "mailbox_validation_timeout",
-		"Michael Mail's worker did not report back on this mailbox in time, so the mail server was not tested. Nothing was saved. Try again in a moment, and contact support if it keeps happening.")
+		"Sidago Mail's worker did not report back on this mailbox in time, so the mail server was not tested. Nothing was saved. Try again in a moment, and contact support if it keeps happening.")
 	ErrEmailOnboardProvider = New(BadRequest, "Unsupported email provider. Use 'gmail', 'outlook', or 'smtp_imap'.")
 	// Raised when the provider is supported but this deployment has no OAuth
 	// client for it. Self-host only: the hosted product always has both set. The
@@ -245,9 +245,9 @@ var (
 	// machine is: mid-migration, just after a restart, or while the mailbox is
 	// unplaced. Nothing was changed, and the next attempt is the fix.
 	ErrEmailIdentityUnavailable = NewWithIdentifier(ServiceUnavailable, "mailbox_identity_unavailable",
-		"Michael Mail could not reach the machine running this mailbox, so its sending addresses were not refreshed. Nothing was changed; try again in a moment.")
+		"Sidago Mail could not reach the machine running this mailbox, so its sending addresses were not refreshed. Nothing was changed; try again in a moment.")
 	ErrEmailSignatureTooLarge = NewWithIdentifier(BadRequest, "mailbox_signature_too_large",
-		fmt.Sprintf("The signature on this mailbox is larger than Michael Mail stores (%d characters). Shorten it in your provider and import it again.", config.SignatureHTMLMax))
+		fmt.Sprintf("The signature on this mailbox is larger than Sidago Mail stores (%d characters). Shorten it in your provider and import it again.", config.SignatureHTMLMax))
 
 	// Campaign
 	ErrCampaignName        = New(BadRequest, "Campaign name length must be between 3 and 50 characters.")

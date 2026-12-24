@@ -652,7 +652,7 @@ export default function LoginPage() {
                 if (!res.code_required) {
                     invitationConsumed.current = !!inviteToken;
                     if (res.token) {
-                        toast.success(`Welcome to ${portalBrandName(currentPortal(), "Michael Mail")}!`);
+                        toast.success(`Welcome to ${portalBrandName(currentPortal(), "Sidago Mail")}!`);
                         await completeSession(res.token);
                         return;
                     }
@@ -716,7 +716,7 @@ export default function LoginPage() {
                     const created = await registerConfirmMutation.mutateAsync({ session, code });
                     invitationConsumed.current = !!inviteToken;
                     if (created?.token) {
-                        toast.success(`Welcome to ${portalBrandName(currentPortal(), "Michael Mail")}!`);
+                        toast.success(`Welcome to ${portalBrandName(currentPortal(), "Sidago Mail")}!`);
                         await completeSession(created.token);
                         return;
                     }

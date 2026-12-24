@@ -7,7 +7,7 @@ import {
   clientSecret,
 } from './lib/client';
 
-// Exchange the authorization code for tokens. Michael Mail's token endpoint is
+// Exchange the authorization code for tokens. Sidago Mail's token endpoint is
 // RFC 6749: form-encoded body, confidential client (client_secret always
 // required), and it returns a rotating refresh token.
 const getAccessToken = async (z: ZObject, bundle: Bundle) => {

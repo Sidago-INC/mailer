@@ -1,9 +1,9 @@
 ---
 name: michaelmail-install
-description: Install, reconfigure, back up, restore, move or uninstall a self-hosted Michael Mail instance with install.sh and michaelmailctl backup/restore - the one-command install, its non-interactive flags, generating a .env or compose file without installing, scheduled backups, and moving an instance to another host. Use when the task is to stand up, migrate or tear down an instance, rather than to operate one that is already running.
+description: Install, reconfigure, back up, restore, move or uninstall a self-hosted Sidago Mail instance with install.sh and michaelmailctl backup/restore - the one-command install, its non-interactive flags, generating a .env or compose file without installing, scheduled backups, and moving an instance to another host. Use when the task is to stand up, migrate or tear down an instance, rather than to operate one that is already running.
 ---
 
-# Installing and moving a Michael Mail instance
+# Installing and moving a Sidago Mail instance
 
 `install.sh` is the front door: it pulls the published release images, writes
 `docker-compose.yml` and `.env`, starts the stack and prints the claim link.

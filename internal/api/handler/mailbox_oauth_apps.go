@@ -12,7 +12,7 @@ import (
 
 // ErrPartnershipRequired refuses a workspace's own OAuth app to a workspace on another plan.
 var ErrPartnershipRequired = errx.NewWithIdentifier(errx.Forbidden, "partnership_plan_required",
-	"This is part of the Partnership plan. Ask Michael Mail to offer it to this workspace.")
+	"This is part of the Partnership plan. Ask Sidago Mail to offer it to this workspace.")
 
 func (h *Handler) mailboxOAuthAppsReady(c *gin.Context) bool {
 	if h.MailboxOAuthAppService == nil {

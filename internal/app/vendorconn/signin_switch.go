@@ -33,7 +33,7 @@ const (
 	autoSwitchBatch = 50
 )
 
-// startAutoSwitch has each inbox vendor that can sign in for Michael Mail reconnect its linked Google mailboxes that
+// startAutoSwitch has each inbox vendor that can sign in for Sidago Mail reconnect its linked Google mailboxes that
 // lack full mail access, with no click. One run at a time across replicas; a claim per mailbox stops a second start.
 func (s *Service) startAutoSwitch(ctx context.Context) {
 	jobrun.Loop(ctx, "mailbox_vendor_signin_switch", autoSwitchEvery, false, s.runAutoSwitch)
@@ -93,7 +93,7 @@ func (s *Service) autoSwitchGroup(ctx context.Context, g switchGroup) {
 	if xerr != nil {
 		reason = xerr.Message
 		if xerr.Code == errx.Internal {
-			reason = "Michael Mail could not start the reconnect. It tries again in a week."
+			reason = "Sidago Mail could not start the reconnect. It tries again in a week."
 		}
 	}
 	for _, m := range out {

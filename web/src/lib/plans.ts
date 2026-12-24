@@ -9,7 +9,7 @@
 // nothing else, bought from the mailboxes page or a linked instance rather
 // than from the plans grid. Its pitch lives in WARMUP_PLAN_* below.
 // "Partnership" carries the Warmup plan's entitlements at a partner price and
-// is sold only to a workspace Michael Mail has offered it to.
+// is sold only to a workspace Sidago Mail has offered it to.
 
 export type PlanID = "free" | "warmup" | "partnership" | "starter" | "grow" | "business" | "enterprise";
 
@@ -65,11 +65,11 @@ export const PLAN_CATALOG: Record<PlanID, PlanDef> = {
     partnership: {
         id: "partnership",
         label: "Partnership",
-        description: "The Regular warmup pool and no mailbox cap, offered by Michael Mail to partners.",
+        description: "The Regular warmup pool and no mailbox cap, offered by Sidago Mail to partners.",
         priceMonthly: 90,
         priceAnnual: null,
         sendsPerDay: 0,
-        bullets: ["Regular warmup pool", "Every mailbox, no cap", "Offered by Michael Mail"],
+        bullets: ["Regular warmup pool", "Every mailbox, no cap", "Offered by Sidago Mail"],
         accent: "sky",
         isolatedSending: false,
     },

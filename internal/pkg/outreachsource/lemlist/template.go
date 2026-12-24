@@ -21,7 +21,7 @@ var (
 	liquidRE    = regexp.MustCompile(`\{%.*?%\}`)
 )
 
-// translate rewrites lemlist's Liquid spin blocks as Michael Mail spintax, then its
+// translate rewrites lemlist's Liquid spin blocks as Sidago Mail spintax, then its
 // merge tokens. It reports dropped tokens and whether other Liquid remains.
 func translate(text string) (string, []string, bool) {
 	text = spinRE.ReplaceAllStringFunc(text, func(block string) string {

@@ -41,7 +41,7 @@ export default function CloudPoolBanner() {
                     body={
                         <>
                             {enrolled > 0 ? `The ${enrolled} already in Hosted Cloud keep warming there. ` : ""}
-                            Adding more to the Cloud pool needs a paid Hosted Cloud plan. Self-hosted instances get no support from Michael Mail.
+                            Adding more to the Cloud pool needs a paid Hosted Cloud plan. Self-hosted instances get no support from Sidago Mail.
                         </>
                     }
                     actions={
@@ -91,7 +91,7 @@ export default function CloudPoolBanner() {
                     <Link to="/app/settings/data" className="font-medium text-sky-700 hover:text-sky-900 underline underline-offset-2">
                         Settings &gt; Data
                     </Link>
-                    . Michael Mail does not provide support for self-hosting.
+                    . Sidago Mail does not provide support for self-hosting.
                 </>
             }
             actions={

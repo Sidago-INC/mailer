@@ -23,14 +23,14 @@ import (
 
 // Stable error codes the dashboard branches on.
 var (
-	ErrSlackNotConfigured      = errx.NewWithIdentifier(errx.ServiceUnavailable, "slack_not_configured", "Slack is not set up on this Michael Mail instance.")
+	ErrSlackNotConfigured      = errx.NewWithIdentifier(errx.ServiceUnavailable, "slack_not_configured", "Slack is not set up on this Sidago Mail instance.")
 	ErrSlackNotConnected       = errx.NewWithIdentifier(errx.NotFound, "slack_not_connected", "This workspace has not connected Slack.")
-	ErrSlackLinkInvalid        = errx.NewWithIdentifier(errx.NotFound, "slack_link_invalid", "This link has expired or was already used. Ask Michael Mail in Slack for a new one.")
-	ErrSlackLinkEmailMismatch  = errx.NewWithIdentifier(errx.Forbidden, "slack_link_email_mismatch", "This Slack account's email is not the one you sign in to Michael Mail with. Continue with Slack to confirm the account is yours.")
-	ErrSlackVerifyUnavailable  = errx.NewWithIdentifier(errx.ServiceUnavailable, "slack_verify_unavailable", "Signing in with Slack is not set up on this Michael Mail instance.")
+	ErrSlackLinkInvalid        = errx.NewWithIdentifier(errx.NotFound, "slack_link_invalid", "This link has expired or was already used. Ask Sidago Mail in Slack for a new one.")
+	ErrSlackLinkEmailMismatch  = errx.NewWithIdentifier(errx.Forbidden, "slack_link_email_mismatch", "This Slack account's email is not the one you sign in to Sidago Mail with. Continue with Slack to confirm the account is yours.")
+	ErrSlackVerifyUnavailable  = errx.NewWithIdentifier(errx.ServiceUnavailable, "slack_verify_unavailable", "Signing in with Slack is not set up on this Sidago Mail instance.")
 	ErrSlackVerifyFailed       = errx.NewWithIdentifier(errx.Forbidden, "slack_verify_failed", "Slack could not confirm your account. Try again.")
 	ErrSlackVerifyWrongAccount = errx.NewWithIdentifier(errx.Forbidden, "slack_verify_wrong_account", "You signed in to Slack as a different person than the one this link was made for. Sign in to Slack with that account and try again.")
-	errSlackLinkNotMember      = errx.New(errx.Forbidden, "You are not a member of the Michael Mail workspace this link belongs to.")
+	errSlackLinkNotMember      = errx.New(errx.Forbidden, "You are not a member of the Sidago Mail workspace this link belongs to.")
 )
 
 // Timeouts for work done after Slack has been answered.
@@ -163,7 +163,7 @@ func New(d Deps) *Service {
 	}
 }
 
-// ReplyQueued implements emailsend.ReplyObserver: a reply sent from Michael Mail
+// ReplyQueued implements emailsend.ReplyObserver: a reply sent from Sidago Mail
 // is mirrored into the conversation's Slack thread.
 func (s *Service) ReplyQueued(ctx context.Context, orgID, userID uuid.UUID, threadID, body string, scheduledAt time.Time) {
 	s.inbox.ReplyQueued(ctx, orgID, userID, threadID, body, scheduledAt)

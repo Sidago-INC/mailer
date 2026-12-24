@@ -1,10 +1,10 @@
 {
   "asyncapi": "3.1.0",
   "info": {
-    "title": "Michael Mail Realtime Gateway",
+    "title": "Sidago Mail Realtime Gateway",
     "version": "1.0.0",
     "description": "Resumable WebSocket gateway for live organization events. The socket speaks the Phoenix channel protocol (serializer 1.0.0). Authenticate with an API key (REALTIME_SUBSCRIBE permission) or OAuth access token in the `X-MichaelMail-Token` handshake header, or with a short-lived connection JWT passed as the `token` query parameter. Events carry a monotonic per-organization `seq`; reconnecting clients resume by replaying the gap. See the human guide at https://docs.michaelmail.invalid/api/realtime/.",
-    "contact": { "name": "Michael Mail", "url": "https://docs.michaelmail.invalid" },
+    "contact": { "name": "Sidago Mail", "url": "https://docs.michaelmail.invalid" },
     "license": { "name": "Proprietary", "url": "https://michaelmail.invalid" }
   },
   "defaultContentType": "application/json",

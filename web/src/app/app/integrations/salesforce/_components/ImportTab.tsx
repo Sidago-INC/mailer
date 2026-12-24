@@ -1,5 +1,5 @@
 // Import: saved Salesforce sources (list views and Campaigns) that bring people
-// into Michael Mail, once or every 30 minutes.
+// into Sidago Mail, once or every 30 minutes.
 
 import React from "react";
 import {
@@ -156,7 +156,7 @@ function SourceRow({
     }
     function remove() {
         confirm.show(
-            `Delete the import “${s.name}”? Contacts it already brought in stay in Michael Mail.`,
+            `Delete the import “${s.name}”? Contacts it already brought in stay in Sidago Mail.`,
             async () => {
                 try {
                     await del.mutateAsync({ connectionId, sourceId: s.id });

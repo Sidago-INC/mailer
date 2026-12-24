@@ -1,4 +1,4 @@
-// Package personalization shares Michael Mail's campaign fields, Go template
+// Package personalization shares Sidago Mail's campaign fields, Go template
 // helpers and rendering limits with clients that supply their own copy syntax.
 package personalization
 
@@ -43,7 +43,7 @@ func Compile(name, src string) (*template.Template, error) {
 	return tmplfuncs.Compile(name, normalized)
 }
 
-// Execute applies Michael Mail's output and evaluation limits to one render.
+// Execute applies Sidago Mail's output and evaluation limits to one render.
 func Execute(t *template.Template, data map[string]any) (string, error) {
 	return tmplfuncs.Execute(t, data)
 }

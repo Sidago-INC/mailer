@@ -188,7 +188,7 @@ export default function BulkWarmupDialog({
                                                     value={volume}
                                                     onChange={setVolume}
                                                     options={[
-                                                        { value: "auto", label: "Automatic", hint: "Recommended. Michael Mail sets the ramp and makes room for live campaigns." },
+                                                        { value: "auto", label: "Automatic", hint: "Recommended. Sidago Mail sets the ramp and makes room for live campaigns." },
                                                         { value: "manual", label: "Manual", hint: "Your start, daily increase and maximum apply exactly." },
                                                     ]}
                                                 />
@@ -267,7 +267,7 @@ export default function BulkWarmupDialog({
                                                         <Label>Folder name</Label>
                                                         <TextInput
                                                             value={folder}
-                                                            placeholder="Michael Mail"
+                                                            placeholder="Sidago Mail"
                                                             maxLength={64}
                                                             onChange={(v) => setFolder(v.replace(/[/\\.%*"]/g, ""))}
                                                             className="w-full h-9 max-w-[320px]"

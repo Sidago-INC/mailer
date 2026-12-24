@@ -18,13 +18,13 @@ On a metered plan each generated draft uses the workspace balance, typically $0.
 ## Automatic replies
 
 1. Under **Settings > Workspace > Agents & automation**, allow the **Inbox agent** to **Reply to threads**. Enable **Draft replies for me** and make sure [inbox tagging](./inbox-tagging.mdx) is running.
-2. In **Automatic replies**, choose **Set up rules**. Write exactly what you want to send when a contact agrees to the next step, asks for information or requests a call. Use plain text up to 2,000 characters for each. A meeting reply also requires an HTTPS booking link, which Michael Mail adds on its own line. Leave any category blank to keep it in review.
-3. Optionally include direct conversations you started, or choose an open stage in a Michael Mail pipeline. With automatic record updates allowed, queueing a reply moves the contact's newest open deal forward to that stage. This requires permission to view and manage contacts.
+2. In **Automatic replies**, choose **Set up rules**. Write exactly what you want to send when a contact agrees to the next step, asks for information or requests a call. Use plain text up to 2,000 characters for each. A meeting reply also requires an HTTPS booking link, which Sidago Mail adds on its own line. Leave any category blank to keep it in review.
+3. Optionally include direct conversations you started, or choose an open stage in a Sidago Mail pipeline. With automatic record updates allowed, queueing a reply moves the contact's newest open deal forward to that stage. This requires permission to view and manage contacts.
 4. Choose **Save automatic replies**. You need workspace-wide inbox, AI and settings access. The inbox agent acts as the member who saved the rules and rechecks access before queueing.
 
 Only new, confidently classified positive replies from subscribed contacts qualify. The agent checks for campaign and lead pauses, address and domain suppressions, and changes to workspace settings. Pricing, proposed times, removal requests, complaints, uncertain classifications and messages needing judgement never trigger an automatic response. The inbox agent uses the saved text without a generation charge. Tagging and ordinary AI drafts keep their usual pricing.
 
-An eligible reply appears in Unibox as **Automatic reply**. You have at least 30 seconds to choose **Cancel reply** before it queues. Michael Mail checks the thread, recipient, original message, rules and workspace policy again. It sends at most one automatic reply per category to an address in 24 hours. If checks fail, look in **Agent drafts** for anything still awaiting review. Existing drafts and drafts submitted by an API key remain manual. After queueing, check **Scheduled** and **Sent** before responding again.
+An eligible reply appears in Unibox as **Automatic reply**. You have at least 30 seconds to choose **Cancel reply** before it queues. Sidago Mail checks the thread, recipient, original message, rules and workspace policy again. It sends at most one automatic reply per category to an address in 24 hours. If checks fail, look in **Agent drafts** for anything still awaiting review. Existing drafts and drafts submitted by an API key remain manual. After queueing, check **Scheduled** and **Sent** before responding again.
 
 ## What triggers a draft
 
@@ -32,7 +32,7 @@ A new reply must be the latest message in the conversation, from outside the wor
 
 The agent skips automated mail, refusals, removal requests, legal threats and simple acknowledgements. If [inbox tagging](./inbox-tagging.mdx) gives a reply at least a 50% chance of needing no answer, it counts as an acknowledgement. These checks also apply to messages marked **Needs review**. A request that calls for human judgement can still get a draft because you review every suggestion.
 
-Without a stored classification, Michael Mail checks the text locally for explicit threats, opt-outs and short acknowledgements, including a thank-you signed with a name. These checks can miss indirect wording. A short question can still receive a draft.
+Without a stored classification, Sidago Mail checks the text locally for explicit threats, opt-outs and short acknowledgements, including a thank-you signed with a name. These checks can miss indirect wording. A short question can still receive a draft.
 
 If a classification arrives later and rules out a reply, the matching pending draft is discarded. Approved drafts and drafts for other messages stay as they are. If approval fails after a newer message arrives, the agent discards the outdated suggestion. When the agent skips a reply, look below the latest message for **No AI draft** and the reason.
 
@@ -56,18 +56,18 @@ Each thread holds at most one pending draft at a time, and once you approve or d
 
 Open **Workspace tools > Inbox tools > Agent drafts**. Each draft shows its recipient. Choose **Send** and confirm **Send to** the address shown, or **Edit and send** to change the text first. **Discard** removes the draft, and **Open conversation** shows the thread. If a newer version of the draft arrives while you edit, your edits are kept and **Use the newer version** replaces them.
 
-You review up to 8,000 characters of plain text. When you approve the draft, Michael Mail can add the mailbox signature and quote the original message below your reply. The quote requires access to the full stored message. It can include earlier replies from the conversation.
+You review up to 8,000 characters of plain text. When you approve the draft, Sidago Mail can add the mailbox signature and quote the original message below your reply. The quote requires access to the full stored message. It can include earlier replies from the conversation.
 
 [Remie](./ai-assistant.mdx) and a connected [MCP client](../api/mcp.mdx) can write a draft too, with `draft_reply`. It lands in the same places, is reviewed the same way, and replaces the thread's pending draft if there is one. Such a draft answers the thread's newest message: a reply goes to its sender, and a follow-up after one of your own messages goes to the person that message was written to, never to your own mailbox. Its subject is the thread's, skipping an auto-reply such as an out-of-office, unless the draft sets its own.
 
 ## What the draft is grounded in
 
-The agent writes with the same context as an [AI reply draft](./unibox.mdx#ai-drafts). It uses up to 20 recent messages, what Michael Mail knows about the contact (their name, company, and any custom fields on their record), your workspace [voice profile and writing language](./unibox.mdx#ai-drafts) (what you sell, who you sell to, your house voice), and any [enabled skills](./ai-skills.mdx). The more you fill in your voice profile and keep contact records complete, the more the drafts sound like you and speak to the person.
+The agent writes with the same context as an [AI reply draft](./unibox.mdx#ai-drafts). It uses up to 20 recent messages, what Sidago Mail knows about the contact (their name, company, and any custom fields on their record), your workspace [voice profile and writing language](./unibox.mdx#ai-drafts) (what you sell, who you sell to, your house voice), and any [enabled skills](./ai-skills.mdx). The more you fill in your voice profile and keep contact records complete, the more the drafts sound like you and speak to the person.
 
 ## Cost and failures
 
 - **Shared conversations.** To approve a draft, you need access to the sending mailbox and all mailboxes holding the conversation.
-- **Scheduling interrupted.** Michael Mail cancels the pending send before offering the same draft for approval again. If the send may already have started, the draft stays closed. Check **Scheduled** and **Sent** before writing another reply.
+- **Scheduling interrupted.** Sidago Mail cancels the pending send before offering the same draft for approval again. If the send may already have started, the draft stays closed. Check **Scheduled** and **Sent** before writing another reply.
 - **Metered workspaces** pay for the tokens used to create each draft. If the model is unavailable, no draft is created and nothing is charged.
 - **Balance too low.** When the balance does not cover a typical draft, the agent simply does not draft that reply. Your inbox and campaigns are unaffected; you just handle that one by hand. Add money, or turn on automatic reload, under **Settings, Billing**.
 

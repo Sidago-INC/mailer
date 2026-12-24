@@ -66,7 +66,7 @@ type JobEventFolderUpdate struct {
 	ID      uuid.UUID `json:"id" avro:"id"`
 	Folder  string    `json:"folder" avro:"folder"`
 	// Relayed answers a MESSAGE_FOLDER: the provider has the message in Folder
-	// because Michael Mail put it there, so only provider_folder follows.
+	// because Sidago Mail put it there, so only provider_folder follows.
 	Relayed bool `json:"relayed,omitempty" avro:"relayed"`
 	// Where the move left the message, when its handle changed with it: the
 	// new Graph id, or the IMAP folder, UIDVALIDITY and UID.

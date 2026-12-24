@@ -1,0 +1,47 @@
+# Override for running Sidago Mail on a shared host behind the existing nginx.
+#
+# Use with the Coolify compose file (deploy/docker-compose.coolify.yml), copied
+# to the server as docker-compose.yml together with this file as
+# docker-compose.override.yml. Everything binds to 127.0.0.1 only, so nothing is
+# reachable from the internet except through nginx on the host.
+#
+# The images are built locally and loaded onto the host, so every custom service
+# is set to pull_policy: never. Without that, compose would try to pull
+# sidago-mail/<name>:prod from a registry that does not exist.
+#
+# Host loopback ports: 18080 backend, 18081 web, 18082 admin, 18083 tracking,
+# 18084 realtime, 18085 forms. The portal is not exposed (no PORTAL_DOMAIN yet).
+
+services:
+  backend:
+    pull_policy: never
+    ports: ["127.0.0.1:18080:8080"]
+
+  web:
+    pull_policy: never
+    ports: ["127.0.0.1:18081:80"]
+
+  admin:
+    pull_policy: never
+    ports: ["127.0.0.1:18082:80"]
+
+  tracking:
+    pull_policy: never
+    ports: ["127.0.0.1:18083:3000"]
+
+  realtime:
+    pull_policy: never
+    ports: ["127.0.0.1:18084:4000"]
+
+  forms:
+    pull_policy: never
+    ports: ["127.0.0.1:18085:8090"]
+
+  consumer:
+    pull_policy: never
+
+  worker:
+    pull_policy: never
+
+  portal:
+    pull_policy: never

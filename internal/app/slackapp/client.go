@@ -1,8 +1,8 @@
-// Package slackapp is the Michael Mail app for Slack: the assistant in DMs, threads
+// Package slackapp is the Sidago Mail app for Slack: the assistant in DMs, threads
 // and the assistant pane, notification cards, the unified inbox mirrored into a
 // channel, and the App Home. Every inbound request is signature-verified before
 // it is read, and anything the bot does for a Slack member runs as the linked
-// Michael Mail member with that member's current permissions.
+// Sidago Mail member with that member's current permissions.
 package slackapp
 
 import (

@@ -3,7 +3,7 @@ title: CLI
 description: The michaelmail command line interface. Sign in once, then drive campaigns, contacts, mailboxes and the inbox from your terminal, from CI, or from an agent.
 ---
 
-`michaelmail` is the command line interface to Michael Mail. It signs in as you, holds one credential per host, and speaks only the public REST API, so it works against the hosted service and against any self-hosted instance you can reach.
+`michaelmail` is the command line interface to Sidago Mail. It signs in as you, holds one credential per host, and speaks only the public REST API, so it works against the hosted service and against any self-hosted instance you can reach.
 
 ```bash
 michaelmail auth login
@@ -34,7 +34,7 @@ Installs to `~/.local/bin`, so it needs no root and no toolchain. The script ver
 irm https://michaelmail.invalid/cli.ps1 | iex
 ```
 
-Installs to `%LOCALAPPDATA%\Michael Mail\bin` and adds it to your user PATH. No admin rights.
+Installs to `%LOCALAPPDATA%\Sidago Mail\bin` and adds it to your user PATH. No admin rights.
 
 **Homebrew** (macOS and Linux)
 
@@ -66,7 +66,7 @@ mv "$(go env GOPATH)/bin/cli" "$(go env GOPATH)/bin/michaelmail"
 
 The package directory is `cmd/cli`, so `go install` names the binary `cli`. Rename it, or use one of the channels above.
 
-**Already have a Michael Mail instance?** The binary ships inside the backend image:
+**Already have a Sidago Mail instance?** The binary ships inside the backend image:
 
 ```bash
 docker compose -p michaelmail exec backend michaelmail --help

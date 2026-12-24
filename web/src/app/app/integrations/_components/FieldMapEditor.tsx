@@ -1,4 +1,4 @@
-// FieldMapEditor — lets a user control exactly which Michael Mail fields land in
+// FieldMapEditor — lets a user control exactly which Sidago Mail fields land in
 // which provider fields for one CRM object. Standard fields (email/name/company/
 // phone) map automatically; rows here ADD or OVERRIDE on top of that default,
 // so the connection writes precisely what the user configured instead of a fixed
@@ -97,7 +97,7 @@ export default function FieldMapEditor({
                     return;
                 }
             } else if (!row.michaelmail_field.trim()) {
-                toast.error(`The mapping for "${ext}" needs a Michael Mail field`);
+                toast.error(`The mapping for "${ext}" needs a Sidago Mail field`);
                 return;
             }
             out.push({
@@ -117,7 +117,7 @@ export default function FieldMapEditor({
     return (
         <div className="space-y-2.5">
             <p className="text-[11.5px] text-slate-500 leading-relaxed">
-                Email, name, company and phone map automatically. Add rows to send more Michael Mail data
+                Email, name, company and phone map automatically. Add rows to send more Sidago Mail data
                 into {object.label.toLowerCase()} fields, or override a default.
             </p>
 
@@ -139,7 +139,7 @@ export default function FieldMapEditor({
                                             onChange={(v) => patch(i, { michaelmail_field: v })}
                                             options={michaelmailOptions}
                                             className="w-full"
-                                            aria-label="Michael Mail field"
+                                            aria-label="Sidago Mail field"
                                         />
                                     )}
                                 </div>

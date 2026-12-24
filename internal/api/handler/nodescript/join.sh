@@ -1,5 +1,5 @@
 #!/bin/sh
-# Join this machine to a Michael Mail fleet.
+# Join this machine to a Sidago Mail fleet.
 #
 #   curl -fsSL https://<your-instance>/join.sh | sh -s -- \
 #     --url https://<your-instance> --token <join-token> --role worker
@@ -42,9 +42,9 @@ die()  { printf 'error: %s\n' "$*" >&2; exit 1; }
 
 usage() {
   cat <<'USAGE'
-Join a machine to a Michael Mail fleet.
+Join a machine to a Sidago Mail fleet.
 
-  --url <url>        Your Michael Mail instance, e.g. https://app.example.com  (required)
+  --url <url>        Your Sidago Mail instance, e.g. https://app.example.com  (required)
   --token <token>    Fleet join token. Issue one in Fleet settings, or with
                      `michaelmailctl fleet join-token`.                        (required)
   --role <role>      worker | consumer                                     (required)
@@ -499,7 +499,7 @@ render_unit() {
   MOUNTS=$(docker_mounts)
   cat <<UNIT
 [Unit]
-Description=Michael Mail $MICHAELMAIL_ROLE
+Description=Sidago Mail $MICHAELMAIL_ROLE
 After=docker.service network-online.target
 Requires=docker.service
 
@@ -789,7 +789,7 @@ install_updater() {
 
   cat > /etc/systemd/system/michaelmail-node-update.service <<'UNIT'
 [Unit]
-Description=Apply the Michael Mail version the control plane asked for
+Description=Apply the Sidago Mail version the control plane asked for
 
 [Service]
 Type=oneshot
@@ -798,7 +798,7 @@ UNIT
 
   cat > /etc/systemd/system/michaelmail-node-update.timer <<'UNIT'
 [Unit]
-Description=Check for a new Michael Mail version
+Description=Check for a new Sidago Mail version
 
 [Timer]
 OnBootSec=2min
@@ -933,7 +933,7 @@ start_node() {
   systemctl restart "$service"
 
   log ""
-  log "Done. This machine is now a Michael Mail $MICHAELMAIL_ROLE."
+  log "Done. This machine is now a Sidago Mail $MICHAELMAIL_ROLE."
   log ""
   log "  Node id      $NODE_ID"
   log "  Version      $DESIRED_VERSION"

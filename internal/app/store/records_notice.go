@@ -67,14 +67,14 @@ func recordsNoticeText(typ, name string, dr *graphkit.DomainRecords) (title, bod
 	}
 	p := dr.Domain.DNSProvider
 	if p.CanConnectCloudflare() {
-		// Cloudflare: the workspace connects the account and Michael Mail writes the records, so the notice asks
+		// Cloudflare: the workspace connects the account and Sidago Mail writes the records, so the notice asks
 		// for that and lists nothing to type in. The records stay on the domain's page for anyone who wants them.
 		title = "Connect Cloudflare to finish setting up " + name
 		if dr.Reminder > 0 {
 			title = "Reminder: connect Cloudflare to finish setting up " + name
 		}
-		return title, "The DNS for " + name + " is in Cloudflare. Connect your Cloudflare account in Michael Mail, by signing in with Cloudflare or pasting an API token, " +
-			"and Michael Mail adds the " + n + " its mailboxes need. It takes about a minute, and nothing else in your Cloudflare account changes.", true
+		return title, "The DNS for " + name + " is in Cloudflare. Connect your Cloudflare account in Sidago Mail, by signing in with Cloudflare or pasting an API token, " +
+			"and Sidago Mail adds the " + n + " its mailboxes need. It takes about a minute, and nothing else in your Cloudflare account changes.", true
 	}
 	title = "Add " + n + " to finish setting up " + name
 	if dr.Reminder > 0 {

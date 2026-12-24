@@ -1,6 +1,6 @@
 // Package outreachsource is the provider-neutral shape of another outreach tool's
 // account. Each provider package reads its own API into these types and knows
-// nothing about Michael Mail; the migration applies them.
+// nothing about Sidago Mail; the migration applies them.
 package outreachsource
 
 import (
@@ -239,7 +239,7 @@ type Step struct {
 	NewThread bool `json:"new_thread,omitempty"`
 }
 
-// Variant is one version of a step, already in Michael Mail's template syntax.
+// Variant is one version of a step, already in Sidago Mail's template syntax.
 type Variant struct {
 	Subject string `json:"subject"`
 	Body    string `json:"body"`

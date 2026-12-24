@@ -85,7 +85,7 @@ type Warmup struct {
 	AverageScore *int `json:"average_score"`
 }
 
-// GroupView is the group's brand as Michael Mail applies it to every workspace sent with it.
+// GroupView is the group's brand as Sidago Mail applies it to every workspace sent with it.
 type GroupView struct {
 	ExternalID string      `json:"external_id"`
 	Branded    bool        `json:"branded"`

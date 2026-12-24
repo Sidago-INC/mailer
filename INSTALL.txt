@@ -1,4 +1,4 @@
-MICHAEL MAIL - VPS INSTALL GUIDE
+SIDAGO MAIL - VPS INSTALL GUIDE
 Email warmup and campaign platform. Customised by Michael.
 Based on Warmbly (open source, Apache License 2.0). See NOTICE.
 ========================================================================
@@ -81,8 +81,8 @@ cat > .env <<ENV
 APP_ENV=prod
 DEPLOYMENT_MODE=self_hosted
 DISABLE_REGISTRATION=invite_only
-EMAIL_BRAND_NAME="Michael Mail"
-EMAIL_NAME="Michael Mail"
+EMAIL_BRAND_NAME="Sidago Mail"
+EMAIL_NAME="Sidago Mail"
 
 AUTH_SECRET=$(openssl rand -base64 32)
 INTERNAL_API_TOKEN=$(openssl rand -hex 24)

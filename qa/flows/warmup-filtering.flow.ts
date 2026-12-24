@@ -6,7 +6,7 @@ test("hide warmup sent by other services from the inbox", async ({ page, proof }
   await page.goto("/app/settings/sending");
   const section = page.getByText("Warmup from other services", { exact: true });
   await section.scrollIntoViewIfNeeded();
-  const marker = page.getByRole("switch", { name: "Hide warmup from another Michael Mail" });
+  const marker = page.getByRole("switch", { name: "Hide warmup from another Sidago Mail" });
   await expect(marker).toHaveAttribute("aria-checked", "false");
   await proof.chapter("Warmup from other services", "Off by default: nothing is hidden until the workspace asks");
   await proof.shot("external-warmup-off", { caption: "The new section under Settings > Sending, off by default." });
@@ -24,7 +24,7 @@ test("hide warmup sent by other services from the inbox", async ({ page, proof }
   await page.getByRole("button", { name: "Add", exact: true }).click();
   await expect(page.getByRole("button", { name: "Remove wrm-7q2x" })).toBeVisible();
   expect((await saved).ok()).toBe(true);
-  await proof.shot("external-warmup-on", { caption: "Another Michael Mail's warmup and a tool's warmup tag are now kept out of the inbox." });
+  await proof.shot("external-warmup-on", { caption: "Another Sidago Mail's warmup and a tool's warmup tag are now kept out of the inbox." });
 });
 
 test("turn on a warmup filter tag for one mailbox", async ({ page, proof }) => {

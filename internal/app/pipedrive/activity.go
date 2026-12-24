@@ -82,7 +82,7 @@ func (s *Service) OnEvent(ctx context.Context, orgID uuid.UUID, eventType models
 		// "Last opened" is a date in Pipedrive: one write per contact per day.
 		job.DedupeKey = fmt.Sprintf("%s:%s:%s", job.Payload["event"], email, time.Now().UTC().Format("2006-01-02"))
 	case models.WebhookEventContactUpdated:
-		// A Michael Mail edit is the most recent change: two-way and push fields go
+		// A Sidago Mail edit is the most recent change: two-way and push fields go
 		// to Pipedrive. Pipedrive's own edits arrive through the pull, which
 		// writes the contact without emitting this event, so nothing loops.
 		if str(m, "entity_type") != string(models.AuditEntityContact) {
@@ -151,7 +151,7 @@ func (s *Service) mailboxOwner(ctx context.Context, o *org, p map[string]any) in
 	return extID(s.ownerFor(ctx, o, uid))
 }
 
-// jobContact resolves the Michael Mail contact a job is about. create allows a
+// jobContact resolves the Sidago Mail contact a job is about. create allows a
 // Pipedrive person to be created for them (sends and replies, never opens).
 func (s *Service) jobContact(ctx context.Context, o *org, p map[string]any, create bool) (uuid.UUID, string, *models.CRMContactRecord, error) {
 	var contactID uuid.UUID
@@ -202,7 +202,7 @@ func (s *Service) openDeal(ctx context.Context, o *org, contactID uuid.UUID) int
 }
 
 // logEmail writes a send or a reply as a done Email activity on the person,
-// their organization and their open deal, and updates the Michael Mail fields.
+// their organization and their open deal, and updates the Sidago Mail fields.
 //
 // A retry never logs the same email twice: the logged activity is linked to
 // the send's task (or, for a reply, to this job) before anything else can fail.
@@ -252,7 +252,7 @@ func (s *Service) logEmail(ctx context.Context, o *org, job *models.CRMSyncJob) 
 		if campaign != "" {
 			head.WriteString("<br><b>Campaign:</b> " + html.EscapeString(campaign))
 		}
-		head.WriteString("<br><i>Logged by Michael Mail</i></p>")
+		head.WriteString("<br><i>Logged by Sidago Mail</i></p>")
 		body := map[string]any{
 			"subject":      truncateRunes(title, 250),
 			"type":         "email",
@@ -357,7 +357,7 @@ func currentStatus(rec *models.CRMContactRecord) string {
 	return rec.Properties[statusKey]
 }
 
-// rememberStatus keeps the last written Michael Mail status on the record, so a
+// rememberStatus keeps the last written Sidago Mail status on the record, so a
 // follow-up send never turns "Interested" back into "Contacted".
 func (s *Service) rememberStatus(ctx context.Context, o *org, contactID uuid.UUID, status string) {
 	if status == "" {
@@ -374,7 +374,7 @@ func (s *Service) rememberStatus(ctx context.Context, o *org, contactID uuid.UUI
 	_ = s.d.Repo.UpsertContactRecord(ctx, rec)
 }
 
-// pushOnlyBody is the mapped fields Michael Mail owns outright.
+// pushOnlyBody is the mapped fields Sidago Mail owns outright.
 func (s *Service) pushOnlyBody(ctx context.Context, o *org, c *models.Contact) map[string]any {
 	narrowed := *o
 	narrowed.Config.FieldMap = map[string]string{}
@@ -504,7 +504,7 @@ func (s *Service) logEvent(ctx context.Context, o *org, job *models.CRMSyncJob) 
 	case "unsubscribe":
 		values[fieldStatus] = statusUnsubscribed
 		if o.Config.Activity.Unsubscribes {
-			note := map[string]any{"content": "Unsubscribed from Michael Mail outreach.", "person_id": extID(ext)}
+			note := map[string]any{"content": "Unsubscribed from Sidago Mail outreach.", "person_id": extID(ext)}
 			if rec != nil && rec.CompanyExternalID != "" {
 				note["org_id"] = extID(rec.CompanyExternalID)
 			}
@@ -592,7 +592,7 @@ func (s *Service) createOnce(ctx context.Context, o *org, job *models.CRMSyncJob
 		ObjectType: objectType, LocalID: job.ID, ExternalID: id(created)})
 }
 
-// pushContactFields writes a Michael Mail contact's two-way and push fields to its
+// pushContactFields writes a Sidago Mail contact's two-way and push fields to its
 // linked person. Contacts not in Pipedrive are left alone.
 func (s *Service) pushContactFields(ctx context.Context, o *org, p map[string]any) error {
 	contactID, err := uuid.Parse(str(p, "contact_id"))

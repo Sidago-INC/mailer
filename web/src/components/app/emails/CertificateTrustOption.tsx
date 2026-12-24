@@ -43,7 +43,7 @@ export default function CertificateTrustOption({
                                         onChange={(e) => onChange(e.target.checked)}
                                     />
                                     <span className="text-[11.5px] text-slate-700 leading-relaxed">
-                                        Trust this server's own certificate. Michael Mail remembers the certificate it sees now
+                                        Trust this server's own certificate. Sidago Mail remembers the certificate it sees now
                                         and stops connecting if it ever changes, until you confirm the new one.
                                     </span>
                                 </label>

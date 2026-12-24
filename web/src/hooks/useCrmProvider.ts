@@ -17,7 +17,7 @@ export interface CrmProviderState {
 }
 
 // Which CRM the workspace runs on. Every CRM surface reads this to show the
-// connected CRM's records, wording and logo instead of Michael Mail's own.
+// connected CRM's records, wording and logo instead of Sidago Mail's own.
 export default function useCrmProvider(): CrmProviderState {
     const { data, isLoading } = useCrmSettings();
     const provider = data?.provider ?? "native";

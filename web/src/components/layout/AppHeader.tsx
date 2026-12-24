@@ -2,7 +2,7 @@
 //
 // Reads as one continuous line across the entire top of the shell:
 //
-//   [Michael Mail logo]  >  [Org picker]  >  [Current section]      [⌘K  ⚡]
+//   [Sidago Mail logo]  >  [Org picker]  >  [Current section]      [⌘K  ⚡]
 //
 // The logo sits over the sidebar column, the org picker + section live
 // in the open area, the right side has connection indicator + search.
@@ -42,7 +42,7 @@ import { useHeaderBreadcrumbs } from "@/hooks/useHeaderBreadcrumbs";
 export function AppHeader({ onMenu }: { onMenu?: () => void }) {
     const crumbs = useHeaderBreadcrumbs();
     const restricted = useAccessRestricted();
-    // A client member of a branded workspace sees none of Michael Mail's own plan or release surfaces.
+    // A client member of a branded workspace sees none of Sidago Mail's own plan or release surfaces.
     const clientBrand = useClientBrand();
     // A reseller bills a managed workspace, so it has no balance to show or top up.
     const managed = usePartnerManaged() !== null;

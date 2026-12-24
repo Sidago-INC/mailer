@@ -1,6 +1,6 @@
-# Michael Mail for Make
+# Sidago Mail for Make
 
-The Michael Mail [Make.com](https://www.make.com/) Custom App, built in the Make Apps SDK format (IML / `.iml.json`). It exposes Michael Mail triggers, actions, and searches over the public API at `https://api.michaelmail.invalid/v1`, authenticated with OAuth2.
+The Sidago Mail [Make.com](https://www.make.com/) Custom App, built in the Make Apps SDK format (IML / `.iml.json`). It exposes Sidago Mail triggers, actions, and searches over the public API at `https://api.michaelmail.invalid/v1`, authenticated with OAuth2.
 
 The customer-facing guide lives at [docs.michaelmail.invalid/guides/make](https://docs.michaelmail.invalid/guides/make/).
 
@@ -34,7 +34,7 @@ For typical workspaces, polling catches everything.
 
 ## Prerequisites
 
-1. Register an OAuth application in the Michael Mail dashboard (`POST /v1/oauth/applications`, or Settings -> Developer -> OAuth apps). Set the redirect URI to Make's callback:
+1. Register an OAuth application in the Sidago Mail dashboard (`POST /v1/oauth/applications`, or Settings -> Developer -> OAuth apps). Set the redirect URI to Make's callback:
    ```
    https://www.make.com/oauth/cb/app
    ```

@@ -75,9 +75,9 @@ function copyFor(key: StepKey, names: string[], mailboxes: number): Copy {
             };
         case "delegation":
             return {
-                pending: "Connect your mailboxes to Michael Mail",
-                active: "Connecting your mailboxes to Michael Mail",
-                done: "Mailboxes connected to Michael Mail",
+                pending: "Connect your mailboxes to Sidago Mail",
+                active: "Connecting your mailboxes to Sidago Mail",
+                done: "Mailboxes connected to Sidago Mail",
                 hint: "No passwords to copy and no sign-in prompts.",
             };
         case "ready":
@@ -232,7 +232,7 @@ export function activityLine(track: Track, names: string[]): string {
         case "mailboxes":
             return "The provider is creating the mailboxes. This can take a while; nothing is needed from you.";
         case "delegation":
-            return "Connecting each mailbox to Michael Mail. No passwords to copy and no sign-in prompts.";
+            return "Connecting each mailbox to Sidago Mail. No passwords to copy and no sign-in prompts.";
         case "ready":
             return "Turning warmup on. It starts slowly and ramps on its own.";
         default:

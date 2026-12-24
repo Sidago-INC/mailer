@@ -114,7 +114,7 @@ export interface SendPause {
     held: boolean;
     /** When a timed pause ends. */
     until?: string;
-    /** When Michael Mail lets a held mailbox try one more send on its own. */
+    /** When Sidago Mail lets a held mailbox try one more send on its own. */
     retry_at?: string;
     provider_message?: string;
     /** POST /emails/:id/resume-sending can lift it; an authentication hold needs a reconnect. */

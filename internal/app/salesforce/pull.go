@@ -249,7 +249,7 @@ func (s *Service) optOutFromSalesforce(ctx context.Context, c *conn, ct reposito
 	}
 }
 
-// pullFields writes the pull rules' values onto the Michael Mail contact.
+// pullFields writes the pull rules' values onto the Sidago Mail contact.
 func (s *Service) pullFields(ctx context.Context, c *conn, object string, rec Record, ct repository.SalesforceContact) {
 	rules := c.settings.rulesFor(object, DirectionPull)
 	if len(rules) == 0 || s.Contacts == nil {

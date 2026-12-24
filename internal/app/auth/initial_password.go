@@ -168,7 +168,7 @@ func appCannotChangePassword(data *AuthData, userAgent string) bool {
 	if data.SupportsPasswordChange {
 		return false
 	}
-	return data.AppAttest != nil || (strings.HasPrefix(userAgent, "Michael Mail/") && strings.Contains(userAgent, " CFNetwork/"))
+	return data.AppAttest != nil || (strings.HasPrefix(userAgent, "Sidago Mail/") && strings.Contains(userAgent, " CFNetwork/"))
 }
 
 // passwordDigest names a stored hash without keeping it in the cache.

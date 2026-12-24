@@ -176,7 +176,7 @@ func TestGenerateRegistrationCodeHTML(t *testing.T) {
 		substr string
 	}{
 		{"contains the verification code", code},
-		{"welcome heading", "Welcome to Michael Mail"},
+		{"welcome heading", "Welcome to Sidago Mail"},
 		{"registration prompt", "finish creating your account"},
 		{"expiry notice", "Expires in 15 minutes"},
 		{"title tag", "<title>Your Verification Code</title>"},
@@ -389,7 +389,7 @@ func TestGenerateTrialExpiredHTML(t *testing.T) {
 		"Your free trial has ended",
 		"Choose a plan</a>",
 		AppURL() + "/settings/billing", // billing CTA href
-		"<title>Your Michael Mail trial has ended</title>",
+		"<title>Your Sidago Mail trial has ended</title>",
 	}
 	for _, s := range checks {
 		if !strings.Contains(html, s) {
@@ -445,7 +445,7 @@ func TestGenerateNotificationHTML_WithCTA(t *testing.T) {
 		"#f5f6f8",
 		"New sign-in",
 		"Signed in from Chrome.",
-		"Open in Michael Mail</a>", // default CTA label
+		"Open in Sidago Mail</a>", // default CTA label
 		AppURL() + "/app/settings/security",
 		"<title>New sign-in</title>",
 	}
@@ -461,7 +461,7 @@ func TestGenerateNotificationHTML_NoCTA(t *testing.T) {
 	if err != nil {
 		t.Fatalf("GenerateNotificationHTML returned error: %v", err)
 	}
-	if strings.Contains(html, "Open in Michael Mail") {
+	if strings.Contains(html, "Open in Sidago Mail") {
 		t.Error("notification: no button should render when ctaURL is empty")
 	}
 }
@@ -583,7 +583,7 @@ func TestBusinessConstantsOnSelfHost(t *testing.T) {
 
 // A rebranded install must not leak the product's own name into copy a
 // recipient reads. Every template that names the product reads it from
-// EMAIL_BRAND_NAME, so a half-rebrand (an Acme header over Michael Mail prose) is
+// EMAIL_BRAND_NAME, so a half-rebrand (an Acme header over Sidago Mail prose) is
 // the failure this covers.
 func TestTemplatesUseTheConfiguredName(t *testing.T) {
 	t.Setenv("DEPLOYMENT_MODE", "self_hosted")
@@ -608,7 +608,7 @@ func TestTemplatesUseTheConfiguredName(t *testing.T) {
 			if err != nil {
 				t.Fatalf("render: %v", err)
 			}
-			if strings.Contains(html, "Michael Mail") {
+			if strings.Contains(html, "Sidago Mail") {
 				t.Error("rebranded install still renders the product's own name")
 			}
 			if !strings.Contains(html, "Acme") {

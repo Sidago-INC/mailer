@@ -92,7 +92,7 @@ Workspace events never fan out to everyone. Reply and bounce alerts go to the ow
 A **Positive reply**, **Reply received**, **Out-of-office detected** or **Mail that needs action** notification is about one message in the [Unibox](./unibox.mdx), and it stays in step with it:
 
 - **Clicking it opens that conversation**, not the inbox in general.
-- **Reading the message reads the notification**, wherever you read it: in the Unibox, through the API, or in Gmail or Outlook, which Michael Mail picks up on the next sync. A notification read this way is not emailed later either.
+- **Reading the message reads the notification**, wherever you read it: in the Unibox, through the API, or in Gmail or Outlook, which Sidago Mail picks up on the next sync. A notification read this way is not emailed later either.
 - **Removing the message removes the notification.** Deleted mail, and mail later confirmed to be [warmup](./warmup.mdx), takes its notification out of the feed and the bell count. Warmup never raises one in the first place; this covers anything identified after it arrived. A push or Slack message already delivered cannot be recalled.
 - **Routine automated mail is not a reply.** DMARC aggregate reports, delivery failures and other system notices do not raise **Positive reply**, **Reply received** or **Out-of-office detected** alerts. If a message is identified as routine automated mail later, its false reply alert disappears from the feed and bell count, and its pending email is cancelled. Genuine out-of-office and automatic replies still use **Out-of-office detected** when enabled. Automated mail that needs your action keeps its separate **Mail that needs action** alert, and bounce and domain-authentication health alerts are unchanged.
 
@@ -131,7 +131,7 @@ Pick the window under **Settings > Notifications**, Email delivery: presets from
 
 Security sign-in alerts ignore the window and always send immediately.
 
-Notification emails carry only text Michael Mail wrote or your workspace chose. A reply or auto-reply email names who wrote but leaves out the subject they gave it, which the dashboard and mobile feed still show, and a campaign name that reads as a web address or an email address appears as "A campaign".
+Notification emails carry only text Sidago Mail wrote or your workspace chose. A reply or auto-reply email names who wrote but leaves out the subject they gave it, which the dashboard and mobile feed still show, and a campaign name that reads as a web address or an email address appears as "A campaign".
 
 Each person also has a rolling 24-hour budget of notification emails (25 by default, configurable when self-hosting). Past it, alerts stay in the feed. With bundling, normal use never approaches this.
 
@@ -147,7 +147,7 @@ In the [iOS app](./mobile.mdx), open **Notifications** under **More** on iPhone 
 
 Below the feed, **Delivered to** lists the channels. **In the app** is always on. **Push**, **Email** and **Slack** each apply to every kind of alert you keep on. When a channel is on for only some alerts, its row says so. Under **Email bundling**, **Send at most** sets the bundling window from the range your server allows. Sign-in alerts always send right away. **Your Slack account** opens your own [Slack link](./slack.mdx#slack-in-the-ios-app).
 
-Your account preferences and the iOS permission are separate. If notifications are off for Michael Mail in iOS, the app offers **Turn on in iOS Settings**. Logging out asks the server to stop push for this device first. If you're offline or your session already ended, the server may not hear about it. To end a lost device's session, use **Profile > Signed-in devices** on another device.
+Your account preferences and the iOS permission are separate. If notifications are off for Sidago Mail in iOS, the app offers **Turn on in iOS Settings**. Logging out asks the server to stop push for this device first. If you're offline or your session already ended, the server may not hear about it. To end a lost device's session, use **Profile > Signed-in devices** on another device.
 
 </Fold>
 

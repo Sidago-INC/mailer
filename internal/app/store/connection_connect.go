@@ -143,7 +143,7 @@ func (s *Service) StartConnect(ctx context.Context, in ConnectStartInput, origin
 	cctx, cancel := context.WithTimeout(ctx, connectCallBudget)
 	defer cancel()
 	sess, err := connectClient(apiURL).CreateConnectSession(cctx, graphkit.PartnerConnectInput{
-		Name: "Michael Mail", InstanceURL: instanceURL(), ReturnURL: strings.TrimSpace(in.ReturnURL),
+		Name: "Sidago Mail", InstanceURL: instanceURL(), ReturnURL: strings.TrimSpace(in.ReturnURL),
 		CodeChallenge: graphkit.CodeChallenge(verifier), CodeChallengeMethod: "S256", Mode: mode,
 	})
 	if err != nil {

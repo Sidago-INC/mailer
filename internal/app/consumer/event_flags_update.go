@@ -103,7 +103,7 @@ func (s *JobsService) HandleFlagsAdd(ctx context.Context, e *models.JobEventFlag
 	// Read state is its own column, so gaining \Seen is a change even when the
 	// flag array already carried it. Gmail and Graph report read state this
 	// way; without this the unibox would only ever be marked read from inside
-	// Michael Mail, leaving mail the customer read in their own client unread here.
+	// Sidago Mail, leaving mail the customer read in their own client unread here.
 	update := repository.UpdateUniboxEntry{}
 	if models.SeenFromFlags(e.Flags) && !email.Seen {
 		seen := true
@@ -236,7 +236,7 @@ const ownerActivityArrivalGrace = 2 * time.Minute
 
 // noteOwnerActivity records the owner acting on their own mail at the
 // provider. Callers pass only changes our store did not already hold, so a
-// change made in Michael Mail and echoed back by the sync never counts, and a
+// change made in Sidago Mail and echoed back by the sync never counts, and a
 // change to mail that only just arrived may be a filter finishing delivery.
 func (s *JobsService) noteOwnerActivity(ctx context.Context, accountID uuid.UUID, arrived time.Time) {
 	if s.WarmupRepo == nil || arrived.IsZero() || time.Since(arrived) < ownerActivityArrivalGrace {

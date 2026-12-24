@@ -134,7 +134,7 @@ func (s *service) PushContacts(ctx context.Context, orgID, connID uuid.UUID, con
 		var aerr error
 		switch conn.Provider {
 		case models.IntegrationHubSpot:
-			aerr = hubspotUpsertContact(ctx, token, ct.Email, props, "Synced from Michael Mail")
+			aerr = hubspotUpsertContact(ctx, token, ct.Email, props, "Synced from Sidago Mail")
 		case models.IntegrationPipedrive:
 			aerr = pipedriveUpsertPerson(ctx, pipedriveBase(conn), token, ct.Email, props)
 		case models.IntegrationClose:
@@ -256,7 +256,7 @@ func providerSupportsPush(p models.IntegrationProvider) bool {
 	return false
 }
 
-// contactSource normalizes a PushContact into the Michael Mail source vocabulary the
+// contactSource normalizes a PushContact into the Sidago Mail source vocabulary the
 // field map projects from.
 func contactSource(ct PushContact) map[string]any {
 	return map[string]any{

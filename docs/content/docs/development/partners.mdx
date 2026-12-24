@@ -1,9 +1,9 @@
 ---
 title: Partners
-description: Resellers that create, sign people in to and bill Michael Mail workspaces through the partner API. Off until an operator adds one.
+description: Resellers that create, sign people in to and bill Sidago Mail workspaces through the partner API. Off until an operator adds one.
 ---
 
-A partner is a reseller that sells Michael Mail inside its own product. Through the partner API it creates a Michael Mail workspace for each of its customers, signs that customer's people in without a Michael Mail password, issues the workspace an API key for its own integration, and bills the customer itself. GraphKit is one such partner on Michael Mail Cloud.
+A partner is a reseller that sells Sidago Mail inside its own product. Through the partner API it creates a Sidago Mail workspace for each of its customers, signs that customer's people in without a Sidago Mail password, issues the workspace an API key for its own integration, and bills the customer itself. GraphKit is one such partner on Sidago Mail Cloud.
 
 The partner API is off on every instance until an operator adds a partner. A self-hosted instance needs nothing for it: no setting, no external account, and no change to an upgrade. With no partner, every request to `/v1/partner` answers `401`.
 
@@ -27,7 +27,7 @@ A partner has:
 | Allowed hosts | Hosts a return URL the partner sends may point at |
 | Delegation domains | Domains you have confirmed the partner controls. A mailbox it attaches by `delegation` connects only on one of these, or on a domain its workspace verified itself. Empty by default; set it from the partner's page in the admin panel |
 | Webhook URL and signing secret | Where its events are delivered, and the secret they are signed with |
-| Token callback base and key | Where Michael Mail asks the partner for short-lived mailbox access tokens, and the key it presents |
+| Token callback base and key | Where Sidago Mail asks the partner for short-lived mailbox access tokens, and the key it presents |
 | Wholesale per mailbox-day | What the partner pays per enabled mailbox-day, for sending and warmup and for warmup only. Both start at zero |
 | Requests per second | The rate limit across all of the partner's keys, 20 to 1,000 (50 by default) |
 
@@ -43,7 +43,7 @@ A workspace a partner creates runs on the private **Managed** plan: every featur
 
 The [store](../guides/buy-mailboxes.mdx) is off in a managed workspace, because its customers buy in the partner's product: the dashboard shows no buy button, store link, **Purchased** tab, balance or **Add money**, and an empty **Mailboxes** page says mailboxes are added through the partner. Members with **Manage mailboxes** can still connect a mailbox they already have; it starts **off** (see [Enablement](#enablement)). An agency whose every client is managed has no **Store** page either.
 
-People reach the workspace only through the partner's one-time login links. Each person is a separate Michael Mail account bound to the partner's id for them and the key's mode, never to an existing account with the same email: a test key naming a person creates a test person and never reaches the live one. Their role comes from the partner on every sign-in (`admin` as Admin, `member` as Manager, `viewer` as Viewer). Such an account cannot set a password, add a passkey, a second factor or another sign-in method (`403 partner_account`), and a person the partner removes loses the membership and every session.
+People reach the workspace only through the partner's one-time login links. Each person is a separate Sidago Mail account bound to the partner's id for them and the key's mode, never to an existing account with the same email: a test key naming a person creates a test person and never reaches the live one. Their role comes from the partner on every sign-in (`admin` as Admin, `member` as Manager, `viewer` as Viewer). Such an account cannot set a password, add a passkey, a second factor or another sign-in method (`403 partner_account`), and a person the partner removes loses the membership and every session.
 
 The account signs in under an unguessable address in the reserved `.invalid` domain, which no other sign-in can match and which never receives mail. The person's `email` from the partner is kept as their **contact email**: it is what the dashboard and the API show for them (the user menu, profile, member, team and agency staff lists, Slack and app authorizations, the audit log and `GET /v1/me`), and it is refreshed on the upsert that creates the workspace and on every login link. The contact email is never a sign-in and never a mail destination; platform mail to these accounts is dropped. It is optional: without one the person is shown by name only, never under the `.invalid` address. An address that does not parse, or one under `.invalid`, is `400 invalid_request`. A name the [display-name rules](../api/error-codes.mdx#name-refusals) refuse is cleaned rather than refused, so a reconcile loop never sticks on it.
 
@@ -91,7 +91,7 @@ Errors are `{"error": {"code", "message", "request_id"}}`: `invalid_request`, `i
 
 With a webhook URL and secret set, every event is posted to the URL with `X-MichaelMail-Signature: t=<unix>,v1=<hex HMAC-SHA256(secret, "<unix>." + body)>`, the same scheme as [customer webhooks](../guides/webhooks.mdx), plus `X-MichaelMail-Event` and `X-MichaelMail-Event-Id`. For a day after a rotation the header carries a second `v1=` signed with the previous secret. The body is `{"id", "type", "created_at", "organization_external_id", "livemode", "data"}`, where `data` is the current state of what the event is about. Delivery is at least once and in no guaranteed order, retried with backoff for 72 hours; a `2xx` within 10 seconds counts as delivered. The webhook URL must be HTTPS and public, unless the instance allows unsafe webhook URLs (`MICHAELMAIL_ALLOW_UNSAFE_WEBHOOK_URLS`, development and self-hosted only).
 
-Events: `organization.updated` (state, plan or limit changed, and on cancellation), `organization.deleted` (the workspace is gone), `mailbox.created` (a mailbox was connected inside the workspace or through a connect link), `mailbox.updated` (its status, enablement or warmup state changed, not on every send) and `mailbox.deleted` (it was removed inside Michael Mail). `data` is the mailbox. A reader ignores types it does not know.
+Events: `organization.updated` (state, plan or limit changed, and on cancellation), `organization.deleted` (the workspace is gone), `mailbox.created` (a mailbox was connected inside the workspace or through a connect link), `mailbox.updated` (its status, enablement or warmup state changed, not on every send) and `mailbox.deleted` (it was removed inside Sidago Mail). `data` is the mailbox. A reader ignores types it does not know.
 
 ## Mailboxes
 
@@ -101,7 +101,7 @@ Every mailbox of a managed workspace has an id in the partner API (`id`, a UUID)
 
 `PUT /organizations/{external_id}/mailboxes/{partner_mailbox_id}` takes `source`, `email`, `provider`, `first_name`, `last_name`, `enablement` and `connection`:
 
-| `source` | `connection.method` | How Michael Mail connects it |
+| `source` | `connection.method` | How Sidago Mail connects it |
 |---|---|---|
 | `graphkit_infrastructure` (bought through the partner) | `token` (Google) | Through the same purchased-mailbox path as the [store](../guides/buy-mailboxes.mdx), with short-lived tokens from the partner's token callback (`POST {callback base}/mailboxes/{id}/access-token`). The token has to open exactly the attached address. Connects in the background a few seconds after the attach, retried with backoff |
 | `graphkit_infrastructure` | `delegation` (Google) | This instance's own Google service account. Only for a domain the workspace already holds an active grant for (it verified the domain, or the store bought it), or one of the partner's delegation domains; anything else is `422 delegation_not_allowed`. Also in the background |

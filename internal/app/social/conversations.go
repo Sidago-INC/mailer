@@ -264,7 +264,7 @@ func (s *Service) pullConversations(ctx context.Context, orgID uuid.UUID) {
 	}
 }
 
-// conversation is the workspace's conversation by Michael Mail id.
+// conversation is the workspace's conversation by Sidago Mail id.
 func (s *Service) conversation(ctx context.Context, orgID, id uuid.UUID) (*models.SocialConversation, error) {
 	c, err := s.Repo.GetConversation(ctx, orgID, id)
 	if err != nil {

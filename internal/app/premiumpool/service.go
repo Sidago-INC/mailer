@@ -295,7 +295,7 @@ func (s *Service) purchasable(ctx context.Context, sub *models.Subscription) (*m
 		if sub.ManagedByAgencyID != nil {
 			return nil, false, "This workspace uses the Premium pool slots of the agency that manages it."
 		}
-		return nil, false, "This workspace's plan is managed by Michael Mail. Contact support to change the Premium pool."
+		return nil, false, "This workspace's plan is managed by Sidago Mail. Contact support to change the Premium pool."
 	}
 	if sub == nil || sub.StripeSubscriptionID == nil || *sub.StripeSubscriptionID == "" || !sub.Status.IsActive() {
 		return nil, false, "A paid plan is needed to add the Premium pool."

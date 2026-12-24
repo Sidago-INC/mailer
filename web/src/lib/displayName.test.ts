@@ -45,16 +45,16 @@ describe("nameError", () => {
 });
 
 describe("appNameError", () => {
-    it.each(["Michael Mail", "Michael Mail Support", "HubSpot for michaelmail", "M i c h a e l M a i l", "MichaeIMaiI", "Michae1 Mai1", "Ｍｉｃｈａｅｌ Ｍａｉｌ"])(
+    it.each(["Sidago Mail", "Sidago Mail Support", "HubSpot for michaelmail", "M i c h a e l M a i l", "MichaeIMaiI", "Michae1 Mai1", "Ｍｉｃｈａｅｌ Ｍａｉｌ"])(
         "refuses %s",
-        (v) => expect(appNameError("Name", v)).toMatch(/cannot include Michael Mail/),
+        (v) => expect(appNameError("Name", v)).toMatch(/cannot include Sidago Mail/),
     );
 
     it.each(["Acme Sync", "Warm Leads", "Swarm"])("accepts %s", (v) => expect(appNameError("Name", v)).toBeNull());
 
     it("keeps an existing name editable", () => {
-        expect(appNameError("Name", "Michael Mail Sync", "Michael Mail Sync")).toBeNull();
-        expect(appNameError("Name", "Michael Mail Sync 2", "Michael Mail Sync")).toMatch(/cannot include Michael Mail/);
+        expect(appNameError("Name", "Sidago Mail Sync", "Sidago Mail Sync")).toBeNull();
+        expect(appNameError("Name", "Sidago Mail Sync 2", "Sidago Mail Sync")).toMatch(/cannot include Sidago Mail/);
     });
 });
 

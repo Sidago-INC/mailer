@@ -15,10 +15,10 @@ func registerSocialSenderTools(r *Registry) {
 		name, desc string
 		preview    bool
 	}{
-		{"get_social_sender_capacity", "Show today's action limits, campaign shares and estimated queue on a Michael Mail social account.", false},
+		{"get_social_sender_capacity", "Show today's action limits, campaign shares and estimated queue on a Sidago Mail social account.", false},
 		{"preview_social_sender_allocation", "Estimate today's social sends and the impact on other campaigns if this saved campaign starts. Requires an attached social account. Does not launch the campaign.", true},
 	} {
-		props := map[string]any{"account_id": strProp("Michael Mail social account UUID from /social/accounts.")}
+		props := map[string]any{"account_id": strProp("Sidago Mail social account UUID from /social/accounts.")}
 		required := []string{"account_id"}
 		if spec.preview {
 			props["campaign_id"] = strProp("Saved campaign UUID.")

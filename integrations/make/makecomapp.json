@@ -9,7 +9,7 @@
     "components": {
         "connection": {
             "michaelmail": {
-                "label": "Michael Mail",
+                "label": "Sidago Mail",
                 "connectionType": "oauth",
                 "codeFiles": {
                     "communication": "connections/michaelmail/api.iml.json",
@@ -73,7 +73,7 @@
         "module": {
             "newContact": {
                 "label": "New Contact",
-                "description": "Triggers when a contact is added to your Michael Mail workspace.",
+                "description": "Triggers when a contact is added to your Sidago Mail workspace.",
                 "moduleType": "trigger",
                 "connection": "michaelmail",
                 "codeFiles": {
@@ -427,7 +427,7 @@
             },
             "createCampaign": {
                 "label": "Create Campaign",
-                "description": "Creates a draft campaign. Add sequence steps, senders, and leads in Michael Mail, then start it.",
+                "description": "Creates a draft campaign. Add sequence steps, senders, and leads in Sidago Mail, then start it.",
                 "moduleType": "action",
                 "actionCrud": "create",
                 "connection": "michaelmail",

@@ -12,7 +12,7 @@ import (
 	"michaelmail/internal/models"
 )
 
-// PartnerMailboxView is a partner mailbox with what the partner API reads of its Michael Mail side.
+// PartnerMailboxView is a partner mailbox with what the partner API reads of its Sidago Mail side.
 type PartnerMailboxView struct {
 	Mailbox            models.PartnerMailbox
 	Status             string

@@ -454,7 +454,7 @@ function ConnectionForm({
                     )}
 
                     <div className="space-y-1.5">
-                        <Label htmlFor="graphkit-webhook">Michael Mail webhook URL</Label>
+                        <Label htmlFor="graphkit-webhook">Sidago Mail webhook URL</Label>
                         <div className="flex items-center gap-2">
                             <Input id="graphkit-webhook" value={conn.webhook_url} readOnly className="font-mono text-[12.5px]" onFocus={(e) => e.target.select()} />
                             <CopyButton value={conn.webhook_url} />

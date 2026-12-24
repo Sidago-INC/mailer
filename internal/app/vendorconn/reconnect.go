@@ -73,7 +73,7 @@ type reconnectJob struct {
 
 func reconnectUnavailable() *errx.Error {
 	return errx.NewWithIdentifier(errx.BadRequest, ErrIDReconnectUnavailable,
-		"Google sign-in is not set up on this instance, so an inbox vendor cannot sign in to mailboxes for Michael Mail.")
+		"Google sign-in is not set up on this instance, so an inbox vendor cannot sign in to mailboxes for Sidago Mail.")
 }
 
 // Reconnect has the vendor sign in again as one Google mailbox linked to the
@@ -117,7 +117,7 @@ func (s *Service) startReconnect(ctx context.Context, orgID, userID, connectionI
 		return nil, xerr
 	}
 	if _, ok := client.(mailvendor.ConsentRequester); !ok {
-		return nil, errx.NewWithIdentifier(errx.BadRequest, ErrIDReconnectUnsupported, labelOf(c.Vendor)+" cannot sign in to mailboxes for Michael Mail.")
+		return nil, errx.NewWithIdentifier(errx.BadRequest, ErrIDReconnectUnsupported, labelOf(c.Vendor)+" cannot sign in to mailboxes for Sidago Mail.")
 	}
 	linked, err := s.repo.LinkedGoogleMailboxes(ctx, orgID, connectionID)
 	if err != nil {
@@ -296,7 +296,7 @@ func (s *Service) driveReconnect(ctx context.Context, job *reconnectJob) (open b
 	}
 	cr, ok := client.(mailvendor.ConsentRequester)
 	if !ok {
-		return failAll(labelOf(c.Vendor) + " cannot sign in to mailboxes for Michael Mail.")
+		return failAll(labelOf(c.Vendor) + " cannot sign in to mailboxes for Sidago Mail.")
 	}
 	if s.consent == nil {
 		return failAll(reconnectUnavailable().Message)
@@ -336,7 +336,7 @@ func (s *Service) reconnectStep(ctx context.Context, c *models.VendorConnection,
 			m.Status, m.Message = ReconnectTrusting, ""
 			return
 		}
-		m.Status, m.Message = ReconnectFailed, firstNonEmpty(trust.Message, label+" could not add Michael Mail as a trusted app on "+domain+".")
+		m.Status, m.Message = ReconnectFailed, firstNonEmpty(trust.Message, label+" could not add Sidago Mail as a trusted app on "+domain+".")
 		return
 	}
 	id := m.EmailAccountID

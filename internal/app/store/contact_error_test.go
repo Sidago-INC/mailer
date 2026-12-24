@@ -22,7 +22,7 @@ func neutral(t *testing.T, where, s string) {
 	}
 }
 
-// What a member is told about a refused purchase is Michael Mail's own words, whatever the upstream sent.
+// What a member is told about a refused purchase is Sidago Mail's own words, whatever the upstream sent.
 func TestMemberStoreErrorsCarryNoUpstreamText(t *testing.T) {
 	s := New(Deps{Repo: newMemRepo()})
 	details, _ := json.Marshal(map[string]any{"fields": []string{"phone", hostile}, "reason": hostile})

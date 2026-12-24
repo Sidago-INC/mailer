@@ -24,7 +24,7 @@ const (
 
 	causeVendorUnauthorized = "vendor_unauthorized"
 	causeVendorUnreachable  = "vendor_unreachable"
-	// causeVendorAuthorizing parks a row while its vendor authorizes Michael Mail on the domain.
+	// causeVendorAuthorizing parks a row while its vendor authorizes Sidago Mail on the domain.
 	causeVendorAuthorizing = repository.ParkedVendorCause
 )
 
@@ -45,7 +45,7 @@ var importCauses = map[string]mailcause.Cause{
 	causeInvalidValue: {Key: causeInvalidValue, Title: "A value could not be read",
 		Fix: "A column on these rows holds a value that does not fit it, such as text in a port or limit column. The row names the column."},
 	causeMicrosoftSignin: {Key: causeMicrosoftSignin, Title: "Connect with Microsoft sign-in",
-		Fix: "Microsoft 365 and Outlook.com no longer accept passwords for IMAP. Use Sign in on each mailbox; a Microsoft 365 admin can approve Michael Mail once for the whole organization so each sign-in is one click."},
+		Fix: "Microsoft 365 and Outlook.com no longer accept passwords for IMAP. Use Sign in on each mailbox; a Microsoft 365 admin can approve Sidago Mail once for the whole organization so each sign-in is one click."},
 	causeGoogleSignin: {Key: causeGoogleSignin, Title: "Connect with Google sign-in",
 		Fix: "Google does not accept the account password for IMAP. Use Sign in on each mailbox, or add a 16-letter app password from myaccount.google.com/apppasswords to the row."},
 	causeProviderUnsupport: {Key: causeProviderUnsupport, Title: "Provider cannot connect over IMAP",
@@ -60,14 +60,14 @@ var importCauses = map[string]mailcause.Cause{
 		Fix: "The inbox vendor no longer accepts the API key saved for this account. Update the key from Add account > Inbox vendor, then retry these rows.", Retryable: true},
 	causeVendorUnreachable: {Key: causeVendorUnreachable, Title: "Vendor did not return the credentials",
 		Fix: "The inbox vendor did not answer with this mailbox's credentials, or no longer has it. Retry in a few minutes, or check the mailbox in the vendor's dashboard.", Retryable: true},
-	causeVendorAuthorizing: {Key: causeVendorAuthorizing, Title: "Vendor is authorizing Michael Mail",
-		Fix: "The inbox vendor is approving Michael Mail for these domains through the admin mailbox it holds, so nobody has to sign in. For Google it adds Michael Mail as a trusted app, then signs in to each mailbox. This usually takes a few minutes; the rows connect on their own when it finishes."},
+	causeVendorAuthorizing: {Key: causeVendorAuthorizing, Title: "Vendor is authorizing Sidago Mail",
+		Fix: "The inbox vendor is approving Sidago Mail for these domains through the admin mailbox it holds, so nobody has to sign in. For Google it adds Sidago Mail as a trusted app, then signs in to each mailbox. This usually takes a few minutes; the rows connect on their own when it finishes."},
 	"mailbox_grant_not_configured": {Key: "mailbox_grant_not_configured", Title: "Admin connections are not set up here",
 		Fix: "This instance has no Google service account or Microsoft app for admin connections. An operator configures them; see the self-hosting docs."},
 	"google_delegation_unauthorized": {Key: "google_delegation_unauthorized", Title: "Google refused the domain-wide delegation",
-		Fix: "In the Google Admin console, open Security > Access and data control > API controls > Domain-wide delegation and add Michael Mail's client ID with exactly the scopes shown in the import dialog. Then check the grant and retry.", Retryable: true},
+		Fix: "In the Google Admin console, open Security > Access and data control > API controls > Domain-wide delegation and add Sidago Mail's client ID with exactly the scopes shown in the import dialog. Then check the grant and retry.", Retryable: true},
 	"microsoft_consent_missing": {Key: "microsoft_consent_missing", Title: "Microsoft 365 admin consent is missing",
-		Fix: "A Global Administrator has to approve Michael Mail for the organization (Add account > Microsoft > Whole organization), then retry these rows.", Retryable: true},
+		Fix: "A Global Administrator has to approve Sidago Mail for the organization (Add account > Microsoft > Whole organization), then retry these rows.", Retryable: true},
 	"mailbox_grant_mailbox_unreachable": {Key: "mailbox_grant_mailbox_unreachable", Title: "No mailbox for this account",
 		Fix: "The provider has no mailbox for this user: the account may be suspended, disabled, or without an email license."},
 	"mailbox_grant_domain_mismatch": {Key: "mailbox_grant_domain_mismatch", Title: "Domain not covered by the grant",

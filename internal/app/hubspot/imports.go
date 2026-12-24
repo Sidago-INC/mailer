@@ -66,7 +66,7 @@ func (s *Service) listsError(ctx context.Context, o *org, err error) *errx.Error
 	return s.userError(ctx, o, err)
 }
 
-// importRow is one list member headed for Michael Mail.
+// importRow is one list member headed for Sidago Mail.
 type importRow struct {
 	ID, Email, FirstName, LastName, Company, Phone, JobTitle, Lifecycle, Owner string
 	OptedOut                                                                   bool
@@ -237,7 +237,7 @@ func (s *Service) BackfillPreview(ctx context.Context, orgID uuid.UUID) (*models
 	return p, nil
 }
 
-// StartBackfill queues the one-time copy of Michael Mail's own CRM data into HubSpot.
+// StartBackfill queues the one-time copy of Sidago Mail's own CRM data into HubSpot.
 func (s *Service) StartBackfill(ctx context.Context, orgID uuid.UUID, req *models.CRMBackfillRequest) *errx.Error {
 	if _, xerr := s.mustResolve(ctx, orgID); xerr != nil {
 		return xerr
@@ -247,7 +247,7 @@ func (s *Service) StartBackfill(ctx context.Context, orgID uuid.UUID, req *model
 	}
 	if err := s.d.Repo.EnqueueJob(ctx, &models.CRMSyncJob{
 		OrganizationID: orgID, Provider: provider, Kind: models.CRMJobBackfill,
-		DedupeKey: "backfill", Subject: "Copy Michael Mail CRM data to HubSpot",
+		DedupeKey: "backfill", Subject: "Copy Sidago Mail CRM data to HubSpot",
 		Payload: map[string]any{"deals": req.Deals, "tasks": req.Tasks, "notes": req.Notes},
 	}); err != nil {
 		return errx.InternalError()
@@ -377,7 +377,7 @@ func (s *Service) backfillDeal(ctx context.Context, o *org, id uuid.UUID) error 
 	return nil
 }
 
-// linkList links the Michael Mail contacts a list import created to their HubSpot
+// linkList links the Sidago Mail contacts a list import created to their HubSpot
 // records, so their sends log against the right person straight away.
 func (s *Service) linkList(ctx context.Context, o *org, listID string) error {
 	ids, _, err := o.Client.ListMemberIDs(ctx, listID, maxListImport)

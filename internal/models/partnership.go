@@ -114,7 +114,7 @@ type MailboxConnectLinkState struct {
 	BindingHash string `json:"binding_hash"`
 }
 
-// MailboxOAuthGrant hands Michael Mail a sign-in the workspace's own OAuth app already completed:
+// MailboxOAuthGrant hands Sidago Mail a sign-in the workspace's own OAuth app already completed:
 // a refresh token, or an authorization code with the redirect_uri (and PKCE verifier) it was issued for.
 type MailboxOAuthGrant struct {
 	Provider     InboxProvider `json:"provider"`

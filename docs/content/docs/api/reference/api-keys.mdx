@@ -3,7 +3,7 @@ title: API keys
 description: Create, inspect, rotate, and revoke programmatic API keys and read their usage analytics.
 ---
 
-API keys are how integrations authenticate to the Michael Mail API. Each key belongs to an organization, carries a permission bitmask that scopes what it can do, and can be restricted to specific source IPs or specific mailboxes. This group is self-service: a key that holds the `API_KEYS` scope can manage its own organization's keys without going through the dashboard, so an integration can rotate its credentials programmatically.
+API keys are how integrations authenticate to the Sidago Mail API. Each key belongs to an organization, carries a permission bitmask that scopes what it can do, and can be restricted to specific source IPs or specific mailboxes. This group is self-service: a key that holds the `API_KEYS` scope can manage its own organization's keys without going through the dashboard, so an integration can rotate its credentials programmatically.
 
 Every endpoint in this group requires both **Scope** `API_KEYS` (for API-key callers) and **Org permission** `manage_api_keys` (for session/JWT callers). All routes are organization-scoped and write rate-limited.
 
@@ -13,7 +13,7 @@ A key's `permissions` field is a `uint64` bitmask. Each grant is a single bit, a
 
 ## The plaintext secret is shown once
 
-When you create a key, the response includes a `secret` field containing the full plaintext key. This is the only time the secret is ever returned. Michael Mail stores only a hash plus a short prefix and suffix for display, so the plaintext cannot be recovered later. Capture it at creation time and store it securely. If it is lost, revoke the key and create a new one. See [Authentication](../authentication.mdx) for how to present the key on requests.
+When you create a key, the response includes a `secret` field containing the full plaintext key. This is the only time the secret is ever returned. Sidago Mail stores only a hash plus a short prefix and suffix for display, so the plaintext cannot be recovered later. Capture it at creation time and store it securely. If it is lost, revoke the key and create a new one. See [Authentication](../authentication.mdx) for how to present the key on requests.
 
 ## List API keys
 

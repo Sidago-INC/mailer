@@ -640,7 +640,7 @@ type deletion struct {
 // OAuth grant still live at its provider and message bodies still in object
 // storage, and both references disappear with the rows, so the enqueue has to
 // happen inside this transaction and before the delete. Without it, a customer
-// who closes their account leaves Michael Mail connected to their Gmail.
+// who closes their account leaves Sidago Mail connected to their Gmail.
 //
 // mailboxScope selects those mailboxes as a WHERE clause over email_accounts
 // aliased `a`; it is written here, never by a caller.

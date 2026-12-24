@@ -1,4 +1,4 @@
-// michaelmail is the command line interface to Michael Mail.
+// michaelmail is the command line interface to Sidago Mail.
 //
 // It is the customer's CLI, not the operator's: it signs in as a person, holds
 // one credential per host in ~/.config/michaelmail, and speaks only the public

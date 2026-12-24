@@ -103,7 +103,7 @@ commit than HEAD, and warns when the tree was dirty or HEAD is not pushed.
 
 ## The stack
 
-`pnpm stack up [lite|full|sandbox]` runs this worktree's Michael Mail natively
+`pnpm stack up [lite|full|sandbox]` runs this worktree's Sidago Mail natively
 against the shared postgres, with everything else private to it: its own
 database (`michaelmail_qa_<worktree>`), Redis, NATS and Mailpit, on ports picked
 once per worktree and remembered in `.artifacts/stack/ports`. Nothing crosses

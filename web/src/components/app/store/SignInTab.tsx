@@ -1,4 +1,4 @@
-// The mailbox drawer's Sign-in tab, for a mailbox bought through Michael Mail: how it is connected, its sign-in with the live
+// The mailbox drawer's Sign-in tab, for a mailbox bought through Sidago Mail: how it is connected, its sign-in with the live
 // 2-Step Verification code, its servers and its billing. The sign-in is fetched fresh when the tab opens and lives only here.
 import React from "react";
 import toast from "react-hot-toast/headless";
@@ -72,15 +72,15 @@ function Heading({ children }: { children: React.ReactNode }) {
 function connection(m: StoreMailbox): { dot: string; title: string; detail: string } {
     const provider = PROVIDER_NAMES[m.provider] ?? "the provider";
     if (m.action_required === "microsoft_consent" && m.connect_state === "waiting") {
-        return { dot: "bg-sky-500", title: "Waiting for approval", detail: "The Microsoft 365 administrator approves Michael Mail, then it connects by itself." };
+        return { dot: "bg-sky-500", title: "Waiting for approval", detail: "The Microsoft 365 administrator approves Sidago Mail, then it connects by itself." };
     }
     switch (m.connect_state) {
         case "connected":
-            return { dot: "bg-emerald-500", title: "Connected to Michael Mail", detail: `Sends and warms up from this workspace. Michael Mail signed it in at ${provider} for you.` };
+            return { dot: "bg-emerald-500", title: "Connected to Sidago Mail", detail: `Sends and warms up from this workspace. Sidago Mail signed it in at ${provider} for you.` };
         case "failed":
-            return { dot: "bg-amber-500", title: "Needs attention", detail: "Connecting it to Michael Mail did not work. The sign-in below still opens the mailbox." };
+            return { dot: "bg-amber-500", title: "Needs attention", detail: "Connecting it to Sidago Mail did not work. The sign-in below still opens the mailbox." };
         default:
-            return { dot: "bg-sky-500 animate-pulse", title: "Connecting", detail: `Michael Mail is signing it in at ${provider}. It usually takes a few minutes.` };
+            return { dot: "bg-sky-500 animate-pulse", title: "Connecting", detail: `Sidago Mail is signing it in at ${provider}. It usually takes a few minutes.` };
     }
 }
 

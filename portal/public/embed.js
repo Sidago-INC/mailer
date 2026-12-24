@@ -1,4 +1,4 @@
-/* Michael Mail portal embed. Renders an auto-resizing iframe for a client connect
+/* Sidago Mail portal embed. Renders an auto-resizing iframe for a client connect
  * page or a shared report from data-michaelmail-connect="TOKEN" or
  * data-michaelmail-report="TOKEN", on a div or on this script tag itself.
  * The page always runs on the portal's own origin, so the host page's CSS

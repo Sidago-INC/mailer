@@ -1,5 +1,5 @@
 // Package docsearch is a small full-text index over the embedded customer
-// docs, so an agent can answer how Michael Mail works from the same pages customers read.
+// docs, so an agent can answer how Sidago Mail works from the same pages customers read.
 package docsearch
 
 import (

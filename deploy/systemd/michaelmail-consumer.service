@@ -1,5 +1,5 @@
 [Unit]
-Description=Michael Mail event consumer
+Description=Sidago Mail event consumer
 Documentation=https://docs.michaelmail.invalid/development/bare-metal/
 After=network-online.target postgresql.service redis.service nats.service michaelmail-backend.service
 Wants=network-online.target

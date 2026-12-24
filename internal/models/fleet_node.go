@@ -39,7 +39,7 @@ func WorkerOperationalCapacity(load, base, health float64) (target, utilization 
 	return target, load / target
 }
 
-// FleetNode is one Michael Mail process running on a machine you own.
+// FleetNode is one Sidago Mail process running on a machine you own.
 //
 // Everything here is reported BY the node or resolved FOR it. Nothing is
 // configured on it by hand: a node is identified by the id it enrols with, and

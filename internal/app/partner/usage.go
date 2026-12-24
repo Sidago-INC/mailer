@@ -288,7 +288,7 @@ type CreditInput struct {
 	Description  string `json:"description"`
 }
 
-// Top-up range a partner credit is held to, Michael Mail's own.
+// Top-up range a partner credit is held to, Sidago Mail's own.
 const (
 	minCreditMicros = 5_000_000
 	maxCreditMicros = 5_000_000_000

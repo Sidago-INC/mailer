@@ -9,7 +9,7 @@ import (
 	"michaelmail/internal/models"
 )
 
-// webAuthnUser adapts a Michael Mail user plus their stored passkeys to the
+// webAuthnUser adapts a Sidago Mail user plus their stored passkeys to the
 // webauthn.User interface the engine needs for both ceremonies.
 type webAuthnUser struct {
 	user        *models.User

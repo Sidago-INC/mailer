@@ -90,7 +90,7 @@ func consentStep(st consentState, status *mailvendor.AuthorizationStatus, now ti
 	}
 	switch {
 	case !st.Completed.IsZero() && now.Sub(st.Completed) > authSettle:
-		return st, true, "it reported the sign-in done, but Google never returned to Michael Mail"
+		return st, true, "it reported the sign-in done, but Google never returned to Sidago Mail"
 	case st.Completed.IsZero() && now.Sub(st.Started) > consentMaxWait:
 		return st, true, "it did not finish within six hours"
 	}
@@ -160,7 +160,7 @@ func (s *Service) trustDomain(ctx context.Context, c *models.VendorConnection, c
 			}
 			return DomainAuthorization{Pending: true, Trusting: true, Vendor: label, Stage: status.Stage, Note: trustNote(label, clientID, st.RequestID, status, time.Now())}, false
 		case mailvendor.AuthorizationFailed:
-			msg := label + " could not add Michael Mail as a trusted app on " + domain + reasonSuffix(status.Reason) + ". Sign in on each mailbox instead, or retry these rows once it is fixed."
+			msg := label + " could not add Sidago Mail as a trusted app on " + domain + reasonSuffix(status.Reason) + ". Sign in on each mailbox instead, or retry these rows once it is fixed."
 			_ = s.cache.SetJSON(ctx, key, authState{Failed: msg}, authFailedTTL)
 			return DomainAuthorization{Message: msg}, false
 		}
@@ -210,7 +210,7 @@ func (s *Service) trustDomain(ctx context.Context, c *models.VendorConnection, c
 			_ = s.failed(ctx, c, err)
 		}
 		log.Info().Str("vendor", c.Vendor).Str("domain", domain).Err(err).Msg("vendor connection: trusting the Google client refused")
-		msg := label + " could not add Michael Mail as a trusted app on " + domain + ". It needs an admin mailbox on the domain. Sign in on each mailbox instead."
+		msg := label + " could not add Sidago Mail as a trusted app on " + domain + ". It needs an admin mailbox on the domain. Sign in on each mailbox instead."
 		_ = s.cache.SetJSON(ctx, key, authState{Failed: msg}, authFailedTTL)
 		return DomainAuthorization{Message: msg}, false
 	}
@@ -229,7 +229,7 @@ func (s *Service) consentMailbox(ctx context.Context, c *models.VendorConnection
 		failedTTL = consentBudgetFailedTTL
 	}
 	fail := func(reason string) DomainAuthorization {
-		msg := label + " could not sign in to " + r.Email + " for Michael Mail" + reasonSuffix(reason) + ". Use Sign in on this row."
+		msg := label + " could not sign in to " + r.Email + " for Sidago Mail" + reasonSuffix(reason) + ". Use Sign in on this row."
 		_ = s.cache.SetJSON(ctx, key, consentState{Failed: msg}, failedTTL)
 		return DomainAuthorization{Message: msg}
 	}
@@ -318,7 +318,7 @@ func (s *Service) consentMailbox(ctx context.Context, c *models.VendorConnection
 	case err == nil:
 		st = consentState{RequestID: reqID, Started: now, Polled: now, Stage: "queued"}
 	case errors.Is(err, mailvendor.ErrInProgress), transient(err) && !errors.Is(err, mailvendor.ErrRateLimited):
-		// The vendor may hold a request for this mailbox; Michael Mail waits on it rather than send another.
+		// The vendor may hold a request for this mailbox; Sidago Mail waits on it rather than send another.
 		st = consentState{Started: now, Stage: "queued"}
 	case errors.Is(err, mailvendor.ErrRateLimited):
 		msg := label + " refused another sign-in request for " + r.Email + ": it limits how many one mailbox can have each week. Use Sign in on this row."
@@ -356,7 +356,7 @@ func (s *Service) ConsentSettled(ctx context.Context, orgID, connectionID uuid.U
 // trustNote names the Google Admin step a trust request waits on, or who to ask when it has stalled.
 func trustNote(label, clientID, requestID string, status mailvendor.AuthorizationStatus, now time.Time) string {
 	if status.Stage == "pending" {
-		return label + " is waiting for Michael Mail's client ID " + clientID + " to be marked Trusted in the Google Admin console under Security > Access and data control > API controls > Manage third-party app access."
+		return label + " is waiting for Sidago Mail's client ID " + clientID + " to be marked Trusted in the Google Admin console under Security > Access and data control > API controls > Manage third-party app access."
 	}
 	return pendingNote(label, "", clientID, nil, requestID, status, now)
 }

@@ -1,4 +1,4 @@
-// Field mapping: which Michael Mail field moves to or from which Salesforce field,
+// Field mapping: which Sidago Mail field moves to or from which Salesforce field,
 // per object, in which direction, and whether it may overwrite a value.
 
 import React from "react";
@@ -142,7 +142,7 @@ export default function FieldMappingTab({
 
             <div className="rounded-md border border-slate-200 bg-white">
                 <div className={cn("hidden px-3 h-8 border-b border-slate-200 bg-slate-50/60", GRID)}>
-                    <HeadCell>Michael Mail field</HeadCell>
+                    <HeadCell>Sidago Mail field</HeadCell>
                     <HeadCell>Salesforce field</HeadCell>
                     <HeadCell>Direction</HeadCell>
                     <HeadCell>When a value exists</HeadCell>
@@ -239,12 +239,12 @@ function FieldRow({
             label: f.label,
             hint: f.name,
             disabled: writes && readOnly,
-            disabledReason: `${f.name} · read-only, switch the rule to Salesforce → Michael Mail`,
+            disabledReason: `${f.name} · read-only, switch the rule to Salesforce → Sidago Mail`,
         };
     });
 
     const problem = !row.michaelmail || (isCustom && !customKey.trim())
-        ? "Choose a Michael Mail field"
+        ? "Choose a Sidago Mail field"
         : !row.salesforce
           ? "Choose a Salesforce field"
           : duplicate
@@ -254,7 +254,7 @@ function FieldRow({
     return (
         <div className={cn("px-3 py-2.5 space-y-2 sm:space-y-0", GRID)}>
             <div className="min-w-0">
-                <MobileLabel>Michael Mail field</MobileLabel>
+                <MobileLabel>Sidago Mail field</MobileLabel>
                 {isCustom ? (
                     <div className="flex items-center gap-1">
                         <span className="h-7 px-1.5 rounded-md bg-slate-100 text-[10.5px] text-slate-500 inline-flex items-center shrink-0">
@@ -283,9 +283,9 @@ function FieldRow({
                         onChange={(v) => onChange({ michaelmail: v === CUSTOM_NEW ? "custom:" : v })}
                         options={michaelmailOptions}
                         placeholder="Choose a field"
-                        searchPlaceholder="Search Michael Mail fields…"
+                        searchPlaceholder="Search Sidago Mail fields…"
                         className="w-full"
-                        aria-label="Michael Mail field"
+                        aria-label="Sidago Mail field"
                     />
                 )}
             </div>

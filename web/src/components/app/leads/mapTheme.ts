@@ -1,6 +1,6 @@
 import type { Map as MapLibreMap } from "maplibre-gl";
 
-// Michael Mail's palette laid over any OpenMapTiles-shaped vector style, so the map
+// Sidago Mail's palette laid over any OpenMapTiles-shaped vector style, so the map
 // reads as part of the dashboard rather than a stock basemap.
 interface Palette {
     background: string;

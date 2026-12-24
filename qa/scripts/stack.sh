@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# This worktree's own Michael Mail stack, isolated from every other stack on the machine:
+# This worktree's own Sidago Mail stack, isolated from every other stack on the machine:
 # its own database, Redis, NATS and Mailpit, so no cache, event or login code crosses over.
 #
 #   stack.sh up [lite|full|sandbox]  start (the mode is remembered; lite on first run)

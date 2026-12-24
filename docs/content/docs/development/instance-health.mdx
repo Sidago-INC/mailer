@@ -3,7 +3,7 @@ title: Instance health
 description: The Setup and health page, what every check means, how to clear it, and how to run the same checks from a shell.
 ---
 
-Michael Mail reports configuration findings, service reachability and operational measurements separately. A silent instance and a healthy instance can look identical from the outside. The panel shows missing, partial and stale coverage explicitly instead of treating silence as proof of health.
+Sidago Mail reports configuration findings, service reachability and operational measurements separately. A silent instance and a healthy instance can look identical from the outside. The panel shows missing, partial and stale coverage explicitly instead of treating silence as proof of health.
 
 ## Setup and health
 
@@ -156,7 +156,7 @@ Generate real values and restart. See [secrets](./configuration.mdx#secrets). Th
 
 ### trusted_proxies_unset
 
-The request that loaded this page carried an `X-Forwarded-For` header while `TRUSTED_PROXIES` is empty, so Michael Mail is recording your proxy's address as the client address. The per IP login limiter, session records, audit rows and API key IP allowlists all read the wrong address. Set `TRUSTED_PROXIES` to your proxy's CIDR. See [network and proxy](./configuration.mdx#network-and-proxy).
+The request that loaded this page carried an `X-Forwarded-For` header while `TRUSTED_PROXIES` is empty, so Sidago Mail is recording your proxy's address as the client address. The per IP login limiter, session records, audit rows and API key IP allowlists all read the wrong address. Set `TRUSTED_PROXIES` to your proxy's CIDR. See [network and proxy](./configuration.mdx#network-and-proxy).
 
 ### captcha_misconfigured
 
@@ -244,7 +244,7 @@ Platform mail is sent from a registered domain that differs from the dashboard's
 
 ### update_available
 
-A newer Michael Mail exists: a release on the configured channel is newer than the running build, or the checkout is behind its branch. The message names both versions and how to apply it. With the updater running, the version pill at the foot of the sidebar has an **Update and restart** button; without it, `git pull && make up`. See [Updates](./updates.mdx).
+A newer Sidago Mail exists: a release on the configured channel is newer than the running build, or the checkout is behind its branch. The message names both versions and how to apply it. With the updater running, the version pill at the foot of the sidebar has an **Update and restart** button; without it, `git pull && make up`. See [Updates](./updates.mdx).
 
 ### updater_unreachable
 

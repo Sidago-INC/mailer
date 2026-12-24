@@ -1,11 +1,11 @@
 ---
 name: michaelmail-api
-description: Operate a running Michael Mail instance (hosted or self-hosted) as an agent through the michaelmailctl API commands - list/create/start campaigns, manage contacts, use connected GraphKit tools, social accounts and mailboxes, read and reply in the unified inbox, buy domains and mailboxes in the store, change settings, read analytics. Use whenever the task is to interact with Michael Mail the product (campaigns, contacts, mailboxes, inbox, warmup, store, webhooks) rather than to change its source code.
+description: Operate a running Sidago Mail instance (hosted or self-hosted) as an agent through the michaelmailctl API commands - list/create/start campaigns, manage contacts, use connected GraphKit tools, social accounts and mailboxes, read and reply in the unified inbox, buy domains and mailboxes in the store, change settings, read analytics. Use whenever the task is to interact with Sidago Mail the product (campaigns, contacts, mailboxes, inbox, warmup, store, webhooks) rather than to change its source code.
 ---
 
-# Driving Michael Mail through michaelmailctl
+# Driving Sidago Mail through michaelmailctl
 
-`michaelmailctl` speaks Michael Mail's public REST API. Every API command prints the
+`michaelmailctl` speaks Sidago Mail's public REST API. Every API command prints the
 API's JSON response to stdout and exits 1 with a machine-readable error on
 failure, so it is safe to script against.
 
@@ -83,7 +83,7 @@ or `@file`.
 - `contact list` is a search: `--data` carries the filter body, e.g.
   `--data '{"query":"acme.com"}'`. Omit it to list everything.
 
-## Work across Michael Mail and GraphKit
+## Work across Sidago Mail and GraphKit
 
 Check `michaelmailctl api get /graphkit/connection` first. For the connecting
 member, `tools: true` means you can use GraphKit directly. A workspace-wide
@@ -114,7 +114,7 @@ from its schema. With MCP, use
 `find_graphkit_tools` and `call_graphkit_tool`. Starting in GraphKit, use
 `list_email_connections`, then `find_michaelmail_tools` and `call_michaelmail_tool`
 with the two-way connection's `connectionId`. For linked social accounts
-in Michael Mail read `/social/accounts` and `/social/conversations`.
+in Sidago Mail read `/social/accounts` and `/social/conversations`.
 
 Run clear requests directly and verify the result. Ask in chat when the
 target, amount or intent is unclear. Only send, spend, start warmup or
@@ -142,7 +142,7 @@ and a GraphKit agent with integration and infrastructure write access.
    and verify connected addresses. If a mailbox already has `import_id`,
    follow that job. In the REST result, subtract `authorizing` by provider
    from `counts.needs_signin`. Those addresses connect automatically.
-   Use Michael Mail mailbox IDs for later changes.
+   Use Sidago Mail mailbox IDs for later changes.
 
 If the requested total would include admin mailboxes, give the two counts
 and ask whether to include them. On an older link that stays in automatic
@@ -150,7 +150,7 @@ authorization, link the same pair once to check existing Gmail access and
 follow the existing job. With MCP, `manage_graphkit_mailboxes` changes up
 to 100 imported mailboxes using `email_account_ids`. Check each result.
 Change future imports only on request with `set_graphkit_auto_add` in
-Michael Mail or `autoAdd` alongside `connectionId` in GraphKit.
+Sidago Mail or `autoAdd` alongside `connectionId` in GraphKit.
 
 When GraphKit's `disconnect_michaelmail_mailboxes`, `update_michaelmail_mailboxes`
 or `set_michaelmail_mailbox_warmup` returns `status: pending`, wait three

@@ -48,7 +48,7 @@ At first boot the user data:
    collector work within the machine, leaving the rest to the host and Docker.
    `join.sh` never rewrites that file.
 4. Reads the join token from Parameter Store, downloads `join.sh` from the
-   Michael Mail instance and runs it with `--role worker`. The node is named
+   Sidago Mail instance and runs it with `--role worker`. The node is named
    `<name>-fleet-<instance id>`. The token is held in memory only and is not
    written to disk or user data.
 
@@ -138,7 +138,7 @@ token parameter, the cap's ceiling, the metric contract and `nat_ipv4_addresses`
 | Variable | Default | Meaning |
 |---|---|---|
 | `fleet_enabled` | `false` | Create the fleet and its network |
-| `fleet_instance_url` | none | HTTPS origin of the Michael Mail instance, passed to `join.sh --url`. Required when enabled |
+| `fleet_instance_url` | none | HTTPS origin of the Sidago Mail instance, passed to `join.sh --url`. Required when enabled |
 | `fleet_join_token_parameter` | `/<name>/fleet/join-token` | SecureString parameter holding the join token |
 | `fleet_join_token_kms_key_arn` | `null` | Customer managed key for that parameter; `null` means `aws/ssm` |
 | `fleet_instance_type` | `t4g.medium` | Graviton type for workers |
@@ -286,7 +286,7 @@ worker reports its host's memory in use and in total about every 100 seconds.
 
 | Field | Value |
 |---|---|
-| Namespace | `Michael Mail/Fleet` |
+| Namespace | `Sidago Mail/Fleet` |
 | Dimension | `Fleet` = the root's `name` (default `michaelmail-production`) |
 | Unit | `Percent` |
 
@@ -310,7 +310,7 @@ A fleet worker reaches a server that has an IPv6 address from its own IPv6
 address, which stays the same for the life of the instance. Gmail and Microsoft
 365 both publish IPv6 addresses. A server reachable only over IPv4 sees the NAT
 address of the worker's zone. `nat_ipv4_addresses` lists those addresses for
-customers who allowlist the addresses Michael Mail connects from. Keep them: the
+customers who allowlist the addresses Sidago Mail connects from. Keep them: the
 Elastic IPs have a destruction guard.
 
 Every worker in a zone shares that zone's IPv4 address toward IPv4-only

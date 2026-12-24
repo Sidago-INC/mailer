@@ -70,7 +70,7 @@ test("admin CLI consent and redacted node diagnostics with disclosed local respo
 
   await page.goto("/device?user_code=ABCD-EFGH&approve=true");
   await expect(page).toHaveURL(/\/auth\/login$/);
-  await expect(page.getByRole("heading", { name: "Sign in to Michael Mail", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Sign in to Sidago Mail", exact: true })).toBeVisible();
   expect(decisions).toBe(0); expect(descriptions).toBe(0);
   await proof.chapter("Native sign-in boundary", "Local response fixtures only. This flow does not prove actual MFA, a real CLI session, Redis retention or live Kafka observations.");
   await proof.shot("admin-cli-sign-in-boundary", { caption: "Unauthenticated /device redirects to the unchanged login screen. Synthetic fixtures are used throughout; no production credentials or real device secrets." });

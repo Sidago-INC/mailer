@@ -1,6 +1,6 @@
 import { DashboardImage } from "@/components/ui/dashboard-image";
 
-// Mailbox detail — a themed right slide-over with six tabs, seven for a mailbox bought through Michael Mail:
+// Mailbox detail — a themed right slide-over with six tabs, seven for a mailbox bought through Sidago Mail:
 //   Overview   read-only at-a-glance: health, today's usage, warmup status, identity
 //   Sign-in    purchased only: connection, sign-in with the live 2-Step Verification code, servers, billing
 //   Deliverability  where warmup mail landed: inbox rate, daily history, providers
@@ -271,7 +271,7 @@ function SendHoldControl({ mailboxId, state }: { mailboxId: string; state?: impo
             <div className="min-w-0">
                 <div className="text-[12.5px] font-medium text-slate-900">Hold from campaigns</div>
                 <div className="text-[11px] text-slate-400">
-                    Keeps this mailbox out of campaign sending until you turn the hold off. Warmup is not affected, and Michael Mail never releases a hold on its own.
+                    Keeps this mailbox out of campaign sending until you turn the hold off. Warmup is not affected, and Sidago Mail never releases a hold on its own.
                 </div>
             </div>
             <div className="shrink-0">
@@ -409,7 +409,7 @@ const TABS: { key: MailboxTab; label: string; icon: LucideIcon }[] = [
     { key: "sending", label: "Sending", icon: ClockFadingIcon },
     { key: "settings", label: "Settings", icon: Settings2Icon },
 ];
-// A mailbox bought through Michael Mail also has its sign-in, right after Overview.
+// A mailbox bought through Sidago Mail also has its sign-in, right after Overview.
 const PURCHASED_TABS: typeof TABS = [TABS[0]!, { key: "signin", label: "Sign-in", icon: KeyRoundIcon }, ...TABS.slice(1)];
 
 /* ═══════════════════════════════════════════
@@ -1714,7 +1714,7 @@ function WarmupTab({ form, update, status, mailbox, canWarmup = true, warmup }: 
                                 {
                                     value: "auto",
                                     label: "Automatic",
-                                    hint: "Recommended. Michael Mail runs the recommended ramp and, while a campaign uses this mailbox, gives the campaign the send slots it needs.",
+                                    hint: "Recommended. Sidago Mail runs the recommended ramp and, while a campaign uses this mailbox, gives the campaign the send slots it needs.",
                                 },
                                 {
                                     value: "manual",
@@ -1728,7 +1728,7 @@ function WarmupTab({ form, update, status, mailbox, canWarmup = true, warmup }: 
                 {autoVolume && !inCloud && (
                     <p className="text-[11px] text-slate-500 -mt-3 leading-relaxed">
                         {mailbox.warmup_volume_mode === "auto"
-                            ? "The ramp below is set by Michael Mail. Choose Manual to change it."
+                            ? "The ramp below is set by Sidago Mail. Choose Manual to change it."
                             : "Save to switch to the recommended ramp. Choose Manual to keep setting it yourself."}
                     </p>
                 )}
@@ -1876,11 +1876,11 @@ function WarmupPlacementFields({
             {placement === "folder" && (
                 <FieldShell
                     label={`${gmail ? "Label" : "Folder"} name`}
-                    hint={`Created on first use. Leave empty for "Michael Mail". Point it at a ${noun} you already use for this if another tool set one up.`}
+                    hint={`Created on first use. Leave empty for "Sidago Mail". Point it at a ${noun} you already use for this if another tool set one up.`}
                 >
                     <TextInput
                         value={folder}
-                        placeholder="Michael Mail"
+                        placeholder="Sidago Mail"
                         maxLength={64}
                         onChange={(v) => update({ warmup_folder: v.replace(/[/\\.%*"]/g, "") })}
                         className="w-full h-9"
@@ -1894,7 +1894,7 @@ function WarmupPlacementFields({
 
 /* ── How long warmup mail stays in the mailbox ─────────────────────────── */
 
-// Warmup mail is deleted by Michael Mail once it has served its purpose, so a
+// Warmup mail is deleted by Sidago Mail once it has served its purpose, so a
 // mailbox on a fixed quota never fills with it and the owner never has to
 // clear the folder by hand. The window is per mailbox; empty follows the
 // instance setting (30 days unless the operator changed it).
@@ -1912,7 +1912,7 @@ function WarmupRetentionField({
     return (
         <FieldShell
             label="Keep warmup mail for (days)"
-            hint={`Warmup mail older than this is ${where} by Michael Mail wherever the setting above keeps it, and the copy Michael Mail stores goes with it. 0 follows the instance setting (30 days unless changed); otherwise 3 to 3650. A message is never deleted before its engagement is recorded.`}
+            hint={`Warmup mail older than this is ${where} by Sidago Mail wherever the setting above keeps it, and the copy Sidago Mail stores goes with it. 0 follows the instance setting (30 days unless changed); otherwise 3 to 3650. A message is never deleted before its engagement is recorded.`}
         >
             <NumberInput
                 value={days}
@@ -2123,7 +2123,7 @@ function TrackingDomainCard({ mailbox }: { mailbox: Inbox }) {
             {!problem && normalized && status.data && !target && (
                 <div className="flex items-start gap-1.5 text-[11.5px] text-amber-700">
                     <AlertTriangleIcon className="w-3.5 h-3.5 shrink-0 mt-px" />
-                    <span>This Michael Mail install has no tracking host configured, so a custom domain cannot be verified yet. Ask your administrator to set TRACKING_DOMAIN.</span>
+                    <span>This Sidago Mail install has no tracking host configured, so a custom domain cannot be verified yet. Ask your administrator to set TRACKING_DOMAIN.</span>
                 </div>
             )}
 
@@ -2498,7 +2498,7 @@ function DisconnectCard({ mailbox, onDisconnected }: { mailbox: Inbox; onDisconn
         : cloudManaged
             ? "Cloud warmup sending and receiving stop. Its mailbox, sign-in and history stay in your Hosted Cloud workspace."
             : mailbox.provider === "gmail"
-            ? "Michael Mail's access to your Google account is revoked, so it disappears from your third-party access list."
+            ? "Sidago Mail's access to your Google account is revoked, so it disappears from your third-party access list."
             : mailbox.provider === "outlook"
               ? "The stored Microsoft tokens are destroyed. Microsoft has no way for us to remove the app itself, so do that in your Microsoft account privacy settings."
               : "The stored SMTP and IMAP credentials are destroyed.";
@@ -2558,7 +2558,7 @@ function DisconnectCard({ mailbox, onDisconnected }: { mailbox: Inbox; onDisconn
     );
 }
 
-// Where a reply-to sends replies, and whether Michael Mail still sees them there.
+// Where a reply-to sends replies, and whether Sidago Mail still sees them there.
 function ReplyToNote({ mailbox, value }: { mailbox: Inbox; value: string }) {
     const accounts = useAppStore((s) => s.emails);
     const address = value.trim();
@@ -2638,7 +2638,7 @@ function SettingsTab({ form, update, mailbox, onDisconnected }: { form: Inbox; u
                                 Keep a copy of sent mail
                             </div>
                             <div className="text-[11px] text-slate-400">
-                                Files each message Michael Mail sends into this mailbox's Sent
+                                Files each message Sidago Mail sends into this mailbox's Sent
                                 folder. Turn it off if your provider already saves one, or
                                 you will see every message twice.
                             </div>
@@ -2664,7 +2664,7 @@ function SettingsTab({ form, update, mailbox, onDisconnected }: { form: Inbox; u
                             Archive, Delete and Move to inbox in the unibox move the message in
                             the mailbox too, so a conversation is only cleaned up once. Delete
                             moves it to the mailbox's Trash and never removes it for good. Turn
-                            it off to keep filing inside Michael Mail.
+                            it off to keep filing inside Sidago Mail.
                         </div>
                     </div>
                     <Toggle

@@ -38,7 +38,7 @@ export async function renderPageImage({ title, section, image }: ReturnType<type
             fill="currentColor"
           />
         </svg>
-        Michael Mail
+        Sidago Mail
         <span style={{ marginLeft: 9, color: '#64748b', fontWeight: 500 }}>Docs</span>
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', flex: 1 }}>

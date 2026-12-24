@@ -99,7 +99,7 @@ func (st *connectStub) serve(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		_ = json.NewEncoder(w).Encode(map[string]any{"object": "connect_token", "api_key": st.key, "livemode": strings.HasPrefix(st.key, "gk_live_"),
-			"key": map[string]string{"id": "key_1", "name": "Michael Mail"}, "organization": map[string]string{"name": "Acme"}})
+			"key": map[string]string{"id": "key_1", "name": "Sidago Mail"}, "organization": map[string]string{"name": "Acme"}})
 		return
 	}
 	if r.Header.Get("Authorization") != "Bearer "+st.key {

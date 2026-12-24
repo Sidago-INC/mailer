@@ -1,10 +1,10 @@
-// A workspace runs one CRM: Michael Mail's own, or a connected one (HubSpot or
+// A workspace runs one CRM: Sidago Mail's own, or a connected one (HubSpot or
 // Pipedrive). In provider mode deals, tasks, notes and pipelines are the
 // provider's records, mirrored locally and written through on every change.
 
 export type CRMProviderName = "native" | "hubspot" | "pipedrive";
 
-// Where a record lives outside Michael Mail. Set on deals, tasks, notes and
+// Where a record lives outside Sidago Mail. Set on deals, tasks, notes and
 // pipelines read in provider mode.
 export interface CRMExternalRef {
     provider: CRMProviderName;
@@ -62,7 +62,7 @@ export interface CRMProviderConfig {
     // Provider pipeline ids to mirror; empty means every pipeline.
     deal_pipelines: string[];
     display_properties: string[];
-    // Michael Mail field (first_name, company, custom:x) -> provider property.
+    // Sidago Mail field (first_name, company, custom:x) -> provider property.
     field_map: Record<string, string>;
     field_direction: Record<string, CRMFieldDirection>;
     // The provider these choices were made for.

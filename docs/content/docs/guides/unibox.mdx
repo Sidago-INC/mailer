@@ -57,13 +57,13 @@ One inbox for every connected mailbox. Read, sort, and reply from a single scree
 
 In **Inbox** or an individual mailbox, tick **Hide threads where we sent the last message** to see conversations waiting on you. The list checks the newest message in Inbox and Sent, including messages from any of your workspace addresses. A contact's next reply brings the conversation back. Searches and other folders keep their usual results.
 
-Verified [warmup mail](./warmup.mdx) stays out of Unibox, including your mailbox's Sent copies and warmup run by [Michael Mail Cloud](./michaelmail-cloud.mdx). It does not create inbox notifications, raise the unread count or trigger reply classification. The consumer also checks existing messages in batches (once a day and after every restart) and removes confirmed warmup from Unibox, and any reply notification it had raised goes with it. This leaves the messages in your email provider and keeps ordinary conversations intact.
+Verified [warmup mail](./warmup.mdx) stays out of Unibox, including your mailbox's Sent copies and warmup run by [Sidago Mail Cloud](./michaelmail-cloud.mdx). It does not create inbox notifications, raise the unread count or trigger reply classification. The consumer also checks existing messages in batches (once a day and after every restart) and removes confirmed warmup from Unibox, and any reply notification it had raised goes with it. This leaves the messages in your email provider and keeps ordinary conversations intact.
 
 ### Warmup from other services
 
-Warmup sent by anything other than this workspace arrives as ordinary mail: another warmup tool warming the same mailboxes, or [Michael Mail Cloud](./michaelmail-cloud.mdx) warming a mailbox in a separate workspace without a link to this one. To keep it out, open **Settings > Sending > Warmup from other services**:
+Warmup sent by anything other than this workspace arrives as ordinary mail: another warmup tool warming the same mailboxes, or [Sidago Mail Cloud](./michaelmail-cloud.mdx) warming a mailbox in a separate workspace without a link to this one. To keep it out, open **Settings > Sending > Warmup from other services**:
 
-- **Hide warmup from another Michael Mail** hides mail carrying a Michael Mail warmup marker that this workspace did not send. Warmup sent from an Outlook or Microsoft 365 mailbox loses that marker in transit, so it still needs a tag.
+- **Hide warmup from another Sidago Mail** hides mail carrying a Sidago Mail warmup marker that this workspace did not send. Warmup sent from an Outlook or Microsoft 365 mailbox loses that marker in transit, so it still needs a tag.
 - **Warmup tags** hides mail containing any of the codes you add, anywhere in its subject or text, in any case. Most warmup tools give each account one, usually as the filter tag in their warmup settings. A tag needs at least 4 characters, and up to 20 can be added.
 
 Hidden mail is never stored in Unibox. Mail already there is removed within a few minutes of saving, for every mailbox in the workspace, and the check runs again daily. The messages stay in the mailbox at your provider, untouched, so the other service can still find them. Removal is permanent in Unibox: turning a rule off later does not bring removed mail back, so pick tags that only appear in warmup.
@@ -82,7 +82,7 @@ The columns are yours to size. Every choice here is remembered in the browser yo
 | --- | --- |
 | The divider between the scope rail and the list | Drag it to resize the scope rail. With focus, arrow keys nudge it (hold `Shift` for a bigger step), `Home` and `End` set the minimum and maximum, and `Enter` (or a double-click) restores the default 220 px. The width is remembered in this browser. |
 | The divider between the list and the thread | Drag it to widen the conversation list so long subjects fit, or to give the space back to the thread. It also takes the keyboard once it has focus: arrow keys nudge it (hold `Shift` for a bigger step), `Home` and `End` go to the narrowest and widest the window allows, `Enter` (or a double-click) puts it back to the default. |
-| **Collapse** at the bottom of the left navigation, or `b` | Shrinks Michael Mail's own navigation to an icon rail and gives the width to the page. Row labels become tooltips; unread mail keeps its count badge and an open [Advisor](./advisor.mdx) finding shows as a coloured dot on the icon. The same control expands it again. |
+| **Collapse** at the bottom of the left navigation, or `b` | Shrinks Sidago Mail's own navigation to an icon rail and gives the width to the page. Row labels become tooltips; unread mail keeps its count badge and an open [Advisor](./advisor.mdx) finding shows as a coloured dot on the icon. The same control expands it again. |
 | The section headers in the left navigation (Email, CRM, Resources) | Click one to fold its section away, and again to bring it back. Like the other layout choices, it is remembered in this browser. A folded section still shows the page you are on, and a coloured dot beside its header flags an open [Advisor](./advisor.mdx) finding on one of the pages it hides. The icon rail follows the same choice. |
 | The section headers in the scope rail (Mail, Views, Mailboxes, Labels, Tags) | Click one to fold its section away, and again to bring it back. A folded section still shows the scope you are looking at, and a small blue dot beside its header means a row it folds away has a highlighted count (rows you hid never raise it). The **…** beside a header (or a right-click on it) folds every other section, unfolds them all, or moves the section up or down the rail. The pencil on **Mail** and **Views** puts the rows in edit mode: untick a row to hide it, drag it by its handle (or focus the handle and use the arrow keys) to reorder, and press **Done**, `Escape`, or click anywhere else. **Reset** puts that section back the way it shipped. On a phone, a long press on a header or row opens the same menu. Each row also has its own **…** menu and right-click menu to move it, hide it (with an undo), or mark a folder read, and `Alt` with an arrow key moves the focused row. Only one of these menus is open at a time: opening another, clicking or tapping anywhere else, or `Escape` closes it. A small "2 hidden" beside the pencil tells you rows are off the rail. Hiding a row only takes it off the rail, so its shortcuts and links keep working, and the scope you are in always stays visible. Hidden rows and the order of rows and sections are saved to your account for each workspace, so your phone and every other browser you sign in on show the same rail; which sections are folded is remembered per browser. |
 | **Add to Favorites** in a row's **…** menu, or the star beside a row in the **Mail** and **Views** edit mode | Pins that scope to a **Favorites** section at the top of the scope rail, so the places you check every day sit together whichever section they come from: Inbox and Sent from Mail, a view such as Needs a reply, one mailbox, or a label or tag. The section only appears once something is in it, and each row also stays in its own section with the same live count. Favorites fold, move and reorder like the other sections (drag in edit mode, or `Alt` with an arrow key). **Rename** in a favorite's menu, `F2` on a focused favorite, or the pencil beside it in edit mode gives it a name of its own, such as "Inbox work", while its home row keeps the real one; clear the name to go back. Untick a favorite in edit mode, or choose **Remove from Favorites**, to take it out (with an undo), and **Remove all favorites** in the section's **…** menu empties it. The scope you are in is highlighted once, in Favorites unless you opened it from its own section. Favorites, with their names, are saved to your account for each workspace like the rest of the rail's arrangement, so they follow you to your phone and any other browser, and they are not shared with teammates. A rail you arranged before this was saved to your account is picked up the first time you open the unibox. |
@@ -100,7 +100,7 @@ The contact panel shows the person on the other side of the conversation: the fi
 
 ## Keyboard
 
-The conversation list takes the keyboard, so a triage pass never needs the mouse. Press `?` anywhere in Michael Mail for the full list; these are the ones that act on the inbox.
+The conversation list takes the keyboard, so a triage pass never needs the mouse. Press `?` anywhere in Sidago Mail for the full list; these are the ones that act on the inbox.
 
 | Key | Does |
 | --- | --- |
@@ -137,7 +137,7 @@ The rail is two short groups and then your mailboxes. The first group is where y
 
 Opening **Inbox** from the main navigation starts in the Inbox folder. Sent messages live in **Sent**; choose **All mail** when you want inbound and outbound messages together. An Inbox conversation still shows its complete history, including your replies, when you open it.
 
-Each message starts in the folder the provider has it in: IMAP special-use folder attributes, Gmail labels, and Outlook well-known folders all map to the same six. Moves at the provider (archiving, deleting, junking a message, clearing it out of spam, moving it back to the inbox) follow on the next sync. In Gmail each of those is a label change, and Michael Mail files the message by the labels it ends up with, so a conversation archived in Gmail leaves Inbox here too. Gmail mailboxes are also rechecked against Gmail every few hours, which catches a move the live sync missed. Drafts are also reconciled: a draft the mailbox no longer holds is removed here too, so the fresh copy Gmail saves on every autosave does not leave the previous ones behind. You can also file a conversation yourself, which moves it in the mailbox too; see [filing a conversation](#filing-a-conversation). The active row is highlighted grey, unread counts sit on the right in blue, and hovering a folder reveals a three-dot menu with **Mark all as read** (on a phone it is always shown, to the right of the count).
+Each message starts in the folder the provider has it in: IMAP special-use folder attributes, Gmail labels, and Outlook well-known folders all map to the same six. Moves at the provider (archiving, deleting, junking a message, clearing it out of spam, moving it back to the inbox) follow on the next sync. In Gmail each of those is a label change, and Sidago Mail files the message by the labels it ends up with, so a conversation archived in Gmail leaves Inbox here too. Gmail mailboxes are also rechecked against Gmail every few hours, which catches a move the live sync missed. Drafts are also reconciled: a draft the mailbox no longer holds is removed here too, so the fresh copy Gmail saves on every autosave does not leave the previous ones behind. You can also file a conversation yourself, which moves it in the mailbox too; see [filing a conversation](#filing-a-conversation). The active row is highlighted grey, unread counts sit on the right in blue, and hovering a folder reveals a three-dot menu with **Mark all as read** (on a phone it is always shown, to the right of the count).
 
 Spam and Trash stay out of every other view, and so does Archive: filing a conversation is how you take it out of the way, so it leaves Unread, Awaiting reply, every mailbox, label and tag view, and the unread badge. **All mail** and the **Archive** folder are the two places it stays, which is where you go to find it again.
 
@@ -187,7 +187,7 @@ It searches the scope you are in. When that finds nothing, the empty state offer
 
 Open **Filters** next to the title to narrow the list by read state, date, sender, campaign, labels, mailboxes or a mailbox tag. **Unread** includes a conversation if any matching message is unread. **Read** shows conversations where every matching message has been read. A view that already fixes one of these, such as Unread or a single mailbox, hides that control.
 
-With **View campaigns**, a campaign name appears beside the sender when Michael Mail can match the conversation to a campaign send. Open **Filters → Campaign**, search by name and choose one campaign to see its conversations in this view. You can combine it with search and other filters. Remove the campaign chip or choose **All campaigns** to clear just that filter. If a conversation belongs to several campaigns, the row shows the latest match or the campaign you selected.
+With **View campaigns**, a campaign name appears beside the sender when Sidago Mail can match the conversation to a campaign send. Open **Filters → Campaign**, search by name and choose one campaign to see its conversations in this view. You can combine it with search and other filters. Remove the campaign chip or choose **All campaigns** to clear just that filter. If a conversation belongs to several campaigns, the row shows the latest match or the campaign you selected.
 
 Choose **Today**, **7d**, **30d** or **Custom**. In a custom range, pick **From**, **Until** or both. The range includes both days in your local time zone. Once you set one end, the calendar disables dates that would put the end before the start.
 
@@ -231,7 +231,7 @@ Unread messages open expanded as they load. The newest message also opens expand
 
 What you see is the message as it was sent: paragraphs, line breaks, lists, tables, and inline images are all preserved, and special characters and emoji render as themselves rather than as entity codes. The conversation list still shows a one-line preview, which is a summary of the message and not the message itself.
 
-HTML mail renders in an isolated frame, so a sender's styling cannot leak into the dashboard and nothing in the message can run code. Links open in a new tab and carry no referrer. If the stored copy of a message cannot be read, Michael Mail shows the preview it has and says so instead of failing to open the conversation.
+HTML mail renders in an isolated frame, so a sender's styling cannot leak into the dashboard and nothing in the message can run code. Links open in a new tab and carry no referrer. If the stored copy of a message cannot be read, Sidago Mail shows the preview it has and says so instead of failing to open the conversation.
 
 The conversation scrolls vertically as one page. Message bodies resize as you change the pane width, load images or expand quoted history. Long lines, including diagnostic headers in delivery failures, wrap inside the message.
 
@@ -239,7 +239,7 @@ If a table or newsletter still needs more room, choose **Actual size** above the
 
 The subject and actions stay above the reading area, with Reply and Forward below it. Narrow panes put filing actions behind **More thread actions**, even on a wide screen.
 
-Michael Mail removes its open-tracking pixels from the displayed copy, including quoted messages. Reading mail here, whether in Inbox, Sent or another view, does not record a campaign open. The delivered email keeps its tracking pixel for recipient opens.
+Sidago Mail removes its open-tracking pixels from the displayed copy, including quoted messages. Reading mail here, whether in Inbox, Sent or another view, does not record a campaign open. The delivered email keeps its tracking pixel for recipient opens.
 
 Remote images in mail you receive are held back until you ask for them. Any sender can put a tracking pixel in a message, and loading it would tell them when you read it, your IP address and your mail client. A message that references remote images, backgrounds or fonts shows a bar with **Load images**; click it to show them for that message. Images embedded in the message itself display straight away, and your own sent messages are not affected.
 
@@ -281,7 +281,7 @@ A conversation is unread when any message inside is unseen, marked by a blue dot
 
 Read state travels both ways. A message arriving already read is stored that way, and reading a conversation here marks it read in the mailbox itself, so Gmail, Outlook and any IMAP mailbox stop showing it bold too. **Mark as unread** does the same in reverse, and **Mark all as read** on a folder carries the whole sweep across. Only a real change travels: opening a conversation you have already read costs nothing at the provider.
 
-The relay runs on the worker that holds the mailbox, just after Michael Mail's own copy is updated, so the dashboard never waits on it. If the mailbox is between workers at that moment, or the provider refuses, Michael Mail keeps your read state and the mailbox keeps its own; nothing retries, because the next sync reports whatever the provider actually thinks.
+The relay runs on the worker that holds the mailbox, just after Sidago Mail's own copy is updated, so the dashboard never waits on it. If the mailbox is between workers at that moment, or the provider refuses, Sidago Mail keeps your read state and the mailbox keeps its own; nothing retries, because the next sync reports whatever the provider actually thinks.
 
 </Fold>
 
@@ -327,9 +327,9 @@ Like read state, filing travels to the mailbox itself, so a conversation you cle
 
 Delete never removes mail for good: it lands in the mailbox's own trash, where Undo, **Move to inbox** or the mail client can bring it back until the provider empties it. An IMAP server with no Archive folder gets one, named Archive, as Apple Mail and Outlook do; a server with no Trash folder keeps its copy where it is. Your own sent copies stay in Sent on Outlook and IMAP, as their own clients leave them when you archive a conversation; Gmail files a conversation as a whole, so there they follow it into the trash or back to the inbox. Drafts are never moved, and neither is warmup mail.
 
-The move runs on the worker that holds the mailbox, just after Michael Mail's own copy is filed, so the list never waits on it. The worker then reports where the provider has each message, which is how the next sync knows the move was yours and not the provider's. If the mailbox is between workers at that moment, or the provider refuses, the conversation stays filed here and keeps its place at the provider; nothing retries.
+The move runs on the worker that holds the mailbox, just after Sidago Mail's own copy is filed, so the list never waits on it. The worker then reports where the provider has each message, which is how the next sync knows the move was yours and not the provider's. If the mailbox is between workers at that moment, or the provider refuses, the conversation stays filed here and keeps its place at the provider; nothing retries.
 
-To keep filing inside Michael Mail for one mailbox, turn off **Mirror Archive and Delete** on its Settings tab (see [mailboxes](./mailboxes.mdx#filing-in-the-mailbox)). Filing then only moves the conversation here, and the next sync will not undo it: Michael Mail records where the provider has each message separately from where you filed it, and follows the provider only when the provider itself moves the message. So archiving or junking a message in Gmail still reaches Michael Mail either way, and an ordinary sync pass does not.
+To keep filing inside Sidago Mail for one mailbox, turn off **Mirror Archive and Delete** on its Settings tab (see [mailboxes](./mailboxes.mdx#filing-in-the-mailbox)). Filing then only moves the conversation here, and the next sync will not undo it: Sidago Mail records where the provider has each message separately from where you filed it, and follows the provider only when the provider itself moves the message. So archiving or junking a message in Gmail still reaches Sidago Mail either way, and an ordinary sync pass does not.
 
 </Fold>
 
@@ -343,15 +343,15 @@ The composer appears when you ask for it or return to a conversation with a save
 
 ### Quoting the message you answer
 
-Replies include the message you answer by default. When Michael Mail finds earlier messages, it shows how many messages everyone will see, including anyone you add to Cc or Bcc. Open **•••** below the editor to review them. Choose **Send with history** or **Schedule with history** to include the earlier messages. With extra history, **Ctrl+Enter** (**⌘Enter** on Mac) focuses **Send with history**. Press **Enter** to confirm.
+Replies include the message you answer by default. When Sidago Mail finds earlier messages, it shows how many messages everyone will see, including anyone you add to Cc or Bcc. Open **•••** below the editor to review them. Choose **Send with history** or **Schedule with history** to include the earlier messages. With extra history, **Ctrl+Enter** (**⌘Enter** on Mac) focuses **Send with history**. Press **Enter** to confirm.
 
-Choose **Quote only this message** to leave out the earlier messages Michael Mail found. The selected email keeps any text already quoted inside it. The **×** beside the sender removes the whole quote. **Include the original message** puts it back.
+Choose **Quote only this message** to leave out the earlier messages Sidago Mail found. The selected email keeps any text already quoted inside it. The **×** beside the sender removes the whole quote. **Include the original message** puts it back.
 
-If the message already quotes the exchange, Michael Mail keeps it. Otherwise Michael Mail follows direct replies back through the same mailbox and conversation. It can add up to 11 earlier messages and 48 KB of text. Later messages, other branches, drafts and forwards filed in the conversation stay out. Each added message includes its sender, date and text. Attachments and Bcc headers stay out.
+If the message already quotes the exchange, Sidago Mail keeps it. Otherwise Sidago Mail follows direct replies back through the same mailbox and conversation. It can add up to 11 earlier messages and 48 KB of text. Later messages, other branches, drafts and forwards filed in the conversation stay out. Each added message includes its sender, date and text. Attachments and Bcc headers stay out.
 
 The composer tells you when it can include only part of the history. If a body couldn’t load, choose **Retry**. If only a preview of the selected message is stored, the reply goes out without a quote.
 
-Michael Mail adds the quote when you send, keeping it separate from the text you write. Quoted links stay out of click tracking. When you quote a tracked send, Michael Mail restores the original link destinations. In the conversation, **Show quoted text** expands a sent reply’s quote.
+Sidago Mail adds the quote when you send, keeping it separate from the text you write. Quoted links stay out of click tracking. When you quote a tracked send, Sidago Mail restores the original link destinations. In the conversation, **Show quoted text** expands a sent reply’s quote.
 
 ### Who a reply goes to
 
@@ -376,7 +376,7 @@ A reply from a different mailbox keeps the conversation's subject and its In-Rep
 
 The [suppression list](./unsubscribe.mdx#the-suppression-list) does not apply to a forward, so you can forward to an address or domain it keeps out of campaigns. The composer shows the message it will forward under your note; expand **Forwarded message** to read it before you send. Attachments on the original are not forwarded. If only a preview of the original is stored (the thread shows "Only a preview of this message is stored"), the composer says so, and the forward carries that preview. Forwarding one of your own tracked sends puts its links back to their real destinations, so the new recipient's clicks do not count against the original send.
 
-Once sent, the forward shows in the conversation you forwarded from, as the next outgoing message with its forwarded block, whichever mailbox sent it. While it waits to go out (the undo window, or a scheduled time) it is listed with the conversation's scheduled sends. It appears once the sending mailbox's Sent folder syncs, and that sync files the copy into this conversation rather than adding a second one. Only Michael Mail files it there: the recipient gets an ordinary forward that starts a conversation of its own, with no In-Reply-To or References pointing at the original, and a later reply in the conversation still answers its last message from the other side, never the forward.
+Once sent, the forward shows in the conversation you forwarded from, as the next outgoing message with its forwarded block, whichever mailbox sent it. While it waits to go out (the undo window, or a scheduled time) it is listed with the conversation's scheduled sends. It appears once the sending mailbox's Sent folder syncs, and that sync files the copy into this conversation rather than adding a second one. Only Sidago Mail files it there: the recipient gets an ordinary forward that starts a conversation of its own, with no In-Reply-To or References pointing at the original, and a later reply in the conversation still answers its last message from the other side, never the forward.
 
 ### Pausing their follow-ups
 
@@ -469,7 +469,7 @@ Each mailbox gets a daily allowance sized below what its provider accepts:
 | Personal Gmail (gmail.com) | 400 |
 | Personal Outlook (outlook.com, hotmail.com, live.com) | 250 |
 
-What Michael Mail knows about the mailbox can lower it:
+What Sidago Mail knows about the mailbox can lower it:
 
 - connected less than 2 days ago: a quarter; less than 14 days: half
 - throttled in warmup: half; quarantined or blocked: a quarter
@@ -487,7 +487,7 @@ A mailbox that is paused or reconnecting, held after a send problem, or cooling 
 
 A new email or a reply to an address on your [suppression list](./unsubscribe.mdx#the-suppression-list), directly or through its domain, is refused before it is queued, with a message naming the address and the entry that matched it. A forward is not: it passes on mail you already received to people you picked by hand, so you can forward a lead to a client or colleague whose domain you keep out of campaigns. Fair use still counts a forward's recipients.
 
-When a send is refused for one of those reasons, it is not sent and the mailbox owner sees an error naming the cause and the limit it reached, so they can send it later or from another mailbox. If Michael Mail cannot confirm the email reached the mailbox's sending worker, the error says so; check **Sent** before sending it again. Michael Mail never sends that email a second time on its own. If no worker started it within about 30 minutes, it never will: the owner is told it was not sent, and the mailbox sends again.
+When a send is refused for one of those reasons, it is not sent and the mailbox owner sees an error naming the cause and the limit it reached, so they can send it later or from another mailbox. If Sidago Mail cannot confirm the email reached the mailbox's sending worker, the error says so; check **Sent** before sending it again. Sidago Mail never sends that email a second time on its own. If no worker started it within about 30 minutes, it never will: the owner is told it was not sent, and the mailbox sends again.
 
 A send that was interrupted before it was handed to a worker, for example by a restart, is picked up again within a few minutes and goes out once. One that cannot go out within an hour of being sent fails instead, and the owner is told to send it again.
 
@@ -499,7 +499,7 @@ A send that was interrupted before it was handed to a worker, for example by a r
 
 - **Images.** Remote images in a received message stay hidden until you tap **Load images**. That loads images for that one message only, and other remote content stays blocked. Loading images can tell the sender you opened the message.
 - **Filing.** Select conversations and choose **Archive**, **Move to Inbox** or **Move to Trash**. Large selections are filed in batches of 500. **Undo** on the confirmation puts them back in the folder they came from.
-- **Quoting.** Replies you write in the mobile app leave out the original message. When you [approve an agent draft](./inbox-agent.mdx#on-iphone-and-ipad), Michael Mail can quote the original below your reply.
+- **Quoting.** Replies you write in the mobile app leave out the original message. When you [approve an agent draft](./inbox-agent.mdx#on-iphone-and-ipad), Sidago Mail can quote the original below your reply.
 - **Reply drafts.** A reply or forward you are writing is kept on this device only, separate from drafts saved in your mailboxes. It does not reach your other devices. If the workspace is paused by its partner, or your role can no longer send, your text stays and can be kept on the device, but nothing sends and AI writing is off.
 - **Pausing their follow-ups.** When a reply answers a campaign, choose **Pause their follow-ups** and a length such as **For 2 weeks**, **For 30 days** or **Until I resume them**, or **Don't pause**. The pause is applied only after the reply is accepted. A campaign that is already paused, finished or ended is left alone.
 - **Booking links.** With Calendly or Cal.com connected under Integrations and a secure (https) booking link saved, **Insert booking link** adds it prefilled for the main recipient.

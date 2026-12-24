@@ -21,7 +21,7 @@ import (
 
 // Namespace and the metric names are the contract with the Auto Scaling policies in deploy/terraform/aws/workers.
 const (
-	Namespace = "Michael Mail/Fleet"
+	Namespace = "Sidago Mail/Fleet"
 	// MemoryMetric is memory in use across live workers; the fleet scales on it.
 	MemoryMetric = "WorkerMemoryPercent"
 	// MemoryMaxMetric is the fullest single worker; a hot worker adds one.

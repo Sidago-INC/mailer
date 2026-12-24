@@ -187,7 +187,7 @@ func mapLead(l lead, steps int) outreachsource.Lead {
 			out.Custom[outreachsource.FieldKey(k)] = v
 		}
 	}
-	// Instantly's own variables Michael Mail has no template field for stay reachable by name.
+	// Instantly's own variables Sidago Mail has no template field for stay reachable by name.
 	for k, v := range map[string]string{
 		"personalization": str(l.Personal), "company_domain": str(l.CompanyDomain),
 	} {

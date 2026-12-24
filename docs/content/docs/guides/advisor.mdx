@@ -1,6 +1,6 @@
 ---
 title: "Advisor"
-description: "Michael Mail watches your sending and tells you what to fix, on the page where the fix lives."
+description: "Sidago Mail watches your sending and tells you what to fix, on the page where the fix lives."
 ---
 
 The Advisor checks your workspace for problems that quietly hurt cold outreach, such as climbing complaints or a domain missing DMARC. It says what is wrong and what to do, on the page where the problem is.
@@ -114,7 +114,7 @@ Only the first two badge a nav tab.
 
 **Mailbox configuration**: a daily cap above the `50`/day safe band on a mailbox that is bouncing or drawing complaints, or that sent more than `50` in the last day without `100` clean sends behind it (a high cap with clean numbers is your call and is not flagged); a mailbox under `30` days old that sent more than `20` cold emails in the last day (a high cap alone is not flagged, since the warmup graduation ramp holds a new mailbox below it); a send gap under `5` minutes; unresolved errors on a mailbox campaigns still use.
 
-**Warmup**: warmup off, or paused, on a mailbox that sent cold mail this week (critical on a new mailbox; a stopped warmup counts as off). On a self-hosted instance both are only a **Suggestion**, never a badge: there warmup runs among the instance's own mailboxes, which [works but is not effective](./warmup.mdx). Neither is raised when the workspace's plan does not include warmup, or for a mailbox connected to [Michael Mail Cloud](./michaelmail-cloud.mdx), whose warmup Michael Mail Cloud manages rather than your instance (including whether it is running, paused, or waiting for its credential). Warmup being off is also not raised for a mailbox marked **Warmed by another service** (see [Good to know](./warmup.mdx#good-to-know)). Also: temporarily throttled sending, reported separately from quarantine or a pool block; none of the pool's warmup mail to the mailbox arriving, or its address hard-bouncing warmup from several workspaces, which stops the pool sending to it (see [unreachable mailboxes](./warmup.mdx#mailboxes-the-pool-cannot-reach)). Missing or stale Cloud status is reported separately from a real reputation ban, with steps to refresh it without disconnecting mailboxes.
+**Warmup**: warmup off, or paused, on a mailbox that sent cold mail this week (critical on a new mailbox; a stopped warmup counts as off). On a self-hosted instance both are only a **Suggestion**, never a badge: there warmup runs among the instance's own mailboxes, which [works but is not effective](./warmup.mdx). Neither is raised when the workspace's plan does not include warmup, or for a mailbox connected to [Sidago Mail Cloud](./michaelmail-cloud.mdx), whose warmup Sidago Mail Cloud manages rather than your instance (including whether it is running, paused, or waiting for its credential). Warmup being off is also not raised for a mailbox marked **Warmed by another service** (see [Good to know](./warmup.mdx#good-to-know)). Also: temporarily throttled sending, reported separately from quarantine or a pool block; none of the pool's warmup mail to the mailbox arriving, or its address hard-bouncing warmup from several workspaces, which stops the pool sending to it (see [unreachable mailboxes](./warmup.mdx#mailboxes-the-pool-cannot-reach)). Missing or stale Cloud status is reported separately from a real reputation ban, with steps to refresh it without disconnecting mailboxes.
 
 A **throttled** mailbox remains in the warmup pool. The advisor explains the automatic reduced sending pace rather than asking you to remove it from campaigns, wait a fixed week or manually re-enter the pool. Keep warmup running and do not increase its cap to bypass the slowdown. For placement throttles, half volume steps down to watch below `15%` spam placement, and watch lifts below `7.5%`; separate ramp limits still apply. Re-entry probation and other cooldowns follow the reason shown on the mailbox. A throttle alone does not mean the connection has failed or the provider has blocked the mailbox.
 
@@ -142,13 +142,13 @@ Findings needing a judgement call have no settings preview. Their second screen 
 
 ### Fix with agent
 
-Findings whose fix edits something Michael Mail owns (copy or list membership) offer **Fix with agent**: it reads the current campaign, step, or list, makes the smallest change that resolves the problem, and reports back.
+Findings whose fix edits something Sidago Mail owns (copy or list membership) offer **Fix with agent**: it reads the current campaign, step, or list, makes the smallest change that resolves the problem, and reports back.
 
 It runs as you, with your permissions, and only gets the tools that finding's category needs. A copy problem gets read access to the campaign and edit access to that step, nothing more. **No tool set can send mail, delete a campaign or contact, or touch team, billing, or API keys.** Each loop is charged to the workspace balance for the tokens it uses, typically a few cents.
 
 When it finishes you get its account plus the list of tools it actually called, which you can check against the audit log. An agent that concludes nothing needs changing says so, and the finding stays open rather than being quietly closed.
 
-Findings whose fix lives outside Michael Mail never offer this, because no agent can reach a DNS record at your registrar.
+Findings whose fix lives outside Sidago Mail never offer this, because no agent can reach a DNS record at your registrar.
 
 ### Records to paste
 
@@ -156,7 +156,7 @@ Where the fix is a DNS record, it is on screen with one copy button per field, l
 
 - **SPF** arrives with your provider's include filled in. An unrecognized provider leaves an obvious placeholder rather than a guess, because a wrong include looks finished and fails silently.
 - **DMARC** is scoped to your domain and starts at `p=none`, monitoring without affecting delivery. Tighten to `p=quarantine` once reports show legitimate mail passing.
-- **DKIM** is never called missing, since Michael Mail cannot see a selector DNS does not list. When a domain is already flagged for SPF or DMARC and DKIM went unverified too, the card adds the host to publish at and names the console screen that generates the value, which is per-domain and cannot be templated honestly.
+- **DKIM** is never called missing, since Sidago Mail cannot see a selector DNS does not list. When a domain is already flagged for SPF or DMARC and DKIM went unverified too, the card adds the host to publish at and names the console screen that generates the value, which is per-domain and cannot be templated honestly.
 - **Tracking domain** gives the full CNAME pointing at this install's tracking host.
 
 ### Autopilot

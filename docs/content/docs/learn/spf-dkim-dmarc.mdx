@@ -27,7 +27,7 @@ SPF answers the first. DKIM answers both. DMARC ties the answers to the visible 
 
 SPF is a TXT record on your sending domain that lists the servers and services allowed to send mail "on behalf" of you. Receivers check the SMTP envelope sender ("MAIL FROM") domain against your SPF record.
 
-An example for a domain that sends through Google Workspace and Michael Mail:
+An example for a domain that sends through Google Workspace and Sidago Mail:
 
 ```
 v=spf1 include:_spf.google.com include:spf.michaelmail.invalid ~all

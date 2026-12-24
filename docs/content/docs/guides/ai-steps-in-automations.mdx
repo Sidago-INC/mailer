@@ -17,7 +17,7 @@ In an automation, add an action node.
 
 <Step>
 
-Under **Run**, choose **Michael Mail (built-in)**, then **AI step** or **AI switch**.
+Under **Run**, choose **Sidago Mail (built-in)**, then **AI step** or **AI switch**.
 
 </Step>
 
@@ -47,7 +47,7 @@ Press **Test** to see the real output. AI steps run for real in a test and are c
 
 ## The two AI nodes
 
-Automations have two AI nodes, mirroring the AI steps in campaign sequences: an **AI step** that reads the event and transforms or acts on it, and an **AI switch** that routes it down one of your cases. Both are built-in, needing no integration. Add one from an action node: **Michael Mail (built-in)** under **Run**, then **AI step** or **AI switch**.
+Automations have two AI nodes, mirroring the AI steps in campaign sequences: an **AI step** that reads the event and transforms or acts on it, and an **AI switch** that routes it down one of your cases. Both are built-in, needing no integration. Add one from an action node: **Sidago Mail (built-in)** under **Run**, then **AI step** or **AI switch**.
 
 </Fold>
 
@@ -75,7 +75,7 @@ On a Reply received trigger, an instruction like "If they ask about pricing, lab
 **Extract fields** returns one value per output key you name, each in a variable of that name, turning free text into structured fields like `company_size` or `budget`. An unfillable key is stored as an empty string, so a later condition can test whether it was found.
 
 <Callout type="warn" title="Generated text is never sent on its own">
-A generate step only writes text into a variable. To use it you connect a later step you control (a Slack message, a task, a webhook). Michael Mail never sends outreach email from an AI step.
+A generate step only writes text into a variable. To use it you connect a later step you control (a Slack message, a task, a webhook). Sidago Mail never sends outreach email from an AI step.
 </Callout>
 
 </Fold>

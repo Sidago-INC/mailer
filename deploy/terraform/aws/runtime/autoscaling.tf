@@ -47,7 +47,7 @@ locals {
   backlog_scaling = contains(keys(local.autoscaling), "consumer")
   # The contract with internal/app/consumermetrics.
   consumer_metric = {
-    namespace  = "Michael Mail/Consumer"
+    namespace  = "Sidago Mail/Consumer"
     name       = "WorkerEventBacklog"
     dimensions = { Consumer = var.name }
   }

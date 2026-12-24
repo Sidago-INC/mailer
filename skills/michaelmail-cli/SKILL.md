@@ -1,9 +1,9 @@
 ---
 name: michaelmail-cli
-description: Use the `michaelmail` CLI to drive Michael Mail as a signed-in user - sign in with `michaelmail auth login`, then work with campaigns, contacts, mailboxes, GraphKit tools, social accounts and mailbox imports, the unified inbox, analytics, webhooks, the domain and mailbox store, and the live event stream on the hosted service or any self-hosted instance. Use whenever the task is to operate Michael Mail the product from a terminal or a script and a `michaelmail` binary is available. For instance recovery and accounts (database-level), use michaelmail-ops instead.
+description: Use the `michaelmail` CLI to drive Sidago Mail as a signed-in user - sign in with `michaelmail auth login`, then work with campaigns, contacts, mailboxes, GraphKit tools, social accounts and mailbox imports, the unified inbox, analytics, webhooks, the domain and mailbox store, and the live event stream on the hosted service or any self-hosted instance. Use whenever the task is to operate Sidago Mail the product from a terminal or a script and a `michaelmail` binary is available. For instance recovery and accounts (database-level), use michaelmail-ops instead.
 ---
 
-# Driving Michael Mail through the `michaelmail` CLI
+# Driving Sidago Mail through the `michaelmail` CLI
 
 `michaelmail` is the customer CLI: it signs in as a person, holds one credential
 per host in `~/.config/michaelmail`, and speaks only the public REST API. Every
@@ -103,7 +103,7 @@ michaelmail api /contacts/search -X POST --input filter.json
 `-f` keeps a string, `-F` guesses the type (`true`, `null`, numbers, `@file`),
 `key[sub]=v` nests, repeated `key[]=v` builds an array.
 
-## Work across Michael Mail and GraphKit
+## Work across Sidago Mail and GraphKit
 
 Check `michaelmail api /graphkit/connection` first. For the connecting
 member, `tools: true` means you can use GraphKit directly. A workspace-wide
@@ -134,7 +134,7 @@ from its schema. With MCP, use
 `find_graphkit_tools` and `call_graphkit_tool`. Starting in GraphKit, use
 `list_email_connections`, then `find_michaelmail_tools` and `call_michaelmail_tool`
 with the two-way connection's `connectionId`. For linked social accounts
-in Michael Mail read `/social/accounts` and `/social/conversations`.
+in Sidago Mail read `/social/accounts` and `/social/conversations`.
 
 Run clear requests directly and verify the result. Ask in chat when the
 target, amount or intent is unclear. Only send, spend, start warmup or
@@ -162,7 +162,7 @@ GraphKit when available. With independent access to both workspaces:
    addresses. Follow any existing `import_id` instead of importing again.
    In REST results, subtract the sum of `authorizing` by provider from
    `counts.needs_signin`. Those addresses connect automatically.
-   Use the connected Michael Mail IDs for later changes.
+   Use the connected Sidago Mail IDs for later changes.
 
 If the requested total would include admin mailboxes, give the two counts
 and ask whether to include them. On an older link that stays in automatic
@@ -170,7 +170,7 @@ authorization, link the same pair once to check existing Gmail access and
 follow the existing job. With MCP, `manage_graphkit_mailboxes` changes up
 to 100 imported mailboxes using `email_account_ids`. Check each result.
 Change future imports only on request with `set_graphkit_auto_add` in
-Michael Mail or `autoAdd` alongside `connectionId` in GraphKit.
+Sidago Mail or `autoAdd` alongside `connectionId` in GraphKit.
 
 When GraphKit's `disconnect_michaelmail_mailboxes`, `update_michaelmail_mailboxes`
 or `set_michaelmail_mailbox_warmup` returns `status: pending`, wait three
@@ -219,7 +219,7 @@ charge or reveal a password (see "Buying domains and mailboxes" below).
 - To stop emailing ONE contact for a while, use `michaelmail campaign pause-lead
   CAMPAIGN_ID CONTACT_ID --until 2026-09-21T17:00:00Z`, not an unsubscribe and
   not the suppression list: both of those are workspace-wide and permanent.
-  `resume-lead` lifts it. Michael Mail already writes the same hold by itself when a
+  `resume-lead` lifts it. Sidago Mail already writes the same hold by itself when a
   recipient answers with an out-of-office auto-reply, in every campaign that
   contact is a lead of, so do not also pause a lead that reads `paused` for
   that reason.

@@ -2,8 +2,8 @@
   "uid": "michaelmail_contact_card",
   "type": "card",
   "config": {
-    "name": "Michael Mail",
-    "description": "Where this contact stands in Michael Mail campaigns, with add, pause and resume.",
+    "name": "Sidago Mail",
+    "description": "Where this contact stands in Sidago Mail campaigns, with add, pause and resume.",
     "location": "crm.record.sidebar",
     "entrypoint": "/app/cards/MichaelMailCard.tsx",
     "objectTypes": ["contacts"]

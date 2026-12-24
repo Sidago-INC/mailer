@@ -54,7 +54,7 @@ export function ServedByPicker({
                     onSelect={() => onChange("instance")}
                     icon={<ServerIcon className="w-3.5 h-3.5" />}
                     title="This server"
-                    body="Point the domain at this instance. If a proxy sits in front of Michael Mail, it has to send the domain on."
+                    body="Point the domain at this instance. If a proxy sits in front of Sidago Mail, it has to send the domain on."
                 />
                 <ServerOption
                     active={value === "cloud"}
@@ -317,7 +317,7 @@ export function RedirectProgress({
             </ol>
             {checkedAt && (
                 <p className="px-3 pb-2 text-[11px] text-slate-400">
-                    Last checked {timeAgo(checkedAt)}. Michael Mail also checks by itself.
+                    Last checked {timeAgo(checkedAt)}. Sidago Mail also checks by itself.
                 </p>
             )}
         </div>
@@ -352,19 +352,19 @@ function proxySteps(key: ProxyKey, domain: string, host: string, www: boolean): 
             ];
         case "coolify":
             return [
-                { text: <>Open your Michael Mail resource and the service whose Domains field has {H(host)}. Add the domain to that field:</>, code: [host, ...names].map((n) => `https://${n}`).join(",") },
+                { text: <>Open your Sidago Mail resource and the service whose Domains field has {H(host)}. Add the domain to that field:</>, code: [host, ...names].map((n) => `https://${n}`).join(",") },
                 { text: "Save and redeploy. Coolify gets the certificates." },
             ];
         case "dokploy":
             return [
-                { text: "Open your Michael Mail compose project and go to Domains." },
+                { text: "Open your Sidago Mail compose project and go to Domains." },
                 ...names.map((n) => ({ text: <>Add a domain: host {H(n)}, service tracking, port 3000, HTTPS on with Let&apos;s Encrypt.</> })),
                 { text: "Deploy." },
             ];
         case "nginx":
             return [
                 { text: <>In the server block that proxies {H(host)}, add the domain to its names:</>, code: `server_name ${[host, ...names].join(" ")};` },
-                { text: "Keep the original hostname on the way to Michael Mail, then get a certificate and reload nginx:", code: `proxy_set_header Host $host;\ncertbot --nginx ${names.map((n) => `-d ${n}`).join(" ")}` },
+                { text: "Keep the original hostname on the way to Sidago Mail, then get a certificate and reload nginx:", code: `proxy_set_header Host $host;\ncertbot --nginx ${names.map((n) => `-d ${n}`).join(" ")}` },
             ];
         case "caddy":
             return [
@@ -435,11 +435,11 @@ export function ReachFix({
     } else {
         switch (reach.hint) {
             case "host_header":
-                intro = "Your proxy sends the visit to Michael Mail but replaces the hostname, so Michael Mail cannot tell which domain was asked for. Pass the original Host header through. In nginx that is:";
+                intro = "Your proxy sends the visit to Sidago Mail but replaces the hostname, so Sidago Mail cannot tell which domain was asked for. Pass the original Host header through. In nginx that is:";
                 showProxies = false;
                 break;
             case "wrong_target":
-                intro = `Something in front of Michael Mail already redirects ${domain} elsewhere: a proxy rule, or forwarding at your domain or DNS provider. Remove that redirect so the visit reaches Michael Mail.`;
+                intro = `Something in front of Sidago Mail already redirects ${domain} elsewhere: a proxy rule, or forwarding at your domain or DNS provider. Remove that redirect so the visit reaches Sidago Mail.`;
                 showProxies = false;
                 break;
             case "certificate":
@@ -454,8 +454,8 @@ export function ReachFix({
                 break;
             default:
                 intro = named
-                    ? `${named} on your server answered instead of Michael Mail. It only serves the hostnames it was set up with, so add ${domain} next to ${host}, which already reaches Michael Mail.`
-                    : `Something in front of Michael Mail answered instead, usually a proxy such as Traefik, nginx or Caddy, or a hosting panel. Add ${domain} wherever ${host} is set up, since that one already reaches Michael Mail.`;
+                    ? `${named} on your server answered instead of Sidago Mail. It only serves the hostnames it was set up with, so add ${domain} next to ${host}, which already reaches Sidago Mail.`
+                    : `Something in front of Sidago Mail answered instead, usually a proxy such as Traefik, nginx or Caddy, or a hosting panel. Add ${domain} wherever ${host} is set up, since that one already reaches Sidago Mail.`;
         }
     }
     const steps = proxySteps(proxy, domain, host, www);
@@ -508,7 +508,7 @@ export function ReachFix({
                         </AnimatePresence>
                     </>
                 )}
-                <p className="text-[11px] text-slate-500">After changing it, press Check now. Michael Mail also checks again every 10 minutes.</p>
+                <p className="text-[11px] text-slate-500">After changing it, press Check now. Sidago Mail also checks again every 10 minutes.</p>
             </div>
             {redirect.served_by !== "cloud" && cloud.canServe && !edge && (
                 <div className="border-t border-slate-100 px-3 py-2.5 flex items-start gap-2.5 bg-slate-50/60 rounded-b-md">

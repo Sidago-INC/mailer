@@ -125,7 +125,7 @@ The admin panel has the same thing under **Testers**: create one, see the passwo
 
 Admin-issued passwords have 27 characters: `Tester-` followed by 19 cryptographically random alphanumeric characters and one cryptographically random digit. Generation uses Go's `crypto/rand` with uniform selection. Passwords are shown once, stored as Argon2id hashes and replaced by the holder at first sign-in.
 
-A password Michael Mail generates for somebody else is an initial password: a way in for the first sign-in, not a credential to keep. Today the only one is the password **Testers** issues; `michaelmailctl user create`, `user reset-password --password-stdin` and the bootstrap owner all take a password the operator chose, and those do not expire.
+A password Sidago Mail generates for somebody else is an initial password: a way in for the first sign-in, not a credential to keep. Today the only one is the password **Testers** issues; `michaelmailctl user create`, `user reset-password --password-stdin` and the bootstrap owner all take a password the operator chose, and those do not expire.
 
 - **It lasts at most 48 hours from issuance.** The database caps the expiry on every write, so no path can store a longer one, and an expiry can never be moved later or cleared without writing a new password. Upgrading to the release that introduced this shortens any issued password that had longer left to 48 hours from the upgrade. Extending an issued password is not possible: issue a new one instead, which starts its own 48 hours.
 - **Issuing a new one.** A tester's address cannot be used for a second tester, so when a password ran out before it was used, or the holder lost it, select **Issue new password** on that tester's row under **Testers**. It is offered only for accounts created there. It needs the platform `manage_testers` permission, an MFA-verified admin session and a recent confirmation of your own identity, and it asks you to confirm. The account gets a newly generated password valid for 48 hours, which has to be changed at first sign-in like the first one. Whatever password the account held before stops working, including one the holder chose, and every session and remembered device it had is signed out. The password is shown once, and the action is recorded in the admin audit log as `reissue_tester_password`. It does not extend the tester's Test workspace grant.
@@ -197,7 +197,7 @@ In the dashboard, go to **Settings > Members**. You need the **Manage team** per
 
 Paste or type addresses into **Emails**, separated by comma, semicolon, space or Enter. Each becomes a chip: valid ones grey, malformed ones red so you can remove them first. Pick one or more **Roles** for the batch (the panel on the right names what you are granting), then **Send invitations**.
 
-Michael Mail sends one invitation per address and reports the outcome as a toast, "Invited 2 people" or "Invited 2 · 1 failed". Malformed addresses are skipped and called out. The chips clear when the batch finishes, and the new rows appear under **Pending invitations**.
+Sidago Mail sends one invitation per address and reports the outcome as a toast, "Invited 2 people" or "Invited 2 · 1 failed". Malformed addresses are skipped and called out. The chips clear when the batch finishes, and the new rows appear under **Pending invitations**.
 
 Roles are workspace data, so the list is whatever your workspace has. The seeded set is Admin, Manager and Viewer; [team and roles](../guides/team-roles.mdx) explains what each grants. Two rules matter at invite time:
 
@@ -291,7 +291,7 @@ Four things worth knowing:
 - **Single sign-on obeys `DISABLE_REGISTRATION` too.** A verified assertion for an address nobody invited does not create an account under `invite_only` or `true`. A live invitation for that address acts as the allowlist entry and lets it through.
 - **`SSO_AUTO_PROVISION=true` is the separate switch** for operators whose identity provider is the gate. It lets any verified assertion create an account regardless of the registration mode. Turning on OIDC never silently reopens signup on its own.
 - **Set `OIDC_ALLOWED_DOMAINS`.** Without it, any address your provider will assert can sign in. With it, only the domains you list.
-- **Accounts are bound to the issuer and subject pair**, not to the email address, and an unverified address is refused. Matching on email alone would let anyone who can register an arbitrary address at your provider claim an existing Michael Mail account.
+- **Accounts are bound to the issuer and subject pair**, not to the email address, and an unverified address is refused. Matching on email alone would let anyone who can register an arbitrary address at your provider claim an existing Sidago Mail account.
 
 Only RS256 ID tokens are accepted, which every mainstream provider issues by default. Discovery runs at boot: an unreachable or misconfigured issuer disables single sign-on with a logged reason rather than shipping a button that always fails.
 
@@ -356,7 +356,7 @@ Findings that fire once and have nothing that would ever re-check them, such as 
 
 Every command below runs inside the backend, because that is where the correct environment already lives: `PRIMARY_DB`, `REDIS` and the encryption keys. Authorization is container or host access, which is the right trust model when the identity system is the thing that is broken. `michaelmailctl` has no HTTP surface.
 
-Pick the line that matches how you run Michael Mail:
+Pick the line that matches how you run Sidago Mail:
 
 ```bash
 docker compose -p michaelmail exec backend michaelmailctl status   # docker compose

@@ -1,5 +1,5 @@
 // The words under a tour scene: the slide's title and points, and Remie's
-// card with the same job handed to it (or to @Michael Mail in Slack).
+// card with the same job handed to it (or to @Sidago Mail in Slack).
 
 import type { ReactNode } from "react";
 import { ArrowRightIcon, CheckIcon, MousePointerClickIcon } from "lucide-react";
@@ -102,7 +102,7 @@ export function SlideCopy({
     );
 }
 
-// Remie's line on this slide, and the same job handed to it (or to @Michael Mail in Slack).
+// Remie's line on this slide, and the same job handed to it (or to @Sidago Mail in Slack).
 export function RemieCard({
     slide,
     canAsk,

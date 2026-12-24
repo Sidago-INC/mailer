@@ -16,7 +16,7 @@ import (
 
 // ErrOfferRequired refuses a private plan to a workspace without an active offer for it.
 var ErrOfferRequired = errx.NewWithIdentifier(errx.Forbidden, "plan_offer_required",
-	"This plan is available by invitation only. Ask Michael Mail to offer it to this workspace.")
+	"This plan is available by invitation only. Ask Sidago Mail to offer it to this workspace.")
 
 // Service manages plan offers.
 type Service interface {

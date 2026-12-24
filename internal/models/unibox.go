@@ -151,7 +151,7 @@ type EmailMessageStoreData struct {
 	// the consumer normalizes before storing.
 	Folder string `json:"folder,omitempty" avro:"folder"`
 	// ProviderFolder is where the PROVIDER last reported the message, which
-	// Folder stops tracking once the user files the message in Michael Mail. The
+	// Folder stops tracking once the user files the message in Sidago Mail. The
 	// two are compared to tell a real provider move from a flag scan that
 	// keeps naming the folder the provider still has it in.
 	ProviderFolder string    `json:"provider_folder,omitempty" avro:"provider_folder"`
@@ -301,7 +301,7 @@ func ValidFolder(f string) bool {
 //
 // reported is compared against the folder the PROVIDER was last seen to have
 // the message in, never against the stored folder. A message the user filed in
-// Michael Mail still turns up in the provider's inbox on every scan, and comparing
+// Sidago Mail still turns up in the provider's inbox on every scan, and comparing
 // against the stored folder would read each of those as a move back and undo
 // them. An empty storedProvider is a row written before the column existed
 // (migration 000146), so it adopts. An invalid reported folder is a worker
@@ -735,7 +735,7 @@ const FlagFlagged = `\Flagged`
 
 // SeenFromFlags reads a message's read state out of its flags. The stored
 // `seen` column has to follow the provider: mail the customer already read in
-// their own client is read in Michael Mail, and a copy the worker files in Sent
+// their own client is read in Sidago Mail, and a copy the worker files in Sent
 // (appended \Seen, since the sender wrote it) must never arrive as unread.
 func SeenFromFlags(flags []string) bool {
 	return slices.Contains(flags, FlagSeen)

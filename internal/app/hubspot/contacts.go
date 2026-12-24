@@ -36,8 +36,8 @@ func (s *Service) readProps(o *org) []string {
 	return props
 }
 
-// pushProperties projects a Michael Mail contact onto HubSpot properties through
-// the field map, for the fields Michael Mail is allowed to write.
+// pushProperties projects a Sidago Mail contact onto HubSpot properties through
+// the field map, for the fields Sidago Mail is allowed to write.
 func pushProperties(o *org, c *models.Contact, creating bool) map[string]string {
 	out := map[string]string{}
 	for field, prop := range o.Config.FieldMap {
@@ -67,7 +67,7 @@ func pushProperties(o *org, c *models.Contact, creating bool) map[string]string 
 	return out
 }
 
-// ensureContact returns the HubSpot contact id for a Michael Mail contact, creating
+// ensureContact returns the HubSpot contact id for a Sidago Mail contact, creating
 // the contact (and its company) when the workspace allows it. "" with a nil
 // error means the contact is not in HubSpot and may not be created.
 func (s *Service) ensureContact(ctx context.Context, o *org, contactID uuid.UUID) (string, *models.CRMContactRecord, error) {
@@ -152,7 +152,7 @@ func (s *Service) attachCompany(ctx context.Context, o *org, hsContactID string,
 	_ = o.Client.AssociateDefault(ctx, "contacts", hsContactID, "companies", company.ID)
 }
 
-// storeContactRecord mirrors a HubSpot contact onto its Michael Mail contact and
+// storeContactRecord mirrors a HubSpot contact onto its Sidago Mail contact and
 // returns the record before the write, so callers can see what changed.
 func (s *Service) storeContactRecord(ctx context.Context, o *org, contactID uuid.UUID, obj *Object) (*models.CRMContactRecord, *models.CRMContactRecord, error) {
 	prev, err := s.d.Repo.GetContactRecord(ctx, o.ID, contactID, provider)
@@ -260,7 +260,7 @@ func (s *Service) ContactView(ctx context.Context, orgID, contactID uuid.UUID) (
 }
 
 // LinkContact finds (or, when allowed, creates) the contact in HubSpot and
-// pulls its deals, tasks and notes into Michael Mail.
+// pulls its deals, tasks and notes into Sidago Mail.
 func (s *Service) LinkContact(ctx context.Context, orgID, contactID uuid.UUID) (*models.CRMContactView, *errx.Error) {
 	o, xerr := s.mustResolve(ctx, orgID)
 	if xerr != nil {

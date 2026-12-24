@@ -36,7 +36,7 @@ export const AUTH_CONFIG_FALLBACK: AuthConfig = {
     // An unreachable backend cannot tell us whose instance this is, and the
     // fallback fails self-host-safe everywhere else, so it claims no branding
     // either: no website, no terms, no privacy link.
-    brand: { name: "Michael Mail" },
+    brand: { name: "Sidago Mail" },
 };
 
 export const authConfigQuery = queryOptions({

@@ -1,4 +1,4 @@
-// Michael Mail MCP server (server direction). Exposes the shared tool registry over
+// Sidago Mail MCP server (server direction). Exposes the shared tool registry over
 // the MCP streamable-HTTP transport at POST /api/v1/mcp, authenticated by an API
 // key, an agency API key or an OAuth token. Each tool is gated by its
 // RequiredAPIPerm bits, tools/list reflects only what the key's permission mask
@@ -32,7 +32,7 @@ const mcpProtocolVersion = "2025-03-26"
 
 // mcpTitle is the name an MCP client shows for this server, read from the
 // protected-resource metadata before sign-in and from serverInfo after.
-const mcpTitle = "Michael Mail"
+const mcpTitle = "Sidago Mail"
 
 // mcpServerInfo answers initialize. name stays the stable identifier; title,
 // icons and websiteUrl are what a client shows its user.
@@ -169,7 +169,7 @@ func mcpCallParams(c *gin.Context, req jsonRPCRequest) (mcpCallRequest, bool) {
 
 const mcpInstructions = `
 
-Using this server: tools/list shows the core tools. find_tools searches every other Michael Mail tool you may use and returns its input schema; run one with call_tool. search_docs and read_doc answer how a feature works. find_api, describe_api, api_read and api_write reach every documented API endpoint your credential allows. Use draft_reply to save a draft. Read workspace_context and get_agent_permissions before acting. Supply agent_request_id on writes. Use agent_dry_run to check policy. Use get_operation_status after a timeout. Only send on explicit request. load_skill with no name lists the workspace's playbooks. get_instance_info says whether this is a self-hosted server and which version it runs.`
+Using this server: tools/list shows the core tools. find_tools searches every other Sidago Mail tool you may use and returns its input schema; run one with call_tool. search_docs and read_doc answer how a feature works. find_api, describe_api, api_read and api_write reach every documented API endpoint your credential allows. Use draft_reply to save a draft. Read workspace_context and get_agent_permissions before acting. Supply agent_request_id on writes. Use agent_dry_run to check policy. Use get_operation_status after a timeout. Only send on explicit request. load_skill with no name lists the workspace's playbooks. get_instance_info says whether this is a self-hosted server and which version it runs.`
 
 // mcpListAll reports whether the client asked for every tool rather than the core set.
 func mcpListAll(c *gin.Context) bool {
@@ -215,7 +215,7 @@ func (h *Handler) mcpToolList(inv aitools.Invocation, all bool) []gin.H {
 		return out
 	}
 	return append(out,
-		mcpToolEntry(mcpFindTools, "Search every Michael Mail tool you may use by keywords and get each one's description and input schema. "+
+		mcpToolEntry(mcpFindTools, "Search every Sidago Mail tool you may use by keywords and get each one's description and input schema. "+
 			"Covers contacts, campaigns, sequences, segments, forms, suppressions, mailboxes, warmup, the inbox, CRM, automations, "+
 			"placement tests, API keys and webhooks. Run a result with call_tool. An empty query lists everything.", map[string]any{
 			"type": "object",
@@ -224,7 +224,7 @@ func (h *Handler) mcpToolList(inv aitools.Invocation, all bool) []gin.H {
 				"offset": map[string]any{"type": "integer", "minimum": 0, "description": "Result offset from next_offset."},
 			},
 		}),
-		mcpToolEntry(mcpCallTool, "Run a Michael Mail tool found with find_tools by name, with arguments matching its input schema.", map[string]any{
+		mcpToolEntry(mcpCallTool, "Run a Sidago Mail tool found with find_tools by name, with arguments matching its input schema.", map[string]any{
 			"type": "object",
 			"properties": map[string]any{
 				"name":      map[string]any{"type": "string", "description": "The tool name from find_tools."},

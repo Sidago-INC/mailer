@@ -16,7 +16,7 @@ type ClayInboundDefaults struct {
 	Subscribed  bool                       `json:"subscribed"`
 }
 
-// ClayOutbound is the default Clay table Michael Mail sends events to. The URL and
+// ClayOutbound is the default Clay table Sidago Mail sends events to. The URL and
 // the token are sealed in the connection's config; only their presence is read.
 type ClayOutbound struct {
 	WebhookURLSet bool     `json:"webhook_url_set"`

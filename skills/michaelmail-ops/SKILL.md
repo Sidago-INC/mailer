@@ -1,9 +1,9 @@
 ---
 name: michaelmail-ops
-description: Administer and recover a self-hosted Michael Mail instance with michaelmailctl's operator commands - instance status and health checks, creating accounts, resetting passwords, granting or revoking platform admin, disabling 2FA, claiming a fresh instance, exporting or importing a workspace. Use when the task is about the instance itself (accounts, access, health, migration) rather than campaigns or contacts.
+description: Administer and recover a self-hosted Sidago Mail instance with michaelmailctl's operator commands - instance status and health checks, creating accounts, resetting passwords, granting or revoking platform admin, disabling 2FA, claiming a fresh instance, exporting or importing a workspace. Use when the task is about the instance itself (accounts, access, health, migration) rather than campaigns or contacts.
 ---
 
-# Operating a Michael Mail instance with michaelmailctl
+# Operating a Sidago Mail instance with michaelmailctl
 
 The operator commands talk to the database directly, so they work when
 signing in does not. They run wherever `PRIMARY_DB` is set, which in practice

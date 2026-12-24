@@ -3,7 +3,7 @@ title: Integrations, automations, meetings
 description: Connect third-party apps, build automation flows, capture booked meetings, run CompanyEnrich research and contact enrichment, and run on-demand Google Sheets lead syncs.
 ---
 
-These endpoints cover Michael Mail's integration layer: the provider catalog and connection lifecycle, per-connection event subscriptions and field mappings, the visual automation flow builder, the booked-meetings list, on-demand CompanyEnrich queries and contact enrichment, and on-demand Google Sheets lead sync. Most reads are reachable by operational integration users (`use_integrations` / `INTEGRATIONS`), while connecting and configuring is a settings action (`manage_settings`).
+These endpoints cover Sidago Mail's integration layer: the provider catalog and connection lifecycle, per-connection event subscriptions and field mappings, the visual automation flow builder, the booked-meetings list, on-demand CompanyEnrich queries and contact enrichment, and on-demand Google Sheets lead sync. Most reads are reachable by operational integration users (`use_integrations` / `INTEGRATIONS`), while connecting and configuring is a settings action (`manage_settings`).
 
 Integrations are a paid-plan feature. Browsing the catalog and listing connections is open so non-paid orgs see the upsell, but any mutating call (connect, authorize, configure, push, test, automations write) returns `403` with a "Integrations are available on paid plans" message when the organization is not on a paid plan.
 
@@ -13,7 +13,7 @@ List shapes here are mostly ad-hoc envelopes (`{"connections": [...]}`, `{"autom
 
 `GET /integrations/catalog`
 
-Returns the static metadata for every provider Michael Mail supports, annotated with whether each OAuth provider has server-side credentials wired (`configured`).
+Returns the static metadata for every provider Sidago Mail supports, annotated with whether each OAuth provider has server-side credentials wired (`configured`).
 
 Auth: **Scope** `INTEGRATIONS` (or session with **Org permission** `manage_settings` or `use_integrations`).
 
@@ -328,7 +328,7 @@ Auth: **Scope** `INTEGRATIONS` (or session with **Org permission** `manage_setti
 
 `POST /integrations/connections/:id/events`
 
-Routes a Michael Mail event to a provider action on this connection.
+Routes a Sidago Mail event to a provider action on this connection.
 
 Auth: **Scope** `INTEGRATIONS` · **Org permission** `manage_settings`.
 
@@ -340,7 +340,7 @@ Auth: **Scope** `INTEGRATIONS` · **Org permission** `manage_settings`.
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-| `event_type` | string | Yes | The Michael Mail event to react to (for example `email.replied`). |
+| `event_type` | string | Yes | The Sidago Mail event to react to (for example `email.replied`). |
 | `action` | string | Yes | Provider action id (for example `slack.notify`, `hubspot.upsert_contact`). |
 | `config` | object | No | Action config (for example a Slack channel or message template). |
 | `enabled` | boolean | No | Defaults to `true` when omitted. |
@@ -441,7 +441,7 @@ Auth: **Scope** `INTEGRATIONS` · **Org permission** `manage_settings`.
 | `object` | string | No | The provider object the mappings apply to (for example `contact`). |
 | `mappings` | array | Yes | The full set of mappings to store (replaces any existing). |
 | `mappings[].external_field` | string | Yes | Destination field on the provider. Required for every mapping. |
-| `mappings[].michaelmail_field` | string | Conditional | Source Michael Mail field. Required unless `transform` is `static`. |
+| `mappings[].michaelmail_field` | string | Conditional | Source Sidago Mail field. Required unless `transform` is `static`. |
 | `mappings[].transform` | string | No | One of `` (none), `none`, `static`, `uppercase`, `lowercase`, `trim`. |
 | `mappings[].static_value` | string | Conditional | Required when `transform` is `static`. |
 
@@ -512,7 +512,7 @@ Auth: **Scope** `INTEGRATIONS` (or session with **Org permission** `manage_setti
 
 `GET /integrations/connections/:id/webhook-secret`
 
-Returns (generating on first call) the HMAC signing secret for an automation connection, so you can verify Michael Mail's outbound webhook signatures.
+Returns (generating on first call) the HMAC signing secret for an automation connection, so you can verify Sidago Mail's outbound webhook signatures.
 
 Auth: **Scope** `INTEGRATIONS` · **Org permission** `manage_settings`.
 
@@ -596,11 +596,11 @@ A connection whose token can no longer be refreshed returns `409 Conflict` with 
 
 `POST /integrations/companyenrich/:id/query`
 
-Runs one of twelve CompanyEnrich operations using a saved CompanyEnrich connection in the caller's workspace. The `id` is the Michael Mail connection UUID. This is an on-demand data request and can spend the connected account's CompanyEnrich credits. It does not create or update Michael Mail contacts.
+Runs one of twelve CompanyEnrich operations using a saved CompanyEnrich connection in the caller's workspace. The `id` is the Sidago Mail connection UUID. This is an on-demand data request and can spend the connected account's CompanyEnrich credits. It does not create or update Sidago Mail contacts.
 
 Auth: **Scope** `INTEGRATIONS` · **Org permission** `use_integrations`.
 
-Create the connection with `POST /integrations/connections`, `provider: "companyenrich"`, and `config: { "api_key": "YOUR_COMPANYENRICH_KEY" }`. Connection management requires `manage_settings`. The key is encrypted and excluded from connection responses. Authenticate this query with a Michael Mail credential; do not include a CompanyEnrich key in it.
+Create the connection with `POST /integrations/connections`, `provider: "companyenrich"`, and `config: { "api_key": "YOUR_COMPANYENRICH_KEY" }`. Connection management requires `manage_settings`. The key is encrypted and excluded from connection responses. Authenticate this query with a Sidago Mail credential; do not include a CompanyEnrich key in it.
 
 ### Request body
 
@@ -610,7 +610,7 @@ Create the connection with `POST /integrations/connections`, `provider: "company
 | `body` | object | No | CompanyEnrich JSON body fields, including full structured filters. Omit for provider GET operations. |
 | `query` | object | No | CompanyEnrich query parameters such as `id`, `domain`, `expand`, or `waitForEnrichment`, where supported. |
 
-Michael Mail fixes the provider host, method, and path from `operation`. Arbitrary URLs, custom headers, beta email operations, job creation or polling, saved-list administration, and account endpoints are not accepted.
+Sidago Mail fixes the provider host, method, and path from `operation`. Arbitrary URLs, custom headers, beta email operations, job creation or polling, saved-list administration, and account endpoints are not accepted.
 
 | `operation` | CompanyEnrich endpoint | Inputs |
 | --- | --- | --- |
@@ -664,13 +664,13 @@ For example, a company count can return:
 
 `credits_consumed` is present only when the provider explicitly reports it. Omission means the charge is unknown, not zero. People search returns professional profiles without email addresses; it is not an email-finding or automatic contact-import endpoint.
 
-Each invocation makes one provider data request. There are no automatic provider retries, pagination loops, background jobs, result-URL downloads, contact imports, or sends. The dashboard can refresh Michael Mail authentication and retry a request rejected before the handler runs. Choose another page or retry explicitly; an upstream timeout may still have consumed credits.
+Each invocation makes one provider data request. There are no automatic provider retries, pagination loops, background jobs, result-URL downloads, contact imports, or sends. The dashboard can refresh Sidago Mail authentication and retry a request rejected before the handler runs. Choose another page or retry explicitly; an upstream timeout may still have consumed credits.
 
 ## Enrich a contact with CompanyEnrich
 
 `POST /integrations/companyenrich/:id/enrich-contact`
 
-Enriches one existing Michael Mail contact in the same workspace using the saved connection. Person enrichment uses the contact's stored email for CompanyEnrich person lookup. Company enrichment uses the first nonempty custom field among `company_domain`, `companyenrich_domain`, and `website`, or falls back to the stored email domain, then performs company domain enrichment. An invalid selected domain or website is rejected. For a personal email address, store the intended employer domain first.
+Enriches one existing Sidago Mail contact in the same workspace using the saved connection. Person enrichment uses the contact's stored email for CompanyEnrich person lookup. Company enrichment uses the first nonempty custom field among `company_domain`, `companyenrich_domain`, and `website`, or falls back to the stored email domain, then performs company domain enrichment. An invalid selected domain or website is rejected. For a personal email address, store the intended employer domain first.
 
 Auth: **Scopes** `INTEGRATIONS` and `WRITE_CONTACTS` · **Org permissions** `use_integrations` and `manage_contacts`.
 
@@ -1315,7 +1315,7 @@ A `data` array (no pagination envelope on this list).
 
 `POST /lead-sync/sources`
 
-Saves a new on-demand sync source binding a Google Sheet tab to Michael Mail's contact importer.
+Saves a new on-demand sync source binding a Google Sheet tab to Sidago Mail's contact importer.
 
 Auth: **Scope** `WRITE_CONTACTS` · **Org permission** `manage_contacts`.
 
@@ -1328,7 +1328,7 @@ Auth: **Scope** `WRITE_CONTACTS` · **Org permission** `manage_contacts`.
 | `sheet_title` | string | No | Spreadsheet title (for display). |
 | `tab_title` | string | No | Tab to read. |
 | `has_header` | boolean | No | Whether the first row is a header. |
-| `column_mapping` | array | Yes | Column-to-target mappings ([same shape as contact import](./contacts.mdx)). Validated on save, not on the next sync: a mapping with no `email` column, or a custom field whose name Michael Mail cannot use, is a `400` here. |
+| `column_mapping` | array | Yes | Column-to-target mappings ([same shape as contact import](./contacts.mdx)). Validated on save, not on the next sync: a mapping with no `email` column, or a custom field whose name Sidago Mail cannot use, is a `400` here. |
 | `dedup` | string | No | Collision strategy: `skip`, `update`, or `create_duplicate`. |
 | `target_campaign_id` | uuid | No | Enrol new/updated leads into this campaign on each sync. |
 | `category_ids` | string[] | No | Label IDs to put on synced leads. |

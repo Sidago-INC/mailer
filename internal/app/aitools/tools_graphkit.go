@@ -25,7 +25,7 @@ func (d Deps) registerGraphKitTools(r *Registry) {
 		})
 	}
 	register("prepare_graphkit_mailbox_link",
-		"Start linking the current Michael Mail workspace to an authorized GraphKit workspace. Use workspace.id from GraphKit workspace_context. Pass the returned session_id and organization_id to GraphKit link_michaelmail_mailboxes as sessionId and michaelmailOrganizationId, then complete here.",
+		"Start linking the current Sidago Mail workspace to an authorized GraphKit workspace. Use workspace.id from GraphKit workspace_context. Pass the returned session_id and organization_id to GraphKit link_michaelmail_mailboxes as sessionId and michaelmailOrganizationId, then complete here.",
 		objectSchema(map[string]any{"workspace_id": strProp("The GraphKit workspace UUID.")}, "workspace_id"),
 		generation.RiskWrite, graphKitLinkStep("prepare"))
 	register("complete_graphkit_mailbox_link",
@@ -54,9 +54,9 @@ func (d Deps) registerGraphKitTools(r *Registry) {
 		}, "vendor_id", "enabled"), generation.RiskWrite, setGraphKitAutoAdd)
 	if d.Emails != nil {
 		register("manage_graphkit_mailboxes",
-			"Apply one change to 1 to 100 mailboxes imported through GraphKit. Verify addresses first. Only start or resume warmup or disconnect on explicit request. Disconnect removes the mailbox from Michael Mail and keeps its subscription. Check each result.",
+			"Apply one change to 1 to 100 mailboxes imported through GraphKit. Verify addresses first. Only start or resume warmup or disconnect on explicit request. Disconnect removes the mailbox from Sidago Mail and keeps its subscription. Check each result.",
 			objectSchema(map[string]any{
-				"email_account_ids": arrProp("Michael Mail email_account_id values, one per selected address.", strProp("A Michael Mail mailbox UUID.")),
+				"email_account_ids": arrProp("Sidago Mail email_account_id values, one per selected address.", strProp("A Sidago Mail mailbox UUID.")),
 				"action":            enumProp("Use update with settings. Other actions take no settings.", "update", "start_warmup", "pause_warmup", "resume_warmup", "stop_warmup", "disconnect"),
 				"settings":          objectSchema(mailboxSettingProps()),
 			}, "email_account_ids", "action"), generation.RiskWrite, d.manageGraphKitMailboxes)
@@ -120,7 +120,7 @@ func (d Deps) manageGraphKitMailboxes(ctx context.Context, inv Invocation, args 
 		return "", fromErrx(xerr)
 	}
 	if len(mailboxes.Data) != len(in.IDs) {
-		return "", errors.New("choose each existing Michael Mail mailbox once using its email_account_id")
+		return "", errors.New("choose each existing Sidago Mail mailbox once using its email_account_id")
 	}
 	for _, box := range mailboxes.Data {
 		if box.Vendor != mailvendor.VendorGraphKit || box.VendorConnectionID == nil {

@@ -124,7 +124,7 @@ func NewOAuthManager() *OAuthManager {
 }
 
 // HubSpotRequiredScopes is what CRM mode needs: contacts, companies, deals,
-// owners, and the contact schema for the Michael Mail property group.
+// owners, and the contact schema for the Sidago Mail property group.
 var HubSpotRequiredScopes = []string{
 	"oauth",
 	"crm.objects.contacts.read", "crm.objects.contacts.write",
@@ -135,7 +135,7 @@ var HubSpotRequiredScopes = []string{
 }
 
 // PipedriveRequiredScopes are what Pipedrive CRM mode needs. The app also
-// asks for contact-fields:full (the Michael Mail person fields) and webhooks:full
+// asks for contact-fields:full (the Sidago Mail person fields) and webhooks:full
 // (instant updates); without them the sync still runs, on polling alone.
 var PipedriveRequiredScopes = []string{"deals:full", "contacts:full", "activities:full", "users:read"}
 

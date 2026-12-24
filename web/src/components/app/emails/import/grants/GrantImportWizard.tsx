@@ -130,7 +130,7 @@ export default function GrantImportWizard({
             {
                 key: "consent",
                 label: "Admin approval",
-                issue: grant ? grantIssue : "A Global Administrator has to approve Michael Mail first.",
+                issue: grant ? grantIssue : "A Global Administrator has to approve Sidago Mail first.",
                 render: () => <MicrosoftConsentStep consent={msConsent} error={msError} granted={grant} onCancel={cancelSetup} />,
             },
         ];

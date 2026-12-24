@@ -116,7 +116,7 @@ func verifySMTPSession(ctx context.Context, conn net.Conn, resolved, host, user,
 				return tlsFail(ctx, err, capture)
 			}
 		} else if !netbind.InsecureTLS() {
-			return probeFailText(models.MailProbeTLS, "the server offers no STARTTLS on this port, and Michael Mail only signs in over an encrypted connection. Use the server's SSL/TLS port (usually 465) or a port that offers STARTTLS (usually 587)")
+			return probeFailText(models.MailProbeTLS, "the server offers no STARTTLS on this port, and Sidago Mail only signs in over an encrypted connection. Use the server's SSL/TLS port (usually 465) or a port that offers STARTTLS (usually 587)")
 		}
 	}
 
@@ -125,7 +125,7 @@ func verifySMTPSession(ctx context.Context, conn net.Conn, resolved, host, user,
 	// PLAIN, and no password mechanism runs outside TLS or loopback.
 	auth, aerr := wsmtp.NegotiateAuth(c, user, pass, host)
 	if errors.Is(aerr, wsmtp.ErrSMTPCleartextAuth) {
-		return probeFailText(models.MailProbeCleartext, "the server only offers sign-in over an unencrypted connection, and Michael Mail never sends a password unencrypted. Use the server's SSL/TLS port (usually 465) or a port that offers STARTTLS (usually 587)")
+		return probeFailText(models.MailProbeCleartext, "the server only offers sign-in over an unencrypted connection, and Sidago Mail never sends a password unencrypted. Use the server's SSL/TLS port (usually 465) or a port that offers STARTTLS (usually 587)")
 	}
 	if errors.Is(aerr, wsmtp.ErrSMTPNoSupportedAuth) {
 		return probeFailText(models.MailProbeProtocol, noSupportedAuthDetail(c))
@@ -185,7 +185,7 @@ func ehloName(user string) string {
 	return "localhost"
 }
 
-// noSupportedAuthDetail names the sign-in methods the server offered when none is one Michael Mail speaks.
+// noSupportedAuthDetail names the sign-in methods the server offered when none is one Sidago Mail speaks.
 func noSupportedAuthDetail(c *smtp.Client) string {
 	detail := "the server offers no sign-in method allowed by this instance (use LOGIN or PLAIN over TLS)"
 	if _, offered := c.Extension("AUTH"); offered != "" {

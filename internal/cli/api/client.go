@@ -1,4 +1,4 @@
-// Package api is the CLI's HTTP client for the public Michael Mail REST API.
+// Package api is the CLI's HTTP client for the public Sidago Mail REST API.
 //
 // It exists so every command speaks to the API the same way: one place that
 // knows the /v1 prefix, the bearer header, the idempotency header, the error

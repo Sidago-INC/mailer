@@ -108,7 +108,7 @@ func noticeMessage(n notification.SlackNotice) Message {
 		Text: truncateRunes(title, maxFallbackText),
 		Blocks: blocks(
 			sectionBlock(text),
-			buttonsBlock(urlButton("Open in Michael Mail", appURL(n.Link)), draft),
+			buttonsBlock(urlButton("Open in Sidago Mail", appURL(n.Link)), draft),
 		),
 	}
 }

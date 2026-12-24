@@ -209,7 +209,7 @@ func (s *Service) googleRetired(ctx context.Context, orgID uuid.UUID, domain str
 		return nil
 	}
 	return errx.NewWithIdentifier(errx.Forbidden, ErrIDGoogleRetired,
-		"New Google Workspace domain-wide delegation grants are no longer set up. Have a Workspace administrator mark Michael Mail as a trusted app, then sign in each mailbox with Google, or connect it with an app password. Grants already made keep working. See https://docs.michaelmail.invalid/guides/mailboxes/#google-workspace-with-google-sign-in")
+		"New Google Workspace domain-wide delegation grants are no longer set up. Have a Workspace administrator mark Sidago Mail as a trusted app, then sign in each mailbox with Google, or connect it with an app password. Grants already made keep working. See https://docs.michaelmail.invalid/guides/mailboxes/#google-workspace-with-google-sign-in")
 }
 
 // StartGoogle begins the proof for a Workspace domain the workspace already holds a grant for.

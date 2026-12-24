@@ -44,7 +44,7 @@ var (
 type ManualSendStanding struct {
 	Provider InboxProvider
 	Address  string
-	// ConnectedFor is how long the mailbox has been connected to Michael Mail.
+	// ConnectedFor is how long the mailbox has been connected to Sidago Mail.
 	ConnectedFor time.Duration
 	OrgRisk      OrgRiskState
 	// Health is the mailbox's worst warmup standing, pool row or address ledger.

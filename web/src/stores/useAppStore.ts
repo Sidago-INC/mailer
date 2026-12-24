@@ -104,7 +104,7 @@ export const useAppStore = create<AppStore>()(
       }
     ),
     {
-      name: 'Michael Mail Store',
+      name: 'Sidago Mail Store',
     }
   )
 )

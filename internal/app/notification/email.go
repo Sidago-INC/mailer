@@ -288,7 +288,7 @@ func (s *service) keepEligibleEmailMessages(ctx context.Context, rows []models.N
 }
 
 // emailBody keeps text an outside sender wrote, such as a reply's subject, out
-// of mail Michael Mail sends; the in-app feed still shows it.
+// of mail Sidago Mail sends; the in-app feed still shows it.
 func emailBody(n models.Notification) string {
 	switch n.Category {
 	case models.NotifInboundReply, models.NotifInboundPositiveReply, models.NotifInboundOOO:

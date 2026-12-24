@@ -289,7 +289,7 @@ const (
 	CampaignCompletionSettleSeconds = 300
 
 	// MailboxUnreachableSwitchOffHours is how long a custom-server mailbox may go without one successful sync or send,
-	// while its server keeps refusing the connection, before Michael Mail switches it off instead of retrying forever.
+	// while its server keeps refusing the connection, before Sidago Mail switches it off instead of retrying forever.
 	MailboxUnreachableSwitchOffHours = 72
 
 	// ManualSendInterruptedAfterMinutes is how long a manual send may sit claimed
@@ -568,7 +568,7 @@ const (
 	// filed into when a mailbox has not named its own. Both directions land
 	// there — the copy a mailbox received and the copy of what it sent — so
 	// the folder is what identifies warmup traffic in a real mail client.
-	WarmupFolderDefault = "Michael Mail"
+	WarmupFolderDefault = "Sidago Mail"
 	// WarmupFolderMaxLen bounds a customer-supplied folder name. It becomes a
 	// mailbox name on the provider, so it is short and single-level.
 	WarmupFolderMaxLen = 64

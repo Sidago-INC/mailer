@@ -17,7 +17,7 @@ const (
 
 // ExternalWarmupSettings keeps warmup mail sent by another service out of a workspace's inbox.
 type ExternalWarmupSettings struct {
-	// HideMichaelMailMarked hides mail carrying a Michael Mail warmup marker this instance cannot verify.
+	// HideMichaelMailMarked hides mail carrying a Sidago Mail warmup marker this instance cannot verify.
 	HideMichaelMailMarked bool `json:"hide_michaelmail_marked"`
 	// Tags are the codes other warmup services put in each warmup email, matched case-insensitively.
 	Tags []string `json:"tags"`
@@ -57,10 +57,10 @@ func (s ExternalWarmupSettings) Matches(m *EmailMessageStoreData) bool {
 	return false
 }
 
-// WarmupMarkerHeaders are the header names a Michael Mail warmup send carries, current first.
+// WarmupMarkerHeaders are the header names a Sidago Mail warmup send carries, current first.
 var WarmupMarkerHeaders = []string{config.WarmupVerifyHeader, "X-MichaelMail-Token"}
 
-// HasWarmupMarker reports whether the sync recorded a Michael Mail warmup header among the flags.
+// HasWarmupMarker reports whether the sync recorded a Sidago Mail warmup header among the flags.
 func HasWarmupMarker(flags []string) bool {
 	for _, flag := range flags {
 		name, value, ok := strings.Cut(flag, ":")

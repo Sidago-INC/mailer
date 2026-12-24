@@ -1,4 +1,4 @@
-// Package graphkitworkspace binds a personal GraphKit grant to one Michael Mail workspace.
+// Package graphkitworkspace binds a personal GraphKit grant to one Sidago Mail workspace.
 package graphkitworkspace
 
 import (

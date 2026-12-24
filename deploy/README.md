@@ -1,4 +1,4 @@
-# Michael Mail Deployment
+# Sidago Mail Deployment
 
 Two distinct planes, deployed differently.
 
@@ -97,7 +97,7 @@ Set the flag the same on all three services. A publisher on Pub/Sub with a subsc
 
 ## Adding a machine
 
-Every Michael Mail process that runs on a machine you own is a node: a `worker` sends and syncs mail, a `consumer` processes events. Both share one registry (`fleet_nodes`), and both join the same way.
+Every Sidago Mail process that runs on a machine you own is a node: a `worker` sends and syncs mail, a `consumer` processes events. Both share one registry (`fleet_nodes`), and both join the same way.
 
 Nothing is ever pushed to a node. It joins with one command and heartbeats forever, and everything the control plane wants from it comes back in the heartbeat reply.
 

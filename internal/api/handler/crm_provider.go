@@ -22,7 +22,7 @@ import (
 	"michaelmail/internal/models"
 )
 
-// CRM mode: which CRM the workspace runs on (Michael Mail's own, HubSpot or
+// CRM mode: which CRM the workspace runs on (Sidago Mail's own, HubSpot or
 // Pipedrive), and the connected side of it.
 
 func (h *Handler) crmReady(c *gin.Context) (uuid.UUID, bool) {
@@ -393,7 +393,7 @@ func (h *Handler) GetCRMBackfill(c *gin.Context) {
 	c.JSON(http.StatusOK, out)
 }
 
-// StartCRMBackfill copies Michael Mail's own deals, tasks and notes into the
+// StartCRMBackfill copies Sidago Mail's own deals, tasks and notes into the
 // provider once. Idempotent: a second call while one runs is folded into it,
 // and copied records are never copied twice.
 func (h *Handler) StartCRMBackfill(c *gin.Context) {
@@ -478,7 +478,7 @@ func (h *Handler) HubSpotWebhook(c *gin.Context) {
 	c.Status(http.StatusNoContent)
 }
 
-// hubspotCardRequest is what the Michael Mail card in HubSpot sends. HubSpot adds
+// hubspotCardRequest is what the Sidago Mail card in HubSpot sends. HubSpot adds
 // portalId, userId and userEmail to the query string and signs the request.
 type hubspotCardRequest struct {
 	ContactID  string `json:"contact_id"`
@@ -517,7 +517,7 @@ func hubspotFetchUser(q url.Values) (*hubspot.User, bool) {
 	return &hubspot.User{ID: q.Get("userId"), Email: q.Get("userEmail")}, true
 }
 
-// HubSpotCard returns the Michael Mail card for a HubSpot contact record.
+// HubSpotCard returns the Sidago Mail card for a HubSpot contact record.
 func (h *Handler) HubSpotCard(c *gin.Context) {
 	req, user, ok := h.hubspotCardInput(c)
 	if !ok {
@@ -575,7 +575,7 @@ type hubspotActionRequest struct {
 	} `json:"fetchOptions"`
 }
 
-// HubSpotActionEnroll runs the "Add to Michael Mail campaign" workflow action, as
+// HubSpotActionEnroll runs the "Add to Sidago Mail campaign" workflow action, as
 // the workspace owner. A refusal answers FAIL_CONTINUE with the reason.
 func (h *Handler) HubSpotActionEnroll(c *gin.Context) {
 	body, ok := h.readHubSpotServer(c)
@@ -683,14 +683,14 @@ func (h *Handler) pipedriveAppCall(c *gin.Context) (pipedrive.AppCall, bool) {
 
 // pipedriveReopenMessage answers a request whose Pipedrive signature is
 // missing, malformed, too old, or not Pipedrive's.
-const pipedriveReopenMessage = "Michael Mail could not confirm this request came from Pipedrive, or the page has been open too long. Reload the Pipedrive page and open the Michael Mail panel again."
+const pipedriveReopenMessage = "Sidago Mail could not confirm this request came from Pipedrive, or the page has been open too long. Reload the Pipedrive page and open the Sidago Mail panel again."
 
 // pipedriveRefuse answers in the shape both Pipedrive panels and modals display.
 func pipedriveRefuse(c *gin.Context, status int, message string) {
-	c.JSON(status, gin.H{"error": gin.H{"title": "Michael Mail", "subtitle": message, "message": message}})
+	c.JSON(status, gin.H{"error": gin.H{"title": "Sidago Mail", "subtitle": message, "message": message}})
 }
 
-// PipedrivePanel answers the Michael Mail JSON panel on Pipedrive person and deal
+// PipedrivePanel answers the Sidago Mail JSON panel on Pipedrive person and deal
 // pages. A refusal is shown in the panel with its reason.
 func (h *Handler) PipedrivePanel(c *gin.Context) {
 	call, ok := h.pipedriveAppCall(c)
@@ -699,7 +699,7 @@ func (h *Handler) PipedrivePanel(c *gin.Context) {
 	}
 	out, xerr := h.Pipedrive.AppPanel(c.Request.Context(), call)
 	if xerr != nil {
-		c.JSON(http.StatusBadRequest, gin.H{"error": gin.H{"title": "Michael Mail", "subtitle": xerr.Message}})
+		c.JSON(http.StatusBadRequest, gin.H{"error": gin.H{"title": "Sidago Mail", "subtitle": xerr.Message}})
 		return
 	}
 	c.JSON(http.StatusOK, out)
@@ -713,7 +713,7 @@ type pipedriveModalBody struct {
 func (h *Handler) pipedriveModalBody(c *gin.Context) (*pipedriveModalBody, bool) {
 	var body pipedriveModalBody
 	if err := json.NewDecoder(io.LimitReader(c.Request.Body, 64<<10)).Decode(&body); err != nil {
-		c.JSON(http.StatusBadRequest, gin.H{"error": gin.H{"message": "Michael Mail could not read the form."}})
+		c.JSON(http.StatusBadRequest, gin.H{"error": gin.H{"message": "Sidago Mail could not read the form."}})
 		return nil, false
 	}
 	return &body, true
@@ -723,7 +723,7 @@ func pipedriveModalError(c *gin.Context, xerr *errx.Error) {
 	c.JSON(http.StatusBadRequest, gin.H{"error": gin.H{"message": xerr.Message}})
 }
 
-// PipedriveEnroll is the "Add to Michael Mail campaign" modal: opening it lists the
+// PipedriveEnroll is the "Add to Sidago Mail campaign" modal: opening it lists the
 // campaigns, submitting it adds the person. Idempotent: enrolling a lead twice
 // leaves one lead.
 func (h *Handler) PipedriveEnroll(c *gin.Context) {
@@ -753,7 +753,7 @@ func (h *Handler) PipedriveEnroll(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"success": gin.H{"message": "Added to " + name, "type": "snackbar"}})
 }
 
-// PipedrivePause is the "Pause or resume in Michael Mail" modal. Idempotent: it sets
+// PipedrivePause is the "Pause or resume in Sidago Mail" modal. Idempotent: it sets
 // a state rather than toggling one.
 func (h *Handler) PipedrivePause(c *gin.Context) {
 	call, ok := h.pipedriveAppCall(c)

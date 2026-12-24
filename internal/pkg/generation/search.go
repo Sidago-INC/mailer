@@ -487,7 +487,7 @@ func (c *keenableClient) Search(ctx context.Context, query string, limit int) ([
 		return nil, err
 	}
 	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("X-Keenable-Title", "Michael Mail")
+	req.Header.Set("X-Keenable-Title", "Sidago Mail")
 	if c.apiKey != "" {
 		req.Header.Set("X-API-Key", c.apiKey)
 	}

@@ -82,7 +82,7 @@ func mailboxLocation(account *models.Email) *time.Location {
 }
 
 // untrackForwarded swaps the organization's click tickets in a forwarded or quoted
-// Michael Mail send back to their destinations, so the new recipient's clicks are not
+// Sidago Mail send back to their destinations, so the new recipient's clicks are not
 // credited to the original send. Tickets it cannot resolve stay as they are.
 func (s *emailSendService) untrackForwarded(ctx context.Context, orgID uuid.UUID, htmlBody, plain string) (string, string) {
 	htmlBody, plain, _ = mailquote.Untrack(ctx, htmlBody, plain, repository.QuotedTicketResolver(s.trackedLinkRepo, orgID))

@@ -85,7 +85,7 @@ export default function AutomationsPage() {
 
     return (
         <Page>
-            <PageTopbar eyebrow="Automations" subtitle="When something happens in Michael Mail, do this across your integrations">
+            <PageTopbar eyebrow="Automations" subtitle="When something happens in Sidago Mail, do this across your integrations">
                 {canManage && (
                     <TopbarAction
                         writes

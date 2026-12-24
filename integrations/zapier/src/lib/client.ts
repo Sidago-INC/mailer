@@ -11,7 +11,7 @@ export const APP_BASE =
 export const api = (path: string): string => `${API_BASE}${path}`;
 
 // Scopes the integration requests at consent time. One vocabulary: these are
-// the lowercased Michael Mail API-permission names. Kept to least-privilege for the
+// the lowercased Sidago Mail API-permission names. Kept to least-privilege for the
 // triggers/actions actually shipped (no webhooks/realtime: triggers poll).
 export const DEFAULT_SCOPES = [
   'read_emails',
@@ -47,7 +47,7 @@ export const includeBearerToken = (request: any, _z: ZObject, bundle: Bundle) =>
   return request;
 };
 
-// afterResponse: turn Michael Mail's error envelope into a readable Zapier error and
+// afterResponse: turn Sidago Mail's error envelope into a readable Zapier error and
 // trigger token refresh on 401. Requests that want to inspect a non-2xx status
 // themselves (e.g. a search that treats 404 as "no match") set
 // `skipThrowForStatus: true` on the request options.
@@ -56,7 +56,7 @@ export const handleApiErrors = (response: any, z: ZObject) => {
     return response;
   }
   if (response.status === 401) {
-    throw new z.errors.RefreshAuthError('Michael Mail session expired; reconnect.');
+    throw new z.errors.RefreshAuthError('Sidago Mail session expired; reconnect.');
   }
   if (response.status >= 400) {
     let body: any = {};
@@ -70,7 +70,7 @@ export const handleApiErrors = (response: any, z: ZObject) => {
     const code = body.code ? ` [${body.code}]` : '';
     const requestId = body.request_id ? ` (request_id ${body.request_id})` : '';
     throw new z.errors.Error(
-      `Michael Mail API error ${response.status}: ${detail}${code}${requestId}`,
+      `Sidago Mail API error ${response.status}: ${detail}${code}${requestId}`,
       body.code || 'MichaelMailError',
       response.status,
     );
@@ -79,7 +79,7 @@ export const handleApiErrors = (response: any, z: ZObject) => {
 };
 
 // Drop keys whose value is undefined, null, or an empty string so a PATCH only
-// sends fields the user actually filled in (Michael Mail treats omitted fields as
+// sends fields the user actually filled in (Sidago Mail treats omitted fields as
 // "leave as-is"). Empty arrays/objects and `false`/`0` are preserved.
 export const pruneEmpty = (obj: Record<string, any>): Record<string, any> => {
   const out: Record<string, any> = {};

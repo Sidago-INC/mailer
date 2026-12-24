@@ -542,7 +542,7 @@ func (s *JobsService) logCampaignSendFailure(ctx context.Context, campaignID uui
 	if code == models.ServerPacingCode && rolledBack && !exhausted {
 		eventType = "email_deferred"
 		meta["level"] = "info"
-		msg = fmt.Sprintf("Sending to %s was delayed because the mailbox's mail server is limiting connections from Michael Mail's sending address. Nothing was sent yet; an automatic retry was scheduled.", who)
+		msg = fmt.Sprintf("Sending to %s was delayed because the mailbox's mail server is limiting connections from Sidago Mail's sending address. Nothing was sent yet; an automatic retry was scheduled.", who)
 	}
 	if code == models.SenderPausedCode && rolledBack && !exhausted {
 		eventType = "email_deferred"

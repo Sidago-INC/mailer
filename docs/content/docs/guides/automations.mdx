@@ -3,7 +3,7 @@ title: Automations
 description: "A visual flow builder: a trigger event connected to action steps across your integrations."
 ---
 
-An automation does work for you when something happens: a reply arrives or a meeting is booked, and Michael Mail posts to Slack, pushes to your CRM or labels a contact. You build it on a canvas, with no code.
+An automation does work for you when something happens: a reply arrives or a meeting is booked, and Sidago Mail posts to Slack, pushes to your CRM or labels a contact. You build it on a canvas, with no code.
 
 ![An automation in the builder: a reply trigger, an If / else on intent, then a deal and a task on the Yes branch](/guides/automation-builder.webp)
 
@@ -118,7 +118,7 @@ Each trigger carries its own event data (a reply carries contact email, reply in
 
 **Conversation archived** fires once per conversation in a bulk archive. Filing an individual message while another message in the thread is still in Inbox keeps the conversation open. For conversations shared across mailboxes, archive in Unibox with access to all of them. You can use `thread_id`, `email_account_id` and `folder` in the flow.
 
-Michael Mail queues the event with the folder change. Queued work resumes after a backend restart. Check run history for the outcome of an action that already started. Michael Mail avoids automatically repeating it because it may already have reached the connected service.
+Sidago Mail queues the event with the folder change. Queued work resumes after a backend restart. Check run history for the outcome of an action that already started. Sidago Mail avoids automatically repeating it because it may already have reached the connected service.
 
 **Campaign action** never fires by itself; it runs only from a campaign step, still evaluating your conditions.
 
@@ -191,7 +191,7 @@ Comparisons (`eq`, `gt`, `lt`), numeric coercion (`gtf`, `ltf`, `add`, `sub`, `m
 
 ## Actions
 
-Each action node picks a **Run** target (an integration, or Michael Mail built-in) and an **Action**.
+Each action node picks a **Run** target (an integration, or Sidago Mail built-in) and an **Action**.
 
 | Integration action | What it does |
 | --- | --- |
@@ -199,7 +199,7 @@ Each action node picks a **Run** target (an integration, or Michael Mail built-i
 | Send a webhook | HTTP request to a URL you provide |
 | Create / update HubSpot contact, Pipedrive person, Salesforce record, Close lead | Upserts the record. In [HubSpot mode](./hubspot.mdx) or [Pipedrive mode](./pipedrive.mdx) contacts already sync on their own, so that CRM's action is not needed and steps aside. Salesforce finds the Lead or Contact, or creates one, with the [connection's rules](./salesforce.mdx#how-people-are-matched) |
 
-Slack, Discord, and webhook actions take an optional message template. Slack and Discord arrive as a branded card in Michael Mail's accent color with contact and subject fields, not a plain line. Slack shows the text as written: `<`, `>` and `&` are escaped, so a subject or template cannot form a Slack link or mention.
+Slack, Discord, and webhook actions take an optional message template. Slack and Discord arrive as a branded card in Sidago Mail's accent color with contact and subject fields, not a plain line. Slack shows the text as written: `<`, `>` and `&` are escaped, so a subject or template cannot form a Slack link or mention.
 
 | Built-in action | What it does |
 | --- | --- |
@@ -221,11 +221,11 @@ Three constraints worth knowing: **Move the deal stage** does nothing if the con
 
 In [HubSpot mode](./hubspot.mdx) or [Pipedrive mode](./pipedrive.mdx), the pipelines these actions pick from are that CRM's pipelines, and the tasks and deals they write are sent on to it through its sync queue. In Pipedrive a task becomes an activity.
 
-**Add to campaign** and every other contact action need a contact to act on: the event must carry `contact_id` or `contact_email`, which every Michael Mail trigger does. On an inbound webhook, put **Create or update contact** first and the contact it writes becomes the event's contact for the steps after it.
+**Add to campaign** and every other contact action need a contact to act on: the event must carry `contact_id` or `contact_email`, which every Sidago Mail trigger does. On an inbound webhook, put **Create or update contact** first and the contact it writes becomes the event's contact for the steps after it.
 
 ### Lead intake
 
-Any system that can send an HTTP request can create contacts in Michael Mail without an API client: an **Inbound webhook** trigger followed by a **Create or update contact** action.
+Any system that can send an HTTP request can create contacts in Sidago Mail without an API client: an **Inbound webhook** trigger followed by a **Create or update contact** action.
 
 1. Pick the Inbound webhook trigger, save, and copy the URL.
 2. Add **Create or update contact**. Each field is a template over the JSON the caller sends: an email of `{{.email}}`, a first name of `{{.first_name}}`, a custom field `team_size` set to `{{.answers.team_size}}`. Pick the labels and the campaign the lead lands in.
@@ -234,7 +234,7 @@ Any system that can send an HTTP request can create contacts in Michael Mail wit
 The action matches an existing contact by email, so re-sending the same lead updates it instead of duplicating it. A blank rendered value never erases a field the contact already has. **If the contact already exists** decides whether an existing contact is enriched and enrolled (the default) or left alone. New contacts carry `automation` as their first-touch source, with the automation's name as the detail.
 
 <Callout type="info" title="Facebook, Instagram, LinkedIn and TikTok lead forms">
-Meta, LinkedIn and TikTok deliver lead-form submissions to Zapier, Make and n8n in real time. Either route them through the Michael Mail app there with its **Create or Update Contact** and **Add to Campaign** actions, or send them to an inbound webhook automation as above. Both end the same way: a contact with the ad's answers as custom fields, tagged and enrolled in the campaign that follows up from your mailbox. See [Zapier](./zapier.mdx#lead-forms-and-other-lead-sources), [Make](./make.mdx#lead-forms-and-other-lead-sources) and [n8n](./n8n.mdx).
+Meta, LinkedIn and TikTok deliver lead-form submissions to Zapier, Make and n8n in real time. Either route them through the Sidago Mail app there with its **Create or Update Contact** and **Add to Campaign** actions, or send them to an inbound webhook automation as above. Both end the same way: a contact with the ad's answers as custom fields, tagged and enrolled in the campaign that follows up from your mailbox. See [Zapier](./zapier.mdx#lead-forms-and-other-lead-sources), [Make](./make.mdx#lead-forms-and-other-lead-sources) and [n8n](./n8n.mdx).
 </Callout>
 
 Lead-form campaigns produce leads in bursts, and the follow-up still goes out from your mailboxes under their daily caps and spacing. A day of two hundred leads on one mailbox capped at fifty is a four-day send; the campaign's recipients-versus-capacity estimate shows it. Add mailboxes rather than raising caps.
@@ -271,7 +271,7 @@ Unknown tokens render empty rather than failing.
 
 **History** shows recent real runs: success or error, start time, and per-step results (error text on failure, a short summary on success). It updates live as the automation fires.
 
-If the backend restarts, queued **Conversation archived** actions can resume before execution starts. If an action may already have reached its destination and the result is unknown, the run shows an interruption error. Check the destination before retrying. Michael Mail retries saving a known result without repeating the action.
+If the backend restarts, queued **Conversation archived** actions can resume before execution starts. If an action may already have reached its destination and the result is unknown, the run shows an interruption error. Check the destination before retrying. Sidago Mail retries saving a known result without repeating the action.
 
 In the [iOS app](./mobile.mdx#arrange-an-automation), **Test run** always uses the version saved on the server, never unsaved builder changes. Edit the **Sample event**, choose the **Steps to include**, then confirm **Run test**. The footer warns when AI steps or AI conditions would call the model, and where the server meters AI they are charged to the workspace's balance. If the flow was saved again since the test opened, nothing runs and you choose **Load the saved version**. **Show the path on the flow** highlights the steps the test reached.
 

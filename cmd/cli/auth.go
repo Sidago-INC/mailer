@@ -24,7 +24,7 @@ func newAuthCmd(f *Factory) *cobra.Command {
 		Use:     "auth <command>",
 		Short:   "Sign in, sign out, and see who you are",
 		GroupID: groupCore,
-		Long: `Sign the CLI in to a Michael Mail instance.
+		Long: `Sign the CLI in to a Sidago Mail instance.
 
 Signing in through the browser creates one API key named for this machine. It
 appears under Settings > API keys and can be revoked there or with
@@ -77,8 +77,8 @@ func newAuthLoginCmd(f *Factory) *cobra.Command {
 	)
 	cmd := &cobra.Command{
 		Use:   "login",
-		Short: "Sign in to a Michael Mail instance",
-		Long: `Sign in to a Michael Mail instance.
+		Short: "Sign in to a Sidago Mail instance",
+		Long: `Sign in to a Sidago Mail instance.
 
 With no flags this asks which instance, then how: a browser approval that
 creates a key for this machine, or pasting a key you already have.`,
@@ -233,11 +233,11 @@ func resolveAPIBase(ctx context.Context, f *Factory, host, explicit string) (str
 			return base, nil
 		}
 	}
-	return "", fmt.Errorf("could not find a Michael Mail API for %s. Tried:\n  %s\nPass --api-url with the instance's API base URL (the API_PUBLIC_URL it is configured with).", host, strings.Join(candidates, "\n  "))
+	return "", fmt.Errorf("could not find a Sidago Mail API for %s. Tried:\n  %s\nPass --api-url with the instance's API base URL (the API_PUBLIC_URL it is configured with).", host, strings.Join(candidates, "\n  "))
 }
 
 // deploymentConfig is the slice of GET /auth/config the CLI uses: enough to
-// tell a Michael Mail API from any other 200, plus the two URLs a client cannot
+// tell a Sidago Mail API from any other 200, plus the two URLs a client cannot
 // derive on a self-hosted instance.
 type deploymentConfig struct {
 	Registration string `json:"registration"`
@@ -246,7 +246,7 @@ type deploymentConfig struct {
 }
 
 // fetchDeploymentConfig reads the public deployment facts, or nil when the
-// base is not a Michael Mail API. /health alone would accept any 200.
+// base is not a Sidago Mail API. /health alone would accept any 200.
 func fetchDeploymentConfig(ctx context.Context, f *Factory, base string) *deploymentConfig {
 	client := api.New(base, "", UserAgent())
 	client.HTTP.Timeout = 8 * time.Second
@@ -284,7 +284,7 @@ func loginWithToken(ctx context.Context, f *Factory, base string) (*config.Host,
 		return nil, fmt.Errorf("no key was given")
 	}
 	if !strings.HasPrefix(token, apikey.KeyPrefix) {
-		return nil, fmt.Errorf("that does not look like a Michael Mail API key: it should start with %q", apikey.KeyPrefix)
+		return nil, fmt.Errorf("that does not look like a Sidago Mail API key: it should start with %q", apikey.KeyPrefix)
 	}
 
 	entry := &config.Host{APIURL: base, Token: token, AddedAt: time.Now().UTC()}

@@ -13,7 +13,7 @@ On [iPhone and iPad](./mobile.mdx#open-a-client-workspace), open **Agency** unde
 
 <Step>
 
-Open the workspace menu in the header and select **Set up an agency**. If you picked **Agency** when you signed up, Michael Mail offers this at the end of onboarding. You can skip it and come back later.
+Open the workspace menu in the header and select **Set up an agency**. If you picked **Agency** when you signed up, Sidago Mail offers this at the end of onboarding. You can skip it and come back later.
 
 </Step>
 
@@ -49,7 +49,7 @@ The sidebar holds the agency's own pages:
 | **Billing** | The agency's plan, top-ups and AI balance purchases |
 | **Staff** | Who runs the agency, and their roles |
 | **Branding** | Your brand, portal domain and website embeds. See [white-label](#white-label) |
-| **API keys** | Keys that call Michael Mail for every client from one integration. See [API](#api) |
+| **API keys** | Keys that call Sidago Mail for every client from one integration. See [API](#api) |
 
 Below the pages, **Clients** lists every client workspace with a dot for its health: red when something needs attention now, amber for a warning, green when all is well. Select a client to enter its workspace and open its dashboard. **Add client** at the end of the list opens the same dialog as **Agency > Clients**. On a phone, the menu button in the header opens the sidebar.
 
@@ -57,7 +57,7 @@ Inside a client's workspace, the left of the header shows your agency's mark and
 
 The workspace menu in the header and the workspace picker group what you can open by agency: each agency you are staff in comes first, labelled **Agency**, and opens the agency view, with its client workspaces listed under it. Your other workspaces follow under **Your workspaces**. Once the list is long, the menu has a search that covers agencies and workspaces alike.
 
-When you sign in without a workspace picked, you land in the agency view instead of the picker. Michael Mail also remembers which view you left: if you close the app in the agency view, opening it again returns you there. A link to a page inside a workspace still opens that page.
+When you sign in without a workspace picked, you land in the agency view instead of the picker. Sidago Mail also remembers which view you left: if you close the app in the agency view, opening it again returns you there. A link to a page inside a workspace still opens that page.
 
 The pages that were tabs under `/app/agency/settings/` now have their own addresses (`/app/agency/clients`, `/app/agency/usage` and so on), and the old links forward to them.
 
@@ -74,7 +74,7 @@ A client workspace's plan comes from the agency. Its **Settings > Billing** page
 
 ### View as client
 
-**View as client** (in a client's row menu on **Agency** and **Agency > Clients**, and as **Dashboard** in the preview on **Agency > Branding**, which saves your branding changes first) opens the client's workspace the way its own members see it: your brand instead of Michael Mail's, without Michael Mail's plan, trial or balance prompts, and with only the pages and actions one role allows. It starts with the role most of the workspace's members hold; pick another role, or **Owner**, from the bar at the top of the page.
+**View as client** (in a client's row menu on **Agency** and **Agency > Clients**, and as **Dashboard** in the preview on **Agency > Branding**, which saves your branding changes first) opens the client's workspace the way its own members see it: your brand instead of Sidago Mail's, without Sidago Mail's plan, trial or balance prompts, and with only the pages and actions one role allows. It starts with the role most of the workspace's members hold; pick another role, or **Owner**, from the bar at the top of the page.
 
 The view only narrows what you are shown. Every request still runs with your own access, so a role can never show you more than you already have in that workspace, and what you change there is changed for real. It lasts for that browser tab: **Exit client view** returns you to your own view of the workspace, and the back button returns you to the agency view (to **Branding** when you came from there). Opening another workspace ends it too.
 
@@ -96,7 +96,7 @@ Staff are the people who run the agency. Add them under **Agency > Staff** by em
 
 Staff are added to each client workspace when it joins the agency and when they join the agency. Removing someone from the staff, or detaching a client, takes back only the memberships the agency added: someone a client invited directly keeps their access. Anyone can leave an agency they are staff in, except the owner.
 
-Adding an address no Michael Mail account uses yet saves an invitation. The person joins the agency the first time they sign in with that address, within 14 days.
+Adding an address no Sidago Mail account uses yet saves an invitation. The person joins the agency the first time they sign in with that address, within 14 days.
 
 ## The shared send pool
 
@@ -128,7 +128,7 @@ Like the daily limit it replaces, the pool is checked as campaigns send, so a bu
 | Agency Pro | $599 | $479 | 500,000 | Unlimited |
 | Agency Scale | Custom | Custom | 1,000,000+ | Unlimited |
 
-Every client workspace gets the agency plan's features. Both plans include the CRM, the API and [webhooks](./webhooks.mdx) in every client workspace. Agency includes your logo, accent colour and [portal domain](./white-label.mdx#your-own-domain) on client pages, with a small "Powered by Michael Mail" line. Agency Pro can remove that line, and adds sending kept apart from other customers. Agency includes $10 of [shared AI](#the-shared-ai-balance) a month and Agency Pro $30. [Purchased mailboxes](./buy-mailboxes.mdx) cost $2.80/month on Agency and $2.50/month on Agency Pro for the first year. Each mailbox then costs $2 more per month, bringing the rates to $4.80 and $4.50. [Social accounts](./social.mdx#pricing) cost $32 and $19 per month respectively. These rates apply in the agency workspace and every client workspace.
+Every client workspace gets the agency plan's features. Both plans include the CRM, the API and [webhooks](./webhooks.mdx) in every client workspace. Agency includes your logo, accent colour and [portal domain](./white-label.mdx#your-own-domain) on client pages, with a small "Powered by Sidago Mail" line. Agency Pro can remove that line, and adds sending kept apart from other customers. Agency includes $10 of [shared AI](#the-shared-ai-balance) a month and Agency Pro $30. [Purchased mailboxes](./buy-mailboxes.mdx) cost $2.80/month on Agency and $2.50/month on Agency Pro for the first year. Each mailbox then costs $2 more per month, bringing the rates to $4.80 and $4.50. [Social accounts](./social.mdx#pricing) cost $32 and $19 per month respectively. These rates apply in the agency workspace and every client workspace.
 
 ### Sending kept apart on Agency Pro
 
@@ -136,8 +136,8 @@ On Agency Pro, each client workspace gets its own reserved worker, so its mailbo
 
 - A client is given its worker when its first mailbox connects, not when the workspace is created, so empty workspaces hold nothing back.
 - Mailboxes already connected move onto the reserved worker gradually, not all at once, because every move makes the provider see a new sign-in address.
-- The reservation is a strong preference, not a pin. If the worker goes down, the client's mailboxes keep sending from elsewhere and move back once a reserved worker is available again. When no worker is free to reserve, Michael Mail keeps trying and still places the client away from other customers where it can.
-- Up to 20 client workspaces of one agency hold a reserved worker at a time: the 20 that joined the agency first among those with a mailbox. Clients beyond that get every other Agency Pro feature, and Michael Mail still places their mailboxes away from other customers where it can, but without a worker of their own. When a client with a reserved worker leaves, the next one in line gets it.
+- The reservation is a strong preference, not a pin. If the worker goes down, the client's mailboxes keep sending from elsewhere and move back once a reserved worker is available again. When no worker is free to reserve, Sidago Mail keeps trying and still places the client away from other customers where it can.
+- Up to 20 client workspaces of one agency hold a reserved worker at a time: the 20 that joined the agency first among those with a mailbox. Clients beyond that get every other Agency Pro feature, and Sidago Mail still places their mailboxes away from other customers where it can, but without a worker of their own. When a client with a reserved worker leaves, the next one in line gets it.
 - Moving to Agency, detaching a client, or the plan ending releases the client's worker. Its mailboxes stay where they are until they are moved for another reason.
 
 ### Switching plans
@@ -165,19 +165,19 @@ Each top-up is charged to the card your plan is paid with and has its own invoic
 
 An agency with no saved card cannot turn either on. The card charged is the one your subscription is paid with, or the default card on your billing account. A plan arranged directly has neither at first: buy a pack or AI balance once at checkout to create the billing account (that purchase does not save its card), then add a card and make it the default under **Invoices and payment**. If the card is declined, that top-up turns itself off and tells the owners and admins, and its invoice is cancelled so nothing stays owing. Update the card and turn it on again. You can turn either off at any time; a top-up that was already paid for is still added. If a top-up cannot be confirmed with the payment provider for several hours, the owners and admins are told, and no further top-up of that kind is made until it is settled. Turning one on needs a recent confirmation of your identity, because it lets the card be charged with nobody present.
 
-Like every Michael Mail checkout, the agency plan, top-up packs and AI balance purchases ask for your company's legal name and billing address, and for its VAT or other business tax ID if it has one. Prices exclude taxes.
+Like every Sidago Mail checkout, the agency plan, top-up packs and AI balance purchases ask for your company's legal name and billing address, and for its VAT or other business tax ID if it has one. Prices exclude taxes.
 
 Owners and admins manage the plan, top-ups, AI balance purchases, invoices and payment method. **Invoices and payment** opens the billing portal. If a payment fails, client workspaces keep the plan while Stripe retries; if the subscription ends, they keep it until a few days after the period it paid for, then go back to their own plans.
 
 ### A plan arranged directly
 
-Agency Scale and other negotiated plans are arranged with Michael Mail, or with whoever runs your instance, and not bought at checkout. **Agency > Billing** then shows the plan as **Arranged directly, not billed here**, with its end date when it has one, and there is no subscription to manage. Everything else works the same: every client workspace gets the plan, the pool renews each month (on the first, UTC, when the agency has no subscription), and top-up packs and AI balance can still be bought.
+Agency Scale and other negotiated plans are arranged with Sidago Mail, or with whoever runs your instance, and not bought at checkout. **Agency > Billing** then shows the plan as **Arranged directly, not billed here**, with its end date when it has one, and there is no subscription to manage. Everything else works the same: every client workspace gets the plan, the pool renews each month (on the first, UTC, when the agency has no subscription), and top-up packs and AI balance can still be bought.
 
 Such an agency can also be given a pool and a monthly AI allowance of its own, larger than its plan's, extra sends for the current period, and AI balance that does not expire. **Agency > Billing** and the usage pages show the totals that apply.
 
 ## The shared AI balance
 
-AI in Michael Mail is paid for from a [balance](./ai-credits.mdx). Each client workspace keeps its own, and the agency has one more, shared by every client:
+AI in Sidago Mail is paid for from a [balance](./ai-credits.mdx). Each client workspace keeps its own, and the agency has one more, shared by every client:
 
 | Plan | Included in the shared AI balance each month |
 | --- | --- |
@@ -239,17 +239,17 @@ The accounts are listed with `GET /agency/:agencyId/vendors` and connected with 
 
 Stop asking clients for their mailbox passwords. In a client's workspace, open **Mailboxes** and choose **Invite client to connect**. Pick how the client may connect (Google sign-in, Microsoft sign-in, IMAP and SMTP details, an inbox vendor account, or any of them), how many mailboxes the link connects (up to 500), when it expires (1, 7, 30 or 90 days), the tags each mailbox gets, and whether warmup starts as soon as it connects. A label you give the link is only for your team.
 
-The link is shown once. Copy it and send it to the client; Michael Mail keeps only a fingerprint of it, so a lost link cannot be shown again. Revoke it and make a new one instead.
+The link is shown once. Copy it and send it to the client; Sidago Mail keeps only a fingerprint of it, so a lost link cannot be shown again. Revoke it and make a new one instead.
 
-The client needs no Michael Mail account. The page shows the workspace's name and brand, and:
+The client needs no Sidago Mail account. The page shows the workspace's name and brand, and:
 
-- **Google or Microsoft**: the client signs in with their provider in a separate window and approves Michael Mail there. Their password goes only to Google or Microsoft.
+- **Google or Microsoft**: the client signs in with their provider in a separate window and approves Sidago Mail there. Their password goes only to Google or Microsoft.
 - **Inbox vendor account**: for a client who bought its mailboxes from Zapmail, InboxKit or another [supported vendor](./mailbox-import.mdx#import-from-an-inbox-vendor). The client picks the vendor, pastes the account's API key, passes a security check, and sees the account's mailboxes with the ones already connected marked. It ticks the ones to connect, up to what the link still allows, and they are imported together in the background. The key is sent once and never returned to the page: it is checked with the vendor, held encrypted for up to 15 minutes while the client picks, and then kept as a vendor account of the workspace, named after the vendor with **(from a client)**, so rotated passwords are picked up later. Every mailbox the client picks counts toward the link when the import starts, including one that later fails to connect, and rows that need you are listed under **Imports** in the workspace.
 - **IMAP and SMTP**: the client picks their mail host from a list (Gmail with an app password, Microsoft 365, Zoho, Yahoo, iCloud, Fastmail, GoDaddy) or enters the servers, passes a security check, and the details are tested against their mail server before anything is saved. The password is stored encrypted and nobody in the workspace can read it.
 
 Each mailbox lands in the workspace exactly as if you connected it, counted against the workspace's [mailbox allowance](./mailboxes.mdx#mailbox-allowance), and in your name: you get a notification each time one connects, and the mailbox list updates for the whole team. When the link reaches its limit the client sees that it is complete; a link that expired or was revoked tells them to ask for a new one, and one whose workspace is full tells them to let you know.
 
-The link opens on your agency's [portal domain](./white-label.mdx#your-own-domain) when it has one, else on the shared portal address (`portal.michaelmail.invalid` on Michael Mail Cloud). The page works on its own and inside an iframe on your website, so you can put it on a client onboarding page. **Sent links** in the same dialog lists every link with its status, how many mailboxes it connected and which, and **Revoke**, which stops the link at once and leaves connected mailboxes alone. A link also stops working when the member who made it loses permission to manage mailboxes.
+The link opens on your agency's [portal domain](./white-label.mdx#your-own-domain) when it has one, else on the shared portal address (`portal.michaelmail.invalid` on Sidago Mail Cloud). The page works on its own and inside an iframe on your website, so you can put it on a client onboarding page. **Sent links** in the same dialog lists every link with its status, how many mailboxes it connected and which, and **Revoke**, which stops the link at once and leaves connected mailboxes alone. A link also stops working when the member who made it loses permission to manage mailboxes.
 
 A link is a live way into the workspace, so it does not move with a [workspace export](./workspace-export-import.mdx); the mailboxes it connected do. See [Mailboxes](./mailboxes.mdx#letting-a-client-connect-their-own-mailboxes) and the [connect link endpoints](../api/endpoints.mdx).
 
@@ -263,11 +263,11 @@ The client sees the same numbers your dashboard shows, only for what the report 
 
 Put your agency's brand on everything a client sees. Under **Agency > Branding**, set a name, logo, accent colour and website once, and every client workspace shows them on its connect links, shared reports, report emails and forms. A client workspace can set its own brand under **Settings > Branding**, which replaces the agency's as a whole.
 
-- **Portal domain**: point one subdomain, such as `portal.youragency.com`, at Michael Mail and every client's connect links and reports are built on it instead of the shared portal address. Form links stay on the client's forms domain or the shared forms host. Your clients can also sign in to the full dashboard there, in your brand, with no Michael Mail name: see [the dashboard on your portal domain](./white-label.mdx#the-dashboard-on-your-portal-domain). You choose whether they sign in on your domain or on the main address, and either way a session signed in there reaches only your client workspaces: see [where clients sign in](./white-label.mdx#where-clients-sign-in).
+- **Portal domain**: point one subdomain, such as `portal.youragency.com`, at Sidago Mail and every client's connect links and reports are built on it instead of the shared portal address. Form links stay on the client's forms domain or the shared forms host. Your clients can also sign in to the full dashboard there, in your brand, with no Sidago Mail name: see [the dashboard on your portal domain](./white-label.mdx#the-dashboard-on-your-portal-domain). You choose whether they sign in on your domain or on the main address, and either way a session signed in there reaches only your client workspaces: see [where clients sign in](./white-label.mdx#where-clients-sign-in).
 - **Portal theme**: choose a font, corner style and default appearance, upload a tab icon, shape the sign-in page with a layout, background, image, heading and message, and add your support and legal links. See [portal theme](./white-label.mdx#portal-theme).
 - **Embeds**: paste a connect link or a report link into **Embed on your website** for a script tag or an iframe that resizes to fit on your own site.
-- **Your brand in the dashboard**: your client's own team (members who are not your staff) sees your logo and name in the dashboard instead of Michael Mail's, a **Managed by** line with your agency's name, and none of Michael Mail's plan, trial or balance prompts. Your staff keep Michael Mail's dashboard with a way back to the agency view, and can see what a client sees with [view as client](#view-as-client).
-- **Powered by**: Agency shows your logo and colour with a small "Powered by Michael Mail" line. Agency Pro and Enterprise can remove it.
+- **Your brand in the dashboard**: your client's own team (members who are not your staff) sees your logo and name in the dashboard instead of Sidago Mail's, a **Managed by** line with your agency's name, and none of Sidago Mail's plan, trial or balance prompts. Your staff keep Sidago Mail's dashboard with a way back to the agency view, and can see what a client sees with [view as client](#view-as-client).
+- **Powered by**: Agency shows your logo and colour with a small "Powered by Sidago Mail" line. Agency Pro and Enterprise can remove it.
 
 See [white-label](./white-label.mdx).
 
@@ -319,7 +319,7 @@ An agency gets API keys that work across all of its clients, so one integration 
 1. Open **Agency > API keys** and select **Create key**. Only the agency's owner and admins see the keys and can create them.
 2. Name the key and pick its permissions: **Read only**, **Full access**, or **Custom** to choose each one. Agency permissions cover the agency's own endpoints (its clients, usage and AI balance); client workspace permissions cover what the key can do inside each client, the same as a workspace key.
 3. Optionally limit it to IP addresses or ranges.
-4. Confirm it is you, then copy the key. It starts with `wmagency_` and is shown once; Michael Mail keeps only a hash of it.
+4. Confirm it is you, then copy the key. It starts with `wmagency_` and is shown once; Sidago Mail keeps only a hash of it.
 
 The key list shows each key's prefix, status and when it was last used. Select a key to rename it or change its IP addresses, and revoke it from there or from its menu. A revoked key stops working on its next request.
 

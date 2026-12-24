@@ -3,7 +3,7 @@ title: Salesforce
 description: "Two-way Salesforce sync: activity on the timeline, Lead Status writeback, do-not-email in step, imports from list views and Campaigns, and Salesforce context on every contact."
 ---
 
-The Salesforce integration keeps your Salesforce org and Michael Mail in step. Campaign emails, replies and meetings are logged on the Lead or Contact, and an opt-out on either side stops email on both.
+The Salesforce integration keeps your Salesforce org and Sidago Mail in step. Campaign emails, replies and meetings are logged on the Lead or Contact, and an opt-out on either side stops email on both.
 
 On [iPhone and iPad](./mobile.mdx#connect-a-service), open the connection and tap **Salesforce settings**. Review **Sync rules** and **Field mapping** before switching on sync. Use **Activity log** to inspect a failed event and retry it.
 
@@ -42,14 +42,14 @@ On the connection's page, use **Overview > Run permission check** to see anythin
 - Your Salesforce edition needs API access. Essentials has no API.
 - A new connection logs sends, replies, bounces, unsubscribes and meetings, never overwrites a filled field, and only creates a Lead when someone replies.
 - Opens and clicks are not logged by default.
-- Michael Mail reads what changed in your org every five minutes.
-- By default Michael Mail uses at most a fifth of your org's daily API allocation.
+- Sidago Mail reads what changed in your org every five minutes.
+- By default Sidago Mail uses at most a fifth of your org's daily API allocation.
 
 <Fold>
 
 ## What the integration does
 
-The Salesforce integration keeps your org and Michael Mail in step without anyone copying data between them. Campaign emails, replies and meetings land on the Lead or Contact timeline as completed Tasks, a reply can move the Lead Status, an opt-out on either side stops email on both, and every contact drawer and inbox thread shows who owns the person in Salesforce and which deals are open.
+The Salesforce integration keeps your org and Sidago Mail in step without anyone copying data between them. Campaign emails, replies and meetings land on the Lead or Contact timeline as completed Tasks, a reply can move the Lead Status, an opt-out on either side stops email on both, and every contact drawer and inbox thread shows who owns the person in Salesforce and which deals are open.
 
 </Fold>
 
@@ -59,9 +59,9 @@ The Salesforce integration keeps your org and Michael Mail in step without anyon
 
 - A Salesforce edition with API access: Enterprise, Unlimited, Performance or Developer, or Professional with the API add-on. Essentials has no API.
 - A connecting user with **API Enabled**, read and edit on Leads, Contacts and Tasks, and read on Accounts, Opportunities and Campaigns. Field-level security applies: a field the user cannot edit cannot be written back.
-- If your org restricts connected apps, an admin approves the Michael Mail app once (**Setup > Connected Apps OAuth Usage**). Since September 2025 Salesforce refuses an app nobody approved unless the user can approve uninstalled apps.
+- If your org restricts connected apps, an admin approves the Sidago Mail app once (**Setup > Connected Apps OAuth Usage**). Since September 2025 Salesforce refuses an app nobody approved unless the user can approve uninstalled apps.
 
-Michael Mail acts as the connecting user. Records it creates and Tasks it logs are owned according to the rules below, but every call is made with that user's access, so a dedicated integration user with the permissions above is the cleanest setup.
+Sidago Mail acts as the connecting user. Records it creates and Tasks it logs are owned according to the rules below, but every call is made with that user's access, so a dedicated integration user with the permissions above is the cleanest setup.
 
 </Fold>
 
@@ -71,11 +71,11 @@ Michael Mail acts as the connecting user. Records it creates and Tasks it logs a
 
 1. Open **Integrations > Salesforce > Connect**.
 2. Choose where your org lives: **Production**, **Sandbox**, or **Custom domain** for a My Domain such as `acme.my.salesforce.com`.
-3. Sign in to Salesforce and approve access. Michael Mail asks for the `api`, `refresh_token` and `id` scopes and nothing else: API access, staying connected, and knowing which user connected.
+3. Sign in to Salesforce and approve access. Sidago Mail asks for the `api`, `refresh_token` and `id` scopes and nothing else: API access, staying connected, and knowing which user connected.
 
 You land on the Salesforce page for the connection, where the rest of the setup lives. A new connection starts syncing with safe defaults: it logs sends, replies, bounces, unsubscribes and meetings, never overwrites a filled field, and only creates a Lead when someone replies. A connection made before native sync existed starts with sync off; turn it on from **Overview**.
 
-Connecting a sandbox and production at the same time is supported; each is its own connection with its own settings. Disconnecting revokes Michael Mail's token in Salesforce at once.
+Connecting a sandbox and production at the same time is supported; each is its own connection with its own settings. Disconnecting revokes Sidago Mail's token in Salesforce at once.
 
 <Callout type="info" title="Run the permission check">
 **Overview > Run permission check** describes Leads, Contacts and Tasks as the connected user and says exactly what is missing, for example "Email Opt Out is not editable for this user, so unsubscribes cannot be written back".
@@ -87,13 +87,13 @@ Connecting a sandbox and production at the same time is supported; each is its o
 
 ## How people are matched
 
-Every Michael Mail contact is linked to at most one record per connected org, by email address:
+Every Sidago Mail contact is linked to at most one record per connected org, by email address:
 
 - When an address is both a Contact and a Lead, the Contact wins by default. Switch **Matching > Prefer** to Lead for orgs that work Leads first.
 - A converted Lead is never a match. When a linked Lead converts, the link follows it to the Contact it became.
 - When nobody matches, **Create when** decides: never, when they reply or book a meeting (the default), or on the first logged email. A bounce, an unsubscribe, an open or a click never creates anyone. **Create as** picks Lead or Contact. A connection made before native sync existed keeps creating Contacts, as its upsert action did, until you change it.
 
-A created record gets the contact's name, company (the email domain when there is none, because Salesforce requires one on a Lead), phone and title, the **Lead Source** you set (Michael Mail by default) and the initial **Lead Status** you pick. Its owner is the connected user, the Salesforce user whose email matches the sending mailbox, or a fixed user. Turn on **Run assignment rules** to let your org's lead assignment rules decide instead. Duplicate rules that only alert do not block the save.
+A created record gets the contact's name, company (the email domain when there is none, because Salesforce requires one on a Lead), phone and title, the **Lead Source** you set (Sidago Mail by default) and the initial **Lead Status** you pick. Its owner is the connected user, the Salesforce user whose email matches the sending mailbox, or a fixed user. Turn on **Run assignment rules** to let your org's lead assignment rules decide instead. Duplicate rules that only alert do not block the save.
 
 Links are made as activity flows, when a contact's drawer opens, on import, and from **Push to Salesforce** in Contacts.
 
@@ -110,7 +110,7 @@ Each event is logged as a completed Task on the Lead or Contact, with the email 
 | Campaign email sent | `Email sent: <subject>` | Campaign, step, from, to, and the email text | on |
 | Reply received | `Reply received: <subject>` | From, classified intent, and the reply text | on |
 | Bounce | `Email bounced` | Reason | on |
-| Unsubscribe or spam complaint | `Unsubscribed from Michael Mail outreach` | | on |
+| Unsubscribe or spam complaint | `Unsubscribed from Sidago Mail outreach` | | on |
 | Meeting booked | `Meeting booked: <event>` | When and the join link | on |
 | Open | `Email opened` | | off |
 | Click | `Link clicked: <link>` | The URL | off |
@@ -127,7 +127,7 @@ Every event is recorded the moment it happens and logged in batches of up to 200
 
 ## Status writeback
 
-On a Lead (never a converted one), Michael Mail can move Lead Status:
+On a Lead (never a converted one), Sidago Mail can move Lead Status:
 
 - when they are first emailed, for example to **Working - Contacted**;
 - when they reply, per classified intent: interested, not interested, question, neutral, out of office, or any reply. An out-of-office only moves a Lead when you map it explicitly;
@@ -143,8 +143,8 @@ With **Never move backwards** on, a Lead already further along the status pickli
 
 With **Opt-out sync** set to both (the default):
 
-- an unsubscribe or spam complaint in Michael Mail sets **Email Opt Out** (`HasOptedOutOfEmail`) on the record;
-- **Email Opt Out** set in Salesforce suppresses the address in Michael Mail and unsubscribes the contact, so no campaign mails them again. This applies when it changes, when a contact is first linked to an opted-out record, and on import.
+- an unsubscribe or spam complaint in Sidago Mail sets **Email Opt Out** (`HasOptedOutOfEmail`) on the record;
+- **Email Opt Out** set in Salesforce suppresses the address in Sidago Mail and unsubscribes the contact, so no campaign mails them again. This applies when it changes, when a contact is first linked to an opted-out record, and on import.
 
 You can restrict it to one direction or turn it off.
 
@@ -154,7 +154,7 @@ You can restrict it to one direction or turn it off.
 
 ## When Salesforce changes
 
-Michael Mail reads what changed in your org every five minutes and refreshes linked contacts: owner, Lead Status, account, conversion and opt-out. It can also pause outreach, the same hold a member sets on a lead, in every campaign the contact is in:
+Sidago Mail reads what changed in your org every five minutes and refreshes linked contacts: owner, Lead Status, account, conversion and opt-out. It can also pause outreach, the same hold a member sets on a lead, in every campaign the contact is in:
 
 - when a Lead is converted;
 - when a Lead reaches one of the statuses you pick, such as **Qualified** or **Unqualified**;
@@ -172,12 +172,12 @@ A paused lead shows "Paused by Salesforce" with the reason in its campaign drawe
 
 | Setting | Options |
 |---|---|
-| Direction | Michael Mail to Salesforce, Salesforce to Michael Mail, or two-way |
+| Direction | Sidago Mail to Salesforce, Salesforce to Sidago Mail, or two-way |
 | Conflict | Always overwrite, or only fill blanks |
 
-Michael Mail fields are first name, last name, company, phone, any contact custom field, and five read-only engagement values you can push into custom fields of your own: last campaign, last emailed, last replied, last reply intent, and outreach status. Salesforce fields come from your org's own field list; formula, roll-up and auto-number fields can only be read. Related fields such as **Account Name** on a Contact are read-only.
+Sidago Mail fields are first name, last name, company, phone, any contact custom field, and five read-only engagement values you can push into custom fields of your own: last campaign, last emailed, last replied, last reply intent, and outreach status. Salesforce fields come from your org's own field list; formula, roll-up and auto-number fields can only be read. Related fields such as **Account Name** on a Contact are read-only.
 
-"Only fill blanks" never writes a field Michael Mail has not read, so it cannot overwrite a value it never saw. The default rules fill names, phone and company in both directions without overwriting either side.
+"Only fill blanks" never writes a field Sidago Mail has not read, so it cannot overwrite a value it never saw. The default rules fill names, phone and company in both directions without overwriting either side.
 
 </Fold>
 
@@ -190,9 +190,9 @@ Michael Mail fields are first name, last name, company, phone, any contact custo
 - a **Lead list view** or **Contact list view**, with its own filters and scope. Views run as the connected user, so "My Leads" means that user's Leads, or
 - a **Salesforce Campaign**, taking each member's Lead, or the Contact a converted Lead became.
 
-Preview shows the count and a sample before anything is written. Choose a Michael Mail campaign to enroll them in, [segments](./segments.mdx) to pin them into and labels to apply. A recurring import pins everyone it brings in on every run, and skips a segment deleted since. People without an email address are counted and skipped, and come in on a later run once they have one. People with **Email Opt Out** set are suppressed instead of imported while opt-out sync reads from Salesforce. Imported contacts are linked to their records and carry a **CRM sync** source.
+Preview shows the count and a sample before anything is written. Choose a Sidago Mail campaign to enroll them in, [segments](./segments.mdx) to pin them into and labels to apply. A recurring import pins everyone it brings in on every run, and skips a segment deleted since. People without an email address are counted and skipped, and come in on a later run once they have one. People with **Email Opt Out** set are suppressed instead of imported while opt-out sync reads from Salesforce. Imported contacts are linked to their records and carry a **CRM sync** source.
 
-Turn on **Keep in sync** and the import re-reads the list every 30 minutes, bringing in only people who are new to it, so a teammate's edits in Michael Mail are never overwritten by the next run. One run imports up to 10,000 people; the rest come in on the following runs.
+Turn on **Keep in sync** and the import re-reads the list every 30 minutes, bringing in only people who are new to it, so a teammate's edits in Sidago Mail are never overwritten by the next run. One run imports up to 10,000 people; the rest come in on the following runs.
 
 </Fold>
 
@@ -200,7 +200,7 @@ Turn on **Keep in sync** and the import re-reads the list every 30 minutes, brin
 
 ## Contacts and the inbox
 
-The contact drawer and every inbox thread show a Salesforce card: the Lead or Contact, owner, Lead Status, account, open opportunities, the latest Salesforce Tasks (Michael Mail's own marked), opt-out and conversion badges, and when it last synced. **Open in Salesforce** goes straight to the record. When the person is not in Salesforce yet, **Add to Salesforce** creates them as a Lead or Contact. **Sync now** refreshes the card and pushes mapped fields.
+The contact drawer and every inbox thread show a Salesforce card: the Lead or Contact, owner, Lead Status, account, open opportunities, the latest Salesforce Tasks (Sidago Mail's own marked), opt-out and conversion badges, and when it last synced. **Open in Salesforce** goes straight to the record. When the person is not in Salesforce yet, **Add to Salesforce** creates them as a Lead or Contact. **Sync now** refreshes the card and pushes mapped fields.
 
 </Fold>
 
@@ -208,13 +208,13 @@ The contact drawer and every inbox thread show a Salesforce card: the Lead or Co
 
 ## Sync health
 
-- **Overview** shows the connection's health, Michael Mail's API calls today against its budget, the org's own daily usage, pending and failed activity, and the last pull.
+- **Overview** shows the connection's health, Sidago Mail's API calls today against its budget, the org's own daily usage, pending and failed activity, and the last pull.
 - **Activity log** lists every event with Salesforce's own error text, such as `REQUIRED_FIELD_MISSING`. Select rows and **Retry**, or **Retry all failed**.
 - Transient errors retry with backoff for up to six attempts. A record Salesforce refuses for good is marked failed and not retried until you ask.
 
 ### API budget
 
-Michael Mail caps its own daily calls, a fifth of your org's daily allocation by default, and pauses background work when your org as a whole is above 95% of its allocation. Past either, pending activity waits until the next UTC day rather than competing with your other tools. Set **Daily API budget** to a fixed number to change the cap. Opening a contact's card is never blocked by the budget.
+Sidago Mail caps its own daily calls, a fifth of your org's daily allocation by default, and pauses background work when your org as a whole is above 95% of its allocation. Past either, pending activity waits until the next UTC day rather than competing with your other tools. Set **Daily API budget** to a fixed number to change the cap. Opening a contact's card is never blocked by the budget.
 
 ### Reconnecting
 

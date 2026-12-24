@@ -6,7 +6,7 @@ import { EVENT_LABELS, REPLY_INTENT_OPTIONS } from "@/lib/api/models/app/integra
 import type { AutomationCondition } from "@/lib/api/models/app/automations/Automation";
 import { REPLY_INTENTS } from "@/lib/api/models/app/campaigns/sequences/Branching";
 
-// Michael Mail events that can trigger an automation. Order = how they're listed.
+// Sidago Mail events that can trigger an automation. Order = how they're listed.
 // "campaign.action" is the manual / campaign-launched trigger: it never fires on
 // a real event, only via a campaign "Run automation" step (RunAutomationByID).
 export const TRIGGER_EVENTS: string[] = [
@@ -46,7 +46,7 @@ export const ACTION_LABELS: Record<string, string> = {
     "close.upsert_lead": "Create / update Close lead",
     "webhook.ping": "Send a webhook",
     "clay.send_row": "Send a row to Clay",
-    // Native (Michael Mail built-in) actions — no external connection needed.
+    // Native (Sidago Mail built-in) actions — no external connection needed.
     "michaelmail.add_tag": "Add a label",
     "michaelmail.remove_tag": "Remove a label",
     "michaelmail.create_task": "Create a task",

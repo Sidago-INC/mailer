@@ -2,7 +2,7 @@
 name = "tracking"
 version = "0.1.0"
 edition = "2021"
-description = "Lightweight tracking pixel and click tracking service for Michael Mail"
+description = "Lightweight tracking pixel and click tracking service for Sidago Mail"
 
 [dependencies]
 # Web framework

@@ -11,7 +11,7 @@ import (
 	"michaelmail/internal/models"
 )
 
-// Inside HubSpot: the Michael Mail card on contact records and the "Add to Michael Mail
+// Inside HubSpot: the Sidago Mail card on contact records and the "Add to Sidago Mail
 // campaign" workflow action. HubSpot signs every request with the app's
 // client secret; the portal it names picks the workspace. The card acts as the
 // member matched to the signed-in HubSpot user; a workflow acts as the owner.
@@ -65,12 +65,12 @@ func (s *Service) portalOrg(ctx context.Context, portalID string) (*org, *errx.E
 	}
 	if len(ids) == 0 {
 		return nil, errx.NewWithIdentifier(errx.NotFound, "crm_not_connected",
-			"This HubSpot account is not connected to a Michael Mail workspace in HubSpot mode.")
+			"This HubSpot account is not connected to a Sidago Mail workspace in HubSpot mode.")
 	}
 	// A portal must name exactly one workspace, or nothing is chosen for it.
 	if len(ids) > 1 {
 		return nil, errx.New(errx.Conflict,
-			"This HubSpot account is connected to more than one Michael Mail workspace in HubSpot mode. Keep HubSpot mode on in one of them.")
+			"This HubSpot account is connected to more than one Sidago Mail workspace in HubSpot mode. Keep HubSpot mode on in one of them.")
 	}
 	o, err := s.resolve(ctx, ids[0])
 	if err != nil || o == nil {
@@ -92,15 +92,15 @@ func (s *Service) cardMember(ctx context.Context, o *org, u User, perm models.Or
 	}
 	if id == nil {
 		return "", errx.New(errx.Forbidden,
-			"Your HubSpot user is not matched to a Michael Mail member. Ask a workspace admin to match you under Owners on the HubSpot page in Michael Mail.")
+			"Your HubSpot user is not matched to a Sidago Mail member. Ask a workspace admin to match you under Owners on the HubSpot page in Sidago Mail.")
 	}
 	if !perms.HasPermission(perm) {
-		return "", errx.New(errx.Forbidden, "Your Michael Mail role does not allow this. Ask a workspace admin for access.")
+		return "", errx.New(errx.Forbidden, "Your Sidago Mail role does not allow this. Ask a workspace admin for access.")
 	}
 	return id.String(), nil
 }
 
-// contactFor finds the Michael Mail contact behind a HubSpot record.
+// contactFor finds the Sidago Mail contact behind a HubSpot record.
 func (s *Service) contactFor(ctx context.Context, o *org, hsContactID, email string) (*models.Contact, error) {
 	if hsContactID != "" {
 		rec, err := s.d.Repo.GetContactRecordByExternal(ctx, o.ID, provider, hsContactID)
@@ -186,7 +186,7 @@ func stepLabel(done, total int) string {
 	return "Step " + strconv.Itoa(done+1) + " of " + strconv.Itoa(total)
 }
 
-// Enroll adds a HubSpot contact to a Michael Mail campaign, creating the Michael Mail
+// Enroll adds a HubSpot contact to a Sidago Mail campaign, creating the Sidago Mail
 // contact from the HubSpot record when it is new. A card request (u set) acts
 // as the user's matched member; a workflow acts as the workspace owner.
 func (s *Service) Enroll(ctx context.Context, portalID, hsContactID, email, campaignID string, u *User) *errx.Error {
@@ -283,7 +283,7 @@ func (s *Service) SetPaused(ctx context.Context, portalID string, u User, hsCont
 		return errx.InternalError()
 	}
 	if c == nil {
-		return errx.New(errx.NotFound, "This contact is not in Michael Mail.")
+		return errx.New(errx.NotFound, "This contact is not in Sidago Mail.")
 	}
 	if paused {
 		if s.d.Holds != nil {

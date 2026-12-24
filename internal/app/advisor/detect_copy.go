@@ -177,7 +177,7 @@ func stepLabel(sc stepContext) string {
 }
 
 // detectBrokenTemplate asks the platform's own template validator whether the
-// copy parses, rather than pattern-matching for "suspicious" braces. Michael Mail
+// copy parses, rather than pattern-matching for "suspicious" braces. Sidago Mail
 // bodies are Go templates: `{{if .Company}}`, `{{index . "city"}}`, and
 // `{{.FirstName | title}}` are all correct, and a regex written against a
 // simpler `{{token}}` convention would flag every one of them. Reusing

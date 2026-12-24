@@ -380,7 +380,7 @@ func (c *Client) MoveToFolder(ctx context.Context, sourceMailbox, dstFolder stri
 // personalPrefixLocked is the prefix this server keeps user folders under. It
 // is "" almost everywhere, but Dovecot is commonly configured with "INBOX.",
 // where creating a folder at the root fails with "nonexistent namespace" and
-// the Michael Mail foldering silently never happens. Cached per connection; a
+// the Sidago Mail foldering silently never happens. Cached per connection; a
 // server without NAMESPACE keeps the root. mu must be held.
 func (c *Client) personalPrefixLocked() string {
 	if c.nsPrefix != nil {
@@ -417,7 +417,7 @@ func hasPrefixFold(s, prefix string) bool {
 
 // sameMailbox compares two spellings of a folder name the way a server does:
 // case-insensitively, and ignoring a leading delimiter. One host lists the
-// folder it created for us as "/Michael Mail" and refuses to create "Michael Mail"
+// folder it created for us as "/Sidago Mail" and refuses to create "Sidago Mail"
 // because it exists; a strict compare between those two sends the CREATE.
 func sameMailbox(a, b string) bool {
 	trim := func(s string) string { return strings.ToLower(strings.TrimLeft(strings.TrimSpace(s), "/.")) }

@@ -8,7 +8,7 @@ export function mcpServerUrl(apiOrigin: string): string {
 
 export function agentSetupPrompt({ url, workspaceName }: { url: string; workspaceName: string }): string {
     return [
-        `Connect to Michael Mail for me. Michael Mail runs my email warmup, cold campaigns and shared inbox, and its MCP server lets you work in my workspace "${workspaceName}".`,
+        `Connect to Sidago Mail for me. Sidago Mail runs my email warmup, cold campaigns and shared inbox, and its MCP server lets you work in my workspace "${workspaceName}".`,
         "",
         `1. Add this remote MCP server (streamable HTTP) and name it "michaelmail":`,
         `   ${url}`,
@@ -21,7 +21,7 @@ export function agentSetupPrompt({ url, workspaceName }: { url: string; workspac
         `2. Tell me when the sign-in page is open. I will pick the workspace "${workspaceName}" and approve what you may do.`,
         "3. Once connected, call workspace_context and get_agent_permissions. Load the relevant playbook with load_skill. Report mailbox health, active campaigns and unread replies.",
         "",
-        "While you work in Michael Mail:",
+        "While you work in Sidago Mail:",
         "- Check agent_dry_run before changes. Send a unique agent_request_id UUID per write. After a timeout, check get_operation_status before retrying with the same UUID. Respect blocked and paused decisions.",
         "- For campaign copy, prefer {{.FirstName}}, {{.Company}}, {{.Sender.FirstName}} and exact custom keys like {{.industry}}. Use {{.FirstName | default \"there\"}} for a missing name, {{if .Company}} at {{.Company}}{{end}} for an optional phrase and {Hi|Hey} for equal choices. Preview a sample with preview_campaign_batch before launch.",
         "- For GraphKit, check get_graphkit_connection, then use find_graphkit_tools and call_graphkit_tool. Check workspace_context before acting. If I only need social accounts, use social_settings_url.",

@@ -1,6 +1,6 @@
 ---
 title: Deploy on Coolify
-description: Run Michael Mail on your VPS with Coolify, published Docker images, persistent volumes, and HTTPS. No host installer or source build required.
+description: Run Sidago Mail on your VPS with Coolify, published Docker images, persistent volumes, and HTTPS. No host installer or source build required.
 ---
 
 Use [deploy/docker-compose.coolify.yml](https://michaelmail/blob/main/deploy/docker-compose.coolify.yml), not the repository-root development Compose file. It runs the API, dashboard, admin panel, consumer, worker, tracking, realtime, forms, the portal, PostgreSQL, Redis, and NATS entirely in containers.
@@ -10,14 +10,14 @@ There is no `install.sh`, source compilation, Docker socket mount, or host port 
 ## Before you start
 
 - A working Coolify server with its proxy enabled. Start with at least **4 GB RAM** and enough disk for images, mailbox data, and backups. Actual requirements grow with usage.
-- An `amd64` or `arm64` VPS with outbound access to GHCR, Docker Hub, your mail providers, and their SMTP/IMAP ports. Michael Mail is not an SMTP server; it sends through the mailboxes you connect.
+- An `amd64` or `arm64` VPS with outbound access to GHCR, Docker Hub, your mail providers, and their SMTP/IMAP ports. Sidago Mail is not an SMTP server; it sends through the mailboxes you connect.
 - Six DNS names pointing to your VPS. The examples below use `app.example.com`, `admin.example.com`, `api.example.com`, `realtime.example.com`, `track.example.com`, and `forms.example.com`. Replace every example with your own domain.
 - Public ports **80 and 443** available to Coolify's proxy. Do not open PostgreSQL, Redis, NATS, or the individual application ports to the internet.
 
 For real outreach, prefer a separate registered domain for tracking rather than a subdomain of the domain serving your dashboard and platform mail. This separates the reputation of campaign links from your own site. The shared example domain below is only to illustrate routing; see [deliverability](../guides/deliverability.mdx).
 
 <Callout title="Why a generic GitHub deployment can fail">
-Michael Mail is a multi-service application, not one Node or Go web server. Automatic Nixpacks/Railpack detection or selecting a single Dockerfile does not deploy its dependencies. The root Compose file also includes source-build definitions, development defaults, and host ports. The dedicated Coolify file avoids those paths and requires real secrets before starting. Without the failed deployment's logs, this is not a diagnosis of a particular failure.
+Sidago Mail is a multi-service application, not one Node or Go web server. Automatic Nixpacks/Railpack detection or selecting a single Dockerfile does not deploy its dependencies. The root Compose file also includes source-build definitions, development defaults, and host ports. The dedicated Coolify file avoids those paths and requires real secrets before starting. Without the failed deployment's logs, this is not a diagnosis of a particular failure.
 </Callout>
 
 ## 1. Create the Compose resource
@@ -30,7 +30,7 @@ Choose **one** of these methods. They run the same images.
 2. Select **Docker Compose Empty**.
 3. Paste the entire [raw Coolify Compose file](https://raw.githubusercontent.com/michaelmail/michaelmail/main/deploy/docker-compose.coolify.yml) into the Compose editor and save it.
 
-This is the simplest path if you only want to run Michael Mail, not maintain a fork. Keep the complete file, including the `x-` anchors at the top and the `volumes` section at the bottom.
+This is the simplest path if you only want to run Sidago Mail, not maintain a fork. Keep the complete file, including the `x-` anchors at the top and the `volumes` section at the bottom.
 
 ### Use the GitHub repository
 
@@ -64,9 +64,9 @@ PORTAL_EDGE_TOKEN=<openssl rand -hex 32>
 
 Use **no trailing slash** in the three URLs. The three hostname values have **no scheme, port, or path**. In particular, do not put `:8080` in `API_PUBLIC_URL` or `:4000` in `REALTIME_HOST`. The file builds the secure WebSocket URL automatically.
 
-`prod` pulls the production release channel. For repeatable deployments, set `MICHAELMAIL_TAG` to a published version such as `v0.6.55` from [GitHub Releases](https://michaelmail/releases). Every Michael Mail service uses this same tag. Do not use a tag that has not finished publishing, `latest`, or the `-kafka` variants for this NATS stack.
+`prod` pulls the production release channel. For repeatable deployments, set `MICHAELMAIL_TAG` to a published version such as `v0.6.55` from [GitHub Releases](https://michaelmail/releases). Every Sidago Mail service uses this same tag. Do not use a tag that has not finished publishing, `latest`, or the `-kafka` variants for this NATS stack.
 
-Generate **seven independent secrets** on a trusted computer. These commands only generate random strings; they do not install Michael Mail or change your VPS:
+Generate **seven independent secrets** on a trusted computer. These commands only generate random strings; they do not install Sidago Mail or change your VPS:
 
 | Coolify variable | Command to generate its value |
 | --- | --- |
@@ -93,7 +93,7 @@ The initial default is `MAIL_TRANSPORT=log`, so the instance can boot without a 
 ```dotenv
 MAIL_TRANSPORT=smtp
 EMAIL_ADDRESS=noreply@example.com
-EMAIL_NAME=Michael Mail
+EMAIL_NAME=Sidago Mail
 SMTP_HOST=smtp.your-provider.com
 SMTP_PORT=587
 SMTP_SECURITY=starttls
@@ -156,7 +156,7 @@ For OAuth mailbox connections, the file also passes `BOX_GOOGLE_CLIENT_ID`, `BOX
 
 ## Updates, backups, and existing data
 
-- **Update through Coolify**, not Michael Mail's in-app updater. This stack sets `UPDATER_URL=none` and never mounts the Docker socket. Back up first, set a new published `MICHAELMAIL_TAG` (or refresh the `prod` images), and deploy with fresh image pulls enabled in your Coolify version. Merely restarting an existing container does not pull a new release. Keep all eight application images on the same release.
+- **Update through Coolify**, not Sidago Mail's in-app updater. This stack sets `UPDATER_URL=none` and never mounts the Docker socket. Back up first, set a new published `MICHAELMAIL_TAG` (or refresh the `prod` images), and deploy with fresh image pulls enabled in your Coolify version. Merely restarting an existing container does not pull a new release. Keep all eight application images on the same release.
 - **Keep the resource and its volumes.** The persistent volumes are `postgres_data`, `redis_data`, `nats_data`, `blobs`, and `worker_state`. Coolify/Compose may prefix their actual Docker names with a resource identifier. Ordinary redeploys reuse them; deleting volumes, recreating the resource under another identifier, or running `docker compose down -v` does not.
 - **Back up data and secrets together.** Take logical PostgreSQL backups, preserve the blob volume and encryption keys, and include Redis, NATS, and worker state in your recovery plan. A live copy of the PostgreSQL data directory is not a consistent database backup. For a coordinated whole-instance snapshot, stop application services first. See [data control](./data-control.mdx).
 - **Do not assume automatic backups.** PostgreSQL here is a Compose service, not necessarily a Coolify-managed database with scheduled backups. Configure and test your backup/restore process explicitly.
@@ -168,7 +168,7 @@ For OAuth mailbox connections, the file also passes `BOX_GOOGLE_CLIENT_ID`, `BOX
 | --- | --- |
 | Coolify builds source or fails looking for a package/start command | Select Docker Compose and the dedicated file path, or paste it into Docker Compose Empty. Remove Nixpacks/Railpack/Dockerfile settings. |
 | Required variable error before startup | Fill every `${VARIABLE:?}` value in this resource's environment, save, and redeploy. Keep all YAML anchors when pasting. |
-| Image not found or registry denied | Check the exact release tag and image name. These are public GHCR images; no Michael Mail Cloud login is required. Check VPS DNS/network access and registry limits. |
+| Image not found or registry denied | Check the exact release tag and image name. These are public GHCR images; no Sidago Mail Cloud login is required. Check VPS DNS/network access and registry limits. |
 | Port already allocated | This file publishes no host ports. Remove mappings copied from the root Compose file; only the Coolify proxy should bind public 80/443. |
 | Proxy 502 or “no available server” | Check the failing service's runtime logs and health status, then its domain's internal port. Use `127.0.0.1` in container health checks. A certificate error is a separate DNS/proxy issue. |
 | PostgreSQL authentication fails after a redeploy | Restore the original `POSTGRES_PASSWORD` for the existing volume or rotate it inside PostgreSQL. Do not delete the data volume. |

@@ -3,14 +3,14 @@ import { currentPortal, safeAccent } from "@/lib/portal";
 import { DashboardImage } from "@/components/ui/dashboard-image";
 import { cn } from "@/lib/utils";
 
-/** The product's mark and name in standalone chrome: Michael Mail's, or the agency's on its portal domain. */
+/** The product's mark and name in standalone chrome: Sidago Mail's, or the agency's on its portal domain. */
 export default function ProductMark({ logoClassName, nameClassName }: { logoClassName: string; nameClassName: string }) {
     const portal = currentPortal();
     if (!portal.portal) {
         return (
             <>
                 <Logo className={logoClassName} />
-                <span style={{ fontFamily: "var(--font-display)" }} className={nameClassName}>Michael Mail</span>
+                <span style={{ fontFamily: "var(--font-display)" }} className={nameClassName}>Sidago Mail</span>
             </>
         );
     }

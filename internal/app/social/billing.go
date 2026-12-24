@@ -223,7 +223,7 @@ func (s *Service) EnforceUnpaidSeats(ctx context.Context, orgID uuid.UUID) error
 			}
 			if won, _ := s.Repo.SetSeatNotice(ctx, a.ID, "removed:"+stamp); won {
 				s.Store.NotifyBilling(ctx, orgID, models.SocialChannelLabel(channelOr(a.Channel))+" account "+accountName(a)+" was removed",
-					fmt.Sprintf("Its seat stayed unpaid for a week after %s, so the account was disconnected from Michael Mail. Connect it again once your card is updated.",
+					fmt.Sprintf("Its seat stayed unpaid for a week after %s, so the account was disconnected from Sidago Mail. Connect it again once your card is updated.",
 						a.PaidThrough.Format("Jan 2, 2006")),
 					"/app/settings/social", "social_seat_removed_"+a.ID.String())
 			}

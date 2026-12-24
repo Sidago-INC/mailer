@@ -1,4 +1,4 @@
-// /v1/store: domains and mailboxes bought inside Michael Mail. Writes that charge or change a charge
+// /v1/store: domains and mailboxes bought inside Sidago Mail. Writes that charge or change a charge
 // carry an Idempotency-Key; a reauth_required answer is retried by Request after the prompt.
 import type {
     CloudflareAccount,

@@ -116,7 +116,7 @@ type StoreRepository interface {
 	GetMailboxByAccount(ctx context.Context, orgID, emailAccountID uuid.UUID) (*models.StoreMailbox, error)
 	// MarkMailboxEnded stamps cancelled_at on a cancelled or failed mailbox once; false when it already was.
 	MarkMailboxEnded(ctx context.Context, orgID, id uuid.UUID, at time.Time) (bool, error)
-	// UnmarkedEndedMailboxes are cancelled or failed mailboxes whose Michael Mail mailbox is not switched off yet.
+	// UnmarkedEndedMailboxes are cancelled or failed mailboxes whose Sidago Mail mailbox is not switched off yet.
 	UnmarkedEndedMailboxes(ctx context.Context, limit int) ([]models.StoreMailbox, error)
 	// ClaimConnect takes a mailbox for one connect attempt; false when it is connected,
 	// another attempt holds it, or it failed too often or too recently.
@@ -151,7 +151,7 @@ type StoreRepository interface {
 	SetMailboxRetail(ctx context.Context, orgID, id uuid.UUID, monthly models.Micro) error
 	// MailboxesPastPeriod are live mailboxes whose recorded GraphKit period has ended, to read again.
 	MailboxesPastPeriod(ctx context.Context, now time.Time, limit int) ([]models.StoreMailbox, error)
-	// UncollectedMailboxes are live mailboxes whose GraphKit period runs past what Michael Mail collected.
+	// UncollectedMailboxes are live mailboxes whose GraphKit period runs past what Sidago Mail collected.
 	UncollectedMailboxes(ctx context.Context, limit int) ([]models.StoreMailbox, error)
 	LockMailboxAction(ctx context.Context, orgID, id uuid.UUID, wait bool) (unlock func(), err error)
 	RecordPaidResume(ctx context.Context, orgID, id uuid.UUID, key, status string) (bool, error)
@@ -204,7 +204,7 @@ type StoreRepository interface {
 	DeletePhoto(ctx context.Context, orgID, id uuid.UUID) error
 	// SetMailboxSignature records the signature an order line chose, unless the mailbox already has one.
 	SetMailboxSignature(ctx context.Context, orgID, id uuid.UUID, html, plain string) (bool, error)
-	// MarkSignatureApplied stamps the halves now set: Michael Mail's copy, the provider's, or both.
+	// MarkSignatureApplied stamps the halves now set: Sidago Mail's copy, the provider's, or both.
 	MarkSignatureApplied(ctx context.Context, orgID, id uuid.UUID, local, provider bool) error
 	// RecordSignatureFailure counts a failed set; giveUp stops the retries.
 	RecordSignatureFailure(ctx context.Context, orgID, id uuid.UUID, giveUp bool) error

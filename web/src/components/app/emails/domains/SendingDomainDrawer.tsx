@@ -673,7 +673,7 @@ function TrackingTab({
                         {sug && !edited && sug.status === "found" && (
                             <p className="text-[11.5px] text-emerald-700 inline-flex items-center gap-1">
                                 <CheckCircle2Icon className="w-3 h-3" />
-                                Already points at Michael Mail, ready to use.
+                                Already points at Sidago Mail, ready to use.
                             </p>
                         )}
                         {host && target && (edited || sug?.status === "suggested") && (

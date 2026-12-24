@@ -19,7 +19,7 @@ type SigninSwitchCandidate struct {
 	OwnerID uuid.UUID
 }
 
-// SigninSwitchRetry is how long a mailbox waits after a vendor reconnect before Michael Mail asks again on its own.
+// SigninSwitchRetry is how long a mailbox waits after a vendor reconnect before Sidago Mail asks again on its own.
 const SigninSwitchRetry = 7 * 24 * time.Hour
 
 // signinSwitchDue is a mailbox the automatic switch has not tried within SigninSwitchRetry and never connected; $3 is the retry.

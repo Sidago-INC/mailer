@@ -53,7 +53,7 @@ export function AppShell() {
     // Mobile nav drawer. On >=md the sidebar is a static column and this is
     // ignored; below md it's an off-canvas drawer toggled from the header.
     const [navOpen, setNavOpen] = useState(false);
-    // A client member of a branded workspace is not shown Michael Mail's trial or balance prompts.
+    // A client member of a branded workspace is not shown Sidago Mail's trial or balance prompts.
     const clientBrand = useClientBrand();
     // A reseller's workspace has no balance to top up, and its PartnerPausedBar carries any deletion date.
     const partner = usePartnerManaged();

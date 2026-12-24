@@ -338,8 +338,8 @@ export const SALESFORCE_REPLY_INTENTS: { value: string; label: string }[] = [
 ];
 
 export const SALESFORCE_DIRECTION_LABELS: Record<SalesforceFieldDirection, string> = {
-    push: "Michael Mail → Salesforce",
-    pull: "Salesforce → Michael Mail",
+    push: "Sidago Mail → Salesforce",
+    pull: "Salesforce → Sidago Mail",
     both: "Two-way",
 };
 

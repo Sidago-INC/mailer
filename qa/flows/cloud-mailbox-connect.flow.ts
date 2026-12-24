@@ -40,7 +40,7 @@ test("existing Google and Outlook Cloud mailboxes connect in bulk with individua
 
   await page.goto("/app/emails");
   await page.getByRole("button", { name: "Add account", exact: true }).first().click();
-  const picker = page.getByRole("region", { name: "In your Michael Mail Cloud workspace" });
+  const picker = page.getByRole("region", { name: "In your Sidago Mail Cloud workspace" });
   await expect(picker.getByRole("button", { name: "Connect all (28)" })).toBeVisible();
   await proof.chapter("Use the mailboxes already on Cloud", "Synthetic Google Workspace and Outlook mailboxes; the real picker needs no new app passwords.");
   await proof.shot("cloud-mailboxes-available", { caption: "Existing Cloud mailboxes appear before new connection methods, with search and one bulk action." });

@@ -228,7 +228,7 @@ export default function ContactsTable({
         );
     }, [setParams]);
 
-    // ?contact=<id> opens that contact's drawer (the CRM's "Open in Michael Mail" links here).
+    // ?contact=<id> opens that contact's drawer (the CRM's "Open in Sidago Mail" links here).
     const deepContact = params.get("contact");
     React.useEffect(() => {
         if (deepContact) openContact(deepContact);

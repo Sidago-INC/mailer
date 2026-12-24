@@ -1,6 +1,6 @@
 ---
 title: michaelmailctl
-description: Local operator recovery, remotely approved administrator diagnostics, and public API-key commands for a Michael Mail instance.
+description: Local operator recovery, remotely approved administrator diagnostics, and public API-key commands for a Sidago Mail instance.
 ---
 
 <Callout type="info" title="There are two CLIs. This is the administrator's one.">
@@ -9,7 +9,7 @@ description: Local operator recovery, remotely approved administrator diagnostic
 If you want to use the product from your terminal (campaigns, contacts, mailboxes, the inbox), you want [`michaelmail`](../api/cli.mdx): a signed-in, multi-host client you install on your own machine, with `michaelmail auth login` instead of an exported key.
 </Callout>
 
-`michaelmailctl` is the CLI for a Michael Mail instance, with three deliberately separate trust models.
+`michaelmailctl` is the CLI for a Sidago Mail instance, with three deliberately separate trust models.
 
 The operator commands answer two questions: what state is this install in, and how do I get back in. They read and write the database directly, so they keep working when the sign-in page does not. Their authorization is container or host access, the same trust model as Sentry's `createuser`, Gitea's `admin user create` and authentik's `ak changepassword`, and it is the right one when the identity system is the thing that is broken.
 
@@ -547,7 +547,7 @@ docker compose -p michaelmail exec backend michaelmailctl keys generate CREDENTI
 
 The tooling for [rotating instance keys](./configuration.mdx#rotate-instance-keys). It reads `CREDENTIALS_ENCRYPTION_KEY` with `CREDENTIALS_ENCRYPTION_READ_KEYS`, and `TWOFA_SECRET` with `TWOFA_READ_SECRETS`, exactly as the backend does, so run it where the backend runs.
 
-`keys status` reads every column sealed under an instance-wide key (mailbox SMTP and IMAP credentials, OAuth tokens, webhook signing secrets, the Michael Mail Cloud link, pending mailbox erasures and TOTP enrolments) and counts each value as one of:
+`keys status` reads every column sealed under an instance-wide key (mailbox SMTP and IMAP credentials, OAuth tokens, webhook signing secrets, the Sidago Mail Cloud link, pending mailbox erasures and TOTP enrolments) and counts each value as one of:
 
 | State | Means |
 |---|---|
@@ -600,7 +600,7 @@ Writes one workspace to a single archive file: the organization, its members and
 `michaelmailctl org export --help` prints the group list. `core` is always included; `inbox`, `sending`, `events` and `logs` are the ones that grow without limit, so dropping them is how you get a small archive that still rebuilds a working workspace.
 
 <Callout type="warn" title="An archive with credentials is the most sensitive file this product produces">
-It holds every mailbox password and refresh token in the workspace, protected only by the passphrase you type. Michael Mail stores that passphrase nowhere, so losing it means exporting again, and anyone holding both the file and the passphrase can send mail as those mailboxes.
+It holds every mailbox password and refresh token in the workspace, protected only by the passphrase you type. Sidago Mail stores that passphrase nowhere, so losing it means exporting again, and anyone holding both the file and the passphrase can send mail as those mailboxes.
 </Callout>
 
 Without `--with-credentials` the credential fields travel empty and every mailbox arrives on the destination needing a reconnect. Inbox previews and searchable text still travel. To include original Postgres message bodies, select the Inbox group and use `--with-credentials`. If you recently upgraded, [check the copy progress](./data-control.mdx#copy-existing-inbox-messages) before exporting. Only originals already in Postgres are included.
@@ -827,7 +827,7 @@ It prints four sections:
 
 ## fleet
 
-Manages the machines running Michael Mail. Every process on a machine you own is a node: a `worker` sends and syncs mail, a `consumer` processes events. Both enrol with a token, heartbeat, and pull the version the control plane tells them to run.
+Manages the machines running Sidago Mail. Every process on a machine you own is a node: a `worker` sends and syncs mail, a `consumer` processes events. Both enrol with a token, heartbeat, and pull the version the control plane tells them to run.
 
 Adding a machine is two commands:
 

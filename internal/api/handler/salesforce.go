@@ -64,7 +64,7 @@ func (h *Handler) SalesforceOverview(c *gin.Context) {
 	c.JSON(http.StatusOK, out)
 }
 
-// GetSalesforceSettings returns the sync settings and the Michael Mail field list.
+// GetSalesforceSettings returns the sync settings and the Sidago Mail field list.
 func (h *Handler) GetSalesforceSettings(c *gin.Context) {
 	orgID, _, connID, ok := h.salesforceReady(c)
 	if !ok {

@@ -1,5 +1,5 @@
 // Package mailboxconnect connects mailboxes for a workspace that drives
-// Michael Mail through its API: SMTP/IMAP rows with warmup started, and single-use
+// Sidago Mail through its API: SMTP/IMAP rows with warmup started, and single-use
 // sign-in links a Google or Microsoft mailbox owner opens to connect theirs.
 package mailboxconnect
 

@@ -8,7 +8,7 @@ import (
 	"golang.org/x/net/html"
 )
 
-// Remove Michael Mail beacons from display copies, including pixels in quoted replies.
+// Remove Sidago Mail beacons from display copies, including pixels in quoted replies.
 func stripOpenTrackingPixels(body string) string {
 	z := html.NewTokenizer(strings.NewReader(body))
 	var out strings.Builder

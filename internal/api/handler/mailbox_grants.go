@@ -135,7 +135,7 @@ type microsoftConsentLinkResponse struct {
 }
 
 // CreateMicrosoftConsentLink is POST /emails/grants/microsoft/consent-links: an hour-long, single-use
-// link through which a Global Administrator of the domain's tenant approves Michael Mail with no Michael Mail
+// link through which a Global Administrator of the domain's tenant approves Sidago Mail with no Sidago Mail
 // session. The grant appears in GET /emails/grants once they have; nothing changes until then.
 func (h *Handler) CreateMicrosoftConsentLink(c *gin.Context) {
 	orgID, userID, ok := h.grantsReady(c)

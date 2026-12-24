@@ -15,7 +15,7 @@ import {
 } from "@hubspot/ui-extensions";
 
 // hubspot.fetch signs every request with the app's client secret and adds
-// portalId, userId and userEmail; the API acts as the matched Michael Mail member.
+// portalId, userId and userEmail; the API acts as the matched Sidago Mail member.
 const API = "https://api.michaelmail.invalid/api/v1/integrations/hubspot/app";
 
 type CardCampaign = {
@@ -81,7 +81,7 @@ function MichaelMailCard({ context, actions }: Props) {
       });
       if (res.status === 204) return null;
       const data = await res.json();
-      if (!res.ok) throw new Error(data?.message || "Michael Mail could not do that.");
+      if (!res.ok) throw new Error(data?.message || "Sidago Mail could not do that.");
       return data;
     },
     [contactId, email],
@@ -117,12 +117,12 @@ function MichaelMailCard({ context, actions }: Props) {
     }
   };
 
-  if (!view && !error) return <LoadingSpinner label="Loading Michael Mail" />;
-  if (!view) return <Alert title="Michael Mail" variant="danger">{error}</Alert>;
+  if (!view && !error) return <LoadingSpinner label="Loading Sidago Mail" />;
+  if (!view) return <Alert title="Sidago Mail" variant="danger">{error}</Alert>;
   if (view && !view.connected) {
     return (
       <Text>
-        This HubSpot account is not connected to Michael Mail yet.{" "}
+        This HubSpot account is not connected to Sidago Mail yet.{" "}
         <Link href={{ url: "https://docs.michaelmail.invalid/guides/hubspot/", external: true }}>Set it up</Link>
       </Text>
     );
@@ -131,12 +131,12 @@ function MichaelMailCard({ context, actions }: Props) {
   const held = view?.campaigns?.some((c) => c.held);
   return (
     <Flex direction="column" gap="sm">
-      {error && <Alert title="Michael Mail" variant="danger">{error}</Alert>}
+      {error && <Alert title="Sidago Mail" variant="danger">{error}</Alert>}
       {view?.in_michaelmail ? (
         <>
           <Flex direction="row" gap="xs" align="center">
             <Text format={{ fontWeight: "bold" }}>Status</Text>
-            <Tag variant="default">{STATUS_LABEL[view.status] || "In Michael Mail"}</Tag>
+            <Tag variant="default">{STATUS_LABEL[view.status] || "In Sidago Mail"}</Tag>
           </Flex>
           {view.campaigns.length === 0 && <Text variant="microcopy">Not in any campaign.</Text>}
           {view.campaigns.map((c) => (
@@ -163,7 +163,7 @@ function MichaelMailCard({ context, actions }: Props) {
           <Divider />
         </>
       ) : (
-        <Text variant="microcopy">Not in Michael Mail yet. Add them to a campaign to start.</Text>
+        <Text variant="microcopy">Not in Sidago Mail yet. Add them to a campaign to start.</Text>
       )}
       {view?.options?.length > 0 ? (
         <Flex direction="column" gap="xs">
@@ -187,7 +187,7 @@ function MichaelMailCard({ context, actions }: Props) {
         <Text variant="microcopy">No campaigns to add to yet.</Text>
       )}
       {view?.contact_url && (
-        <Link href={{ url: view.contact_url, external: true }}>Open in Michael Mail</Link>
+        <Link href={{ url: view.contact_url, external: true }}>Open in Sidago Mail</Link>
       )}
     </Flex>
   );

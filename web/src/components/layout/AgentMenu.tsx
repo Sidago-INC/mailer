@@ -148,7 +148,7 @@ function Setup({ prompt, copied, flash, onCopy }: { prompt: string; copied?: Cop
             <div className="grid gap-1">
                 <p className="text-[13px] font-medium text-slate-900">Connect your AI agent</p>
                 <p className="text-[12px] leading-relaxed text-slate-500">
-                    One prompt does it. Your agent adds Michael Mail and signs in through your browser, with no API key to paste.
+                    One prompt does it. Your agent adds Sidago Mail and signs in through your browser, with no API key to paste.
                 </p>
             </div>
             <ol className="grid">

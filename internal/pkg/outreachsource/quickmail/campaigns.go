@@ -178,7 +178,7 @@ func (s *session) steps(ctx context.Context, campaignID string) ([]step, error) 
 	}
 }
 
-// stepNames describe the steps Michael Mail cannot run, by variation type.
+// stepNames describe the steps Sidago Mail cannot run, by variation type.
 var stepNames = map[string]string{
 	"CallVariation":                 "call",
 	"CheckpointVariation":           "checkpoint",

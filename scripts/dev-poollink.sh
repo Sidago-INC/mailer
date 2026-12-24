@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Two-instance dev environment for the Michael Mail Cloud pool link.
+# Two-instance dev environment for the Sidago Mail Cloud pool link.
 #
 #   cloud  : plays the hosted product. DEPLOYMENT_MODE=cloud, Stripe billing
 #            gates ON (placeholder keys, so checkout fails but plans, trials
@@ -41,7 +41,7 @@ common_env() {
   export KMS_PROVIDER=local KMS_LOCAL_MASTER_KEY=Xr0JA7gqF2POy29a7MRByyqddivTNt8WOyKsOXklazk=
   export CREDENTIALS_ENCRYPTION_KEY=0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
   export BLOB_PROVIDER=filesystem TASKS_PROVIDER=local CAPTCHA_PROVIDER=none PUBSUB_ENABLED=false ENCRYPTED_KEYS_PROVIDER=postgres
-  export MAIL_TRANSPORT=smtp SMTP_HOST=localhost SMTP_PORT=11025 SMTP_SECURITY=none EMAIL_NAME='Michael Mail Dev' EMAIL_ADDRESS=dev@michaelmail.local
+  export MAIL_TRANSPORT=smtp SMTP_HOST=localhost SMTP_PORT=11025 SMTP_SECURITY=none EMAIL_NAME='Sidago Mail Dev' EMAIL_ADDRESS=dev@michaelmail.local
   export GIN_MODE=release AUTH_SECRET=local-dev-auth-secret-minimum-32-characters-long
   export GEODB_PATH=data/GeoLite2-City.mmdb INTERNAL_API_TOKEN=local-dev-internal-token TRACKING_DOMAIN=localhost:3000
   export WEBSOCKET_URL=ws://localhost:4000/socket/websocket
@@ -143,7 +143,7 @@ cmd_up() {
   echo "  1. Claim the self-hosted instance with the setup link below (or: scripts/dev-poollink.sh setup-link)."
   echo "  2. Connect a mailbox there: SMTP localhost:11025 (no auth, Mailpit), IMAP localhost:10993 TLS,"
   echo "     any user like you@sunrise.test with password 'sandbox' (Dovecot accepts every user)."
-  echo "  3. Settings > Michael Mail Cloud > Connect. Open the link it shows: that is the 'prod cloud' at http://$HOST:$CLOUD_WEB_PORT,"
+  echo "  3. Settings > Sidago Mail Cloud > Connect. Open the link it shows: that is the 'prod cloud' at http://$HOST:$CLOUD_WEB_PORT,"
   echo "     where you register a new account (verification mail lands in Mailpit http://localhost:18025), then approve the code."
   echo "  4. Back on the instance, enroll the mailbox. The cloud workspace is on a free trial with Stripe gates on,"
   echo "     so the 10-mailbox allowance and the upgrade card behave like production (checkout itself needs real keys)."

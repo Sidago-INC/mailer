@@ -25,14 +25,14 @@ test("a Google Workspace mailbox signs in after a trusted-app step, and personal
   await page.getByRole("button", { name: /Gmail and Google Workspace/ }).click();
   await expect(page.getByText("Personal Gmail", { exact: true })).toBeVisible();
   await proof.dwell();
-  await proof.chapter("Connect a Google mailbox", "Workspace signs in with Google once the admin trusts Michael Mail; personal Gmail uses an app password");
+  await proof.chapter("Connect a Google mailbox", "Workspace signs in with Google once the admin trusts Sidago Mail; personal Gmail uses an app password");
   await proof.shot("google-method-chooser", { caption: "Google splits into Google Workspace and Personal Gmail; no domain-wide grant setup is offered" });
 
   await page.getByRole("button", { name: /Sign in with Google/ }).click();
-  await expect(page.getByText("Your Workspace admin trusts Michael Mail, once per domain")).toBeVisible();
+  await expect(page.getByText("Your Workspace admin trusts Sidago Mail, once per domain")).toBeVisible();
   await expect(page.getByText(CLIENT_ID)).toBeVisible();
   await proof.dwell();
-  await proof.shot("workspace-trusted-app-step", { caption: "Step 1: the Admin console path to mark Michael Mail Trusted, with the client ID to copy" });
+  await proof.shot("workspace-trusted-app-step", { caption: "Step 1: the Admin console path to mark Sidago Mail Trusted, with the client ID to copy" });
 
   const address = page.getByPlaceholder(at("alex", "yourcompany.com"));
   await address.pressSequentially(at("alex", "acme.test"), { delay: 40 });
@@ -89,7 +89,7 @@ test("an existing Google mailbox switches how it signs in from the drawer, and s
   await proof.shot("drawer-signin-options", { caption: "The drawer's Sign-in section offers only the switches that can succeed for this mailbox" });
 
   await section.getByRole("button", { name: /Set up/ }).first().click();
-  await expect(section.getByText("First, your Workspace admin trusts Michael Mail, once per domain")).toBeVisible();
+  await expect(section.getByText("First, your Workspace admin trusts Sidago Mail, once per domain")).toBeVisible();
   await proof.dwell();
   await proof.shot("drawer-reconnect-google", { caption: "Reconnect with Google repeats the trusted-app step before signing in again" });
   await section.getByRole("button", { name: /Set up/ }).first().click();

@@ -1,13 +1,13 @@
 # Pipedrive app extensions
 
-The Michael Mail panel on Pipedrive person and deal pages, and its two modals, as
+The Sidago Mail panel on Pipedrive person and deal pages, and its two modals, as
 JSON schemas to paste into the Pipedrive Developer Hub (App extensions):
 
 | File | Extension | API endpoint |
 | --- | --- | --- |
 | `panel.schema.json` | JSON panel, multiple objects, on Person and Deal details | `<backend>/api/v1/integrations/pipedrive/app/panel` |
-| `enroll-modal.schema.json` | JSON modal "Add to Michael Mail campaign" | `<backend>/api/v1/integrations/pipedrive/app/enroll` |
-| `pause-modal.schema.json` | JSON modal "Pause in Michael Mail" | `<backend>/api/v1/integrations/pipedrive/app/pause` |
+| `enroll-modal.schema.json` | JSON modal "Add to Sidago Mail campaign" | `<backend>/api/v1/integrations/pipedrive/app/enroll` |
+| `pause-modal.schema.json` | JSON modal "Pause in Sidago Mail" | `<backend>/api/v1/integrations/pipedrive/app/pause` |
 
 Leave every JWT secret blank so Pipedrive signs with the app's client secret,
 which is what the backend verifies. Add both modals as actions of the panel.

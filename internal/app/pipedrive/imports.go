@@ -67,7 +67,7 @@ func (s *Service) Lists(ctx context.Context, orgID uuid.UUID, query, cursor stri
 	return out, nil
 }
 
-// importRow is one filter member headed for Michael Mail.
+// importRow is one filter member headed for Sidago Mail.
 type importRow struct {
 	ID                                              int64
 	Email, FirstName, LastName, Company, Phone, Own string
@@ -197,7 +197,7 @@ func (s *Service) collect(ctx context.Context, o *org, req *models.CRMImportRequ
 	return name, rows, preview, nil
 }
 
-// openDealPeople reports which persons have an open deal Michael Mail mirrors.
+// openDealPeople reports which persons have an open deal Sidago Mail mirrors.
 func (s *Service) openDealPeople(ctx context.Context, o *org, people []int64) map[int64]bool {
 	out := map[int64]bool{}
 	local := map[uuid.UUID]int64{}
@@ -309,7 +309,7 @@ func (s *Service) BackfillPreview(ctx context.Context, orgID uuid.UUID) (*models
 	return p, nil
 }
 
-// StartBackfill queues the one-time copy of Michael Mail's own CRM data into Pipedrive.
+// StartBackfill queues the one-time copy of Sidago Mail's own CRM data into Pipedrive.
 func (s *Service) StartBackfill(ctx context.Context, orgID uuid.UUID, req *models.CRMBackfillRequest) *errx.Error {
 	if _, xerr := s.mustResolve(ctx, orgID); xerr != nil {
 		return xerr
@@ -319,7 +319,7 @@ func (s *Service) StartBackfill(ctx context.Context, orgID uuid.UUID, req *model
 	}
 	if err := s.d.Repo.EnqueueJob(ctx, &models.CRMSyncJob{
 		OrganizationID: orgID, Provider: provider, Kind: models.CRMJobBackfill,
-		DedupeKey: "backfill", Subject: "Copy Michael Mail CRM data to Pipedrive",
+		DedupeKey: "backfill", Subject: "Copy Sidago Mail CRM data to Pipedrive",
 		Payload: map[string]any{"deals": req.Deals, "tasks": req.Tasks, "notes": req.Notes},
 	}); err != nil {
 		return errx.InternalError()
@@ -450,7 +450,7 @@ func (s *Service) pushIfUnlinked(ctx context.Context, o *org, deal *models.Deal)
 	return nil
 }
 
-// linkFilter links the Michael Mail contacts a filter import created to their
+// linkFilter links the Sidago Mail contacts a filter import created to their
 // Pipedrive persons, so their sends log against the right person straight away.
 func (s *Service) linkFilter(ctx context.Context, o *org, filterID string) error {
 	persons, err := o.Client.Persons(ctx, url.Values{"filter_id": {filterID}}, maxListImport)

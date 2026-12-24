@@ -43,7 +43,7 @@ export function FilterGrid({
         () => [
             { key: ALL_TAB, label: "All", count: activeFilterCount(state) },
             ...catalog.groups.map((g) => ({ key: g.key, label: g.label, count: g.filters.filter((f) => (state.filters[f.key]?.length ?? 0) > 0).length })),
-            { key: MICHAELMAIL_TAB, label: "Michael Mail", count: viewFilterChips(viewFilters).length },
+            { key: MICHAELMAIL_TAB, label: "Sidago Mail", count: viewFilterChips(viewFilters).length },
         ],
         [catalog, state, viewFilters],
     );
@@ -106,8 +106,8 @@ export function FilterGrid({
                     </section>
                 ))}
                 {showMichaelMail && (
-                    <section aria-label="Michael Mail" className="grid gap-1.5 pb-2">
-                        <h3 className={cn(SECTION, "pt-2 text-sky-700", !needle && current === MICHAELMAIL_TAB && "sr-only")}>Michael Mail</h3>
+                    <section aria-label="Sidago Mail" className="grid gap-1.5 pb-2">
+                        <h3 className={cn(SECTION, "pt-2 text-sky-700", !needle && current === MICHAELMAIL_TAB && "sr-only")}>Sidago Mail</h3>
                         <MichaelMailFilters value={viewFilters} onChange={onViewFilters} hidden={hidden} />
                     </section>
                 )}
@@ -256,7 +256,7 @@ function FilterCell({ filter: f, source, values, dispatch, accountId }: { filter
     );
 }
 
-// ---------------------------------------------------------------- Michael Mail's own filters
+// ---------------------------------------------------------------- Sidago Mail's own filters
 
 const SWITCHES: { key: "hideContacts" | "hideContacted" | "hideInCampaign" | "newCompanies"; label: string; hint: string }[] = [
     { key: "hideContacts", label: "Hide contacts", hint: "Already a contact in this workspace" },

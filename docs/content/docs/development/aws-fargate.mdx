@@ -26,7 +26,7 @@ from Terraform.
 
 ## Keep existing data services
 
-Michael Mail can run its control plane on Fargate while keeping PlanetScale Postgres,
+Sidago Mail can run its control plane on Fargate while keeping PlanetScale Postgres,
 Confluent Kafka, S3 and AWS KMS. Keep the existing KMS key available so stored
 organization data keys remain readable. Workers continue to use the brokered
 interfaces described in [split deployment](./split-deployment.mdx).
@@ -80,7 +80,7 @@ Customer domains that verify later need no list. Set `tracking_serves_unmatched_
 
 ### The portal service
 
-The shared portal address, `PORTAL_DOMAIN`, and every agency portal domain that `CNAME`s to it never reach this load balancer. Cloudflare connects to an origin with the customer's hostname as the `Host` header, which no listener rule could route, so on Michael Mail Cloud the [portal service](./configuration.mdx#portal-service) runs as a Cloudflare Worker: it serves client connect pages, shared reports and the embed loader on both, calling the backend's API origin with its own `PORTAL_EDGE_TOKEN`, and fetches the dashboard for agency portal domains from its Pages build. The forms service is not in this path, and workspace forms domains keep pointing at `FORMS_DOMAIN` as before. Nothing in Terraform changes. To set it up:
+The shared portal address, `PORTAL_DOMAIN`, and every agency portal domain that `CNAME`s to it never reach this load balancer. Cloudflare connects to an origin with the customer's hostname as the `Host` header, which no listener rule could route, so on Sidago Mail Cloud the [portal service](./configuration.mdx#portal-service) runs as a Cloudflare Worker: it serves client connect pages, shared reports and the embed loader on both, calling the backend's API origin with its own `PORTAL_EDGE_TOKEN`, and fetches the dashboard for agency portal domains from its Pages build. The forms service is not in this path, and workspace forms domains keep pointing at `FORMS_DOMAIN` as before. Nothing in Terraform changes. To set it up:
 
 1. Enable Cloudflare for SaaS on the zone `PORTAL_DOMAIN` is on (`michaelmail.invalid`), create a proxied fallback origin record and set it as the zone's fallback origin, and create `PORTAL_DOMAIN` (`portal.michaelmail.invalid`) as a proxied record in that zone.
 2. Add a generated `PORTAL_EDGE_TOKEN` (at least 32 characters) to the backend's secret, add the name to the backend's `secret_keys` in the runtime var file, apply the runtime stack and roll the backend.
@@ -104,7 +104,7 @@ metrics rather than from application container memory.
 
 The AWS root provisions one Valkey `cache.t4g.micro` with TLS, encryption at rest,
 password authentication and one-day snapshots. It uses the standalone protocol
-supported by Michael Mail's current clients and multi-key scripts. ElastiCache
+supported by Sidago Mail's current clients and multi-key scripts. ElastiCache
 Serverless requires cluster-aware clients and different multi-key handling.
 The single-node configuration has no replica failover.
 
@@ -448,7 +448,7 @@ It requires the hosted production account, deployment name, state bucket,
 `github_repository = "michaelmail/michaelmail"` and `terraform_ci = true`.
 
 The setting creates `michaelmail-production-tls-recovery-evidence` and one inline
-policy. The role accepts GitHub OIDC only for the immutable Michael Mail repository
+policy. The role accepts GitHub OIDC only for the immutable Sidago Mail repository
 and owner IDs, `main`, and the `aws-infrastructure-plan` or
 `aws-infrastructure-approval` environments. These claims do not uniquely identify
 a workflow file; reviewed main source and environment controls remain required.

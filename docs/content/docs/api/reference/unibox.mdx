@@ -281,7 +281,7 @@ Pass `thread_id` for one conversation. Omit it for up to 100 pending drafts, new
 
 `POST /unibox/agent-drafts/:id/approve`
 
-Requires `WRITE_UNIBOX` and access to the sending mailbox and every mailbox holding the conversation. A request outside that scope returns `403` and leaves the draft pending. An optional `body` replaces the draft text. If scheduling is interrupted after the task is saved, Michael Mail cancels that pending task before making the draft retryable. If cancellation cannot be confirmed, `409 draft_send_uncertain` keeps the draft claimed. Check Scheduled and Sent before sending another reply.
+Requires `WRITE_UNIBOX` and access to the sending mailbox and every mailbox holding the conversation. A request outside that scope returns `403` and leaves the draft pending. An optional `body` replaces the draft text. If scheduling is interrupted after the task is saved, Sidago Mail cancels that pending task before making the draft retryable. If cancellation cannot be confirmed, `409 draft_send_uncertain` keeps the draft claimed. Check Scheduled and Sent before sending another reply.
 
 ## Mark messages seen
 
@@ -388,23 +388,23 @@ Set `quote_message_id` to quote a stored message under the reply, the way mail c
 2. the sending mailbox's signature, when signature sync is on
 3. an `On <date> <sender> wrote:` line, then the original body: in a blockquote in the HTML part, and as `> ` lines in the plain-text part
 
-The date is written in the sending mailbox's time zone (its own, else the workspace's, else UTC). The original HTML is sanitized and loses Michael Mail's open-tracking pixels exactly as a forwarded message does, its links are never rewritten for click tracking, and quoting one of your own tracked sends puts its tracked links back to their real destinations. A message whose full body is not stored is not quoted, and the reply goes out on its own. A plain-text reply that quotes a message is sent with an HTML part as well, so the quote renders as a blockquote.
+The date is written in the sending mailbox's time zone (its own, else the workspace's, else UTC). The original HTML is sanitized and loses Sidago Mail's open-tracking pixels exactly as a forwarded message does, its links are never rewritten for click tracking, and quoting one of your own tracked sends puts its tracked links back to their real destinations. A message whose full body is not stored is not quoted, and the reply goes out on its own. A plain-text reply that quotes a message is sent with an HTML part as well, so the quote renders as a blockquote.
 
-To add earlier mail missing from the selected message, first [preview its reply history](#preview-reply-history). Review the text and pass the returned message IDs in order as `quote_history_ids`. Michael Mail checks the chain again before queuing the send. If the IDs differ, the request returns `400`. Refresh the preview and review it again. Omit the list to quote only the selected message.
+To add earlier mail missing from the selected message, first [preview its reply history](#preview-reply-history). Review the text and pass the returned message IDs in order as `quote_history_ids`. Sidago Mail checks the chain again before queuing the send. If the IDs differ, the request returns `400`. Refresh the preview and review it again. Omit the list to quote only the selected message.
 
-The plain-text quote keeps the original text. Michael Mail adds recognizable history from the HTML version when it is missing from the plain text. Separate quoted replies keep their attributions even when two people wrote the same words.
+The plain-text quote keeps the original text. Sidago Mail adds recognizable history from the HTML version when it is missing from the plain text. Separate quoted replies keep their attributions even when two people wrote the same words.
 
 Quoting discloses the message, so it is checked like a forward: it takes `READ_UNIBOX` as well as `WRITE_UNIBOX`, an API key restricted to certain mailboxes must be allowed the mailbox the message belongs to, and a `quote_message_id` that names no message in the organization answers `404`. Unlike a forward, a quoted reply is still checked against the [suppression list](../../guides/unsubscribe.mdx#the-suppression-list).
 
 ### Forwarding a message
 
-Set `forward_message_id` to forward a message from the inbox. Michael Mail attaches the stored message itself, so `body_html` and `body_plain` are an optional note and can be left empty. The message is copied when the request is accepted, so a scheduled forward still carries it if the original is later deleted. What goes out, in both the HTML and the plain-text part:
+Set `forward_message_id` to forward a message from the inbox. Sidago Mail attaches the stored message itself, so `body_html` and `body_plain` are an optional note and can be left empty. The message is copied when the request is accepted, so a scheduled forward still carries it if the original is later deleted. What goes out, in both the HTML and the plain-text part:
 
 1. your note, if any
 2. the sending mailbox's signature, when signature sync is on (a forward is signed even without a note)
 3. a `---------- Forwarded message ---------` block with the original From, Date, Subject, To and Cc lines, then the original body
 
-The Date line is written in the sending mailbox's time zone (its own, else the workspace's, else UTC). The original HTML keeps its formatting: its stylesheet is folded into inline styles and it is sanitized like a message opened in Unibox, so scripts, event handlers and Michael Mail's own open-tracking pixels are dropped. When the original has only a text part, it is forwarded as text. Links in the forwarded message are never rewritten for click tracking; only your note and the signature are tracked, when the mailbox tracks direct mail. Forwarding one of your own tracked sends (from Sent, say) swaps its tracked links back to their real destinations, so the new recipient's clicks are not counted against the original send.
+The Date line is written in the sending mailbox's time zone (its own, else the workspace's, else UTC). The original HTML keeps its formatting: its stylesheet is folded into inline styles and it is sanitized like a message opened in Unibox, so scripts, event handlers and Sidago Mail's own open-tracking pixels are dropped. When the original has only a text part, it is forwarded as text. Links in the forwarded message are never rewritten for click tracking; only your note and the signature are tracked, when the mailbox tracks direct mail. Forwarding one of your own tracked sends (from Sent, say) swaps its tracked links back to their real destinations, so the new recipient's clicks are not counted against the original send.
 
 A forward goes out as a new conversation for its recipient: no provider thread, and no In-Reply-To or References unless you set `in_reply_to` yourself. A `thread_id` sent with it is not used for either. Inside Unibox the forward belongs to the conversation of the message it forwards (that message's `thread_id`), whichever mailbox sends it: it is listed with that conversation's scheduled sends while queued, and once the sending mailbox's Sent folder syncs, the sent copy is returned by `GET /unibox/thread` for that conversation, stored once. A forward in a conversation is never picked as the parent Message-ID for a later reply into it.
 
@@ -557,7 +557,7 @@ Cancels a pending scheduled send from any of the organization's mailboxes (for a
 
 Use the stored message UUID as `id`. This read requires `READ_UNIBOX`, the `access_unibox` organization permission and access to the source mailbox. It leaves the read state of every message unchanged.
 
-The response contains a `messages` array of earlier messages in the same mailbox and thread, nearest parent first. Michael Mail follows direct reply links from the selected message across thread pages, even when its preview has no `reply_parent_id`. Each entry has `id`, `from`, `date` and `body_plain`. The selected message is separate. A message that already quotes the exchange needs no extra parents, so the array is empty.
+The response contains a `messages` array of earlier messages in the same mailbox and thread, nearest parent first. Sidago Mail follows direct reply links from the selected message across thread pages, even when its preview has no `reply_parent_id`. Each entry has `id`, `from`, `date` and `body_plain`. The selected message is separate. A message that already quotes the exchange needs no extra parents, so the array is empty.
 
 The optional `notice` is `limited` at 11 additional messages or 48,000 bytes of added text, `unlinked` when the parent cannot be matched or `unavailable` when a stored body cannot be read. An unavailable selected body returns an empty array with `unavailable`.
 

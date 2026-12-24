@@ -50,8 +50,8 @@ test.describe("agency clients", () => {
     test("a client's own teammate sees the agency's brand in the dashboard", async ({ page, proof }) => {
       await page.goto("/app/campaigns");
       await expect(page.getByText("Northwind Growth").first()).toBeVisible();
-      await proof.chapter("The client's dashboard", "Casey works at the client; the agency's brand replaces Michael Mail's");
-      await proof.shot("client-dashboard", { caption: "A client's teammate sees the agency's name and colour, with no Michael Mail plan or trial prompts" });
+      await proof.chapter("The client's dashboard", "Casey works at the client; the agency's brand replaces Sidago Mail's");
+      await proof.shot("client-dashboard", { caption: "A client's teammate sees the agency's name and colour, with no Sidago Mail plan or trial prompts" });
       await page.getByRole("button", { name: "DO Dev's Organization", exact: true }).click();
       await expect(page.getByText("Managed by").first()).toBeVisible();
       await proof.shot("client-workspace-menu", { caption: "The workspace menu says who manages it" });
@@ -78,7 +78,7 @@ test.describe("agency clients", () => {
     test("the client signs in to the branded dashboard on the agency's domain", async ({ page, proof }) => {
       await page.goto(`${PORTAL}/auth/login`);
       await expect(page.getByPlaceholder("name@company.com")).toBeVisible();
-      await proof.chapter("Branded dashboard", "The whole dashboard on portal.northwindgrowth.com, with no Michael Mail name");
+      await proof.chapter("Branded dashboard", "The whole dashboard on portal.northwindgrowth.com, with no Sidago Mail name");
       await proof.shot("portal-sign-in", { caption: "Sign-in on the agency's domain" });
 
       await signIn(page);

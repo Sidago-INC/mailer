@@ -196,7 +196,7 @@ func (r activityRepo) RecordOwnerActivity(context.Context, uuid.UUID, time.Time)
 }
 
 // Owner activity is a change the provider reports that our store did not
-// already hold: a read made in Michael Mail and echoed back is not the owner at the
+// already hold: a read made in Sidago Mail and echoed back is not the owner at the
 // mailbox, and a label on mail that only just arrived may be a filter.
 func TestOwnerActivityIsOnlyTheProvidersOwnChange(t *testing.T) {
 	old := time.Now().Add(-time.Hour)
@@ -208,7 +208,7 @@ func TestOwnerActivityIsOnlyTheProvidersOwnChange(t *testing.T) {
 		want   int
 	}{
 		{"read at the provider", models.EmailMessageStoreData{Flags: []string{}, InternalDate: old}, true, []string{models.FlagSeen}, 1},
-		{"a read made in Michael Mail echoed back", models.EmailMessageStoreData{Flags: []string{models.FlagSeen}, Seen: true, InternalDate: old}, true, []string{models.FlagSeen}, 0},
+		{"a read made in Sidago Mail echoed back", models.EmailMessageStoreData{Flags: []string{models.FlagSeen}, Seen: true, InternalDate: old}, true, []string{models.FlagSeen}, 0},
 		{"read by a filter on arrival", models.EmailMessageStoreData{Flags: []string{}, InternalDate: time.Now()}, true, []string{models.FlagSeen}, 0},
 		{"starred at the provider", models.EmailMessageStoreData{Flags: []string{}, Seen: true, InternalDate: old}, true, []string{models.FlagFlagged}, 1},
 		{"marked unread at the provider", models.EmailMessageStoreData{Flags: []string{models.FlagSeen}, Seen: true, InternalDate: old}, false, []string{models.FlagSeen}, 1},

@@ -110,7 +110,7 @@ type Service interface {
 	// GetBanStatus returns the user-facing warmup standing for a mailbox.
 	GetBanStatus(ctx context.Context, orgID, accountID uuid.UUID) (*models.WarmupBanStatus, *errx.Error)
 
-	// PublishHealthTransition fans a transition decided elsewhere (Michael Mail
+	// PublishHealthTransition fans a transition decided elsewhere (Sidago Mail
 	// Cloud, for a mailbox it warms) out to realtime and webhooks, exactly as
 	// a local one.
 	PublishHealthTransition(ctx context.Context, accountID uuid.UUID, oldState, newState models.WarmupHealthState, reason string)
@@ -802,7 +802,7 @@ func evaluateTampering(metrics *models.WarmupHealthMetrics, now time.Time) evalu
 		return evaluationDecision{
 			State:        models.WarmupHealthBlocked,
 			BlockedUntil: &until,
-			Reason:       tamperingBlockPrefix + tamperingSummary(metrics) + " in the last 7 days. Leave warmup mail in the mailbox and out of spam; Michael Mail deletes it on its own once its retention window passes. You can appeal this from your dashboard.",
+			Reason:       tamperingBlockPrefix + tamperingSummary(metrics) + " in the last 7 days. Leave warmup mail in the mailbox and out of spam; Sidago Mail deletes it on its own once its retention window passes. You can appeal this from your dashboard.",
 			Score:        score,
 		}
 	case strikes >= tamperingQuarantineStrikes:
@@ -810,13 +810,13 @@ func evaluateTampering(metrics *models.WarmupHealthMetrics, now time.Time) evalu
 		return evaluationDecision{
 			State:        models.WarmupHealthQuarantined,
 			BlockedUntil: &until,
-			Reason:       tamperingPausePrefix + tamperingSummary(metrics) + " in the last 7 days. Leave warmup mail in the mailbox and out of spam; Michael Mail deletes it on its own once its retention window passes.",
+			Reason:       tamperingPausePrefix + tamperingSummary(metrics) + " in the last 7 days. Leave warmup mail in the mailbox and out of spam; Sidago Mail deletes it on its own once its retention window passes.",
 			Score:        score,
 		}
 	case strikes >= tamperingWatchStrikes:
 		return evaluationDecision{
 			State:  models.WarmupHealthWatch,
-			Reason: "A warmup email was " + tamperingVerb(tamperingKind(metrics)) + " soon after it arrived. Leave warmup mail in the mailbox; Michael Mail deletes it on its own once its retention window passes. A second one within 7 days pauses warmup.",
+			Reason: "A warmup email was " + tamperingVerb(tamperingKind(metrics)) + " soon after it arrived. Leave warmup mail in the mailbox; Sidago Mail deletes it on its own once its retention window passes. A second one within 7 days pauses warmup.",
 			Score:  score,
 		}
 	}

@@ -96,7 +96,7 @@ func EmailTimezone(tz string) *errx.Error {
 //
 // The value is handed straight to a provider as a mailbox name, so it stays a
 // single-level printable name: a separator would create a child of whatever it
-// names (and "INBOX/Michael Mail" on a server whose delimiter is "." is one folder
+// names (and "INBOX/Sidago Mail" on a server whose delimiter is "." is one folder
 // literally called that), and IMAP refuses control characters outright.
 func WarmupFolder(name string) *errx.Error {
 	name = strings.TrimSpace(name)

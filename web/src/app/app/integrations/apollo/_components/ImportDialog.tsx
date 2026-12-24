@@ -245,7 +245,7 @@ export default function ImportDialog({ connectionId, onClose }: { connectionId: 
                                     <TextInput value={name} onChange={setName} placeholder={listName} maxLength={200} className="w-full" />
                                 </div>
                                 <div>
-                                    <Label>Add to a Michael Mail campaign (optional)</Label>
+                                    <Label>Add to a Sidago Mail campaign (optional)</Label>
                                     <CampaignPicker
                                         campaignId={campaignId}
                                         campaignName={campaignName}
@@ -381,7 +381,7 @@ function PreviewStep({
                 {preview.sample.length > 0 && (
                     <span className="text-[11.5px] text-slate-500">
                         Showing {preview.sample.length}. {left > 0 ? `${left} of them will be left out. ` : ""}
-                        {have > 0 ? `${have} are already Michael Mail contacts and will be updated.` : ""}
+                        {have > 0 ? `${have} are already Sidago Mail contacts and will be updated.` : ""}
                     </span>
                 )}
             </div>
@@ -405,7 +405,7 @@ function PreviewStep({
                                     <td className="px-3 py-1.5 text-slate-900">
                                         <span className="inline-flex items-center gap-1.5">
                                             <span className="truncate max-w-[180px]">{r.name || "Unnamed"}</span>
-                                            {r.already_in_michaelmail && <Pill tone="sky">In Michael Mail</Pill>}
+                                            {r.already_in_michaelmail && <Pill tone="sky">In Sidago Mail</Pill>}
                                         </span>
                                     </td>
                                     <td className="px-3 py-1.5">
@@ -504,7 +504,7 @@ export function EditImportDialog({
                     <TextInput value={name} onChange={setName} maxLength={200} className="w-full" />
                 </div>
                 <div>
-                    <Label>Add to a Michael Mail campaign</Label>
+                    <Label>Add to a Sidago Mail campaign</Label>
                     <CampaignPicker
                         campaignId={campaignId}
                         campaignName={campaignName}

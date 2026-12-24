@@ -1,11 +1,11 @@
 ---
 title: Apollo
-description: "Import saved Apollo lists into Michael Mail, keep them in sync every hour, and enrich contacts from Apollo's people database with your own API key."
+description: "Import saved Apollo lists into Sidago Mail, keep them in sync every hour, and enrich contacts from Apollo's people database with your own API key."
 ---
 
-The Apollo integration brings people from your Apollo account into Michael Mail and fills in what your contacts are missing. It acts with your own Apollo API key, so it uses your Apollo plan and credits.
+The Apollo integration brings people from your Apollo account into Sidago Mail and fills in what your contacts are missing. It acts with your own Apollo API key, so it uses your Apollo plan and credits.
 
-On [iPhone and iPad](./mobile.mdx#connect-a-service), open your Apollo connection and choose **Apollo settings**. Use **List imports** to preview a saved list or **Enrichment** to fill missing details on selected contacts. Under **Enrichment**, pick **Choose contacts** or **All matching**, which shows a live count. One run takes up to 5,000 contacts, and Apollo charges your Apollo account one credit for each person it finds. You can also start enrichment from a contact selection with **Enrich with Apollo**. If Michael Mail doesn't answer a start, check the run's progress before starting another, because a new start is a separate run.
+On [iPhone and iPad](./mobile.mdx#connect-a-service), open your Apollo connection and choose **Apollo settings**. Use **List imports** to preview a saved list or **Enrichment** to fill missing details on selected contacts. Under **Enrichment**, pick **Choose contacts** or **All matching**, which shows a live count. One run takes up to 5,000 contacts, and Apollo charges your Apollo account one credit for each person it finds. You can also start enrichment from a contact selection with **Enrich with Apollo**. If Sidago Mail doesn't answer a start, check the run's progress before starting another, because a new start is a separate run.
 
 ## Connect Apollo
 
@@ -19,13 +19,13 @@ In Apollo, open **Settings > Integrations > API** and create a key. A master key
 
 <Step>
 
-In Michael Mail, open **Integrations > Apollo > Connect** and paste the key.
+In Sidago Mail, open **Integrations > Apollo > Connect** and paste the key.
 
 </Step>
 
 <Step>
 
-Michael Mail checks the key against everything the integration uses before saving it, and shows which Apollo account it acts as. A key that cannot read lists or search contacts is refused with the reason.
+Sidago Mail checks the key against everything the integration uses before saving it, and shows which Apollo account it acts as. A key that cannot read lists or search contacts is refused with the reason.
 
 </Step>
 
@@ -34,7 +34,7 @@ Michael Mail checks the key against everything the integration uses before savin
 ## Good to know
 
 - Reading a list spends no Apollo credits. Enrichment spends one credit for each person Apollo finds.
-- An import never creates a duplicate. Someone already in Michael Mail is updated, and an update never blanks a field.
+- An import never creates a duplicate. Someone already in Sidago Mail is updated, and an update never blanks a field.
 - People on your suppression list are never imported.
 - The key is encrypted with your workspace's key and never shown again.
 
@@ -52,7 +52,7 @@ Save people to a list in Apollo, then on the Apollo page choose **Imports > New 
 
 <Step>
 
-**Preview.** See how many people the list holds and a sample of them, with who is already a Michael Mail contact and who will be left out (no address, unverified, or suppressed).
+**Preview.** See how many people the list holds and a sample of them, with who is already a Sidago Mail contact and who will be left out (no address, unverified, or suppressed).
 
 </Step>
 
@@ -68,7 +68,7 @@ Each contact gets the source **Apollo**, so a [segment](./segments.mdx) can sele
 
 ### Keep in sync
 
-A synced import checks its list every hour and brings in people added since the last run. Each person is imported once per import, so someone you remove from Michael Mail is not brought back by the next run.
+A synced import checks its list every hour and brings in people added since the last run. Each person is imported once per import, so someone you remove from Sidago Mail is not brought back by the next run.
 
 One run reads at most 10,000 people and imports at most 5,000. A longer list continues where it stopped on the next run, and the import shows that it stopped at the limit.
 

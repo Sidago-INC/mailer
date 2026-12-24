@@ -78,7 +78,7 @@ type Service interface {
 	SetInboundSigningKey(ctx context.Context, orgID, connID uuid.UUID, key string) (*models.IntegrationConnection, error)
 	InboundSigningKey(ctx context.Context, conn *models.IntegrationConnection) (string, error)
 
-	// Event subscriptions wire a Michael Mail event to a provider action.
+	// Event subscriptions wire a Sidago Mail event to a provider action.
 	ListEventSubscriptions(ctx context.Context, orgID, connID uuid.UUID) ([]models.IntegrationEventSubscription, error)
 	CreateEventSubscription(ctx context.Context, orgID, connID uuid.UUID, eventType string, action models.IntegrationAction, config map[string]any, enabled bool) (*models.IntegrationEventSubscription, error)
 	DeleteEventSubscription(ctx context.Context, orgID, id uuid.UUID) error
@@ -131,7 +131,7 @@ type Service interface {
 	// results are returned so the UI can report exactly what synced.
 	PushContacts(ctx context.Context, orgID, connID uuid.UUID, contacts []PushContact) (*PushResult, error)
 
-	// Field mappings drive how Michael Mail fields project onto provider fields.
+	// Field mappings drive how Sidago Mail fields project onto provider fields.
 	ListFieldMappings(ctx context.Context, orgID, connID uuid.UUID) ([]models.IntegrationFieldMapping, error)
 	// ReplaceFieldMappings swaps the connection-default map for one object.
 	ReplaceFieldMappings(ctx context.Context, orgID, connID uuid.UUID, object string, mappings []models.IntegrationFieldMapping) error
@@ -449,7 +449,7 @@ func (s *service) Connect(ctx context.Context, orgID, userID uuid.UUID, provider
 	case isAutomationProvider(provider):
 		// Automation tools (Zapier/Make/n8n) need no credential to connect: we
 		// fan events to a per-automation webhook URL, and the reverse direction
-		// (the tool calling us) authenticates with a Michael Mail API key created in
+		// (the tool calling us) authenticates with a Sidago Mail API key created in
 		// the API-keys page, not stored here. So connecting is one click.
 		status = models.IntegrationStatusConnected
 	case hasAnyCredential(config):
@@ -496,7 +496,7 @@ func (s *service) Disconnect(ctx context.Context, orgID, id uuid.UUID) error {
 }
 
 // revokeSalesforce invalidates the refresh token (and every access token it
-// minted) so a disconnected org stops trusting Michael Mail at once. Best-effort.
+// minted) so a disconnected org stops trusting Sidago Mail at once. Best-effort.
 func (s *service) revokeSalesforce(ctx context.Context, conn *models.IntegrationConnection) {
 	sec, err := s.repo.GetConnectionSecrets(ctx, conn.ID)
 	if err != nil || sec == nil {
@@ -1708,9 +1708,9 @@ func (s *service) SendTestEvent(ctx context.Context, orgID, connID uuid.UUID) (i
 		"event_name":    "Test event",
 		"contact_email": "test@michaelmail.invalid",
 		"invitee_email": "test@michaelmail.invalid",
-		"subject":       "Michael Mail test event",
+		"subject":       "Sidago Mail test event",
 		"intent":        "positive",
-		"content":       "This is a test event from Michael Mail.",
+		"content":       "This is a test event from Sidago Mail.",
 	}
 
 	count := 0

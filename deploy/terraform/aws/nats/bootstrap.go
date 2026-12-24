@@ -45,7 +45,7 @@ func main() {
 	caKey := must(ecdsa.GenerateKey(elliptic.P256(), rand.Reader))
 	ca := &x509.Certificate{
 		SerialNumber: must(rand.Int(rand.Reader, new(big.Int).Lsh(big.NewInt(1), 128))),
-		Subject:      pkix.Name{CommonName: "Michael Mail NATS private CA"},
+		Subject:      pkix.Name{CommonName: "Sidago Mail NATS private CA"},
 		NotBefore:    now.Add(-time.Hour), NotAfter: now.AddDate(5, 0, 0),
 		IsCA: true, BasicConstraintsValid: true,
 		KeyUsage: x509.KeyUsageCertSign | x509.KeyUsageCRLSign,

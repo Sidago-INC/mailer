@@ -117,7 +117,7 @@ function GoogleNewGrantsOff({ none }: { none: boolean }) {
     return (
         <p className="text-[11.5px] text-slate-500 leading-relaxed">
             {none ? "This workspace holds no Google domain-wide delegation grant. " : ""}
-            New Google Workspace domains connect here when your Workspace admin marks Michael Mail as a trusted app and each mailbox
+            New Google Workspace domains connect here when your Workspace admin marks Sidago Mail as a trusted app and each mailbox
             signs in with Google, or with an app password.{" "}
             {none ? "" : "The grants above keep working, and you can connect more of their mailboxes."}
         </p>

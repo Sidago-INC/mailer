@@ -2,7 +2,7 @@
 #
 # The portal service: client connect pages, shared reports and the embed loader
 # (portal/worker), run on workerd, the open-source runtime Cloudflare Workers
-# use. Michael Mail Cloud deploys the same two modules as a Worker. No database: the
+# use. Sidago Mail Cloud deploys the same two modules as a Worker. No database: the
 # backend's internal API is its only dependency.
 #
 # Every RUN executes on $BUILDPLATFORM; the runtime stage only copies, so both

@@ -1,4 +1,4 @@
-// The mailbox drawer's Subscription card, for a mailbox bought through Michael Mail: price, paid-through, cancel or resume.
+// The mailbox drawer's Subscription card, for a mailbox bought through Sidago Mail: price, paid-through, cancel or resume.
 import React from "react";
 import toast from "react-hot-toast/headless";
 import { Link } from "@tanstack/react-router";
@@ -83,8 +83,8 @@ function Card({ m }: { m: StoreMailbox }) {
                     </div>
                     <div className="text-[11px] text-slate-500">
                         {ended
-                            ? "Bought through Michael Mail. No longer billed."
-                            : `Bought through Michael Mail. ${paid ? `Paid through ${paid}. ` : ""}`}
+                            ? "Bought through Sidago Mail. No longer billed."
+                            : `Bought through Sidago Mail. ${paid ? `Paid through ${paid}. ` : ""}`}
                         {!ended && !m.cancels_at && status?.metered && (
                             status.next_bundle_unavailable
                                 ? "The next charge date is temporarily unavailable."

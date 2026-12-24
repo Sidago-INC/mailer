@@ -201,7 +201,7 @@ func (h *Handler) CompleteGraphKitSocialLink(c *gin.Context) {
 func graphKitLinkError(c *gin.Context, err error) {
 	switch {
 	case errors.Is(err, graphkitworkspace.ErrBinding):
-		errx.Handle(c, errx.New(errx.BadRequest, "Start a new social account link from the same Michael Mail workspace."))
+		errx.Handle(c, errx.New(errx.BadRequest, "Start a new social account link from the same Sidago Mail workspace."))
 	case errors.Is(err, repository.ErrGraphKitWorkspaceConflict):
 		errx.Handle(c, errx.New(errx.Conflict, "Check the existing social account connection before linking again."))
 	default:

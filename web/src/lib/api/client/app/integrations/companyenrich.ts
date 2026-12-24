@@ -16,6 +16,6 @@ export async function enrichCompanyEnrichContact(connectionId: string, input: Co
         method: "POST", url: `/integrations/companyenrich/${encodeURIComponent(connectionId)}/enrich-contact`,
         data: input, authorization: true, preserveJson: true,
     });
-    // Normalize Michael Mail's contact dates without modifying the provider payload.
+    // Normalize Sidago Mail's contact dates without modifying the provider payload.
     return { ...response, contact: reviveDates(response.contact) };
 }

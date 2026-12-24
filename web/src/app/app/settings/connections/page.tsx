@@ -1,5 +1,5 @@
 // Connections: external MCP servers that add tools to the AI assistant. Admin
-// connects a server, reviews the tools Michael Mail discovered, then enables it. Once
+// connects a server, reviews the tools Sidago Mail discovered, then enables it. Once
 // enabled, the assistant can use those tools, always asking before it runs one.
 // The exception is a tool picked as the workspace's web search: it gets only
 // search text, so the lead finder and search_web run it without asking.
@@ -44,7 +44,7 @@ export default function ConnectionsSettingsPage() {
     return (
         <SectionShell
             title="Connections"
-            description="Connect external MCP servers to give Remie extra tools. Michael Mail discovers each server's tools; you review and enable them. Remie always asks before running an external tool, except a tool you pick as the workspace's web search."
+            description="Connect external MCP servers to give Remie extra tools. Sidago Mail discovers each server's tools; you review and enable them. Remie always asks before running an external tool, except a tool you pick as the workspace's web search."
             actions={
                 canManage ? (
                     <button

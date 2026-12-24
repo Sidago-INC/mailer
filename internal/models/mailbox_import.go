@@ -369,7 +369,7 @@ type MailboxSignin struct {
 	Personal       bool                 `json:"personal"`
 	Managed        bool                 `json:"managed"`
 	Options        MailboxSigninOptions `json:"options"`
-	// AutoSwitch is a mailbox Michael Mail reconnects through its vendor without a click.
+	// AutoSwitch is a mailbox Sidago Mail reconnects through its vendor without a click.
 	AutoSwitch bool                 `json:"auto_switch"`
 	Switch     *MailboxSigninSwitch `json:"switch"`
 }
@@ -495,7 +495,7 @@ type VendorMailbox struct {
 	Workspace string    `json:"workspace,omitempty"`
 	// Admin is the domain's administrator mailbox, where the vendor says.
 	Admin bool `json:"admin,omitempty"`
-	// Authorizing is a mailbox the vendor is still authorizing Michael Mail on; it connects once that is done.
+	// Authorizing is a mailbox the vendor is still authorizing Sidago Mail on; it connects once that is done.
 	Authorizing   bool       `json:"authorizing,omitempty"`
 	Connected     bool       `json:"connected"`
 	ViaConnection bool       `json:"via_connection,omitempty"`
@@ -605,7 +605,7 @@ type RedirectReachHint string
 
 const (
 	RedirectHintNone RedirectReachHint = ""
-	// RedirectHintNotRouted: a proxy in front answered itself, without sending the visit to Michael Mail.
+	// RedirectHintNotRouted: a proxy in front answered itself, without sending the visit to Sidago Mail.
 	RedirectHintNotRouted RedirectReachHint = "not_routed"
 	// RedirectHintHostHeader: the tracking service got the visit under another hostname.
 	RedirectHintHostHeader RedirectReachHint = "host_header"
@@ -627,7 +627,7 @@ type RedirectReach struct {
 	Hint   RedirectReachHint   `json:"hint,omitempty"`
 	// Detail is one sentence describing what the check saw.
 	Detail string `json:"detail,omitempty"`
-	// Proxy is the web server that answered in Michael Mail's place, when it could be told: traefik, nginx, caddy, ...
+	// Proxy is the web server that answered in Sidago Mail's place, when it could be told: traefik, nginx, caddy, ...
 	Proxy     string     `json:"proxy,omitempty"`
 	CheckedAt *time.Time `json:"checked_at,omitempty"`
 }

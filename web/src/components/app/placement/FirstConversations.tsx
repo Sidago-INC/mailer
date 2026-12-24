@@ -54,7 +54,7 @@ export function FirstConversations({ data, group = "all" }: { data?: FirstConver
                 {total > 0 && <span className="text-[11px] text-slate-500 tabular-nums">{fmtNum(total)} warmup opener{total === 1 ? "" : "s"}</span>}
             </div>
             <p className="mt-1 text-[11.5px] leading-relaxed text-slate-500">
-                The first folder seen when two mailboxes have no earlier warmup or managed test between them in Michael Mail’s retained records.
+                The first folder seen when two mailboxes have no earlier warmup or managed test between them in Sidago Mail’s retained records.
                 Replies and repeat conversations are excluded. This uses existing warmup mail and sends nothing extra.
             </p>
             {rows.length ? <Outcomes rows={rows} /> : (
@@ -119,7 +119,7 @@ export function ManagedReport({ test }: { test: PlacementTestDetail }) {
                       ? "This test was cancelled. No provider report is available."
                     : test.managed_incomplete || rows.length === 0
                       ? "This test ended without a full sample. Each selected provider needs four confirmed sends for a report."
-                      : "Each mailbox was a first conversation for this sender in Michael Mail. These are the first folders observed. No automated replies or folder moves were requested."}
+                      : "Each mailbox was a first conversation for this sender in Sidago Mail. These are the first folders observed. No automated replies or folder moves were requested."}
                 {" "}The report keeps individual recipients and their results private.
             </p>
             {rows.length > 0 && <Outcomes rows={rows} />}

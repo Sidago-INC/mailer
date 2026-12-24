@@ -137,7 +137,7 @@ function AppsTab() {
         {
             id: "workspace",
             header: "Workspace",
-            cell: (r) => r.built_in ? <span className="text-[13px] text-muted-foreground">Built into Michael Mail</span> : (
+            cell: (r) => r.built_in ? <span className="text-[13px] text-muted-foreground">Built into Sidago Mail</span> : (
                 <div className="min-w-0">
                     <Link
                         to={`/organizations/${r.organization_id}`}
@@ -149,7 +149,7 @@ function AppsTab() {
                     <div className="truncate text-xs text-muted-foreground">{r.created_by_email}</div>
                 </div>
             ),
-            csv: (r) => r.built_in ? "Built into Michael Mail" : r.organization_name,
+            csv: (r) => r.built_in ? "Built into Sidago Mail" : r.organization_name,
         },
         {
             id: "permissions",

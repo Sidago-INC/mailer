@@ -220,7 +220,7 @@ function CodeStep({ code, setCode, loading, error, onRetry }: { code: string; se
         <div>
             <div className="text-center">
                 <span className="inline-flex items-center gap-1.5 h-6 px-2.5 rounded-full bg-sky-50 text-sky-700 text-[11px] font-medium">
-                    <TerminalIcon className="w-3 h-3" /> Michael Mail CLI
+                    <TerminalIcon className="w-3 h-3" /> Sidago Mail CLI
                 </span>
                 <h1 className="mt-4 text-[24px] sm:text-[28px] font-semibold tracking-[-0.03em] leading-[1.1] text-slate-900">Sign in to the CLI</h1>
                 <p className="mt-2.5 text-[13.5px] text-slate-500 leading-relaxed max-w-md mx-auto">
@@ -336,7 +336,7 @@ function ReviewStep({
                     <TerminalIcon className="w-5 h-5" />
                 </span>
                 <div className="min-w-0 flex-1">
-                    <p className="text-[15px] font-semibold text-slate-900 truncate">{info.client_name || "Michael Mail CLI"}</p>
+                    <p className="text-[15px] font-semibold text-slate-900 truncate">{info.client_name || "Sidago Mail CLI"}</p>
                     <p className="text-[12px] text-slate-500 truncate inline-flex items-center gap-1.5">
                         <MonitorIcon className="w-3 h-3 shrink-0" />
                         {info.hostname || "Machine name not shared"}

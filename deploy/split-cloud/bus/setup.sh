@@ -32,7 +32,7 @@ die()  { printf 'error: %s\n' "$*" >&2; exit 1; }
 
 usage() {
   cat <<'USAGE'
-Stand up the Michael Mail bus box: NATS JetStream and Redis, both over TLS.
+Stand up the Sidago Mail bus box: NATS JetStream and Redis, both over TLS.
 
   --domain <d>      Hostname for this machine, e.g. bus.example.com.       (required)
                     Its A record must already point here: the certificate
@@ -371,7 +371,7 @@ ENVOUT
 
 finish() {
   cat <<DONE
-Done. This machine is a Michael Mail bus.
+Done. This machine is a Sidago Mail bus.
 
   NATS      $DOMAIN:4222  (TLS, token)
   Redis     $DOMAIN:6380  (TLS, password)

@@ -181,7 +181,7 @@ type PoolLinkEnrollRequest struct {
 	Executor PoolLinkExecutor `json:"executor,omitempty"`
 }
 
-// PoolLinkOAuthStartRequest asks the cloud for a Google or Microsoft consent URL on Michael Mail's app.
+// PoolLinkOAuthStartRequest asks the cloud for a Google or Microsoft consent URL on Sidago Mail's app.
 type PoolLinkOAuthStartRequest struct {
 	Protocol  int           `json:"protocol,omitempty"`
 	RemoteID  uuid.UUID     `json:"remote_id,omitempty"`

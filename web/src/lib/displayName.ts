@@ -68,16 +68,17 @@ function mentionsPlatform(value: string): boolean {
         .join("")
         .replace(/[^a-z]/g, "")
         .replace(/rn|vv/g, (d) => (d === "rn" ? "m" : "w"));
-    return folded.includes("mlchaelmall"); // "michaelmail" after the i->l fold above
+    // Folded forms after the i->l fold: "Sidago Mail" and the former "Michael Mail".
+    return ["sldagomall", "mlchaelmall"].some((p) => folded.includes(p));
 }
 
-/** nameError for an OAuth app, which also may not name Michael Mail unless it already did (current). */
+/** nameError for an OAuth app, which also may not name Sidago Mail unless it already did (current). */
 export function appNameError(label: string, value: string, current = ""): string | null {
     const problem = nameError(label, value, "workspace");
     if (problem) return problem;
     const name = normalizeName(value);
     if (name !== current && mentionsPlatform(name)) {
-        return `${label} cannot include Michael Mail: people connecting the app would take it for Michael Mail's own.`;
+        return `${label} cannot include Sidago Mail: people connecting the app would take it for Sidago Mail's own.`;
     }
     return null;
 }

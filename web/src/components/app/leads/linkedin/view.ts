@@ -1,4 +1,4 @@
-// How loaded results are shown, kept pure: Michael Mail's own view filters, the three views, columns, grouping and smart selections.
+// How loaded results are shown, kept pure: Sidago Mail's own view filters, the three views, columns, grouping and smart selections.
 import type { FinderHit } from "@/lib/api/models/app/social/Social";
 import { isSelectable } from "./state";
 
@@ -114,15 +114,15 @@ export function companyOf(h: FinderHit): CompanyRef | null {
     return null;
 }
 
-/** "3 contacts in Michael Mail" */
+/** "3 contacts in Sidago Mail" */
 export function coverageLine(n: number): string {
     if (n <= 0) return "Nobody at this company is a contact yet";
-    return `${n.toLocaleString("en-US")} contact${n === 1 ? "" : "s"} in Michael Mail`;
+    return `${n.toLocaleString("en-US")} contact${n === 1 ? "" : "s"} in Sidago Mail`;
 }
 
 // ---------------------------------------------------------------- view filters
 
-/** Filters on what Michael Mail knows. They hide loaded rows and limit selections; LinkedIn's count is unchanged. */
+/** Filters on what Sidago Mail knows. They hide loaded rows and limit selections; LinkedIn's count is unchanged. */
 export interface ViewFilters {
     hideContacts: boolean;
     hideContacted: boolean;
@@ -142,7 +142,7 @@ export type ViewFilterKey = keyof ViewFilters;
 
 export function viewFilterChips(v: ViewFilters): { key: ViewFilterKey; label: string }[] {
     const out: { key: ViewFilterKey; label: string }[] = [];
-    if (v.hideContacts) out.push({ key: "hideContacts", label: "Hide contacts already in Michael Mail" });
+    if (v.hideContacts) out.push({ key: "hideContacts", label: "Hide contacts already in Sidago Mail" });
     if (v.hideContacted) out.push({ key: "hideContacted", label: "Hide contacted" });
     if (v.hideInCampaign) out.push({ key: "hideInCampaign", label: "Hide people in a campaign" });
     if (v.newCompanies) out.push({ key: "newCompanies", label: "Only companies with no contacts" });

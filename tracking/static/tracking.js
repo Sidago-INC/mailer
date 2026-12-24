@@ -1,4 +1,4 @@
-/* Michael Mail website tracking. Records page views for the workspace whose site
+/* Sidago Mail website tracking. Records page views for the workspace whose site
  * key the script tag carries, sends nothing before consent when the
  * workspace requires it, and honours Global Privacy Control / Do Not Track.
  * API: michaelmail('consent','granted'|'denied'), michaelmail('page'), michaelmail('reset'). */

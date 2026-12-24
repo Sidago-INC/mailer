@@ -589,7 +589,7 @@ func (s *service) sendUserScheduledEmail(ctx context.Context, user *models.User,
 	if s.notifier == nil {
 		return
 	}
-	subject := "Your Michael Mail account is scheduled for deletion"
+	subject := "Your Sidago Mail account is scheduled for deletion"
 	body, err := templates.GenerateUserDeletionScheduledHTML(firstNameOrEmail(user), d.ExecuteAfter, d.GraceDays, s.frontendBaseURL+userDangerZonePath)
 	if err != nil {
 		return

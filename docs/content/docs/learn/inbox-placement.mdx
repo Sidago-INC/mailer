@@ -25,7 +25,7 @@ The two numbers can be wildly different. 99% delivery and 30% placement is not u
 
 ### Warmup probes
 
-Michael Mail's [warmup pool](./warmup-pools.mdx) is also a placement probe. Pool members report where each warmup message arrived: inbox, spam, or promotions. We aggregate per sending mailbox over a rolling sample window.
+Sidago Mail's [warmup pool](./warmup-pools.mdx) is also a placement probe. Pool members report where each warmup message arrived: inbox, spam, or promotions. We aggregate per sending mailbox over a rolling sample window.
 
 Probe accuracy depends on pool diversity. A pool that only contains Gmail addresses can't tell you anything about Outlook placement. Our Regular pool spans Gmail, Outlook, Yahoo, iCloud and self-hosted IMAP servers in proportion to the broader receiver landscape.
 
@@ -35,7 +35,7 @@ Some teams maintain a "seed list": a fixed set of mailboxes across providers tha
 
 Seed lists are useful but not free of bias. They tend to be older, more engaged inboxes than your real cold recipients. Treat them as a directional signal.
 
-Michael Mail's [inbox placement tests](../guides/placement-tests.mdx) work this way: a campaign step or a draft goes from one of your mailboxes to seed inboxes across providers, and each copy is found again by its Message-ID and classified as inbox, a Gmail tab, spam, or never arrived.
+Sidago Mail's [inbox placement tests](../guides/placement-tests.mdx) work this way: a campaign step or a draft goes from one of your mailboxes to seed inboxes across providers, and each copy is found again by its Message-ID and classified as inbox, a Gmail tab, spam, or never arrived.
 
 ### Recipient feedback
 
@@ -75,7 +75,7 @@ If a recipient moves a message from Spam to Inbox, replies, or adds you to their
 
 Apple's Mail Privacy Protection pre-fetches images on the recipient's behalf, generating a "fake" open for every message regardless of whether the human actually looked. Gmail caches images aggressively, producing repeated "opens" or none at all depending on cache state.
 
-The result: open-rate dashboards report numbers that bear no consistent relationship to actual reads. Michael Mail surfaces opens for situational use, but we don't use them in deliverability decisions.
+The result: open-rate dashboards report numbers that bear no consistent relationship to actual reads. Sidago Mail surfaces opens for situational use, but we don't use them in deliverability decisions.
 
 <Callout type="info" title="Placement is a leading indicator">
   Reply rate is a trailing one. If your placement starts to slip and you only watch replies, you'll notice the problem about three weeks too late.

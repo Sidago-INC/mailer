@@ -33,7 +33,7 @@ type Settings struct {
 	// FieldMap is per-object field sync, in both directions.
 	FieldMap []FieldRule `json:"field_map"`
 
-	// DailyAPIBudget caps the calls Michael Mail makes per day; 0 means a fifth of
+	// DailyAPIBudget caps the calls Sidago Mail makes per day; 0 means a fifth of
 	// the org's daily allocation.
 	DailyAPIBudget int `json:"daily_api_budget"`
 }
@@ -99,7 +99,7 @@ func (a ActivitySettings) Logs(kind string) bool {
 	return false
 }
 
-// WritebackSettings decides which Lead and Contact fields Michael Mail changes.
+// WritebackSettings decides which Lead and Contact fields Sidago Mail changes.
 type WritebackSettings struct {
 	// LeadStatusOnSent is the status a Lead moves to when first emailed.
 	LeadStatusOnSent string `json:"lead_status_on_sent"`
@@ -113,7 +113,7 @@ type WritebackSettings struct {
 	NeverMoveBackwards bool `json:"never_move_backwards"`
 }
 
-// InboundSettings decides what a change in Salesforce does in Michael Mail.
+// InboundSettings decides what a change in Salesforce does in Sidago Mail.
 type InboundSettings struct {
 	// OptOut keeps do-not-email in step: "both", "to_salesforce",
 	// "from_salesforce" or "off".
@@ -139,7 +139,7 @@ const (
 	PolicyIfEmpty = "if_empty"
 )
 
-// FieldRule syncs one Michael Mail field with one Salesforce field.
+// FieldRule syncs one Sidago Mail field with one Salesforce field.
 type FieldRule struct {
 	Object      string `json:"object"`
 	MichaelMail string `json:"michaelmail"`
@@ -168,7 +168,7 @@ func DefaultSettings() Settings {
 			Prefer:     "contact",
 			CreateWhen: "reply",
 			CreateAs:   "lead",
-			LeadSource: "Michael Mail",
+			LeadSource: "Sidago Mail",
 			Owner:      "connected_user",
 		},
 		Activity: ActivitySettings{
@@ -195,7 +195,7 @@ func DefaultSettings() Settings {
 }
 
 // DefaultFieldMap pushes identity fields to new records and fills blanks in
-// Michael Mail from Salesforce, never overwriting either side.
+// Sidago Mail from Salesforce, never overwriting either side.
 func DefaultFieldMap() []FieldRule {
 	var out []FieldRule
 	for _, obj := range []string{ObjectLead, ObjectContact} {
@@ -210,7 +210,7 @@ func DefaultFieldMap() []FieldRule {
 	return out
 }
 
-// MichaelMailFields is the vocabulary a field rule may name on the Michael Mail side.
+// MichaelMailFields is the vocabulary a field rule may name on the Sidago Mail side.
 // custom:<key> reads and writes a contact custom field; engagement fields are
 // push-only and derived from the contact's campaign activity.
 var MichaelMailFields = []models.FieldDef{
@@ -218,7 +218,7 @@ var MichaelMailFields = []models.FieldDef{
 	{Key: "last_name", Label: "Last name"},
 	{Key: "company", Label: "Company"},
 	{Key: "phone", Label: "Phone"},
-	{Key: "engagement.last_campaign", Label: "Last Michael Mail campaign"},
+	{Key: "engagement.last_campaign", Label: "Last Sidago Mail campaign"},
 	{Key: "engagement.last_sent_at", Label: "Last emailed at"},
 	{Key: "engagement.last_reply_at", Label: "Last replied at"},
 	{Key: "engagement.reply_intent", Label: "Last reply intent"},
@@ -313,7 +313,7 @@ func (s *Settings) Validate() error {
 			return fmt.Errorf("field rule %d: object must be Lead or Contact", i+1)
 		}
 		if !validMichaelMailField(r.MichaelMail) {
-			return fmt.Errorf("field rule %d: unknown Michael Mail field %q", i+1, r.MichaelMail)
+			return fmt.Errorf("field rule %d: unknown Sidago Mail field %q", i+1, r.MichaelMail)
 		}
 		if !validSalesforceField(r.Salesforce) {
 			return fmt.Errorf("field rule %d: invalid Salesforce field %q", i+1, r.Salesforce)

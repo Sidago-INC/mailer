@@ -106,7 +106,7 @@ const GROUPS: SectionGroup[] = [
     {
         label: "Advanced",
         items: [
-            { path: "michaelmail-cloud", label: "Hosted Cloud", icon: CloudIcon, description: "Warm your mailboxes in the Michael Mail pool.", permission: "MANAGE_SETTINGS", hostedLabel: "Linked instances", hostedDescription: "Self-hosted instances warming in this workspace." },
+            { path: "michaelmail-cloud", label: "Hosted Cloud", icon: CloudIcon, description: "Warm your mailboxes in the Sidago Mail pool.", permission: "MANAGE_SETTINGS", hostedLabel: "Linked instances", hostedDescription: "Self-hosted instances warming in this workspace." },
             { path: "migrate", label: "Migrate from another tool", icon: ArrowRightLeftIcon, description: "Bring mailboxes, campaigns and leads over from Smartlead, Instantly and more.", permission: "MANAGE_CONTACTS" },
             { path: "data", label: "Data", icon: DatabaseIcon, description: "Export this workspace, or import one from another instance.", ownerOnly: true },
             { path: "danger", label: "Danger zone", icon: AlertOctagonIcon, description: "Irreversible actions." },

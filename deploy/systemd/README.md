@@ -1,6 +1,6 @@
 # systemd units for a Docker-free install
 
-One unit per Michael Mail process, for a host where the binaries were built from
+One unit per Sidago Mail process, for a host where the binaries were built from
 source and installed under `/opt/michaelmail`. The step-by-step guide that uses
 them is [Deploying without Docker](https://docs.michaelmail.invalid/development/bare-metal/).
 

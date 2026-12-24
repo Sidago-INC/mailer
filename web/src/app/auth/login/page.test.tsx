@@ -19,7 +19,7 @@ vi.mock("@tanstack/react-router", () => ({
 }));
 vi.mock("@/lib/api/hooks/auth/useAuthConfig", () => ({ default: () => ({
     ready: true, unreachable: false,
-    config: { registration: "invite_only", captcha: false, passkeys: false, password_login: true, providers: [], mail_delivers: true, brand: { name: "Michael Mail" } },
+    config: { registration: "invite_only", captcha: false, passkeys: false, password_login: true, providers: [], mail_delivers: true, brand: { name: "Sidago Mail" } },
 }) }));
 vi.mock("@/hooks/usePasswordStrength", () => ({ usePasswordStrength: () => ({ evaluate: mocks.evaluate, loading: false }) }));
 vi.mock("@/lib/api/hooks/auth/useRegister", () => ({ default: () => ({ isPending: false, mutateAsync: mocks.register }) }));

@@ -1,6 +1,6 @@
 // GoogleWorkspaceSigninPanel: one Google Workspace mailbox through Google sign-in.
 //
-// The domain's administrator marks Michael Mail's OAuth client Trusted once, which is
+// The domain's administrator marks Sidago Mail's OAuth client Trusted once, which is
 // what lets mailboxes on that domain sign in to it; then each mailbox signs in
 // on its own. A personal Gmail address goes to the app-password walkthrough.
 
@@ -68,7 +68,7 @@ export default function GoogleWorkspaceSigninPanel({
                     <div className="text-[11.5px] text-slate-500">
                         {viaCloud
                             ? "Hosted Cloud opens the Google window on its own app. Approve and you're done."
-                            : "Your Workspace admin trusts Michael Mail once, then each mailbox signs in with Google."}
+                            : "Your Workspace admin trusts Sidago Mail once, then each mailbox signs in with Google."}
                     </div>
                 </div>
             </div>
@@ -77,10 +77,10 @@ export default function GoogleWorkspaceSigninPanel({
                 <div className="rounded-md border border-slate-200 bg-white px-3 py-3 space-y-3">
                     <div className="flex items-center gap-2 min-w-0">
                         <span className="text-[10px] uppercase tracking-[0.14em] text-slate-400 font-medium shrink-0">Step 1</span>
-                        <span className="text-[12.5px] font-medium text-slate-900 min-w-0">Your Workspace admin trusts Michael Mail, once per domain</span>
+                        <span className="text-[12.5px] font-medium text-slate-900 min-w-0">Your Workspace admin trusts Sidago Mail, once per domain</span>
                     </div>
                     <p className="text-[11.5px] text-slate-500 leading-relaxed">
-                        Marking Michael Mail as a trusted app is what lets mailboxes on your domain connect. Without it, Google can show
+                        Marking Sidago Mail as a trusted app is what lets mailboxes on your domain connect. Without it, Google can show
                         &ldquo;Access blocked&rdquo; when a mailbox signs in. Already done for this domain? Go on to step 2.
                     </p>
                     <TrustedAppSteps clientId={clientId} />
@@ -110,7 +110,7 @@ export default function GoogleWorkspaceSigninPanel({
                         <KeyRoundIcon className="w-3.5 h-3.5 text-sky-600 mt-0.5 shrink-0" />
                         <p className="text-[11.5px] text-sky-800 leading-relaxed">
                             This is a personal Gmail address. Personal Gmail connects with an app password over IMAP and SMTP, not with Google
-                            sign-in. Continue and Michael Mail walks you through it.
+                            sign-in. Continue and Sidago Mail walks you through it.
                         </p>
                     </div>
                 )}
@@ -153,7 +153,7 @@ export default function GoogleWorkspaceSigninPanel({
     );
 }
 
-/** The Admin console steps that mark Michael Mail's OAuth client Trusted for a Workspace domain. */
+/** The Admin console steps that mark Sidago Mail's OAuth client Trusted for a Workspace domain. */
 export function TrustedAppSteps({ clientId }: { clientId?: string }) {
     return (
         <ol className="space-y-3">
@@ -211,7 +211,7 @@ export function BlockedByAdminHint({ clientId }: { clientId?: string }) {
                 <div className="min-w-0 space-y-1">
                     <div className="text-[12px] font-medium text-amber-900">Google said the app is blocked by your admin?</div>
                     <p className="text-[11.5px] text-amber-800 leading-relaxed">
-                        Your Workspace admin has to add Michael Mail&apos;s client ID as a trusted app under App Access Control, for the users or org units whose mailboxes connect, then the mailbox can sign in again.
+                        Your Workspace admin has to add Sidago Mail&apos;s client ID as a trusted app under App Access Control, for the users or org units whose mailboxes connect, then the mailbox can sign in again.
                     </p>
                 </div>
             </div>

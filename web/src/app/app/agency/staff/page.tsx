@@ -105,7 +105,7 @@ function AddStaffDialog({ open, onClose, agencyId, isOwner }: { open: boolean; o
                     </div>
                 </div>
                 <p className="text-[11px] text-slate-400 leading-relaxed">
-                    Someone without a Michael Mail account joins the agency the first time they sign in with this address.
+                    Someone without a Sidago Mail account joins the agency the first time they sign in with this address.
                 </p>
             </form>
         </AgencyDialog>

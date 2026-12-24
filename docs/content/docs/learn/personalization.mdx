@@ -3,7 +3,7 @@ title: Personalization that works
 description: Merge variables, conditionals, fallbacks, functions, and spintax so one cold-email template reads naturally for every recipient.
 ---
 
-Every subject line and email body in Michael Mail supports merge variables and simple conditionals. They're rendered separately for each recipient when the email actually sends, so a single template can read naturally for your whole list.
+Every subject line and email body in Sidago Mail supports merge variables and simple conditionals. They're rendered separately for each recipient when the email actually sends, so a single template can read naturally for your whole list.
 
 <ShortVersion>
 
@@ -138,7 +138,7 @@ Tip: prefer `gtf`/`ltf` over the plain `gt`/`lt` whenever a value might be text.
 
 ## Spintax: vary your wording
 
-Wrap a few options in braces separated by `|` and Michael Mail picks one at random for each recipient. Varying your phrasing keeps a large send from looking like one identical blast, which helps [deliverability](./deliverability.mdx).
+Wrap a few options in braces separated by `|` and Sidago Mail picks one at random for each recipient. Varying your phrasing keeps a large send from looking like one identical blast, which helps [deliverability](./deliverability.mdx).
 
 ```
 {Hi|Hey|Hello} {{.FirstName | default "there"}},
@@ -166,7 +166,7 @@ The "Reference" button next to the expression box lists every variable and funct
 
 ## If something goes wrong
 
-Michael Mail guards against broken templates at three points:
+Sidago Mail guards against broken templates at three points:
 
 - While editing, an unbalanced conditional (an `{{if}}` with no `{{end}}`) shows an inline warning.
 - A campaign won't start if any step's template is malformed. You get an error naming the step, so recipients never receive raw `{{if ...}}` text.

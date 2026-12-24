@@ -26,7 +26,7 @@ import (
 // transaction are left written down in mailbox_erasures, and this works them
 // off:
 //
-//   - hand the OAuth grant back to the provider, so Michael Mail stops appearing in
+//   - hand the OAuth grant back to the provider, so Sidago Mail stops appearing in
 //     the customer's connected apps and no copy of the token is useful to
 //     anyone. Deleting our copy is not revocation.
 //   - delete the message bodies the mailbox synced into object storage. The

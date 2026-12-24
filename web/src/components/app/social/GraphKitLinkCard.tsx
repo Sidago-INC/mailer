@@ -83,7 +83,7 @@ export default function GraphKitLinkCard({ status, completing, className }: { st
                                     Linked to {status.linked_workspace?.name ?? "your GraphKit workspace"}
                                 </p>
                                 <p className="mt-0.5 text-[11.5px] text-slate-500 leading-relaxed">
-                                    Social accounts are billed by your GraphKit plan, never by Michael Mail
+                                    Social accounts are billed by your GraphKit plan, never by Sidago Mail
                                     {status.linked_at ? `. Linked on ${fmtDay(status.linked_at)}.` : "."}
                                 </p>
                             </>
@@ -92,7 +92,7 @@ export default function GraphKitLinkCard({ status, completing, className }: { st
                                 <p className="text-[12.5px] font-semibold text-slate-900">Link social accounts only</p>
                                 <p className="mt-0.5 text-[11.5px] text-slate-500 leading-relaxed">
                                     Use your GraphKit plan for social accounts only. Your mailbox and agent access stays unchanged.
-                                    {!status.available && " This works with a private Michael Mail API and needs no instance key."}
+                                    {!status.available && " This works with a private Sidago Mail API and needs no instance key."}
                                 </p>
                             </>
                         )}

@@ -27,7 +27,7 @@ const SUB_LABEL: Record<string, string> = {
 };
 
 const SOURCE_LABEL: Record<string, string> = {
-    probe: "checked by Michael Mail's built-in check",
+    probe: "checked by Sidago Mail's built-in check",
     provider: "verified with a verification service",
     imported: "imported with the list",
     manual: "marked by a teammate",

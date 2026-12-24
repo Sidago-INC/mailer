@@ -1,4 +1,4 @@
-// Package businesscheckout holds the terms every paid Stripe Checkout Michael Mail
+// Package businesscheckout holds the terms every paid Stripe Checkout Sidago Mail
 // opens carries: it is sold to businesses, with taxes excluded.
 package businesscheckout
 
@@ -9,7 +9,7 @@ import (
 )
 
 // Notice sits beside the pay button; it states the terms' business-only and tax clauses.
-const Notice = "Michael Mail is sold to businesses for business use only. Prices exclude taxes: where we do not charge tax, your business accounts for any tax due in its own country, for example under the reverse charge."
+const Notice = "Sidago Mail is sold to businesses for business use only. Prices exclude taxes: where we do not charge tax, your business accounts for any tax due in its own country, for example under the reverse charge."
 
 // Apply puts those terms on a subscription or payment Checkout: the buying
 // company's legal name, billing address and tax ID are asked for, tax is not

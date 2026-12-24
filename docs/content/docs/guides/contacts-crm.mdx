@@ -96,7 +96,7 @@ The mapping menu lists the custom fields your workspace already has under **Your
 
 A column whose header names an existing field is mapped to it before you open the menu. The match ignores case, spaces, underscores, dashes and dots, so a `company url` column lands on your `company_url` field in its stored spelling instead of starting a second field. Only one column is matched to each field, and standard fields (Email, Company, and so on) are matched first.
 
-Columns that say where a contact is are kept too, even when no field exists for them yet: `Country`, `Country/Region`, `State`, `State/Province`, `Region`, `City`, `Location`, `Time Zone` and their company versions (`Company Country` and so on) are mapped to custom fields (`country`, `state`, `region`, `city`, `location`, `timezone`) instead of being skipped. Michael Mail reads them to place each contact for [region segments and local-time sending](./regions-and-timezones.mdx).
+Columns that say where a contact is are kept too, even when no field exists for them yet: `Country`, `Country/Region`, `State`, `State/Province`, `Region`, `City`, `Location`, `Time Zone` and their company versions (`Company Country` and so on) are mapped to custom fields (`country`, `state`, `region`, `city`, `location`, `timezone`) instead of being skipped. Sidago Mail reads them to place each contact for [region segments and local-time sending](./regions-and-timezones.mdx).
 
 When the instance has TypeSafe configured, the columns no header matched are also placed by what their header means: `Job Title` onto your `Title` field, `Firmenname` onto Company, `Sector` onto `Industry`. Only a confident answer is applied, each field still goes to one column, and those rows are marked **Matched by meaning. Check it.** until you change them. It picks names, Company, Phone and your custom fields only: Subscribed and Labels change who gets mail and which labels exist, so they are never guessed. What is sent is the column headers, the kind of value each column holds and your field names, never a cell, and nothing at all unless the first row is clearly headers (no address, date or number in it, and a named Email column); see [data control](../development/data-control.mdx#typesafe-judgments). A column of addresses under any header, or none, is mapped to Email either way.
 
@@ -114,17 +114,17 @@ To keep people another campaign is still emailing out of this import's campaigns
 
 An address you already hold as a contact in another workspace you belong to cannot be added to this one, and that row fails with a reason saying so; the other workspace's contact is never changed by an import here.
 
-One row Michael Mail cannot save (a custom field value too large to store, say) fails on its own; the rows imported alongside it are unaffected.
+One row Sidago Mail cannot save (a custom field value too large to store, say) fails on its own; the rows imported alongside it are unaffected.
 
 Rows with a missing or invalid email are reported with a line number and reason rather than imported. Addresses are stored lowercased and stripped of any name around them, so a cell reading `Dana Reyes <dana@acme.com>` imports as `dana@acme.com` and both spellings of one address land on one contact. A blank cell never erases a value you already have, so re-importing a partial export enriches contacts instead of wiping them.
 
-Problems with the mapping itself, an unnamed custom field or a name Michael Mail cannot use, are reported once before anything is written, so a single typo can never fail every row.
+Problems with the mapping itself, an unnamed custom field or a name Sidago Mail cannot use, are reported once before anything is written, so a single typo can never fail every row.
 
 On the **Review** step, **Campaigns** enrols everyone in the file as leads of the campaigns you pick (started from a campaign's Leads tab, that campaign is shown as the fixed target), and **Segments** pins them into the [segments](./segments.mdx) you pick as manual includes, so they stay members whatever the segment's conditions say. A segment created from the picker has no conditions, so it holds exactly the contacts pinned into it. Started from a segment, that segment is always applied and shown as a fixed row; the picker below it adds more.
 
-**From Google Sheets**, a sheet is a reusable **sync source** rather than a one-time upload. Connect it once (Michael Mail reads only the tab you choose, every column of it, and never writes back), paste the spreadsheet ID from the URL between `/d/` and `/edit`, pick the tab, map columns, then set duplicate handling, a label, and optionally a campaign to enroll into, labels to apply and segments to pin into. **Nothing syncs automatically**: press **Sync now**, or save and sync immediately.
+**From Google Sheets**, a sheet is a reusable **sync source** rather than a one-time upload. Connect it once (Sidago Mail reads only the tab you choose, every column of it, and never writes back), paste the spreadsheet ID from the URL between `/d/` and `/edit`, pick the tab, map columns, then set duplicate handling, a label, and optionally a campaign to enroll into, labels to apply and segments to pin into. **Nothing syncs automatically**: press **Sync now**, or save and sync immediately.
 
-If **Connect with Google** reports that OAuth credentials are not configured, the instance operator must complete the [Google Sheets app setup](../development/configuration.mdx#google-sheets-app). Connecting a Gmail mailbox or signing into Michael Mail with Google does not configure this client. On Michael Mail Cloud, contact support; on a self-hosted instance, configure the backend credentials and restart it.
+If **Connect with Google** reports that OAuth credentials are not configured, the instance operator must complete the [Google Sheets app setup](../development/configuration.mdx#google-sheets-app). Connecting a Gmail mailbox or signing into Sidago Mail with Google does not configure this client. On Sidago Mail Cloud, contact support; on a self-hosted instance, configure the backend credentials and restart it.
 
 Segment targets apply on every run, so a sheet you keep adding rows to keeps feeding the same audience. Opening **Sync sources** from a segment's member list lists only the sources feeding it and pre-targets a new one to it. A segment deleted later is dropped from the run rather than stopping it.
 
@@ -152,7 +152,7 @@ For anything beyond identity: industry, plan tier, account owner. Create them by
 
 **New contact** (**Add lead** on a campaign's Leads tab) and a contact's **Details** tab list your workspace's custom fields as a form: each field is its own input with its name beside it, most used first, so filling one in means typing only the value. The first six are shown and **Show N more** opens the rest; with more than twelve, a filter box finds one by name. Fields the contact already has are always shown. Clearing a field's value removes it from the contact when you save.
 
-**New field** adds a field nobody has used yet. As you type its name, your existing fields are suggested, and picking one moves what you typed into that field. A name that matches an existing field, or differs from one only in case or separators, says so with **Use it** to switch to that field. A name Michael Mail cannot use, a value with no name, or the same field filled in twice is flagged before anything is saved. A field whose name was stored before the naming rules above existed is shown on the contacts that have it, but locked: it cannot be changed or removed from the form.
+**New field** adds a field nobody has used yet. As you type its name, your existing fields are suggested, and picking one moves what you typed into that field. A name that matches an existing field, or differs from one only in case or separators, says so with **Use it** to switch to that field. A name Sidago Mail cannot use, a value with no name, or the same field filled in twice is flagged before anything is saved. A field whose name was stored before the naming rules above existed is shown on the contacts that have it, but locked: it cannot be changed or removed from the form.
 
 They feed personalization, which is the main reason to get imports right.
 
@@ -186,7 +186,7 @@ Choose **Add filter** → **Custom field**, pick a field and select a condition.
 
 Select a filter to edit it or use its cross to remove it. **Clear** removes all filters.
 
-Choose **Save as segment** to open the [segment](./segments.mdx) editor with your conditions. If you entered a value without a valid field name, Michael Mail reopens that filter. Correct the name or remove the filter, then choose **Save as segment** again. Review the audience before saving because segment text comparisons ignore case.
+Choose **Save as segment** to open the [segment](./segments.mdx) editor with your conditions. If you entered a value without a valid field name, Sidago Mail reopens that filter. Correct the name or remove the filter, then choose **Save as segment** again. Review the audience before saving because segment text comparisons ignore case.
 
 Free-text search matches first name, last name, email, company and phone. Every word you type has to match one of those, so `Test Demo` finds the contact whose first name is Test and last name is Demo, and `Demo Acme` finds everyone named Demo at Acme. Words can be in any order, and only the first six count.
 
@@ -216,9 +216,9 @@ A sort on a custom field orders the values as text. Contacts that do not have th
 
 ## Email provider
 
-Each contact's avatar carries a small badge with the logo of whoever hosts their inbox: Google Workspace, Gmail, Microsoft 365, Outlook.com, Yahoo Mail, iCloud Mail, Zoho Mail and the other hosts Michael Mail recognises. Hover it for the provider's name. It works for company domains too: `dana@acme.com` reads as Google Workspace when Acme's mail is hosted by Google. Michael Mail reads it from the domain's mail records in the background, usually within a minute of a contact being added, and fills the list in live. No badge means the check has not reached the contact yet, or the domain has no mail server Michael Mail recognises.
+Each contact's avatar carries a small badge with the logo of whoever hosts their inbox: Google Workspace, Gmail, Microsoft 365, Outlook.com, Yahoo Mail, iCloud Mail, Zoho Mail and the other hosts Sidago Mail recognises. Hover it for the provider's name. It works for company domains too: `dana@acme.com` reads as Google Workspace when Acme's mail is hosted by Google. Sidago Mail reads it from the domain's mail records in the background, usually within a minute of a contact being added, and fills the list in live. No badge means the check has not reached the contact yet, or the domain has no mail server Sidago Mail recognises.
 
-A contact on a company domain shows that company's logo in place of their initials, and the **Company** column shows it beside the company name; when no company is on file, the column shows the domain their address is on. Personal inboxes (Gmail, Outlook.com, Yahoo and the like) keep their initials. Logos are on for Michael Mail Cloud and off on a self-hosted instance unless its operator turns them on, because the browser fetches each one from DuckDuckGo; see [data control](../development/data-control.mdx#outbound-calls).
+A contact on a company domain shows that company's logo in place of their initials, and the **Company** column shows it beside the company name; when no company is on file, the column shows the domain their address is on. Personal inboxes (Gmail, Outlook.com, Yahoo and the like) keep their initials. Logos are on for Sidago Mail Cloud and off on a self-hosted instance unless its operator turns them on, because the browser fetches each one from DuckDuckGo; see [data control](../development/data-control.mdx#outbound-calls).
 
 It shows on the contacts page and on a campaign's Leads tab alike. You can sort by it from **Sort**, filter with **Add filter** > **Email provider** (including **Unknown or not checked yet**), select every match and act on them in bulk (add them to a campaign, label them, export them), or save the filter as a segment. Campaign [ESP matching](./campaigns.mdx) uses the same data to pair each lead with a same-provider mailbox.
 
@@ -234,7 +234,7 @@ When more contacts match than are loaded, a bar appears under the header: **Sele
 
 The set is the one the list is showing: search, filters, the subscription facet, and the campaign or segment the list is scoped to all narrow it. Changing any of them clears the selection, because it would no longer mean what it did when you made it. A selection past `250,000` contacts is refused rather than half-applied; add a filter and work through it in parts.
 
-Every bulk action reads the selection: **Edit**, **Segment**, **Remove from segment**, **Remove from campaign**, **Research**, **Verify**, **Mark deliverable** and **Delete**. **Push to CRM** and **Research** are the exceptions: a push calls the CRM once per contact while you wait, and each research run is charged to the workspace balance, so both stay capped at `500` at a time. A workspace in [HubSpot mode](./hubspot.mdx) or [Pipedrive mode](./pipedrive.mdx) does not need **Push to CRM** for that CRM: a contact is created there the first time Michael Mail emails it.
+Every bulk action reads the selection: **Edit**, **Segment**, **Remove from segment**, **Remove from campaign**, **Research**, **Verify**, **Mark deliverable** and **Delete**. **Push to CRM** and **Research** are the exceptions: a push calls the CRM once per contact while you wait, and each research run is charged to the workspace balance, so both stay capped at `500` at a time. A workspace in [HubSpot mode](./hubspot.mdx) or [Pipedrive mode](./pipedrive.mdx) does not need **Push to CRM** for that CRM: a contact is created there the first time Sidago Mail emails it.
 
 **Select all matching** is in the **From contacts** picker too, on a campaign's Leads tab and a segment page, so a whole search can be added as leads or members in one step.
 
@@ -246,7 +246,7 @@ Every bulk action reads the selection: **Edit**, **Segment**, **Remove from segm
 
 Clicking a row opens the contact's panel. Its **Details** tab edits the fields the contact is made of: name, email address, company, phone, subscription, campaigns, labels and custom fields. Its **Social** tab holds the contact's handle on each social channel with its consent basis, and the [social steps](./sequences.mdx#social-steps) and conversations they have had. Nothing is sent until **Save**, **Discard** puts the panel back to the stored values, and closing it with unsaved edits asks first.
 
-The email address can be changed here, which is the right move when someone's address was mistyped on import or they moved to a new domain. It is stored lowercased and stripped of any display name, and it has to be free: an address another contact already holds is refused, because merging two people's campaign history is not something the edit could undo. A new address also clears the contact's [verification](./deliverability.mdx#address-verification) verdict and everything the platform had observed about the old mailbox, so the background check starts the new address from scratch on its next pass, and the recipient provider Michael Mail matches senders against is worked out again from the new domain. Emails already sent went to the old address and stay in the timeline as they happened.
+The email address can be changed here, which is the right move when someone's address was mistyped on import or they moved to a new domain. It is stored lowercased and stripped of any display name, and it has to be free: an address another contact already holds is refused, because merging two people's campaign history is not something the edit could undo. A new address also clears the contact's [verification](./deliverability.mdx#address-verification) verdict and everything the platform had observed about the old mailbox, so the background check starts the new address from scratch on its next pass, and the recipient provider Sidago Mail matches senders against is worked out again from the new domain. Emails already sent went to the old address and stay in the timeline as they happened.
 
 </Fold>
 
@@ -292,7 +292,7 @@ Every contact records its first-touch source: how it entered the workspace, with
 | Form | Submitted a hosted [form](./forms.mdx) | The form |
 | Automation | Written by an automation's **Create or update contact** action | The automation |
 | Remie | Created by Remie on your behalf | |
-| Unknown | Created before Michael Mail recorded sources | |
+| Unknown | Created before Sidago Mail recorded sources | |
 
 Only new contacts get a source. An import or API call that matches an existing contact updates its fields and leaves the original source in place, so an address that arrived by hand and later turned up in a file still reads as manual.
 
@@ -308,9 +308,9 @@ On a campaign card in **Activity**, use [Mark as replied](./campaigns.mdx#mark-a
 
 To see what you sent a lead, open **Activity** and select **View email** on an **Email sent** row. With Inbox access, you can read the subject, sender, recipients and body from the sending mailbox's saved Sent copy. Editing a campaign later leaves that copy unchanged. Opening it preserves the mailbox's read state, and links and remote images stay disabled.
 
-If the copy is still syncing, keep the row open. It updates when the message arrives. You can also choose **Try again**. When only a preview is available, the drawer labels it. If Michael Mail can't identify the original send or the mailbox no longer holds a synced copy, the activity still shows the recorded details.
+If the copy is still syncing, keep the row open. It updates when the message arrives. You can also choose **Try again**. When only a preview is available, the drawer labels it. If Sidago Mail can't identify the original send or the mailbox no longer holds a synced copy, the activity still shows the recorded details.
 
-The **Activity** tab of a contact is one workspace-wide feed, newest first, of everything Michael Mail knows about them. Every member with permission to view contacts sees the same timeline, regardless of who created the contact or its campaigns. It includes every campaign email sent, opened, clicked, replied to or bounced (with the campaign, step, subject and sending mailbox), replies with their classified intent, deliverability and suppression events, notes, meetings, and the contact's lifecycle: when it was created and how, and each time it joined or left a campaign or gained or lost a label.
+The **Activity** tab of a contact is one workspace-wide feed, newest first, of everything Sidago Mail knows about them. Every member with permission to view contacts sees the same timeline, regardless of who created the contact or its campaigns. It includes every campaign email sent, opened, clicked, replied to or bounced (with the campaign, step, subject and sending mailbox), replies with their classified intent, deliverability and suppression events, notes, meetings, and the contact's lifecycle: when it was created and how, and each time it joined or left a campaign or gained or lost a label.
 
 Opens appear once per event, not once per email: a second open from another device is its own row. Opens show the device and mail client they were read on, such as **iPhone · Apple Mail app** or **Gmail · device hidden**, and clicks the device and browser the link opened in, with the city and country when known (see [How an open was read](./analytics.mdx#how-an-open-was-read)); expanded, the operating system, browser and full location, and why a device is hidden when a mail provider's image proxy fetched the email. The Overview tab sums this up under **How they read**: each client and device the contact's opens came from, with the count and the latest. A click names the link: the row reads **Clicked Pricing** and, expanded, shows the link's text, its full URL, the UTM source, medium, campaign and content it carried, and the browser. Every link in an email is tracked on its own, so two links clicked are two rows. Opens and clicks that came from a machine rather than the person (a mail privacy proxy, a security gateway that follows every link at delivery) carry an **auto** badge, and the expanded row says which rule caught them; see [Link tracking and UTM parameters](./campaigns.mdx#link-tracking-and-utm-parameters).
 
@@ -345,7 +345,7 @@ In [HubSpot mode](./hubspot.mdx) the deals, pipelines, tasks and notes on these 
 
 - every change you make is written to HubSpot first, and a change HubSpot refuses is not saved, with HubSpot's reason shown
 - pipelines, stages and task types are managed in HubSpot, so editing them here is refused; changes made in HubSpot arrive within minutes
-- deals in pipelines that exist only in Michael Mail are hidden from the deal table and board until you copy them into HubSpot or switch back
+- deals in pipelines that exist only in Sidago Mail are hidden from the deal table and board until you copy them into HubSpot or switch back
 - task types are HubSpot's four (To-do, Call, Email, LinkedIn), and won or lost moves a deal to the matching closed stage
 - records written by automations and reply follow-ups reach HubSpot through its sync queue
 
@@ -383,7 +383,7 @@ With rows selected, a bar appears at the bottom: **Mark done**, **Status** (any 
 
 ### Follow-up tasks from replies
 
-Michael Mail can open a task by itself when a reply lands, so a prospect who answers ends up on this list rather than only in the inbox. The task is assigned to the owner of the mailbox that received the reply, due in 24 hours, and titled with the intent and the sender: **Follow up: positive reply from dana@acme.com**.
+Sidago Mail can open a task by itself when a reply lands, so a prospect who answers ends up on this list rather than only in the inbox. The task is assigned to the owner of the mailbox that received the reply, due in 24 hours, and titled with the intent and the sender: **Follow up: positive reply from dana@acme.com**.
 
 Which replies get one is up to you, in **Settings > Sending > Reply follow-ups**. Every reply is classified first, and the classifier can tell a person from a machine: an out-of-office notice, a helpdesk autoresponder, a bounce and a delivery report are recognized from the message headers, not only from the words in the body, so an auto-responder that never mentions a vacation is still caught.
 
@@ -397,7 +397,7 @@ Which replies get one is up to you, in **Settings > Sending > Reply follow-ups**
 
 Only mail that arrives after the sender became a contact opens a task. Importing a list or creating contacts through the API does not turn their older messages already in your mailboxes into replies; a reply in one of your campaign threads always counts.
 
-Before this rule, older mail could open tasks and record reply intents when its sender was imported. Michael Mail checks those once per consumer start, but withdraws an effect only when its saved identifiers link it to the exact message and, for a follow-up, the exact task. Older records without those links are left alone, even if their sender, subject or timing matches. A linked task is cancelled only if it is still pending and nobody has edited it. Every cancellation is recorded in the audit log. A task someone already started, edited or completed is left as it is. Temporary cleanup errors are retried before the check advances.
+Before this rule, older mail could open tasks and record reply intents when its sender was imported. Sidago Mail checks those once per consumer start, but withdraws an effect only when its saved identifiers link it to the exact message and, for a follow-up, the exact task. Older records without those links are left alone, even if their sender, subject or timing matches. A linked task is cancelled only if it is still pending and nobody has edited it. Every cancellation is recorded in the audit log. A task someone already started, edited or completed is left as it is. Temporary cleanup errors are retried before the check advances.
 
 Automated replies are off deliberately. A vacation notice is not follow-up work, and a week of sending makes enough of them to bury the real replies. Tick **Automated** if you do want one per machine reply, or untick the human ones you do not need. Unticking everything is the same as turning the switch off.
 
@@ -437,7 +437,7 @@ While mapping, you can filter to unmapped columns, search headings, destinations
 
 ### One contact
 
-A contact's page shows where it **Came from** and when it was **First seen**, when Michael Mail knows. **Social profiles** holds a handle on LinkedIn, Facebook, Instagram, WhatsApp or Telegram with the consent you actually hold for that channel. Changing a handle clears the consent recorded for the old one. **Deals** lists the contact's deals and tasks, and you can complete or reopen a task there. **Contact tools** opens verification, segments, research, social activity and the **Connected CRM** record when HubSpot or Pipedrive is the workspace CRM. Editing a Michael Mail contact is separate from editing that linked CRM record.
+A contact's page shows where it **Came from** and when it was **First seen**, when Sidago Mail knows. **Social profiles** holds a handle on LinkedIn, Facebook, Instagram, WhatsApp or Telegram with the consent you actually hold for that channel. Changing a handle clears the consent recorded for the old one. **Deals** lists the contact's deals and tasks, and you can complete or reopen a task there. **Contact tools** opens verification, segments, research, social activity and the **Connected CRM** record when HubSpot or Pipedrive is the workspace CRM. Editing a Sidago Mail contact is separate from editing that linked CRM record.
 
 **Timeline** has the same search, nine event groups and optional first and last day as the dashboard's **Activity** tab. Both days count, in your device's time zone. The filters search the events already loaded, so with a narrow filter the app reads up to about 250 events looking for matches, then waits for **Load more**. The count says how many of the loaded events match. The filters stay while you switch between the contact's tabs and are cleared when you leave the contact. With Inbox access, an expanded **Email sent** row offers **View sent email**, the same read-only copy the **Emails** tab opens. When the workspace's plan doesn't include the inbox, both tabs say so instead of opening it.
 
@@ -445,7 +445,7 @@ A contact's page shows where it **Came from** and when it was **First seen**, wh
 
 ### Select, change and export
 
-Tick rows, or choose **Matching** to act on every contact the search matches when the action runs, minus any you untick. A selection by search covers up to 250,000 contacts, and the number can move as data changes. From the selection you can include contacts in a segment, push up to 500 to a connected CRM, verify addresses, mark them deliverable or undeliverable, research them, or enrich up to 5,000 with [Apollo](./apollo.mdx). Each action shows what changes and any cost before it starts. If Michael Mail doesn't answer, sending the same request again asks for the first answer instead of repeating the change.
+Tick rows, or choose **Matching** to act on every contact the search matches when the action runs, minus any you untick. A selection by search covers up to 250,000 contacts, and the number can move as data changes. From the selection you can include contacts in a segment, push up to 500 to a connected CRM, verify addresses, mark them deliverable or undeliverable, research them, or enrich up to 5,000 with [Apollo](./apollo.mdx). Each action shows what changes and any cost before it starts. If Sidago Mail doesn't answer, sending the same request again asks for the first answer instead of repeating the change.
 
 **Export** writes CSV, XLSX or JSON for the selected rows, the current filter or every contact, up to 50,000 per file. Social handle and consent columns are optional and off by default. An empty consent column means none was recorded, and exporting never records consent. Lead status and engagement columns appear only when the export covers exactly one campaign's leads.
 

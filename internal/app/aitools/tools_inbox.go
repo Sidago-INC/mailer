@@ -70,7 +70,7 @@ func (d Deps) registerInboxActionTools(r *Registry) {
 
 	r.Register(Tool{
 		Name: "move_threads",
-		Description: "File whole conversations into archive or trash, or back into the inbox, on Michael Mail and in the mailboxes themselves. " +
+		Description: "File whole conversations into archive or trash, or back into the inbox, on Sidago Mail and in the mailboxes themselves. " +
 			"Up to 500 threads a call; thread ids come from list_threads.",
 		InputSchema: objectSchema(map[string]any{
 			"thread_ids": arrProp("The thread ids to move, at most 500.", strProp("Thread id.")),

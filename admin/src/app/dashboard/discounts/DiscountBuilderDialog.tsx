@@ -398,7 +398,7 @@ export function DiscountBuilderDialog({
                         {editing ? `Edit ${existing?.code}` : "Create a promo code"}
                     </DialogTitle>
                     <DialogDescription className="leading-relaxed">
-                        Customers type this at checkout or on the billing page. Michael Mail validates it
+                        Customers type this at checkout or on the billing page. Sidago Mail validates it
                         and mints a matching one-off Stripe coupon per redemption, so there is
                         nothing to create in the Stripe dashboard.
                     </DialogDescription>

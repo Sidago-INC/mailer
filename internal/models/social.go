@@ -267,7 +267,7 @@ type SocialIdentityRow struct {
 	ConsentBasis *string
 }
 
-// Social workspace modes: none, Michael Mail's own GraphKit workspace billed per seat, or the customer's own GraphKit workspace.
+// Social workspace modes: none, Sidago Mail's own GraphKit workspace billed per seat, or the customer's own GraphKit workspace.
 const (
 	SocialModeNone    = "none"
 	SocialModeManaged = "managed"
@@ -386,7 +386,7 @@ type LinkedInSavedSearch struct {
 	UpdatedAt      time.Time       `json:"updated_at"`
 }
 
-// LinkedInContactMatch is a workspace contact a LinkedIn profile already is, with what Michael Mail did with it.
+// LinkedInContactMatch is a workspace contact a LinkedIn profile already is, with what Sidago Mail did with it.
 type LinkedInContactMatch struct {
 	PublicID  string
 	ContactID uuid.UUID

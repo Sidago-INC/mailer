@@ -1,4 +1,4 @@
-// Small pieces every result view shares: reach meter, outreach badge, Michael Mail marks and signal icons.
+// Small pieces every result view shares: reach meter, outreach badge, Sidago Mail marks and signal icons.
 import { Building2Icon, CircleDotIcon, MegaphoneIcon, RepeatIcon, SparklesIcon, UserCheckIcon, UsersIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
@@ -91,7 +91,7 @@ export function OutreachBadge({ hit, always }: { hit: FinderHit; always?: boolea
     return <Badge tone={OUTREACH_TONE[s]}>{OUTREACH_LABELS[s]}</Badge>;
 }
 
-/** "Contact" and "In a campaign": what Michael Mail already holds for this person. */
+/** "Contact" and "In a campaign": what Sidago Mail already holds for this person. */
 export function MichaelMailMarks({ hit, added, onOpenContact }: { hit: FinderHit; added?: boolean; onOpenContact?: (id: string) => void }) {
     const contactId = contactOf(hit);
     const campaigns = campaignsOf(hit);

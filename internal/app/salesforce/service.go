@@ -170,7 +170,7 @@ func budget(st Settings, state *models.SalesforceSyncState) int {
 }
 
 // overBudget reports whether background work should wait for tomorrow: either
-// Michael Mail spent its share, or the org as a whole is nearly out of calls.
+// Sidago Mail spent its share, or the org as a whole is nearly out of calls.
 func (s *Service) overBudget(ctx context.Context, c *conn) bool {
 	state, err := s.Repo.GetSyncState(ctx, c.ID)
 	if err != nil || state == nil {

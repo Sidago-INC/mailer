@@ -11,10 +11,10 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL('https://docs.michaelmail.invalid'),
   title: {
-    template: '%s | Michael Mail Docs',
-    default: 'Michael Mail Documentation',
+    template: '%s | Sidago Mail Docs',
+    default: 'Sidago Mail Documentation',
   },
-  description: 'Guides and API reference for Michael Mail: email warmup, cold outreach, and CRM.',
+  description: 'Guides and API reference for Sidago Mail: email warmup, cold outreach, and CRM.',
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

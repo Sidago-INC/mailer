@@ -28,7 +28,7 @@ test("manage purchased domains, mailboxes and orders", async ({ page, proof }) =
   const dns = drawer.getByText("DNS records");
   await dns.scrollIntoViewIfNeeded();
   await proof.dwell();
-  await proof.shot("domain-dns", { caption: "DNS records: Michael Mail's own mail and tracking records are locked, anything else can be added, edited or removed" });
+  await proof.shot("domain-dns", { caption: "DNS records: Sidago Mail's own mail and tracking records are locked, anything else can be added, edited or removed" });
   await page.keyboard.press("Escape");
 
   await page.goto("/app/emails");

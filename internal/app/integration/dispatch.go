@@ -449,7 +449,7 @@ func renderEventMessage(sub models.IntegrationEventSubscription, data map[string
 			m.Title = "⚡ Custom event"
 		}
 	default:
-		m.Title = "Michael Mail event: " + string(eventType)
+		m.Title = "Sidago Mail event: " + string(eventType)
 	}
 
 	var parts []string

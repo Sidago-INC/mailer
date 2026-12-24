@@ -416,7 +416,7 @@ func inboxActions(threadID string) Block {
 		actionButton("Interested", ActionInboxInterested, threadID, ""),
 		actionButton("Not interested", ActionInboxNotInterested, threadID, ""),
 		actionButton("Assign to me", ActionInboxAssign, threadID, ""),
-		urlButton("Open in Michael Mail", uniboxThreadURL(threadID)),
+		urlButton("Open in Sidago Mail", uniboxThreadURL(threadID)),
 	)
 	b["block_id"] = blockInboxActions
 	return b
@@ -464,7 +464,7 @@ func inboxFollowUp(info inboundInfo) Message {
 	}
 }
 
-// ReplyQueued mirrors a reply a member queued from Michael Mail into the
+// ReplyQueued mirrors a reply a member queued from Sidago Mail into the
 // conversation's Slack thread. Sends made from Slack post their own receipt.
 func (p *InboxPoster) ReplyQueued(ctx context.Context, orgID, userID uuid.UUID, threadID, body string, scheduledAt time.Time) {
 	if p == nil || threadID == "" || isSlackSend(ctx) {

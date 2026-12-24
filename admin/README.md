@@ -1,10 +1,10 @@
 # admin
 
-Michael Mail's internal admin control plane. Separate Vite + React app, parallel to `web/`, that drives the `/admin/*` endpoints on the same backend.
+Sidago Mail's internal admin control plane. Separate Vite + React app, parallel to `web/`, that drives the `/admin/*` endpoints on the same backend.
 
 ## Why a separate app
 
-The dashboard at `web/` is the product surface for customers. The admin app is the surface for the Michael Mail team running the platform. Splitting them gives us:
+The dashboard at `web/` is the product surface for customers. The admin app is the surface for the Sidago Mail team running the platform. Splitting them gives us:
 
 - a smaller, faster admin bundle (no tiptap, no marketing chrome, no onboarding flow)
 - independent deployment cadence (admin can ship without touching customer code)
@@ -56,7 +56,7 @@ cp .env.example .env.local
 
 | Variable | Purpose |
 | --- | --- |
-| `VITE_API_URL` | Same Michael Mail backend the dashboard talks to. Reuses `/admin/*`. |
+| `VITE_API_URL` | Same Sidago Mail backend the dashboard talks to. Reuses `/admin/*`. |
 | `VITE_ENV_LABEL` | Drives the `Production` / `Staging` / `Development` pill in the topbar. |
 | `VITE_DASHBOARD_URL` | Used by the "Open dashboard" link in the user menu. |
 
@@ -69,7 +69,7 @@ This app is intentionally tinted differently from the dashboard. If you find you
 - **Sidebar tint** (`--sidebar` shifted warm + faint diagonal pattern via `admin-sidebar-pattern`) so the rail reads as a different surface than the dashboard's near-white sidebar.
 - **Amber active-nav state** instead of the dashboard's blue.
 - **Env pill** in the topbar — different colour per environment.
-- **Title prefix**: `index.html` ships `<title>Admin · Michael Mail</title>` and the favicon is an amber-bordered shield (`public/admin-icon.svg`).
+- **Title prefix**: `index.html` ships `<title>Admin · Sidago Mail</title>` and the favicon is an amber-bordered shield (`public/admin-icon.svg`).
 
 These signals are layered on purpose. A single one (e.g. just the badge) is easy to overlook in a tab strip. Stacked, they make it obvious that the user is in the privileged surface.
 

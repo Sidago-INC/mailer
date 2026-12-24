@@ -155,7 +155,7 @@ up:
 	@command -v docker >/dev/null || { echo "docker is required: https://docs.docker.com/get-docker/"; exit 1; }
 	$(COMPOSE) $(UP_PROFILES) up -d --build
 	@echo ""
-	@echo "Michael Mail is starting. The first run builds the images once."
+	@echo "Sidago Mail is starting. The first run builds the images once."
 	@echo ""
 	@$(MAKE) --no-print-directory claim
 	@echo "  Dashboard: $(DASHBOARD_URL)     Admin: $(ADMIN_URL)"
@@ -296,7 +296,7 @@ sandbox:
 	$(MAKE) --no-print-directory sandbox-simulate & \
 	wait
 
-# Two-instance environment for the Michael Mail Cloud pool link: a prod-like
+# Two-instance environment for the Sidago Mail Cloud pool link: a prod-like
 # cloud (Stripe gates on, email verification via Mailpit, Sunrise Labs seeded
 # into the pool) next to a fresh, unclaimed self-hosted instance that links to
 # it. Needs `make infra`. Runs in the background; `make poollink-dev-down`
@@ -611,7 +611,7 @@ GO_DEV_ENV := \
 	PRIMARY_DB=postgres://michaelmail:michaelmail@$(INFRA_HOST):15432/michaelmail_dev?sslmode=disable \
 	REDIS=redis://$(INFRA_HOST):16379 \
 	MAIL_TRANSPORT=smtp \
-	EMAIL_NAME='Michael Mail Dev' \
+	EMAIL_NAME='Sidago Mail Dev' \
 	EMAIL_ADDRESS=dev@michaelmail.local \
 	SMTP_HOST=$(INFRA_HOST) \
 	SMTP_PORT=11025 \
@@ -655,7 +655,7 @@ backend:
 	CORS_ALLOW_ORIGINS=$(CORS_ORIGINS) \
 	WEBSOCKET_URL=ws://$(WEB_HOST):4000/socket/websocket \
 	AUTH_SECRET=local-dev-auth-secret-minimum-32-characters-long \
-	EMAIL_NAME='Michael Mail Dev' \
+	EMAIL_NAME='Sidago Mail Dev' \
 	EMAIL_ADDRESS=dev@michaelmail.local \
 	TRACKING_DOMAIN=$(INFRA_HOST):3000 \
 	MAIL_TRANSPORT=smtp \

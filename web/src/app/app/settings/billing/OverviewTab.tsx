@@ -296,7 +296,7 @@ export default function OverviewTab({ onChangePlan }: { onChangePlan: () => void
                     </div>
                 )}
 
-                {/* Private plans Michael Mail offered this workspace; not in the grid. */}
+                {/* Private plans Sidago Mail offered this workspace; not in the grid. */}
                 {!sub.isPending &&
                     visibleOffers.map((o) => (
                         <button
@@ -315,7 +315,7 @@ export default function OverviewTab({ onChangePlan }: { onChangePlan: () => void
                                 <span className="block text-[12px] text-slate-500 leading-relaxed">
                                     {o.warmup_only
                                         ? "The Regular warmup pool and no mailbox cap, for mailboxes connected here or on a linked instance."
-                                        : "A plan Michael Mail has made available to this workspace."}
+                                        : "A plan Sidago Mail has made available to this workspace."}
                                     {o.available ? "" : " Not purchasable yet."}
                                 </span>
                             </span>

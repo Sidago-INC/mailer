@@ -134,7 +134,7 @@ func (s *Service) scan(ctx context.Context, job *repository.ToolMigrationScanJob
 	}
 	p, ok := s.d.Registry.Get(source.ProviderID(job.Provider))
 	if !ok {
-		failScan("Michael Mail no longer migrates from this tool.")
+		failScan("Sidago Mail no longer migrates from this tool.")
 		return
 	}
 	creds, err := s.openCredentials(job.Sealed)
@@ -322,7 +322,7 @@ func (r *run) prepare() error {
 	}
 	p, ok := r.s.d.Registry.Get(source.ProviderID(job.Provider))
 	if !ok {
-		return fail("Michael Mail no longer migrates from this tool.")
+		return fail("Sidago Mail no longer migrates from this tool.")
 	}
 	r.info = p.Info()
 	creds, err := r.s.openCredentials(*job.Sealed)

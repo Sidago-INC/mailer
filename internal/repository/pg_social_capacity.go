@@ -12,7 +12,7 @@ import (
 	"michaelmail/internal/models"
 )
 
-// SocialDemandGroup is a batch of routed next steps. Contact identities stay in Michael Mail.
+// SocialDemandGroup is a batch of routed next steps. Contact identities stay in Sidago Mail.
 type SocialDemandGroup struct {
 	Channel, Action, Zone string
 	Bound                 uuid.UUID

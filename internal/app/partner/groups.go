@@ -106,7 +106,7 @@ type DNSRecord struct {
 	Value string `json:"value"`
 }
 
-// groupView is the group as Michael Mail applies it, from the stored group.
+// groupView is the group as Sidago Mail applies it, from the stored group.
 func (s *Service) groupView(ctx context.Context, po *models.PartnerOrganization) *GroupView {
 	if po.GroupExternalID == nil {
 		return nil

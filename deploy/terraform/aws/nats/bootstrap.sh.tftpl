@@ -36,7 +36,7 @@ chmod 700 /usr/local/sbin/nats-load-config
 
 cat > /etc/systemd/system/nats.service <<'UNIT'
 [Unit]
-Description=Private Michael Mail NATS JetStream
+Description=Private Sidago Mail NATS JetStream
 After=network-online.target
 Wants=network-online.target
 StartLimitIntervalSec=0
@@ -66,7 +66,7 @@ set -euo pipefail
 healthy=0
 curl --fail --silent --max-time 5 'http://127.0.0.1:8222/healthz?js-enabled-only=true' >/dev/null && healthy=1
 free=$(df --output=pcent /var/lib/nats | tail -1 | tr -dc '0-9')
-aws cloudwatch put-metric-data --region us-east-1 --namespace Michael Mail/NATS --metric-data \
+aws cloudwatch put-metric-data --region us-east-1 --namespace Sidago Mail/NATS --metric-data \
   "[{\"MetricName\":\"Healthy\",\"Value\":$healthy,\"Unit\":\"Count\",\"Dimensions\":[{\"Name\":\"Node\",\"Value\":\"${node}\"}]},{\"MetricName\":\"DiskFreePercent\",\"Value\":$((100-free)),\"Unit\":\"Percent\",\"Dimensions\":[{\"Name\":\"Node\",\"Value\":\"${node}\"}]}]"
 SCRIPT
 chmod 700 /usr/local/sbin/nats-health

@@ -111,7 +111,7 @@ var isoDay = map[string]int{"monday": 1, "tuesday": 2, "wednesday": 3, "thursday
 // zone turns Snov.io's "America/New York" spelling into the IANA name.
 func zone(tz string) string { return strings.ReplaceAll(strings.TrimSpace(tz), " ", "_") }
 
-// toSchedule keeps the widest daily window, since Michael Mail has one window for every day.
+// toSchedule keeps the widest daily window, since Sidago Mail has one window for every day.
 func toSchedule(sc schedule, tz string) (*source.Schedule, string) {
 	if sc.Timezone != "" {
 		tz = sc.Timezone
@@ -330,7 +330,7 @@ func (s *session) walk(ctx context.Context, campaignID string, info campaignInfo
 		}
 	}
 	if dropped {
-		notes = append(notes, "Signature tags were removed; Michael Mail adds the mailbox signature itself.")
+		notes = append(notes, "Signature tags were removed; Sidago Mail adds the mailbox signature itself.")
 	}
 	return out, notes, nil
 }

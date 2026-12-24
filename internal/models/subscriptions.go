@@ -328,7 +328,7 @@ func (s *Subscription) FreeMailboxLimit() int {
 
 // CanUseUnibox returns true if user can use unibox feature.
 // Same trial allowance as warmup so a free-trial user can interact with
-// their connected mailbox while evaluating Michael Mail.
+// their connected mailbox while evaluating Sidago Mail.
 func (s *Subscription) CanUseUnibox() bool {
 	return s.HasProductPlan() || s.IsInFreeTrial()
 }

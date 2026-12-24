@@ -81,7 +81,7 @@ type pending struct {
 }
 
 func (s *Service) logActivities(ctx context.Context, c *conn, items []models.SalesforceActivity) error {
-	// Resolve every activity to a Michael Mail contact in the organization.
+	// Resolve every activity to a Sidago Mail contact in the organization.
 	var ids []uuid.UUID
 	var emails []string
 	for _, a := range items {
@@ -403,9 +403,9 @@ func (s *Service) taskText(ctx context.Context, c *conn, a models.SalesforceActi
 		subject = "Email bounced"
 		meta("Reason", str(a.Payload, "reason"))
 	case KindUnsubscribed:
-		subject = "Unsubscribed from Michael Mail outreach"
+		subject = "Unsubscribed from Sidago Mail outreach"
 		if str(a.Payload, "source") == "complaint" {
-			subject = "Marked Michael Mail outreach as spam"
+			subject = "Marked Sidago Mail outreach as spam"
 		}
 	case KindMeetingBooked:
 		subject = "Meeting booked: " + orDefault(str(a.Payload, "event_name"), "meeting")
@@ -422,7 +422,7 @@ func (s *Service) taskText(ctx context.Context, c *conn, a models.SalesforceActi
 	if desc != "" {
 		desc += "\n\n"
 	}
-	desc += "Logged by Michael Mail"
+	desc += "Logged by Sidago Mail"
 	return subject, desc
 }
 

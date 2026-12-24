@@ -146,7 +146,7 @@ func (h *Handler) UploadCampaignAttachment(c *gin.Context) {
 	if err != nil {
 		message := "Use a supported attachment with matching content and filename: PDF, DOCX, XLSX, PPTX, CSV, TSV, TXT, PNG, JPEG, GIF, WebP or ZIP. See the campaign attachment format limits."
 		if strings.EqualFold(path.Ext(filename), ".pdf") {
-			message = "Michael Mail couldn't read this PDF. Export an unencrypted copy using PDF 1.4 (Acrobat 5) compatibility, then try again."
+			message = "Sidago Mail couldn't read this PDF. Export an unencrypted copy using PDF 1.4 (Acrobat 5) compatibility, then try again."
 		}
 		errx.JSON(c, errx.NewWithIdentifier(errx.BadRequest, "invalid_attachment", message))
 		return

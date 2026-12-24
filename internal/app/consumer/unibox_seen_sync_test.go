@@ -48,7 +48,7 @@ func seenSyncService(stored *models.EmailMessageStoreData) (*JobsService, *seenS
 
 // Gmail and Graph report read state as a flag transition. Reading a message in
 // the customer's own client has to clear it here too, or the unibox can only
-// ever be marked read from inside Michael Mail.
+// ever be marked read from inside Sidago Mail.
 func TestFlagsAddMarksTheMessageRead(t *testing.T) {
 	s, repo := seenSyncService(&models.EmailMessageStoreData{Flags: []string{}, Seen: false})
 	if err := s.HandleFlagsAdd(context.Background(), &models.JobEventFlags{

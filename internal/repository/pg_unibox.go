@@ -321,7 +321,7 @@ func (r *uniboxRepository) CreateEntry(ctx context.Context, userID uuid.UUID, e 
 		e.Subject, e.Size, e.InternalDate, e.SentDate,
 		e.Snippet, e.Seen, e.CreatedAt, e.UpdatedAt, e.BodyText,
 		// $28 is both columns: a message starts out where the provider put it,
-		// and only diverges once someone files it in Michael Mail.
+		// and only diverges once someone files it in Sidago Mail.
 		folder,
 	).Scan(&threadID, &filedForward)
 	if errors.Is(err, pgx.ErrNoRows) {
@@ -1519,7 +1519,7 @@ func (r *uniboxRepository) MarkSeenByFolder(ctx context.Context, orgID uuid.UUID
 // The three providers need different halves of this row (Gmail and Graph a
 // message id, IMAP a folder and a UID), so all of it travels and the worker
 // takes what its client uses. The read state comes from the row rather than
-// from the request, so what is relayed is what Michael Mail currently holds.
+// from the request, so what is relayed is what Sidago Mail currently holds.
 func (r *uniboxRepository) SeenRelayTargets(ctx context.Context, orgID uuid.UUID, ids []uuid.UUID) ([]models.SeenRelayTarget, error) {
 	if len(ids) == 0 {
 		return nil, nil

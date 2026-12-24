@@ -11,14 +11,14 @@ import (
 	"michaelmail/internal/models"
 )
 
-// A workspace that runs its own OAuth app can hand Michael Mail a sign-in that app
+// A workspace that runs its own OAuth app can hand Sidago Mail a sign-in that app
 // already completed, so the mailbox owner signs in once, on the workspace's
 // own site. Only a grant the workspace's app issued is accepted: refreshing or
 // redeeming it needs that app's secret, which only the backend holds.
 
 var (
 	ErrGrantAppRequired = errx.NewWithIdentifier(errx.Unprocessable, "connect_grant_app_required",
-		"Save your own OAuth app for this provider first. Michael Mail accepts only sign-ins your own app issued.")
+		"Save your own OAuth app for this provider first. Sidago Mail accepts only sign-ins your own app issued.")
 	ErrGrantInput = errx.NewWithIdentifier(errx.BadRequest, "connect_grant_input",
 		"Send either refresh_token, or code with the redirect_uri it was issued for.")
 	ErrGrantRedirect = errx.NewWithIdentifier(errx.BadRequest, "connect_grant_redirect_uri",

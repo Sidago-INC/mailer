@@ -84,7 +84,7 @@ export default function VerificationCard({
         ? ""
         : overview.provider !== "builtin" && !overview.provider_error
           ? PROVIDER_LABELS[overview.provider as IntegrationProvider] ?? overview.provider
-          : "Michael Mail's built-in check";
+          : "Sidago Mail's built-in check";
 
     async function reverify() {
         try {

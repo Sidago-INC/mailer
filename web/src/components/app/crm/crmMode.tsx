@@ -84,7 +84,7 @@ export function CrmUpsertNote({ action }: { action: string }) {
     return (
         <CrmActionNote>
             {crm.name} sync is automatic now: {crm.words.contacts} are created and updated in {crm.name} as they move
-            through Michael Mail, so this step is no longer needed. It keeps running if you leave it.
+            through Sidago Mail, so this step is no longer needed. It keeps running if you leave it.
         </CrmActionNote>
     );
 }

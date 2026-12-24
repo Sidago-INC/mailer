@@ -251,7 +251,7 @@ type SendPauseInfo struct {
 	Held   bool   `json:"held"`
 	// Until is when a timed pause ends.
 	Until *time.Time `json:"until,omitempty"`
-	// RetryAt is when Michael Mail lets a held mailbox try one more send on its own.
+	// RetryAt is when Sidago Mail lets a held mailbox try one more send on its own.
 	RetryAt *time.Time `json:"retry_at,omitempty"`
 	// ProviderMessage is the refusal as the worker reported it.
 	ProviderMessage string `json:"provider_message,omitempty"`
@@ -597,7 +597,7 @@ type CampaignComparisonItem struct {
 //     cover everything the mailbox sent, including mail written in Gmail or on
 //     a phone, and they cover history from before any of this shipped.
 //   - Opens and clicks come from the send records (email_tasks), so they cover
-//     only mail sent through Michael Mail by a mailbox with tracking switched on,
+//     only mail sent through Sidago Mail by a mailbox with tracking switched on,
 //     and only from the moment it was switched on.
 //
 // Reporting them as one blended rate would be a lie, so they stay apart and the

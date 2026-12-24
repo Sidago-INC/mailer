@@ -140,7 +140,7 @@ Until a price is attached or a grant is made nobody can be on the plan, which is
 
 ### Promo codes
 
-A promo code is created here, never in the Stripe dashboard. Michael Mail stores the code itself, validates it when a customer types it on the billing page or at checkout, and mints a matching single-use Stripe coupon for that one redemption. A coupon or promotion code created in Stripe directly is not reachable: the checkout session carries the discount Michael Mail resolved, so Stripe never shows its own promo field.
+A promo code is created here, never in the Stripe dashboard. Sidago Mail stores the code itself, validates it when a customer types it on the billing page or at checkout, and mints a matching single-use Stripe coupon for that one redemption. A coupon or promotion code created in Stripe directly is not reachable: the checkout session carries the discount Sidago Mail resolved, so Stripe never shows its own promo field.
 
 The builder asks six things:
 
@@ -174,7 +174,7 @@ Reading the tabs needs `view_organizations`; every action needs `manage_organiza
 
 ## Store
 
-**Store** is the operator side of the [domain and mailbox store](../guides/buy-mailboxes.mdx): whether it is working, what every workspace bought, the actions that repair an order, a domain or a mailbox, and what the store earns. It reads from Michael Mail's own records and from GraphKit, the store's supplier; it is turned on by connecting GraphKit under **Setup and health > Integrations**, or by `GRAPHKIT_API_KEY` (see [configuration](./configuration.mdx#domain-and-mailbox-store)). When the store is off, the page says so and nothing else.
+**Store** is the operator side of the [domain and mailbox store](../guides/buy-mailboxes.mdx): whether it is working, what every workspace bought, the actions that repair an order, a domain or a mailbox, and what the store earns. It reads from Sidago Mail's own records and from GraphKit, the store's supplier; it is turned on by connecting GraphKit under **Setup and health > Integrations**, or by `GRAPHKIT_API_KEY` (see [configuration](./configuration.mdx#domain-and-mailbox-store)). When the store is off, the page says so and nothing else.
 
 | Tab | What it answers |
 |---|---|
@@ -196,7 +196,7 @@ Any workspace name opens that workspace's store page: whether it has a store acc
 | Domain | **Refresh**, **Force renewal**, **Auto-renew** | Re-reads the domain, renews it now, or turns its auto-renew on or off |
 | Mailbox | **Refresh**, **Retry connect**, **Cancel**, **Resume** | Re-reads the mailbox, retries a failed connect now (resetting its attempts), cancels it at the end of its paid month, or undoes that |
 
-Every action is written to the **Audit log** (`store_order_refresh`, `store_order_place`, `store_order_refund`, `store_mailbox_refresh`, `store_mailbox_connect`, `store_mailbox_cancel`, `store_mailbox_resume`, `store_domain_refresh`, `store_domain_renew` and `store_domain_auto_renew`), and every action is safe to repeat: a second **Retry placing** on a placed order answers `409` `store_state_conflict`, and a line refunded once refunds nothing more. A refund by amount needs an `Idempotency-Key` (`400` `idempotency_key_required` without one, and the panel sends one), is capped at what was charged less what was already refunded (`422` `refund_exceeds_charge`), and is refused with `409` `store_unmetered` on an instance that charges workspaces nothing. Errors use Michael Mail codes; GraphKit's wording never appears.
+Every action is written to the **Audit log** (`store_order_refresh`, `store_order_place`, `store_order_refund`, `store_mailbox_refresh`, `store_mailbox_connect`, `store_mailbox_cancel`, `store_mailbox_resume`, `store_domain_refresh`, `store_domain_renew` and `store_domain_auto_renew`), and every action is safe to repeat: a second **Retry placing** on a placed order answers `409` `store_state_conflict`, and a line refunded once refunds nothing more. A refund by amount needs an `Idempotency-Key` (`400` `idempotency_key_required` without one, and the panel sends one), is capped at what was charged less what was already refunded (`422` `refund_exceeds_charge`), and is refused with `409` `store_unmetered` on an instance that charges workspaces nothing. Errors use Sidago Mail codes; GraphKit's wording never appears.
 
 Resuming a mailbox requires a recent sign-in. On a metered instance, resuming a paid mailbox also requires unrestricted membership with `manage_emails` and `manage_billing` in the mailbox’s workspace. The next month may be [collected immediately](../guides/buy-mailboxes.mdx#cancelling-and-resuming). Free mailboxes and unmetered instances resume without a charge.
 

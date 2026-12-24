@@ -52,7 +52,7 @@ func (i Info) Supports(k Kind) bool {
 }
 
 // FieldKey normalises a provider's custom field name to the snake_case key
-// Michael Mail stores and templates reference: "Company Size" and "companySize"
+// Sidago Mail stores and templates reference: "Company Size" and "companySize"
 // both become "company_size".
 func FieldKey(name string) string {
 	var b strings.Builder

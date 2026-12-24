@@ -7,7 +7,7 @@ import (
 	"github.com/google/uuid"
 )
 
-// IntegrationProvider identifies one third-party system Michael Mail can connect
+// IntegrationProvider identifies one third-party system Sidago Mail can connect
 // to. Adding a new provider here is enough to make it visible in the
 // dashboard's catalog. The actual connect/disconnect logic is handled in
 // the integration service's per-provider switch.
@@ -104,7 +104,7 @@ const (
 	// IntegrationAuthAPIKey is a provider-issued API token the user pastes
 	// (used only where the provider offers no OAuth app, e.g. Close).
 	IntegrationAuthAPIKey IntegrationAuthMethod = "api_key"
-	// IntegrationAuthWebhook is an inbound URL Michael Mail mints (Calendly, Cal.com)
+	// IntegrationAuthWebhook is an inbound URL Sidago Mail mints (Calendly, Cal.com)
 	// or an outbound URL the user pastes (Discord).
 	IntegrationAuthWebhook IntegrationAuthMethod = "webhook"
 )
@@ -175,13 +175,13 @@ type IntegrationCatalogEntry struct {
 	// for non-OAuth providers. Surfaced so the consent screen is honest.
 	Scopes []string `json:"scopes,omitempty"`
 
-	// Events lists the Michael Mail events this provider can react to (so the UI
+	// Events lists the Sidago Mail events this provider can react to (so the UI
 	// can offer "notify on positive reply", etc).
 	Events []string `json:"events,omitempty"`
 
 	// ActionTypes lists the provider action identifiers that have a real
 	// backend handler. The dashboard reads this so the automation builder only
-	// offers actions Michael Mail can actually execute (a provider with no action
+	// offers actions Sidago Mail can actually execute (a provider with no action
 	// types should not surface an automation/subscription builder at all).
 	ActionTypes []string `json:"action_types,omitempty"`
 
@@ -358,7 +358,7 @@ const (
 	// IntegrationActionUpsertContact creates a contact from templated event
 	// fields, or enriches the one already holding that email, then tags it and
 	// enrols it in a campaign. The lead-intake action: an inbound webhook or a
-	// form submission becomes a contact without leaving Michael Mail.
+	// form submission becomes a contact without leaving Sidago Mail.
 	IntegrationActionUpsertContact IntegrationAction = "michaelmail.upsert_contact"
 	// IntegrationActionAddToCampaign enrols the event's contact in a campaign.
 	IntegrationActionAddToCampaign IntegrationAction = "michaelmail.add_to_campaign"
@@ -409,7 +409,7 @@ func IsNativeAction(a IntegrationAction) bool {
 	}
 }
 
-// IntegrationEventSubscription routes a Michael Mail event to a provider action.
+// IntegrationEventSubscription routes a Sidago Mail event to a provider action.
 type IntegrationEventSubscription struct {
 	ID             uuid.UUID         `json:"id"`
 	ConnectionID   uuid.UUID         `json:"connection_id"`

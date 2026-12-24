@@ -12,7 +12,7 @@ import (
 // Seed panels a placement test can send to.
 const (
 	// PlacementPanelInstance is the seed panel the operator runs for every
-	// workspace on the instance (on the hosted product, Michael Mail's own).
+	// workspace on the instance (on the hosted product, Sidago Mail's own).
 	PlacementPanelInstance = "instance"
 	// PlacementPanelWorkspace is the workspace's own test inboxes.
 	PlacementPanelWorkspace = "workspace"

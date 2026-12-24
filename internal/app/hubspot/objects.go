@@ -9,7 +9,7 @@ import (
 	"time"
 )
 
-// HubSpot-defined association type ids for the pairs Michael Mail writes.
+// HubSpot-defined association type ids for the pairs Sidago Mail writes.
 const (
 	assocContactToCompany = 279
 	assocDealToContact    = 3
@@ -194,7 +194,7 @@ func (c *Client) Properties(ctx context.Context, objectType string) ([]Property,
 	return out.Results, nil
 }
 
-// PropertyDef is a property Michael Mail creates.
+// PropertyDef is a property Sidago Mail creates.
 type PropertyDef struct {
 	Name        string           `json:"name"`
 	Label       string           `json:"label"`

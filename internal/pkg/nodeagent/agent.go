@@ -1,6 +1,6 @@
 // Package nodeagent is the node half of the pull-based fleet.
 //
-// Every Michael Mail process that runs on a machine you own embeds it. The agent
+// Every Sidago Mail process that runs on a machine you own embeds it. The agent
 // heartbeats to the control plane, reports what it is running and what it is
 // using, and reads back the version it should be running. It never applies an
 // update itself: replacing a running container from inside that container is

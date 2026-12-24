@@ -22,7 +22,7 @@ import (
 	"michaelmail/internal/version"
 )
 
-// Instance-level backup and restore: one bundle holding everything a Michael Mail
+// Instance-level backup and restore: one bundle holding everything a Sidago Mail
 // install is, restorable onto a fresh host.
 //
 // This is deliberately not `michaelmailctl org export`. That one moves ONE
@@ -269,7 +269,7 @@ func runRestore(ctx context.Context, args []string) error {
 		return err
 	}
 	if m.Version != bundleVersion {
-		return fmt.Errorf("this bundle is layout version %d and this michaelmailctl reads version %d. Restore it with the Michael Mail it was written by (%s).", m.Version, bundleVersion, m.AppVersion)
+		return fmt.Errorf("this bundle is layout version %d and this michaelmailctl reads version %d. Restore it with the Sidago Mail it was written by (%s).", m.Version, bundleVersion, m.AppVersion)
 	}
 
 	dsn, err := directDBEndpoint(ctx)
@@ -286,7 +286,7 @@ func runRestore(ctx context.Context, args []string) error {
 	}
 
 	fmt.Printf("Bundle    %s\n", *file)
-	fmt.Printf("  written   %s by Michael Mail %s\n", m.CreatedAt.Local().Format(time.RFC1123), m.AppVersion)
+	fmt.Printf("  written   %s by Sidago Mail %s\n", m.CreatedAt.Local().Format(time.RFC1123), m.AppVersion)
 	if m.AppURL != "" {
 		fmt.Printf("  from      %s\n", m.AppURL)
 	}
@@ -856,7 +856,7 @@ func openBundle(path string) (*os.File, *gzip.Reader, *tar.Reader, error) {
 	gz, gerr := gzip.NewReader(bufio.NewReaderSize(f, 1<<20))
 	if gerr != nil {
 		_ = f.Close()
-		return nil, nil, nil, fmt.Errorf("%s is not a Michael Mail bundle (it is not gzip): %w", path, gerr)
+		return nil, nil, nil, fmt.Errorf("%s is not a Sidago Mail bundle (it is not gzip): %w", path, gerr)
 	}
 	return f, gz, tar.NewReader(gz), nil
 }
@@ -875,7 +875,7 @@ func openBundleEntry(path, want string) (io.Reader, func(), error) {
 		hdr, nerr := tr.Next()
 		if nerr == io.EOF {
 			closeFn()
-			return nil, func() {}, fmt.Errorf("%s holds no %s; it is not a Michael Mail bundle", path, want)
+			return nil, func() {}, fmt.Errorf("%s holds no %s; it is not a Sidago Mail bundle", path, want)
 		}
 		if nerr != nil {
 			closeFn()
@@ -935,7 +935,7 @@ func renderKeys(keys map[string]string) string {
 	}
 	sort.Strings(names)
 	b := strings.Builder{}
-	b.WriteString("# Michael Mail instance keys. These belong in the destination's .env BEFORE the\n")
+	b.WriteString("# Sidago Mail instance keys. These belong in the destination's .env BEFORE the\n")
 	b.WriteString("# restore runs; michaelmailctl restore refuses to run without them and says so.\n")
 	for _, k := range names {
 		b.WriteString(k + "=" + keys[k] + "\n")

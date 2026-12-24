@@ -6,7 +6,7 @@ const TARGET = '/guides/';
 const startPage = source.getPage(['guides']);
 
 export const metadata: Metadata = {
-  title: 'Michael Mail Documentation',
+  title: 'Sidago Mail Documentation',
   openGraph: startPage && { url: TARGET, images: getPageImage(startPage).image },
   robots: { index: false },
 };
@@ -20,7 +20,7 @@ export default function Home() {
       <Redirect to={TARGET} />
       <main className="flex min-h-screen items-center justify-center text-sm text-fd-muted-foreground">
         <a href={TARGET} className="underline underline-offset-4">
-          Continue to the Michael Mail docs
+          Continue to the Sidago Mail docs
         </a>
       </main>
     </>

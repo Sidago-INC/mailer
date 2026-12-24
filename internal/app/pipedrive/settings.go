@@ -39,7 +39,7 @@ func (s *Service) Settings(ctx context.Context, orgID uuid.UUID) (*models.CRMSet
 		}
 	}
 	if out.Provider == provider && out.Account == nil {
-		// The Pipedrive connection was removed: the CRM is Michael Mail's again.
+		// The Pipedrive connection was removed: the CRM is Sidago Mail's again.
 		out.Provider = models.CRMProviderNative
 	}
 	return out, nil

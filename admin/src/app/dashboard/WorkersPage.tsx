@@ -1,4 +1,4 @@
-// Fleet explorer: every machine running Michael Mail, as a faceted browser.
+// Fleet explorer: every machine running Sidago Mail, as a faceted browser.
 //
 // Both roles are here: a worker sends and syncs mail, a consumer processes
 // events. They share one lifecycle (enrol, heartbeat, self-update) so they
@@ -295,7 +295,7 @@ export default function WorkersPage() {
                         <span className="text-[12.5px] text-muted-foreground tabular-nums">{data.data.length}</span>
                     ) : undefined
                 }
-                description="Every machine running Michael Mail. They enrol themselves, report what they are running, and stay on the version you set."
+                description="Every machine running Sidago Mail. They enrol themselves, report what they are running, and stay on the version you set."
             >
                 <Button size="sm" asChild>
                     <Link to="/workers/new">

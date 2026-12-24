@@ -51,7 +51,7 @@ func (s *Service) catalog(ctx context.Context) []graphkit.SocialChannel {
 	return builtinCatalog()
 }
 
-// builtinCatalog is the channel matrix Michael Mail ships with, in GraphKit's shape.
+// builtinCatalog is the channel matrix Sidago Mail ships with, in GraphKit's shape.
 func builtinCatalog() []graphkit.SocialChannel {
 	out := make([]graphkit.SocialChannel, 0, len(models.SocialChannels))
 	for _, ch := range models.SocialChannels {

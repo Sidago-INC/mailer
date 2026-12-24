@@ -1,4 +1,4 @@
-// A domain the customer already owns, moving over to Michael Mail: where it stands, what to change at the
+// A domain the customer already owns, moving over to Sidago Mail: where it stands, what to change at the
 // registrar or DNS provider, and anything in the way of mail. Used in the buy flow and the domain drawer.
 import React from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
@@ -68,7 +68,7 @@ function headline(d: StoreDomain): { text: string; tone: Tone } {
             return { text: c.method === "cloudflare" ? "Connected through Cloudflare" : "Connected", tone: "emerald" };
         }
         case "moved":
-            return { text: ns ? "The nameservers moved away from Michael Mail" : "Records Michael Mail needs went missing", tone: "red" };
+            return { text: ns ? "The nameservers moved away from Sidago Mail" : "Records Sidago Mail needs went missing", tone: "red" };
         case "expired":
             return { text: "These instructions expired", tone: "amber" };
         default:
@@ -132,11 +132,11 @@ export default function ConnectionGuide({ domain: d, canEdit, connectCloudflare 
                             {c.method === "subdomain"
                                 ? c.records_check
                                     ? `${d.name} is a subdomain of ${parent}, with its own mailboxes. Keep its records in place in the DNS of ${parent}.`
-                                    : `${d.name} is a subdomain of ${parent}, with its own mailboxes. Michael Mail keeps its records in the DNS of ${parent}.`
+                                    : `${d.name} is a subdomain of ${parent}, with its own mailboxes. Sidago Mail keeps its records in the DNS of ${parent}.`
                                 : c.method === "nameservers"
-                                ? `${d.name} runs on Michael Mail's DNS now. Keep these nameservers in place at your registrar.`
+                                ? `${d.name} runs on Sidago Mail's DNS now. Keep these nameservers in place at your registrar.`
                                 : c.method === "cloudflare"
-                                  ? `Michael Mail adds and updates the records for ${d.name} in your Cloudflare account, including those new mailboxes need. Keep the account connected.`
+                                  ? `Sidago Mail adds and updates the records for ${d.name} in your Cloudflare account, including those new mailboxes need. Keep the account connected.`
                                   : `${d.name} is connected. Keep the records in place at your DNS provider.`}
                         </p>
                     )}
@@ -170,7 +170,7 @@ export default function ConnectionGuide({ domain: d, canEdit, connectCloudflare 
                             <RefreshCwIcon className={cn("w-3 h-3", check.isPending && "animate-spin")} /> {check.isPending ? "Checking…" : "Check now"}
                         </PressButton>
                     )}
-                    {c.status === "pending" && <span className="text-[11px] text-slate-400">Michael Mail also checks on its own and updates this page.</span>}
+                    {c.status === "pending" && <span className="text-[11px] text-slate-400">Sidago Mail also checks on its own and updates this page.</span>}
                 </div>
             )}
         </div>
@@ -305,7 +305,7 @@ function ManualSteps({ d, moved }: { d: StoreDomain; moved: boolean }) {
     );
 }
 
-/** Records added by hand: let Michael Mail write them in the workspace's Cloudflare account, or move to Michael Mail's nameservers. */
+/** Records added by hand: let Sidago Mail write them in the workspace's Cloudflare account, or move to Sidago Mail's nameservers. */
 function SwitchMethod({ d, openCloudflare }: { d: StoreDomain; openCloudflare: boolean }) {
     const confirm = useConfirm();
     const change = useChangeStoreDomainConnection();
@@ -338,9 +338,9 @@ function SwitchMethod({ d, openCloudflare }: { d: StoreDomain; openCloudflare: b
         return (
             <div ref={ref} className="rounded-md border border-sky-100 bg-sky-50/40 p-3 space-y-2.5">
                 <div>
-                    <div className="text-[12.5px] font-medium text-slate-900">Let Michael Mail add these records in Cloudflare</div>
+                    <div className="text-[12.5px] font-medium text-slate-900">Let Sidago Mail add these records in Cloudflare</div>
                     <p className="mt-0.5 text-[11.5px] text-slate-600 leading-relaxed">
-                        The DNS for {d.name} is in Cloudflare. Connect the account and Michael Mail writes every record there, now and when you add mailboxes. Nothing
+                        The DNS for {d.name} is in Cloudflare. Connect the account and Sidago Mail writes every record there, now and when you add mailboxes. Nothing
                         else in the zone changes.
                     </p>
                 </div>
@@ -378,7 +378,7 @@ function SwitchMethod({ d, openCloudflare }: { d: StoreDomain; openCloudflare: b
 
     const toNameservers = () =>
         confirm.show(
-            `Move ${d.name} to Michael Mail's nameservers? The records it serves today are copied over, so the website and current mail keep working. You change two nameservers at the registrar, and Michael Mail keeps every record right from then on.`,
+            `Move ${d.name} to Sidago Mail's nameservers? The records it serves today are copied over, so the website and current mail keep working. You change two nameservers at the registrar, and Sidago Mail keeps every record right from then on.`,
             () => run("nameservers"),
             undefined,
             { title: "Change nameservers instead", confirmLabel: "Use nameservers" },

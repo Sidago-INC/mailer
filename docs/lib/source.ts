@@ -28,7 +28,7 @@ export function getPageImage(page: InferPageType<typeof source>) {
       width: 1200,
       height: 630,
       type: 'image/png',
-      alt: `${title} | Michael Mail Docs · ${section.label}`,
+      alt: `${title} | Sidago Mail Docs · ${section.label}`,
     },
   };
 }

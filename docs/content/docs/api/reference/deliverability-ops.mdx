@@ -116,7 +116,7 @@ The `unsubscribe` block is the workspace default for the opt-out appended after 
 </Callout>
 
 <Callout type="info" title="A/B winners are promoted only when asked">
-`ab_testing.default_winning_rule` (`reply_rate` by default, or `open_rate`, `click_rate`) and `ab_testing.min_sample_size` (default `30` delivered contacts per arm) decide when a step's A/B test has a winner. `ab_testing.auto_promote_winner` defaults to `false`. Set it to `true` and, once a step's winner is significant, every new contact at that step gets the winner: the other arms are paused and the winner is marked with `promoted_at`. Michael Mail checks about every 15 minutes, promotes a step at most once, and records the change in the audit log. Campaign-level variants are never promoted. See [A/B variants](../../guides/sequences.mdx#ab-variants).
+`ab_testing.default_winning_rule` (`reply_rate` by default, or `open_rate`, `click_rate`) and `ab_testing.min_sample_size` (default `30` delivered contacts per arm) decide when a step's A/B test has a winner. `ab_testing.auto_promote_winner` defaults to `false`. Set it to `true` and, once a step's winner is significant, every new contact at that step gets the winner: the other arms are paused and the winner is marked with `promoted_at`. Sidago Mail checks about every 15 minutes, promotes a step at most once, and records the change in the audit log. Campaign-level variants are never promoted. See [A/B variants](../../guides/sequences.mdx#ab-variants).
 </Callout>
 
 <Callout type="info" title="Mail that needs action stays in the inbox by default">
@@ -124,7 +124,7 @@ The `unsubscribe` block is the workspace default for the opt-out appended after 
 </Callout>
 
 <Callout type="info" title="Warmup from other services is shown until you hide it">
-`external_warmup` keeps warmup that another service sends through the workspace's mailboxes out of the inbox. `hide_michaelmail_marked` (default `false`) hides mail carrying a Michael Mail warmup marker this workspace did not send, such as Michael Mail Cloud warming the same mailbox in another workspace. `tags` (default `[]`) are codes other warmup tools put in every warmup email; a message containing one anywhere in its subject or text, in any case, is hidden. Tags are trimmed and de-duplicated without regard to case. A tag shorter than 4 or longer than 120 characters, or more than 20 tags, is refused with `400 invalid_setting`. Hidden mail is never stored in the inbox and mail already stored is removed within minutes; it is left untouched at the provider. Turning a rule off does not bring removed mail back. See [warmup from other services](../../guides/unibox.mdx#warmup-from-other-services).
+`external_warmup` keeps warmup that another service sends through the workspace's mailboxes out of the inbox. `hide_michaelmail_marked` (default `false`) hides mail carrying a Sidago Mail warmup marker this workspace did not send, such as Sidago Mail Cloud warming the same mailbox in another workspace. `tags` (default `[]`) are codes other warmup tools put in every warmup email; a message containing one anywhere in its subject or text, in any case, is hidden. Tags are trimmed and de-duplicated without regard to case. A tag shorter than 4 or longer than 120 characters, or more than 20 tags, is refused with `400 invalid_setting`. Hidden mail is never stored in the inbox and mail already stored is removed within minutes; it is left untouched at the provider. Turning a rule off does not bring removed mail back. See [warmup from other services](../../guides/unibox.mdx#warmup-from-other-services).
 </Callout>
 
 ## Update outreach settings
@@ -179,7 +179,7 @@ Auth: **Scope** `WRITE_CAMPAIGNS` · **Org permission** `manage_settings`
 
 `POST /deliverability/events`
 
-Posts a single deliverability signal (bounce, complaint, unsubscribe, open, click, or reply) into the platform. This is API-key callable so downstream pipelines (for example an SES bounce processor) can report events without a human in the loop. Depending on the org's bounce-pipeline settings, a bounce, complaint, or unsubscribe may auto-suppress the recipient. A bounce suppresses only when its `reason` clearly says the address cannot receive mail (see [suppression](../../guides/deliverability.mdx#built-in-protections)); Michael Mail classifies it and stores the result as `bounce_cause` in the event's metadata, replacing any `bounce_cause` the request supplied. Supply an `idempotency_key` to make retries safe.
+Posts a single deliverability signal (bounce, complaint, unsubscribe, open, click, or reply) into the platform. This is API-key callable so downstream pipelines (for example an SES bounce processor) can report events without a human in the loop. Depending on the org's bounce-pipeline settings, a bounce, complaint, or unsubscribe may auto-suppress the recipient. A bounce suppresses only when its `reason` clearly says the address cannot receive mail (see [suppression](../../guides/deliverability.mdx#built-in-protections)); Sidago Mail classifies it and stores the result as `bounce_cause` in the event's metadata, replacing any `bounce_cause` the request supplied. Supply an `idempotency_key` to make retries safe.
 
 Auth: **Scope** `WRITE_CAMPAIGNS` · **Org permission** `send_campaigns`
 

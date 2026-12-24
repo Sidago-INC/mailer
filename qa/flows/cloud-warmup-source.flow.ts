@@ -52,14 +52,14 @@ test("Cloud warmup counts and each mailbox's health stay independent", async ({ 
   const outboundRow = page.getByRole("row", { name: /dev\.outbound@michaelmail\.test/ });
   await expect(sentRow).toBeVisible();
   await expect(outboundRow).toBeVisible();
-  await expect(page.getByText(/2 of 4 mailboxes connected to Michael Mail Cloud\. 1 warming\./)).toBeVisible();
+  await expect(page.getByText(/2 of 4 mailboxes connected to Sidago Mail Cloud\. 1 warming\./)).toBeVisible();
   await expect(sentRow.getByTitle(/9 of 20 warmup emails sent today/).last()).toBeVisible();
   await proof.chapter("Cloud warmup by mailbox", "Synthetic Cloud reports distinguish connected mailboxes from active warmup.");
   await proof.shot("cloud-warmup-counts", { caption: "Two Cloud connections, one actively warming; each row shows its Cloud-reported sends." });
 
   await outboundRow.getByRole("button", { name: "Warmup actions" }).click();
-  await page.getByRole("menuitem", { name: "Resume in Michael Mail Cloud" }).click();
-  await expect(page.getByText(/2 of 4 mailboxes connected to Michael Mail Cloud\. 2 warming\./)).toBeVisible();
+  await page.getByRole("menuitem", { name: "Resume in Sidago Mail Cloud" }).click();
+  await expect(page.getByText(/2 of 4 mailboxes connected to Sidago Mail Cloud\. 2 warming\./)).toBeVisible();
   await expect(outboundRow.getByText("Unavailable", { exact: true }).last()).toBeVisible();
   await expect(sentRow.getByTitle(/9 of 20 warmup emails sent today/).last()).toBeVisible();
   await proof.shot("cloud-health-isolation", { caption: "A missing synthetic Cloud health report affects only its mailbox; the other row retains its reading." });

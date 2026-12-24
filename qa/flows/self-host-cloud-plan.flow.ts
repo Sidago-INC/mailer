@@ -14,15 +14,15 @@ async function asSelfHostAdmin(page: Page) {
   });
 }
 
-test("an unlinked self-hosted instance is told local warmup is not effective and pointed at Michael Mail Cloud", async ({ page, proof }) => {
+test("an unlinked self-hosted instance is told local warmup is not effective and pointed at Sidago Mail Cloud", async ({ page, proof }) => {
   await asSelfHostAdmin(page);
   await page.route("**/v1/cloud-link", (route) => route.fulfill({ json: { connected: false, reachable: true, default_cloud_url: "https://cloud.example.invalid" } }));
 
   await page.goto("/app/emails");
   await expect(page.getByText("Warmup on this instance is not effective.")).toBeVisible();
   await expect(page.getByRole("link", { name: "Community on Discord" })).toHaveAttribute("href", "https://dc.michaelmail.invalid");
-  await proof.chapter("Self-hosted notice", "The Mailboxes banner on an instance that is not linked to Michael Mail Cloud.");
-  await proof.shot("self-host-notice", { caption: "Local warmup only pairs the instance's own mailboxes, Michael Mail gives no support for self-hosting, and Cloud warms in a pool of thousands." });
+  await proof.chapter("Self-hosted notice", "The Mailboxes banner on an instance that is not linked to Sidago Mail Cloud.");
+  await proof.shot("self-host-notice", { caption: "Local warmup only pairs the instance's own mailboxes, Sidago Mail gives no support for self-hosting, and Cloud warms in a pool of thousands." });
 });
 
 test("a free Cloud workspace keeps its enrolled mailboxes and warms new ones on the instance", async ({ page, proof }) => {
@@ -47,20 +47,20 @@ test("a free Cloud workspace keeps its enrolled mailboxes and warms new ones on 
   await proof.shot("self-host-free-linked", { caption: "A free workspace keeps what it enrolled. New mailboxes warm on this instance, or the workspace moves to a paid plan." });
 });
 
-test("an unlinked instance shows no Michael Mail Cloud settings", async ({ page, proof }) => {
+test("an unlinked instance shows no Sidago Mail Cloud settings", async ({ page, proof }) => {
   await asSelfHostAdmin(page);
   await page.route("**/v1/cloud-link", (route) => route.fulfill({ json: { connected: false, reachable: true, default_cloud_url: "https://cloud.example.invalid" } }));
 
   await page.goto("/app/settings/michaelmail-cloud");
   await expect(page).toHaveURL(/\/app\/settings\/profile$/);
-  await expect(page.getByRole("link", { name: "Michael Mail Cloud", exact: true })).toHaveCount(0);
-  await proof.chapter("No Cloud settings", "An instance with no link has no Michael Mail Cloud section; its old address opens the profile.");
-  await proof.shot("self-host-settings-hidden", { caption: "Settings on an unlinked instance: no Michael Mail Cloud entry under Advanced." });
+  await expect(page.getByRole("link", { name: "Sidago Mail Cloud", exact: true })).toHaveCount(0);
+  await proof.chapter("No Cloud settings", "An instance with no link has no Sidago Mail Cloud section; its old address opens the profile.");
+  await proof.shot("self-host-settings-hidden", { caption: "Settings on an unlinked instance: no Sidago Mail Cloud entry under Advanced." });
 });
 
 test("the Cloud approval page says new self-hosted links are closed", async ({ page, proof }) => {
   await page.goto("/connect?code=ABCDEFGH");
-  await expect(page.getByRole("heading", { name: "Michael Mail Cloud no longer links self-hosted instances" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Sidago Mail Cloud no longer links self-hosted instances" })).toBeVisible();
   await proof.chapter("Approval page", "Older instances still send people here; Cloud refuses every code.");
   await proof.shot("connect-closed", { caption: "Existing connections keep working; new ones are not offered." });
 });

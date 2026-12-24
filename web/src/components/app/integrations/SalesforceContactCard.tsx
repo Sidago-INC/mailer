@@ -221,7 +221,7 @@ function RecordCard({
     }
     function askUnlink() {
         confirm.show(
-            `Unlink ${r.name || "this record"} from this contact? Nothing is deleted in Salesforce. Michael Mail stops logging activity to it until it is matched again.`,
+            `Unlink ${r.name || "this record"} from this contact? Nothing is deleted in Salesforce. Sidago Mail stops logging activity to it until it is matched again.`,
             async () => {
                 try {
                     await unlink.mutateAsync(r.link_id);
@@ -332,7 +332,7 @@ function RecordCard({
                                 className="flex items-center gap-2 text-[11.5px] rounded px-1 -mx-1 py-0.5 hover:bg-slate-50"
                             >
                                 {t.from_michaelmail ? (
-                                    <span title="Logged by Michael Mail" className="shrink-0 inline-flex">
+                                    <span title="Logged by Sidago Mail" className="shrink-0 inline-flex">
                                         <Logo className="w-3 text-sky-600" />
                                     </span>
                                 ) : (

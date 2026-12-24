@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Rebuild a Docker-free Michael Mail install after the checkout moved, then hand the
+# Rebuild a Docker-free Sidago Mail install after the checkout moved, then hand the
 # artifacts to the privileged installer. This is what the updater runs in
 # UPDATER_MODE=command (deploy/systemd/michaelmail-updater.service), and what you
 # run by hand after `git pull`. It is the "Upgrading" section of

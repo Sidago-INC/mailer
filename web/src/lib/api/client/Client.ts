@@ -15,7 +15,7 @@ Client.interceptors.response.use(
             noteStep(`${response.config.method?.toUpperCase() ?? "REQUEST"} ${path} web page`, { path });
             const error: AppError = {
                 error: "API Not Reached",
-                message: "The dashboard reached a web page instead of the Michael Mail API. Check that API_URL points at the API.",
+                message: "The dashboard reached a web page instead of the Sidago Mail API. Check that API_URL points at the API.",
                 code: "api_url_not_api",
             };
             throw error;

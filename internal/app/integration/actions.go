@@ -89,7 +89,7 @@ func automationDeliver(ctx context.Context, targetURL, secret, eventType string,
 // newDeliveryID returns a fresh idempotency / delivery id for a webhook event.
 func newDeliveryID() string { return uuid.New().String() }
 
-// Michael Mail's sky accent (Tailwind sky-500, #0EA5E9) brands outbound notification
+// Sidago Mail's sky accent (Tailwind sky-500, #0EA5E9) brands outbound notification
 // cards: an integer for Discord embeds, a hex string for Slack attachments.
 const (
 	notifyAccentInt = 0x0EA5E9
@@ -134,7 +134,7 @@ func slackPostMessage(ctx context.Context, token, channel string, msg eventMessa
 		"color":    notifyAccentHex,
 		"fallback": slackEscape(msg.plainText()),
 		"title":    slackEscape(truncateRunes(msg.Title, 256)),
-		"footer":   "Michael Mail",
+		"footer":   "Sidago Mail",
 		"ts":       time.Now().Unix(),
 	}
 	if msg.Custom != "" {
@@ -183,14 +183,14 @@ func slackPostMessage(ctx context.Context, token, channel string, msg eventMessa
 }
 
 // discordEmbedPayload builds a Discord webhook body as a single rich embed in
-// Michael Mail's sky theme (title + optional description + contact/subject fields +
+// Sidago Mail's sky theme (title + optional description + contact/subject fields +
 // footer/timestamp) rather than a plain content line, so notifications render as
 // branded cards. Discord ignores unknown top-level keys, so embeds are the body.
 func discordEmbedPayload(msg eventMessage) map[string]any {
 	embed := map[string]any{
 		"title":     truncateRunes(msg.Title, 256),
 		"color":     notifyAccentInt,
-		"footer":    map[string]any{"text": "Michael Mail"},
+		"footer":    map[string]any{"text": "Sidago Mail"},
 		"timestamp": time.Now().UTC().Format(time.RFC3339),
 	}
 	if msg.Custom != "" {

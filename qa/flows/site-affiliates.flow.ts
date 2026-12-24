@@ -8,7 +8,7 @@ test.describe("marketing site affiliates", () => {
     await page.goto("/");
     const header = page.getByRole("banner");
     await header.getByRole("link", { name: /Affiliates.*Earn 35%/ }).click();
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("Share Michael Mail");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Share Sidago Mail");
     await expect(page.getByRole("link", { name: "Become an affiliate" }).first()).toHaveAttribute("href", "https://partners.michaelmail.invalid/signup");
     await proof.dwell();
     await proof.shot("site-affiliates-hero", { caption: "Affiliate program and commission per monthly workspace subscription" });

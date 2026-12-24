@@ -3,7 +3,7 @@ import { cn } from '@/lib/cn';
 
 // Email warmup, warmup pools and reputation recovery.
 
-/** Michael Mail's default ramp (10 a day, +1 a day, ceiling 40) against a sudden jump. */
+/** Sidago Mail's default ramp (10 a day, +1 a day, ceiling 40) against a sudden jump. */
 export function WarmupRamp() {
   const W = 560, H = 220, pad = { l: 34, r: 12, t: 14, b: 26 };
   const days = 40, max = 110;

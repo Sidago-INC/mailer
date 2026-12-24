@@ -1,9 +1,9 @@
 ---
 title: Slack app
-description: "Create the Slack app a self-hosted instance needs for Michael Mail for Slack: the manifest, request URLs, scopes, events and environment variables."
+description: "Create the Slack app a self-hosted instance needs for Sidago Mail for Slack: the manifest, request URLs, scopes, events and environment variables."
 ---
 
-[Michael Mail for Slack](../guides/slack.mdx) (the assistant in Slack, the inbox channel, and channel and DM notifications) runs through a Slack app. Michael Mail Cloud uses Michael Mail's own. A self-hosted instance needs one of its own, because Slack sends every event and button press for an app to the single set of request URLs in that app's configuration. One Slack app cannot serve two instances.
+[Sidago Mail for Slack](../guides/slack.mdx) (the assistant in Slack, the inbox channel, and channel and DM notifications) runs through a Slack app. Sidago Mail Cloud uses Sidago Mail's own. A self-hosted instance needs one of its own, because Slack sends every event and button press for an app to the single set of request URLs in that app's configuration. One Slack app cannot serve two instances.
 
 Until the app's credentials are set, the dashboard's Slack panel reports Slack as not set up, and the Slack request URLs answer `503` with [`slack_not_configured`](../api/error-codes.mdx#slack_not_configured).
 
@@ -80,7 +80,7 @@ Every URL is on the backend's public URL, `API_PUBLIC_URL` (or `BACKEND_PUBLIC_U
 | **Interactivity & Shortcuts** request URL | `https://<backend>/api/v1/integrations/slack/interactivity` |
 | **OAuth & Permissions** redirect URL | `https://<backend>/integrations/oauth/callback`, or `INTEGRATIONS_OAUTH_REDIRECT_URL` when set |
 
-The same redirect URL serves Sign in with Slack, which members use to link a Slack account whose email is not their Michael Mail email. It needs no extra scope or setting.
+The same redirect URL serves Sign in with Slack, which members use to link a Slack account whose email is not their Sidago Mail email. It needs no extra scope or setting.
 
 Each request Slack sends is checked against the signing secret: the signature must match and its timestamp must be within five minutes, and the body is capped at 1 MiB. A request that fails is answered `401` and nothing in it is parsed. Each one is answered within Slack's three-second limit, and the work it starts runs afterwards.
 
@@ -92,13 +92,13 @@ The manifest asks for these bot scopes and nothing else. There are no user scope
 
 | Scope | Why |
 |---|---|
-| `app_mentions:read` | Receive `@Michael Mail` mentions in channels |
+| `app_mentions:read` | Receive `@Sidago Mail` mentions in channels |
 | `assistant:write` | Run the assistant pane: its status line and suggested prompts |
 | `channels:history` | Read replies in threads the assistant answers in public channels, and a thread's earlier messages when the bot is mentioned inside it |
 | `channels:read` | List public channels for the channel pickers, and tell whether a channel is shared with another organization |
 | `chat:write` | Post notifications, inbox conversations, answers and approval cards |
 | `chat:write.public` | Post notifications to a public channel the bot has not joined |
-| `commands` | The **Ask Michael Mail about this** message shortcut |
+| `commands` | The **Ask Sidago Mail about this** message shortcut |
 | `groups:history` | The same as `channels:history`, for private channels the bot was invited to |
 | `groups:read` | List the private channels the bot is in for the channel pickers |
 | `im:history` | Read messages sent to the bot in DMs |
@@ -107,7 +107,7 @@ The manifest asks for these bot scopes and nothing else. There are no user scope
 | `mpim:history` | Read a group DM thread's earlier messages when the bot is mentioned in one |
 | `reactions:write` | React to a message it is working on (👀) and mark it done (✅) |
 | `users:read` | Show the name and picture of the Slack account a link button links |
-| `users:read.email` | Read that account's email, which has to match the Michael Mail account confirming the link |
+| `users:read.email` | Read that account's email, which has to match the Sidago Mail account confirming the link |
 
 An install made before the app asked for a scope keeps working with what it has. The dashboard lists the missing scopes and offers **Reconnect**, and the features that need them stay off until then.
 
@@ -124,7 +124,7 @@ The app subscribes to these bot events:
 | `app_home_opened` | Drawing the Home tab |
 | `app_uninstalled`, `tokens_revoked` | Stopping use of a Slack workspace's connection when the app is removed or its token revoked |
 
-It also turns on the **Home** and **Messages** tabs, the assistant view with its suggested prompts and the message shortcut **Ask Michael Mail about this** (callback `ask_michaelmail_about_message`).
+It also turns on the **Home** and **Messages** tabs, the assistant view with its suggested prompts and the message shortcut **Ask Sidago Mail about this** (callback `ask_michaelmail_about_message`).
 
 ## Environment variables
 
@@ -147,7 +147,7 @@ All three need a restart and belong on the backend and the consumer. Treat the c
 <Callout type="warn" title="Slack limits history reads for distributed apps outside the Marketplace">
 Slack heavily rate limits `conversations.history` and `conversations.replies` for commercially distributed apps that are not in the Slack Marketplace and were created after May 2025: at the time of writing, one request a minute returning at most 15 messages. Apps installed only in the workspace that created them (internal apps) are not affected. See Slack's [announcement](https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps).
 
-Michael Mail only makes those calls to read a thread's earlier messages when someone mentions the bot inside a thread or uses **Ask Michael Mail about this**. When Slack limits them, the assistant answers from the message it was given, without the thread around it. Nothing else is affected.
+Sidago Mail only makes those calls to read a thread's earlier messages when someone mentions the bot inside a thread or uses **Ask Sidago Mail about this**. When Slack limits them, the assistant answers from the message it was given, without the thread around it. Nothing else is affected.
 </Callout>
 
 ## The assistant pane

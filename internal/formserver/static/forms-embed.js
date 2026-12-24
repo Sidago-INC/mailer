@@ -1,7 +1,7 @@
-/* Michael Mail Forms embed. Renders auto-resizing iframes for every
+/* Sidago Mail Forms embed. Renders auto-resizing iframes for every
  * <div data-michaelmail-form="ID"> and wires popup triggers for every
  * element with data-michaelmail-popup="ID". The form itself always runs on
- * the Michael Mail origin, so the host page's CSS and scripts cannot break
+ * the Sidago Mail origin, so the host page's CSS and scripts cannot break
  * it and no visitor data flows through the host page. */
 (function () {
   "use strict";

@@ -535,20 +535,20 @@ function SendingSettings() {
 
             <Section
                 eyebrow="Warmup from other services"
-                description="Warmup Michael Mail runs from this workspace never reaches the inbox. When another service also warms these mailboxes, such as Hosted Cloud in a separate workspace or another warmup tool, its mail arrives as ordinary mail. Hide it here. Hidden mail is never stored in the inbox, and mail already there is removed within a few minutes. It stays in the mailbox at your provider, untouched, so the other service keeps working."
+                description="Warmup Sidago Mail runs from this workspace never reaches the inbox. When another service also warms these mailboxes, such as Hosted Cloud in a separate workspace or another warmup tool, its mail arrives as ordinary mail. Hide it here. Hidden mail is never stored in the inbox, and mail already there is removed within a few minutes. It stays in the mailbox at your provider, untouched, so the other service keeps working."
             >
                 {isLoading || !draft ? (
                     <div className="h-7 w-40 rounded bg-slate-100 animate-pulse" />
                 ) : (
                     <>
                         <Row
-                            label="Hide warmup from another Michael Mail"
-                            description="Hides mail carrying a Michael Mail warmup marker that this workspace did not send, for example when the same mailbox also warms in Hosted Cloud or on another instance. Warmup sent from an Outlook or Microsoft 365 mailbox loses its marker in transit, so add a tag below if that is where it comes from."
+                            label="Hide warmup from another Sidago Mail"
+                            description="Hides mail carrying a Sidago Mail warmup marker that this workspace did not send, for example when the same mailbox also warms in Hosted Cloud or on another instance. Warmup sent from an Outlook or Microsoft 365 mailbox loses its marker in transit, so add a tag below if that is where it comes from."
                         >
                             <Toggle
                                 on={externalWarmup.hide_michaelmail_marked}
                                 onChange={(on) => patchExternalWarmup({ hide_michaelmail_marked: on })}
-                                label="Hide warmup from another Michael Mail"
+                                label="Hide warmup from another Sidago Mail"
                             />
                         </Row>
                         <Row

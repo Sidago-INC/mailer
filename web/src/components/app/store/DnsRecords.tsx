@@ -1,4 +1,4 @@
-// A store domain's DNS records in its drawer: list, add, edit and delete, with Michael Mail's own records locked,
+// A store domain's DNS records in its drawer: list, add, edit and delete, with Sidago Mail's own records locked,
 // and a check of what public DNS serves for each one right now.
 import React from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
@@ -113,7 +113,7 @@ export default function DnsRecords({ domain: d, loading, canEdit }: { domain: St
             <p className="text-[11px] text-slate-400 flex items-start gap-1">
                 <LockIcon className="w-3 h-3 mt-px shrink-0" />
                 {hosted
-                    ? `Locked records keep mail${parentOf(d) ? "" : " and the forward"} working. Michael Mail looks after them${parentOf(d) ? `, in the DNS of ${parentOf(d)}` : ""}.`
+                    ? `Locked records keep mail${parentOf(d) ? "" : " and the forward"} working. Sidago Mail looks after them${parentOf(d) ? `, in the DNS of ${parentOf(d)}` : ""}.`
                     : parentOf(d)
                       ? `These records go in the DNS of ${parentOf(d)}, named relative to ${d.name} here. Add or change them there; locked ones are the ones mail needs.`
                       : "Your DNS provider holds this domain's records. Add or change them there; locked ones are the ones mail needs."}
@@ -170,7 +170,7 @@ function RecordRow({ domainId, r, editable, status, onEdit }: { domainId: string
                             <span className="sr-only">Locked</span>
                         </span>
                     </TooltipTrigger>
-                    <TooltipContent side="left">Michael Mail keeps this record for mail delivery, so it is locked.</TooltipContent>
+                    <TooltipContent side="left">Sidago Mail keeps this record for mail delivery, so it is locked.</TooltipContent>
                 </Tooltip>
             ) : editable ? (
                 <span className="shrink-0 flex items-center opacity-100 md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100 transition-opacity">

@@ -13,13 +13,13 @@ import (
 	"michaelmail/internal/pkg/freemail"
 )
 
-// contactName is the person name for a Michael Mail contact.
+// contactName is the person name for a Sidago Mail contact.
 func contactName(c *models.Contact) string {
 	return firstNonEmpty(strings.TrimSpace(c.FirstName+" "+c.LastName), c.Email)
 }
 
-// personBody projects a Michael Mail contact onto a person through the field map,
-// for the fields Michael Mail is allowed to write. Pipedrive splits a name into
+// personBody projects a Sidago Mail contact onto a person through the field map,
+// for the fields Sidago Mail is allowed to write. Pipedrive splits a name into
 // first and last itself, so those two travel as one name.
 func (s *Service) personBody(ctx context.Context, o *org, c *models.Contact, creating bool) map[string]any {
 	body := map[string]any{}
@@ -100,7 +100,7 @@ func (s *Service) ensureOrganization(ctx context.Context, o *org, name, email st
 	return created.ID
 }
 
-// ensureContact returns the Pipedrive person id for a Michael Mail contact, creating
+// ensureContact returns the Pipedrive person id for a Sidago Mail contact, creating
 // the person when the workspace allows it. "" with a nil error means the
 // contact is not in Pipedrive and may not be created.
 func (s *Service) ensureContact(ctx context.Context, o *org, contactID uuid.UUID) (string, *models.CRMContactRecord, error) {
@@ -168,7 +168,7 @@ func (s *Service) ensureContactFor(ctx context.Context, o *org, c *models.Contac
 	return rec.ExternalID, rec, nil
 }
 
-// storeContactRecord mirrors a Pipedrive person onto its Michael Mail contact and
+// storeContactRecord mirrors a Pipedrive person onto its Sidago Mail contact and
 // returns the record before the write, so callers can see what changed.
 func (s *Service) storeContactRecord(ctx context.Context, o *org, contactID uuid.UUID, p *Person) (*models.CRMContactRecord, *models.CRMContactRecord, error) {
 	prev, err := s.d.Repo.GetContactRecord(ctx, o.ID, contactID, provider)
@@ -293,7 +293,7 @@ func (s *Service) ContactView(ctx context.Context, orgID, contactID uuid.UUID) (
 }
 
 // LinkContact finds (or, when allowed, creates) the person in Pipedrive and
-// pulls their deals, activities and notes into Michael Mail.
+// pulls their deals, activities and notes into Sidago Mail.
 func (s *Service) LinkContact(ctx context.Context, orgID, contactID uuid.UUID) (*models.CRMContactView, *errx.Error) {
 	o, xerr := s.mustResolve(ctx, orgID)
 	if xerr != nil {

@@ -296,7 +296,7 @@ func demandOnSender(c *models.Campaign, groups map[repository.SocialDemandGroup]
 	return byAction
 }
 
-// Capacity accepts only the caller's Michael Mail ids. Resolve campaign names locally
+// Capacity accepts only the caller's Sidago Mail ids. Resolve campaign names locally
 // so a linked GraphKit workspace never grants access to a different campaign.
 func (s *Service) Capacity(ctx context.Context, org, id, preview uuid.UUID) (*graphkit.SocialCapacity, error) {
 	a, err := s.live(ctx, org, id)

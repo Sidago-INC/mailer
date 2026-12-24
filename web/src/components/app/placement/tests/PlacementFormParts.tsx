@@ -178,7 +178,7 @@ function ManagedEditor({ copy, onChange, fromStep }: {
             <p className="text-[11.5px] leading-relaxed text-slate-600">
                 {fromStep && "Edit this plain-text copy without changing the saved step. "}
                 Other customers can read this message. Remove personal details, links and placeholders.
-                Michael Mail adds no tracking, signature, attachments or contact data.
+                Sidago Mail adds no tracking, signature, attachments or contact data.
             </p>
             <div>
                 <div className="flex items-center justify-between gap-2">
@@ -314,7 +314,7 @@ export function ManagedDelivery({
                         <Label htmlFor="managed-gap">Gap between emails (minutes)</Label>
                         <TextInput id="managed-gap" type="number" value={gapMinutes} onChange={onGap} className="w-20" invalid={!gapValid} />
                     </div>
-                    <p className="mt-1.5 text-[11.5px] text-slate-500">Choose 5 to 60 whole minutes. Michael Mail adds 20 to 60 seconds to each gap.</p>
+                    <p className="mt-1.5 text-[11.5px] text-slate-500">Choose 5 to 60 whole minutes. Sidago Mail adds 20 to 60 seconds to each gap.</p>
                 </div>
             )}
             {copies > 0 && gapValid && (
@@ -323,12 +323,12 @@ export function ManagedDelivery({
                         One test · {copies} individual emails from {sender}
                     </p>
                     <p>
-                        {pace === "spaced" ? `Sending takes about ${minutes} minutes.` : "Michael Mail queues the emails in quick succession."}
+                        {pace === "spaced" ? `Sending takes about ${minutes} minutes.` : "Sidago Mail queues the emails in quick succession."}
                         {" "}Allow up to 30 minutes after the last send for results. All {copies} emails count toward your sending limits.
                     </p>
                     <p>
                         One test per workspace every seven days is included. Your provider may show recipients in Sent.
-                        Michael Mail reports only provider totals.
+                        Sidago Mail reports only provider totals.
                     </p>
                 </div>
             )}

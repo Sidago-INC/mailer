@@ -1,6 +1,6 @@
 import { DashboardImage } from "@/components/ui/dashboard-image";
 
-// /slack/link?code=…: where the Michael Mail app in Slack sends a member to link
+// /slack/link?code=…: where the Sidago Mail app in Slack sends a member to link
 // their Slack account. Standalone on the auth screen's sky, like /connect.
 
 import React from "react";
@@ -45,7 +45,7 @@ function SlackLinkInner() {
     function onError(err: unknown) {
         const e = err as AppError;
         if (e?.status === 404 || e?.code === "slack_link_invalid") {
-            toast.error("This link has expired. Ask Michael Mail in Slack for a new one.");
+            toast.error("This link has expired. Ask Sidago Mail in Slack for a new one.");
             void preview.refetch();
             return;
         }
@@ -81,7 +81,7 @@ function SlackLinkInner() {
     let content: React.ReactNode;
     if (!code) {
         key = "missing";
-        content = <Problem title="This link is missing its code" body="Open the link from the message Michael Mail sent you in Slack, or mention @Michael Mail to get a new one." />;
+        content = <Problem title="This link is missing its code" body="Open the link from the message Sidago Mail sent you in Slack, or mention @Sidago Mail to get a new one." />;
     } else if (linked) {
         key = "done";
         content = <Done link={linked} p={preview.data} />;
@@ -99,7 +99,7 @@ function SlackLinkInner() {
         content = (
             <Problem
                 title={expired ? "This link has expired" : "Could not open this link"}
-                body={expired ? "Links from Slack work once, for 15 minutes. Mention @Michael Mail in Slack and it will send you a fresh one." : errorMessage(e, "Try again in a moment.")}
+                body={expired ? "Links from Slack work once, for 15 minutes. Mention @Sidago Mail in Slack and it will send you a fresh one." : errorMessage(e, "Try again in a moment.")}
             />
         );
     } else if (!preview.data.is_member) {
@@ -185,9 +185,9 @@ function Review({ p, connecting, verifying, onConnect, onVerify }: { p: SlackLin
     return (
         <div>
             <Pair avatar={p.slack_user_avatar} />
-            <h1 className="mt-6 text-center text-[22px] sm:text-[24px] font-semibold tracking-[-0.03em] leading-[1.15] text-slate-900">Connect Slack to Michael Mail</h1>
+            <h1 className="mt-6 text-center text-[22px] sm:text-[24px] font-semibold tracking-[-0.03em] leading-[1.15] text-slate-900">Connect Slack to Sidago Mail</h1>
             <p className="mt-2 text-center text-[13.5px] text-slate-500 leading-relaxed max-w-sm mx-auto">
-                Michael Mail will answer you in Slack as yourself, with your permissions in <span className="font-medium text-slate-700">{p.organization_name}</span>.
+                Sidago Mail will answer you in Slack as yourself, with your permissions in <span className="font-medium text-slate-700">{p.organization_name}</span>.
             </p>
 
             <div className="mt-6 rounded-xl border border-slate-200 divide-y divide-slate-100">
@@ -209,8 +209,8 @@ function Review({ p, connecting, verifying, onConnect, onVerify }: { p: SlackLin
                             <Logo className="w-4 text-white" />
                         </span>
                     }
-                    label="Michael Mail"
-                    title={p.user_email || "Your Michael Mail account"}
+                    label="Sidago Mail"
+                    title={p.user_email || "Your Sidago Mail account"}
                     sub={p.organization_name}
                 />
             </div>
@@ -239,10 +239,10 @@ function Review({ p, connecting, verifying, onConnect, onVerify }: { p: SlackLin
                 )}
                 <p className="mt-3 text-center text-[12px] text-slate-500 leading-relaxed">
                     {p.email_matches
-                        ? "Your Slack and Michael Mail emails match."
+                        ? "Your Slack and Sidago Mail emails match."
                         : p.verify_available
                           ? "Your Slack email is different, so Slack will confirm this account is yours. It takes one click."
-                          : "Your Slack email is not the one you use for Michael Mail. Sign in to Michael Mail with the email on your Slack profile to link."}
+                          : "Your Slack email is not the one you use for Sidago Mail. Sign in to Sidago Mail with the email on your Slack profile to link."}
                 </p>
             </div>
 
@@ -278,7 +278,7 @@ function Done({ link, p }: { link: SlackUserLink; p?: SlackLinkPreview }) {
             <h1 className="mt-5 text-[22px] sm:text-[24px] font-semibold tracking-[-0.03em] leading-[1.15] text-slate-900">You're connected</h1>
             <p className="mt-2.5 text-[13.5px] text-slate-500 leading-relaxed max-w-sm">
                 <span className="font-medium text-slate-700">{p?.slack_user_name || "Your Slack account"}</span> is linked to{" "}
-                <span className="font-medium text-slate-700">{p?.organization_name || "your Michael Mail workspace"}</span>. Michael Mail sent you a confirmation in Slack and will answer
+                <span className="font-medium text-slate-700">{p?.organization_name || "your Sidago Mail workspace"}</span>. Sidago Mail sent you a confirmation in Slack and will answer
                 anything you asked while linking.
             </p>
             <div className="mt-7 flex flex-wrap items-center justify-center gap-2">

@@ -30,7 +30,7 @@ Warmup gives them signal. Mailboxes that send small volumes, get opens, get repl
 
 ### Gradual volume growth
 
-Start low and ramp slowly. Michael Mail's defaults are 10 emails per day to start, +1 per day, with a ceiling of 40 per day. That ceiling exists on purpose: warmup that climbs to 100/day looks unnatural and starts to look like a bot.
+Start low and ramp slowly. Sidago Mail's defaults are 10 emails per day to start, +1 per day, with a ceiling of 40 per day. That ceiling exists on purpose: warmup that climbs to 100/day looks unnatural and starts to look like a bot.
 
 <WarmupRamp />
 
@@ -40,7 +40,7 @@ Warmup mail should be spread across the working day, with sensible gaps. Sending
 
 ### Conversational behaviour
 
-A real mailbox doesn't only send. It replies. Warmup pools should generate a mix of new sends and replies to existing threads. Michael Mail defaults to a 30% reply rate within the pool, tunable per mailbox.
+A real mailbox doesn't only send. It replies. Warmup pools should generate a mix of new sends and replies to existing threads. Sidago Mail defaults to a 30% reply rate within the pool, tunable per mailbox.
 
 ### Quality recipients
 
@@ -48,9 +48,9 @@ Warmup recipients should be other warmed, healthy mailboxes: not free trial mail
 
 ### Token verification
 
-Every warmup message Michael Mail sends carries a verification token that is single-use and bound to its recipient, so warmup mail cannot be replayed or redirected. Nothing is held against a mailbox for the tokens that arrive in its inbox, which anyone can send it. What is held against it is what it does to warmup mail it verifiably received: deleting it, or flagging it as spam. Enough of that, or a poor enough spam-placement or complaint rate, and the mailbox leaves the pool until it requalifies.
+Every warmup message Sidago Mail sends carries a verification token that is single-use and bound to its recipient, so warmup mail cannot be replayed or redirected. Nothing is held against a mailbox for the tokens that arrive in its inbox, which anyone can send it. What is held against it is what it does to warmup mail it verifiably received: deleting it, or flagging it as spam. Enough of that, or a poor enough spam-placement or complaint rate, and the mailbox leaves the pool until it requalifies.
 
-A token carried in a header only works if the header survives delivery, and not every provider passes custom headers through. Michael Mail records the subject and the provider-assigned message identifier for each send as well, so a warmup email whose header was stripped in transit is still recognized at the recipient rather than being treated as ordinary mail.
+A token carried in a header only works if the header survives delivery, and not every provider passes custom headers through. Sidago Mail records the subject and the provider-assigned message identifier for each send as well, so a warmup email whose header was stripped in transit is still recognized at the recipient rather than being treated as ordinary mail.
 
 ## What bad warmup looks like
 
@@ -69,7 +69,7 @@ What matters is not _finishing_ warmup: it's running it indefinitely at a low vo
 
 Free warmup pools are useful for testing but mix higher-risk participants. Paid pools should be stricter: only vetted, monitored mailboxes participate, and misbehaving senders are quarantined fast.
 
-In Michael Mail, free-tier mailboxes never silently appear in the Regular pool, and Regular pool mailboxes reach the Premium pool only by meeting its placement bar for a slot the workspace holds. Even dedicated-worker customers participate in the Regular pool by default. Dedicated infrastructure isn't a reputation shortcut, it's an isolation tool.
+In Sidago Mail, free-tier mailboxes never silently appear in the Regular pool, and Regular pool mailboxes reach the Premium pool only by meeting its placement bar for a slot the workspace holds. Even dedicated-worker customers participate in the Regular pool by default. Dedicated infrastructure isn't a reputation shortcut, it's an isolation tool.
 
 ## When to quarantine a mailbox
 

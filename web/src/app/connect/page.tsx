@@ -34,7 +34,7 @@ export default function ConnectPage() {
                         Hosted Cloud no longer links self-hosted instances
                     </h1>
                     <p className="mt-3 text-[13.5px] leading-relaxed text-slate-500">
-                        Connections made earlier keep working, and Settings shows them under Linked instances. To warm mailboxes in the Michael Mail pool,
+                        Connections made earlier keep working, and Settings shows them under Linked instances. To warm mailboxes in the Sidago Mail pool,
                         connect them to a workspace here.
                     </p>
                     <div className="mt-6 flex flex-wrap items-center gap-2">

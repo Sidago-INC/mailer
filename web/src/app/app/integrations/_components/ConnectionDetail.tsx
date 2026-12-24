@@ -283,7 +283,7 @@ export default function ConnectionDetail({
 
                     {crmObject && !crmHome && conn.provider !== "salesforce" && (
                         <div className="px-5 py-4 space-y-3">
-                            <SectionTitle description={`What each ${crmObject.label?.toLowerCase() || "record"} gets when Michael Mail sends it.`}>
+                            <SectionTitle description={`What each ${crmObject.label?.toLowerCase() || "record"} gets when Sidago Mail sends it.`}>
                                 Field mapping
                             </SectionTitle>
                             <FieldMappingsBlock connectionId={conn.id} object={crmObject} />
@@ -301,7 +301,7 @@ export default function ConnectionDetail({
 
                     {(conn.provider === "calendly" || conn.provider === "cal_com") && (
                         <div className="px-5 py-4 space-y-3">
-                            <SectionTitle description="Where the provider sends bookings, and how Michael Mail knows they are real.">
+                            <SectionTitle description="Where the provider sends bookings, and how Sidago Mail knows they are real.">
                                 Booking notifications
                             </SectionTitle>
                             <InboundRotateBlock connection={conn} />

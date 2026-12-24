@@ -7,7 +7,7 @@
         "action": {
           "$ref": "#/definitions/element-select",
           "options": {
-            "label": "Michael Mail campaigns",
+            "label": "Sidago Mail campaigns",
             "isRequired": true,
             "items": [
               { "label": "Pause every campaign", "value": "pause" },

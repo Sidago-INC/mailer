@@ -1,7 +1,7 @@
 // Package displayname is the one set of rules for a name a person chooses for
 // themselves or their workspace. Those names are shown to other people,
 // including in platform email, where a client turns anything that looks like
-// an address into a live link under Michael Mail's sender. So a name carries text
+// an address into a live link under Sidago Mail's sender. So a name carries text
 // and nothing a mail client, browser or terminal would act on.
 package displayname
 

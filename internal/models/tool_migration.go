@@ -34,7 +34,7 @@ type ToolMigrationInFlight string
 
 const (
 	// ToolMigrationContinue is refused: picking a lead up mid-sequence would
-	// need Michael Mail to record sends it never made.
+	// need Sidago Mail to record sends it never made.
 	ToolMigrationContinue ToolMigrationInFlight = "continue"
 	// ToolMigrationRestart enrolls the lead from the first step.
 	ToolMigrationRestart ToolMigrationInFlight = "restart"
@@ -100,7 +100,7 @@ const (
 	ToolMigrationTargetCanceled ToolMigrationTargetStatus = "canceled"
 )
 
-// ToolMigrationTarget is one source workspace brought into one Michael Mail workspace.
+// ToolMigrationTarget is one source workspace brought into one Sidago Mail workspace.
 type ToolMigrationTarget struct {
 	ID             uuid.UUID                 `json:"id"`
 	MigrationID    uuid.UUID                 `json:"migration_id"`
@@ -179,7 +179,7 @@ type NewToolMigration struct {
 // StartToolMigration is the choice of what to bring over, and where.
 type StartToolMigration struct {
 	Options ToolMigrationOptions `json:"options"`
-	// Targets maps source workspaces onto Michael Mail workspaces. A workspace's
+	// Targets maps source workspaces onto Sidago Mail workspaces. A workspace's
 	// own migration sends none: every source workspace lands in it. An
 	// agency names each, either an existing client or a new one to create.
 	Targets []ToolMigrationTargetChoice `json:"targets,omitempty"`

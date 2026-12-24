@@ -1,5 +1,5 @@
 // Prebuilt automation starting points. Each is a full graph the "New automation"
-// menu / empty state can instantiate. They lean on native (Michael Mail built-in)
+// menu / empty state can instantiate. They lean on native (Sidago Mail built-in)
 // actions so they work without any external connection — the user just fills in
 // the specifics (which tag, which pipeline) the template can't know.
 

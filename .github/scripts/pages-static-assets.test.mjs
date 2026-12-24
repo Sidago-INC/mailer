@@ -30,7 +30,7 @@ function fixture(app, fn) {
     const target = staticAssetsMatrix(projects, JSON.stringify([{ project: app === "web" ? "dashboard" : app, worker: "fixture", domains: [] }])).include[0];
     const output = join(root, target.output_dir);
     mkdirSync(output, { recursive: true });
-    writeFileSync(join(output, "index.html"), "<h1>Michael Mail fixture</h1>");
+    writeFileSync(join(output, "index.html"), "<h1>Sidago Mail fixture</h1>");
     for (const name of ["_headers", "_redirects", "404.html"]) {
       try { cpSync(new URL(`../../${app}/public/${name}`, import.meta.url), join(output, name)); } catch (error) { if (error.code !== "ENOENT") throw error; }
     }

@@ -241,7 +241,7 @@ type DomainConnection struct {
 	ExpiresAt          *time.Time `json:"expires_at"`
 	CheckedAt          *time.Time `json:"checked_at"`
 	CurrentNameservers []string   `json:"current_nameservers"`
-	// DNSProvider is who serves the domain's DNS when the customer hosts it; nil when unknown or on Michael Mail's nameservers.
+	// DNSProvider is who serves the domain's DNS when the customer hosts it; nil when unknown or on Sidago Mail's nameservers.
 	DNSProvider *DNSProvider `json:"dns_provider"`
 	// RecordsCheck is the last check of records added by hand; nil for any other method.
 	RecordsCheck *RecordsCheck `json:"records_check"`
@@ -301,7 +301,7 @@ type Domain struct {
 // ConnectRequest is the body of POST /v1/store/domains/connect.
 type ConnectRequest struct {
 	Domain string `json:"domain"`
-	// Method is nameservers (move the domain's DNS here) or cloudflare (Michael Mail writes the records in
+	// Method is nameservers (move the domain's DNS here) or cloudflare (Sidago Mail writes the records in
 	// the workspace's Cloudflare account). manual, records added by hand, is refused.
 	Method string `json:"method"`
 	// CloudflareAccountID is required for cloudflare.
@@ -324,11 +324,11 @@ type Mailbox struct {
 	AfterFirstYearMonthlyMicros int64      `json:"after_first_year_monthly_micros,omitempty"`
 	PaidThrough                 time.Time  `json:"paid_through"`
 	CancelsAt                   *time.Time `json:"cancels_at"`
-	// CancelledAt is when the ended mailbox was switched off in Michael Mail; its history stays until disconnected.
+	// CancelledAt is when the ended mailbox was switched off in Sidago Mail; its history stays until disconnected.
 	CancelledAt    *time.Time `json:"cancelled_at"`
 	EmailAccountID *uuid.UUID `json:"email_account_id"`
 	ConnectState   string     `json:"connect_state"`
-	// ActionRequired is microsoft_consent while the domain's Microsoft 365 administrator has not approved Michael Mail, else null.
+	// ActionRequired is microsoft_consent while the domain's Microsoft 365 administrator has not approved Sidago Mail, else null.
 	ActionRequired *string `json:"action_required"`
 	// ActionReason is why the automatic approval left it to the administrator, set only with ActionRequired.
 	ActionReason *string `json:"action_reason"`
@@ -363,7 +363,7 @@ type Page[T any] struct {
 	Pagination Pagination `json:"pagination"`
 }
 
-// Pagination is the list cursor shape every Michael Mail list uses.
+// Pagination is the list cursor shape every Sidago Mail list uses.
 type Pagination struct {
 	NextCursor *string `json:"next_cursor"`
 	HasMore    bool    `json:"has_more"`

@@ -119,7 +119,7 @@ type uniboxService struct {
 	bodies           *repository.MessageBodyRepository
 	// publisher relays read/unread changes and filings out to the mailbox
 	// providers. Optional: without it the unibox still works and only
-	// Michael Mail's own copy changes.
+	// Sidago Mail's own copy changes.
 	publisher events.Publisher
 	// overview shares one overview computation per organization between concurrent readers.
 	overview *overviewCache

@@ -22,8 +22,8 @@ const (
 func newRootCmd(f *Factory) *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "michaelmail <command> <subcommand> [flags]",
-		Short: "Michael Mail from the command line",
-		Long: `Work with Michael Mail from your terminal.
+		Short: "Sidago Mail from the command line",
+		Long: `Work with Sidago Mail from your terminal.
 
 Sign in once with ` + "`michaelmail auth login`" + `, then drive campaigns, contacts,
 mailboxes and the inbox as yourself. Everything the CLI can do is bounded by
@@ -64,7 +64,7 @@ the scopes you approved, on the hosted service or on your own instance.`,
 		&cobra.Group{ID: groupCore, Title: "Getting started"},
 		&cobra.Group{ID: groupWork, Title: "Doing the work"},
 		&cobra.Group{ID: groupData, Title: "Your data"},
-		&cobra.Group{ID: groupDevelop, Title: "Building on Michael Mail"},
+		&cobra.Group{ID: groupDevelop, Title: "Building on Sidago Mail"},
 		&cobra.Group{ID: groupSetup, Title: "Setting up the CLI"},
 	)
 

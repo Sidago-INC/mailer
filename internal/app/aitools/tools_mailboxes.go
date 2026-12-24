@@ -113,7 +113,7 @@ func (d Deps) registerMailboxTools(r *Registry) {
 
 	r.Register(Tool{
 		Name:        "disconnect_mailbox",
-		Description: "Remove a mailbox from Michael Mail and stop all sending from it. Only on explicit request. Verify the address first and ask in chat if the selection is unclear. This leaves its provider subscription intact.",
+		Description: "Remove a mailbox from Sidago Mail and stop all sending from it. Only on explicit request. Verify the address first and ask in chat if the selection is unclear. This leaves its provider subscription intact.",
 		InputSchema: objectSchema(map[string]any{
 			"email_account_id": strProp("The mailbox UUID."),
 		}, "email_account_id"),
@@ -155,16 +155,16 @@ func mailboxSettingProps() map[string]any {
 		"campaign_limit":        intProp("Cold-email safety ceiling across all campaigns, 0 to 5000, default 50. Separate from the configurable daily sending-plan target (new mailboxes: 28-32/day, about 30). The lower limit wins."),
 		"min_wait_time":         intProp("Minimum seconds between sends."),
 		"warmup":                boolProp("Enable or disable warmup."),
-		"warmup_volume_mode":    enumProp("auto lets Michael Mail run the recommended ramp and give live campaigns the send slots they need; manual follows warmup_base, warmup_increase and warmup_max exactly. Setting any of those three switches to manual.", "auto", "manual"),
+		"warmup_volume_mode":    enumProp("auto lets Sidago Mail run the recommended ramp and give live campaigns the send slots they need; manual follows warmup_base, warmup_increase and warmup_max exactly. Setting any of those three switches to manual.", "auto", "manual"),
 		"warmup_base":           intProp("Warmup starting emails/day. Switches the mailbox to manual."),
 		"warmup_max":            intProp("Warmup ceiling emails/day. Switches the mailbox to manual."),
 		"warmup_increase":       intProp("Warmup daily ramp increment. Switches the mailbox to manual."),
 		"warmup_reply_rate":     intProp("Warmup reply rate percent."),
 		"warmup_days":           intProp("Warmup active days bitmask."),
 		"warmup_placement":      enumProp("Where warmup mail is filed in the mailbox itself.", "folder", "inbox", "archive"),
-		"warmup_folder":         strProp("Folder (Gmail label) for warmup mail when warmup_placement is folder. Empty string means the instance default, Michael Mail."),
-		"warmup_retention_days": intProp("Days warmup mail stays in the mailbox before Michael Mail deletes it, wherever warmup_placement keeps it: 3 to 3650, or 0 to follow the instance setting."),
-		"external_warmup":       boolProp("true marks the mailbox as warmed by another service, so the Advisor stops flagging it for cold sending with Michael Mail warmup off. Changes nothing else."),
+		"warmup_folder":         strProp("Folder (Gmail label) for warmup mail when warmup_placement is folder. Empty string means the instance default, Sidago Mail."),
+		"warmup_retention_days": intProp("Days warmup mail stays in the mailbox before Sidago Mail deletes it, wherever warmup_placement keeps it: 3 to 3650, or 0 to follow the instance setting."),
+		"external_warmup":       boolProp("true marks the mailbox as warmed by another service, so the Advisor stops flagging it for cold sending with Sidago Mail warmup off. Changes nothing else."),
 	}
 }
 

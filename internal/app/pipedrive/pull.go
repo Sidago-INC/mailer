@@ -368,7 +368,7 @@ func recentlyCreated(d *Deal) bool {
 }
 
 // mirrorDeal writes one deal. mirrored is false when its stage is not one
-// Michael Mail knows (a pipeline the workspace chose not to mirror).
+// Sidago Mail knows (a pipeline the workspace chose not to mirror).
 func (s *Service) mirrorDeal(ctx context.Context, o *org, d *Deal, contactID *uuid.UUID) (created, mirrored bool, err error) {
 	if d.IsDeleted || d.Status == "deleted" || !s.pipelineWanted(o, d.PipelineID) {
 		return false, true, s.d.Repo.DeleteMirrored(ctx, o.ID, provider, models.CRMObjectDeal, id(d.ID))
@@ -413,7 +413,7 @@ func (s *Service) mirrorDeal(ctx context.Context, o *org, d *Deal, contactID *uu
 	return created, err == nil, err
 }
 
-// localContacts maps Pipedrive person ids to Michael Mail contacts, linking any
+// localContacts maps Pipedrive person ids to Sidago Mail contacts, linking any
 // unlinked ones that match by email.
 func (s *Service) localContacts(ctx context.Context, o *org, people []int64) (map[int64]uuid.UUID, error) {
 	out := map[int64]uuid.UUID{}
@@ -447,7 +447,7 @@ func (s *Service) localContacts(ctx context.Context, o *org, people []int64) (ma
 	return out, nil
 }
 
-// linkPersons stores the persons that match a Michael Mail contact by email.
+// linkPersons stores the persons that match a Sidago Mail contact by email.
 func (s *Service) linkPersons(ctx context.Context, o *org, persons []Person, into map[int64]uuid.UUID) error {
 	emails := make([]string, 0, len(persons))
 	for i := range persons {
@@ -473,14 +473,14 @@ func (s *Service) linkPersons(ctx context.Context, o *org, persons []Person, int
 }
 
 // isEmailLog reports an activity that records an email rather than asks for
-// one: Michael Mail's own logged sends and replies, and any done email activity.
+// one: Sidago Mail's own logged sends and replies, and any done email activity.
 func isEmailLog(a *Activity) bool {
 	return a.Done && a.Type == "email"
 }
 
 // pullActivities mirrors the activities owned by Pipedrive users who are
 // workspace members: each member's Pipedrive activities appear on their
-// Michael Mail Tasks page.
+// Sidago Mail Tasks page.
 func (s *Service) pullActivities(ctx context.Context, o *org) {
 	owners, err := s.d.Repo.ListOwners(ctx, o.ID, provider)
 	if err != nil {
@@ -601,7 +601,7 @@ func (s *Service) mirrorActivity(ctx context.Context, o *org, a *Activity, conta
 	if body := htmlToText(a.Note); body != "" {
 		in.Description = &body
 	}
-	// Pipedrive knows done and not done; Michael Mail's finer states and priority
+	// Pipedrive knows done and not done; Sidago Mail's finer states and priority
 	// survive a pull while they agree with it.
 	if l, _ := s.d.Repo.GetLinkByExternal(ctx, o.ID, provider, models.CRMObjectTask, id(a.ID)); l != nil {
 		if cur, err := s.d.CRM.GetCRMTask(ctx, o.ID, l.LocalID); err == nil && cur != nil {
@@ -631,7 +631,7 @@ func firstTime(ts ...*time.Time) *time.Time {
 	return ptrNow()
 }
 
-// pullPersons reads persons changed in Pipedrive and updates the ones Michael Mail
+// pullPersons reads persons changed in Pipedrive and updates the ones Sidago Mail
 // has: owner, labels, organization, opt-out and mapped fields.
 func (s *Service) pullPersons(ctx context.Context, o *org) {
 	since, err := s.d.Repo.GetCursor(ctx, o.ID, provider, cursorPersons)
@@ -639,7 +639,7 @@ func (s *Service) pullPersons(ctx context.Context, o *org) {
 		return
 	}
 	if since == nil {
-		// Nothing to catch up on: contacts link as Michael Mail meets them.
+		// Nothing to catch up on: contacts link as Sidago Mail meets them.
 		s.recordRun(ctx, o, cursorPersons, ptrNow(), nil)
 		return
 	}
@@ -684,7 +684,7 @@ func (s *Service) pullPersons(ctx context.Context, o *org) {
 }
 
 // applyContact stores a pulled person, copies the fields Pipedrive owns onto
-// the Michael Mail contact, and runs the exit rules on what changed.
+// the Sidago Mail contact, and runs the exit rules on what changed.
 func (s *Service) applyContact(ctx context.Context, o *org, contactID uuid.UUID, p *Person) error {
 	rec, prev, err := s.storeContactRecord(ctx, o, contactID, p)
 	if err != nil {

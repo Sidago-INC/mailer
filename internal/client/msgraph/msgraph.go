@@ -1,4 +1,4 @@
-// Package msgraph is a thin Microsoft Graph mail client for Michael Mail's
+// Package msgraph is a thin Microsoft Graph mail client for Sidago Mail's
 // Outlook/Microsoft 365 mailboxes. It mirrors the shape of internal/client/goog
 // (the Gmail API client): a per-mailbox Client with OnMessage* callbacks, an
 // OAuth2 token source that persists refreshes, RAW MIME sending, delta-based
@@ -62,7 +62,7 @@ type Client struct {
 	ImmutableIDs bool
 	idMu         sync.RWMutex
 
-	// folderIDs caches resolved folder ids (e.g. the created "Michael Mail" folder)
+	// folderIDs caches resolved folder ids (e.g. the created "Sidago Mail" folder)
 	// so we don't re-list on every warmup action.
 	folderIDs map[string]string
 	mu        sync.Mutex

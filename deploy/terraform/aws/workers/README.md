@@ -99,7 +99,7 @@ target falls, so placement steers new mailboxes elsewhere. The fleet shrinks one
 the fullest worker's memory and the busiest worker's CPU have all stayed low
 for `fleet_scale_in_after_hours`; missing data never counts as low.
 
-The backend publishes those metrics to `Michael Mail/Fleet` with the dimension
+The backend publishes those metrics to `Sidago Mail/Fleet` with the dimension
 `Fleet=<name>` when `FLEET_METRICS_CLOUDWATCH=<name>` is set on it, and its role
 needs `cloudwatch:PutMetricData`. Each worker's `node.local.env` gets
 `MICHAELMAIL_WORKER_CAPACITY=auto` by default, so it sizes its mailbox target from

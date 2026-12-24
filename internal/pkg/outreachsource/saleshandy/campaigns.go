@@ -264,7 +264,7 @@ func (s *session) schedule(ctx context.Context, id string) (schedule, bool, erro
 	return sc, ok, nil
 }
 
-// toSchedule keeps the widest daily window, since Michael Mail has one window for every day.
+// toSchedule keeps the widest daily window, since Sidago Mail has one window for every day.
 func toSchedule(sc schedule, tz string) (*source.Schedule, string) {
 	if sc.Timezone != "" {
 		tz = sc.Timezone
@@ -460,7 +460,7 @@ func mapSteps(steps []step) ([]source.Step, []string) {
 		out = append(out, ms)
 	}
 	if dropped {
-		notes = append(notes, "Signature tags were removed; Michael Mail adds the mailbox signature itself.")
+		notes = append(notes, "Signature tags were removed; Sidago Mail adds the mailbox signature itself.")
 	}
 	if preheader {
 		notes = append(notes, "Email preheaders are not brought over.")

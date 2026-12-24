@@ -3,7 +3,7 @@ title: "White-label"
 description: "Put your own brand, domain, theme and website on the pages your clients see: connect links, shared reports, report emails, forms and the dashboard on your own domain."
 ---
 
-White-label puts your brand on every page a client sees instead of Michael Mail's. It covers the [client connect page](./agencies.mdx#client-connect-links), [shared reports](./client-reports.mdx) and their emails, [hosted forms](./forms.mdx), the unsubscribe page and, for clients you invite into the dashboard, the dashboard itself.
+White-label puts your brand on every page a client sees instead of Sidago Mail's. It covers the [client connect page](./agencies.mdx#client-connect-links), [shared reports](./client-reports.mdx) and their emails, [hosted forms](./forms.mdx), the unsubscribe page and, for clients you invite into the dashboard, the dashboard itself.
 
 On [iPhone and iPad](./mobile.mdx#open-a-client-workspace), open **Workspace tools > Agency > Branding** for the agency’s brand and portal domain. For an individual workspace, choose **Workspace tools > Workspace** and open its brand settings.
 
@@ -37,7 +37,7 @@ A workspace's public pages show the first brand that is set:
 
 1. The workspace's own brand, from **Settings > Branding**.
 2. Its agency's brand, from **Agency > Branding**.
-3. The brand of the Michael Mail instance itself.
+3. The brand of the Sidago Mail instance itself.
 
 A workspace brand replaces the agency's as a whole: setting only a colour in a client workspace shows that colour with no logo, not the agency's logo in a new colour. **Use agency brand** removes the workspace's brand so it inherits again.
 
@@ -88,7 +88,7 @@ Each link is a full `https://` address. They are shown on your sign-in page and 
 
 ## Powered by
 
-Client pages end with a small "Powered by Michael Mail" line. Removing it is part of full white-label:
+Client pages end with a small "Powered by Sidago Mail" line. Removing it is part of full white-label:
 
 | Plan | Logo and colour | Own domain | Remove "Powered by" |
 |---|---|---|---|
@@ -103,7 +103,7 @@ A self-hosted instance that sets no `EMAIL_BRAND_*` website shows no "Powered by
 
 ## Your own domain
 
-Connect pages and shared reports are served by Michael Mail's portal service. Without a domain of your own they live on the shared portal address: `portal.michaelmail.invalid` on Michael Mail Cloud, or the address a self-hosted instance set as `PORTAL_DOMAIN`.
+Connect pages and shared reports are served by Sidago Mail's portal service. Without a domain of your own they live on the shared portal address: `portal.michaelmail.invalid` on Sidago Mail Cloud, or the address a self-hosted instance set as `PORTAL_DOMAIN`.
 
 An agency can serve them on a subdomain it owns instead. Set a **Portal domain** under **Agency > Branding**, such as `portal.youragency.com`, and every client's connect links and reports are built on it. Form links are never built on it: they stay on the client's [forms domain](./forms.mdx#custom-domain) or the shared forms host. A workspace's forms domain serves that workspace's forms only, never its connect links or reports.
 
@@ -111,21 +111,21 @@ Add the two records the page shows, then select **Save and verify**:
 
 | Type | Name | Value |
 |---|---|---|
-| CNAME | `portal.youragency.com` | the shared portal address: `portal.michaelmail.invalid` on Michael Mail Cloud (a self-hosted instance shows its own) |
+| CNAME | `portal.youragency.com` | the shared portal address: `portal.michaelmail.invalid` on Sidago Mail Cloud (a self-hosted instance shows its own) |
 | TXT | `_michaelmail.portal.youragency.com` | the `michaelmail-verify=...` value the page shows |
 
-The TXT record is needed only the first time. Links keep working on the shared portal address until the records resolve, and Michael Mail re-checks every hour.
+The TXT record is needed only the first time. Links keep working on the shared portal address until the records resolve, and Sidago Mail re-checks every hour.
 
-HTTPS is set up for you once the domain verifies. On Michael Mail Cloud the certificate is issued through Cloudflare, usually within a few minutes. If Cloudflare needs one more proof of the domain first, the page lists a third record, a TXT at `_cf-custom-hostname.portal.youragency.com` (the API returns it in `portal_domain.edge_records`). Add it while it is listed; it goes away once the domain is live. A self-hosted instance obtains the certificate itself the first time the domain is opened.
+HTTPS is set up for you once the domain verifies. On Sidago Mail Cloud the certificate is issued through Cloudflare, usually within a few minutes. If Cloudflare needs one more proof of the domain first, the page lists a third record, a TXT at `_cf-custom-hostname.portal.youragency.com` (the API returns it in `portal_domain.edge_records`). Add it while it is listed; it goes away once the domain is live. A self-hosted instance obtains the certificate itself the first time the domain is opened.
 
 A portal domain serves only its own agency's clients. Another workspace's connect link or report on your domain answers "not found", and so does any of yours on another agency's domain. Every form answers "not found" there too, because form links are never built on it. The shared portal address serves any workspace's connect links and reports and nothing else: no dashboard and no forms.
 
 ## The dashboard on your portal domain
 
-Once an agency's portal domain verifies, it also serves the full dashboard. Your clients sign in at `https://portal.youragency.com` and use the same dashboard as on Michael Mail's address, in your brand:
+Once an agency's portal domain verifies, it also serves the full dashboard. Your clients sign in at `https://portal.youragency.com` and use the same dashboard as on Sidago Mail's address, in your brand:
 
 - your logo and name on the sign-in page, in the header and menu, in the browser tab title and as its icon, in your accent colour, and in your [portal theme](#portal-theme) when you set one
-- no Michael Mail name or links, and a small "Powered by" line under the sign-in form only while your plan keeps it (see [Powered by](#powered-by))
+- no Sidago Mail name or links, and a small "Powered by" line under the sign-in form only while your plan keeps it (see [Powered by](#powered-by))
 - the workspace picker lists only your client workspaces, plus the [agency view](./agencies.mdx#the-agency-view) for your staff, who land there when they sign in. Any other workspace a person belongs to is reachable on the main address
 - mailbox connections, integrations and single sign-on (Google, Apple or your identity provider) return to your domain when they finish
 
@@ -180,10 +180,10 @@ Connect and report pages allow framing from any site. Forms keep their own **Emb
 
 Who sees which brand in the dashboard header and menu, in its accent colour:
 
-- **Members of an agency client who are not agency staff** (the client's own team) see the workspace's brand, or the agency's when the workspace sets none. With neither set, they see the agency's name. The workspace menu says **Managed by** and the agency's name, and Michael Mail's plan, trial, balance and release prompts are hidden, because the agency pays.
-- **A member restricted to selected campaigns and mailboxes** (see [access scope](./team-roles.mdx#access-scope)) sees the workspace's brand, or its agency's, when one is set, with the same prompts hidden. With no brand set, they see Michael Mail.
-- **Agency staff** keep Michael Mail's dashboard inside a client, with the agency's mark and a way back to the [agency view](./agencies.mdx#the-agency-view) at the left of the header.
-- **Everyone in a workspace outside any agency** sees Michael Mail, unless they are restricted members of a branded workspace.
+- **Members of an agency client who are not agency staff** (the client's own team) see the workspace's brand, or the agency's when the workspace sets none. With neither set, they see the agency's name. The workspace menu says **Managed by** and the agency's name, and Sidago Mail's plan, trial, balance and release prompts are hidden, because the agency pays.
+- **A member restricted to selected campaigns and mailboxes** (see [access scope](./team-roles.mdx#access-scope)) sees the workspace's brand, or its agency's, when one is set, with the same prompts hidden. With no brand set, they see Sidago Mail.
+- **Agency staff** keep Sidago Mail's dashboard inside a client, with the agency's mark and a way back to the [agency view](./agencies.mdx#the-agency-view) at the left of the header.
+- **Everyone in a workspace outside any agency** sees Sidago Mail, unless they are restricted members of a branded workspace.
 - **On an agency's portal domain**, everyone sees the agency's brand, staff included. See [the dashboard on your portal domain](#the-dashboard-on-your-portal-domain).
 
 Names are shown as plain text and follow the same rules as workspace names.

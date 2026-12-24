@@ -23,7 +23,7 @@ import (
 
 const hookUser = "michaelmail"
 
-// hookObjects are the records whose changes Michael Mail mirrors.
+// hookObjects are the records whose changes Sidago Mail mirrors.
 var hookObjects = []string{"deal", "person", "activity", "note", "stage", "pipeline"}
 
 // WebhookPath is where Pipedrive delivers a connection's webhooks.
@@ -58,12 +58,12 @@ func (s *Service) hooksLive(ctx context.Context, orgID uuid.UUID) bool {
 	return s.marked(ctx, hooksKey(orgID))
 }
 
-// ensureWebhooks registers the webhooks Michael Mail needs that are missing.
+// ensureWebhooks registers the webhooks Sidago Mail needs that are missing.
 func (s *Service) ensureWebhooks(ctx context.Context, o *org) {
 	url := s.hookURL(o.ConnID)
 	if url == "" {
 		_ = s.d.Repo.SetCursor(ctx, o.ID, provider, "webhooks", nil,
-			"Instant updates need this instance reachable over HTTPS. Michael Mail checks Pipedrive every few minutes instead.")
+			"Instant updates need this instance reachable over HTTPS. Sidago Mail checks Pipedrive every few minutes instead.")
 		return
 	}
 	existing, err := o.Client.Webhooks(ctx)
@@ -92,7 +92,7 @@ func (s *Service) ensureWebhooks(ctx context.Context, o *org) {
 			"subscription_url":   url,
 			"event_action":       "*",
 			"event_object":       obj,
-			"name":               "Michael Mail " + obj + " sync",
+			"name":               "Sidago Mail " + obj + " sync",
 			"http_auth_user":     hookUser,
 			"http_auth_password": s.hookPassword(o.ConnID),
 			"version":            "2.0",
@@ -108,7 +108,7 @@ func (s *Service) ensureWebhooks(ctx context.Context, o *org) {
 func (s *Service) hooksFailed(ctx context.Context, o *org, err error) {
 	msg := s.userError(ctx, o, err).Message
 	if ae, ok := AsAPIError(err); ok && ae.Status == 403 {
-		msg = "Pipedrive did not let Michael Mail add webhooks for the connected user. Michael Mail checks Pipedrive every few minutes instead."
+		msg = "Pipedrive did not let Sidago Mail add webhooks for the connected user. Sidago Mail checks Pipedrive every few minutes instead."
 	}
 	if s.d.Cache != nil {
 		s.d.Cache.Del(ctx, hooksKey(o.ID))
@@ -129,7 +129,7 @@ func webhookActive(v any) bool {
 	return true
 }
 
-// Left removes Michael Mail's webhooks from the company the workspace stopped using.
+// Left removes Sidago Mail's webhooks from the company the workspace stopped using.
 func (s *Service) Left(ctx context.Context, orgID, connID uuid.UUID) {
 	if s.d.Cache != nil {
 		s.d.Cache.Del(ctx, hooksKey(orgID))

@@ -1,4 +1,4 @@
-// The Michael Mail geometric mark. Single-path, inherits color via currentColor so
+// The Sidago Mail geometric mark. Single-path, inherits color via currentColor so
 // it works on light or dark surfaces. Mirrors the wordmark used on the
 // marketing site and dashboard so the admin app shares one brand.
 

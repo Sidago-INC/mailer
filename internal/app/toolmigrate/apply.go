@@ -396,7 +396,7 @@ func (p *campaignPlan) note(format string, args ...any) {
 
 var hhmm = regexp.MustCompile(`^([01]\d|2[0-3]):[0-5]\d$`)
 
-// buildCampaign maps a source campaign onto a draft Michael Mail campaign.
+// buildCampaign maps a source campaign onto a draft Sidago Mail campaign.
 func (r *run) buildCampaign(c source.Campaign, name string) (*models.CreateCampaign, *campaignPlan) {
 	plan := &campaignPlan{}
 	data := &models.CreateCampaign{Name: name, Description: truncate("Imported from "+r.label, 300)}
@@ -420,7 +420,7 @@ func (r *run) buildCampaign(c source.Campaign, name string) (*models.CreateCampa
 			emptyCopy = true
 		}
 		subject, body = safeCopy(subject, body, main.HTML, func() {
-			plan.note("step %d had merge fields Michael Mail could not read, so they were removed. Check the copy before launching.", i+1)
+			plan.note("step %d had merge fields Sidago Mail could not read, so they were removed. Check the copy before launching.", i+1)
 		})
 		seq := models.CreateSequenceInput{Name: fmt.Sprintf("Step %d", i+1), Subject: subject}
 		if main.HTML {
@@ -444,7 +444,7 @@ func (r *run) buildCampaign(c source.Campaign, name string) (*models.CreateCampa
 			}
 			if days > maxWaitDays {
 				days = maxWaitDays
-				plan.note("the wait before step %d was shortened to %d days, the longest Michael Mail allows.", i+2, maxWaitDays)
+				plan.note("the wait before step %d was shortened to %d days, the longest Sidago Mail allows.", i+2, maxWaitDays)
 			}
 			seq.WaitAfter = &days
 		}
@@ -460,7 +460,7 @@ func (r *run) buildCampaign(c source.Campaign, name string) (*models.CreateCampa
 	return data, plan
 }
 
-// schedule copies the sending window when it is one Michael Mail can hold.
+// schedule copies the sending window when it is one Sidago Mail can hold.
 func (r *run) schedule(sc *source.Schedule, data *models.CreateCampaign, plan *campaignPlan) {
 	if sc == nil {
 		return
@@ -469,7 +469,7 @@ func (r *run) schedule(sc *source.Schedule, data *models.CreateCampaign, plan *c
 		if _, err := time.LoadLocation(tz); err == nil {
 			data.Timezone = &tz
 		} else {
-			plan.note("its time zone %q is not one Michael Mail knows, so the workspace's is used.", tz)
+			plan.note("its time zone %q is not one Sidago Mail knows, so the workspace's is used.", tz)
 		}
 	}
 	var days uint8
@@ -499,7 +499,7 @@ func (r *run) schedule(sc *source.Schedule, data *models.CreateCampaign, plan *c
 		}
 	}
 	if sc.MinGapMinutes > 0 {
-		plan.note("the gap between sends is set per mailbox in Michael Mail, so its %d minute gap was not copied.", sc.MinGapMinutes)
+		plan.note("the gap between sends is set per mailbox in Sidago Mail, so its %d minute gap was not copied.", sc.MinGapMinutes)
 	}
 }
 
@@ -587,7 +587,7 @@ func (r *run) variants(campaignID uuid.UUID, name string, perStep [][]source.Var
 				continue
 			}
 			subject, body := safeCopy(strings.TrimSpace(v.Subject), v.Body, v.HTML, func() {
-				r.note("%s: a variant of step %d had merge fields Michael Mail could not read, so they were removed.", name, i+1)
+				r.note("%s: a variant of step %d had merge fields Sidago Mail could not read, so they were removed.", name, i+1)
 			})
 			active := !v.Disabled
 			req := &models.CreateCampaignABVariantRequest{
@@ -882,7 +882,7 @@ func (c *collectSink) Settle(_ context.Context, outcomes []models.ContactImportR
 
 func (c *collectSink) Cancelled(context.Context) bool { return false }
 
-// campaignName fits a source name into Michael Mail's 3 to 50 bytes.
+// campaignName fits a source name into Sidago Mail's 3 to 50 bytes.
 func campaignName(name string) string {
 	name = strings.Join(strings.Fields(name), " ")
 	name = truncate(name, 50)

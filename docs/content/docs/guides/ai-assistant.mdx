@@ -1,9 +1,9 @@
 ---
 title: Remie, the AI assistant
-description: Remie, Michael Mail's in-product AI assistant, searches your data, edits records, sends messages with your permission, and manages campaigns, mailboxes, and settings, never doing anything your own role could not.
+description: Remie, Sidago Mail's in-product AI assistant, searches your data, edits records, sends messages with your permission, and manages campaigns, mailboxes, and settings, never doing anything your own role could not.
 ---
 
-Remie is Michael Mail's AI assistant: a chat panel in the dashboard that reads across your workspace and takes almost any action you could take yourself. It asks before it changes anything, unless a member with **Manage settings** has chosen **Always allow** for that kind of action.
+Remie is Sidago Mail's AI assistant: a chat panel in the dashboard that reads across your workspace and takes almost any action you could take yourself. It asks before it changes anything, unless a member with **Manage settings** has chosen **Always allow** for that kind of action.
 
 On [iPhone and iPad](./mobile.mdx#review-a-remie-action), open **Ask Remie** or select **Remie** in the sidebar. You can review proposed actions, check the message before a send and open drafts in the app.
 
@@ -43,11 +43,11 @@ Choose what Remie can do in [Agents & automation](./agent-autonomy.mdx). When Re
 
 ## What Remie is and who can use it
 
-Remie is Michael Mail's AI assistant: a chat panel in the dashboard that reads across your contacts, campaigns, mailboxes, unified inbox, CRM, team, and settings, and takes almost any action you could take yourself. Answers stream word by word and each tool step appears as it starts.
+Remie is Sidago Mail's AI assistant: a chat panel in the dashboard that reads across your contacts, campaigns, mailboxes, unified inbox, CRM, team, and settings, and takes almost any action you could take yourself. Answers stream word by word and each tool step appears as it starts.
 
 Open Remie from the blue blob in the top bar or `Cmd/Ctrl + I`. The panel follows you between pages.
 
-The same assistant also answers in Slack, when you mention `@Michael Mail` or message it. See [Slack](./slack.mdx#the-assistant).
+The same assistant also answers in Slack, when you mention `@Sidago Mail` or message it. See [Slack](./slack.mdx#the-assistant).
 
 <Callout type="info" title="What it can and cannot do">
 Remie works within your role and [workspace policy](./agent-autonomy.mdx).
@@ -116,7 +116,7 @@ These preferences are yours alone, kept in your browser for each workspace.
 - List connected integrations, give you a link to connect one, and set up [Slack](./slack.mdx): notification channels, the inbox channel, and where the assistant answers
 - Search the web and read a public page
 - Explain how a feature works from these docs, with a link to the page it read
-- Reach anything else your role allows through the [Michael Mail API](../api/index.mdx), described below
+- Reach anything else your role allows through the [Sidago Mail API](../api/index.mdx), described below
 
 It knows what page you are on, so "summarize this campaign" and "draft a reply here" resolve correctly.
 
@@ -138,13 +138,13 @@ The following defaults apply in **Existing permissions** mode. In **Assistant**,
 
 **Reading runs automatically.** Most changes show an approval card with the action and every argument Remie passed (expand **All arguments**). Choose **Approve** or **Skip**. A member with **Manage settings** can choose **Always allow** for eligible actions across the workspace.
 
-With a [two-way GraphKit connection](./integrations.mdx#connect-michaelmail-to-graphkit), the member who connected can ask Remie to use GraphKit tools directly. For example, “Take the leads in our Spring list in GraphKit and add them to the Michael Mail campaign I have open.” Remie should check which workspace and records you mean, ask in chat if anything is unclear and verify the result. GraphKit actions can send messages, delete data or spend money without a second approval card. Provider sign-in and billing requirements still apply.
+With a [two-way GraphKit connection](./integrations.mdx#connect-michaelmail-to-graphkit), the member who connected can ask Remie to use GraphKit tools directly. For example, “Take the leads in our Spring list in GraphKit and add them to the Sidago Mail campaign I have open.” Remie should check which workspace and records you mean, ask in chat if anything is unclear and verify the result. GraphKit actions can send messages, delete data or spend money without a second approval card. Provider sign-in and billing requirements still apply.
 
-For social accounts on that connection, Remie can edit, pause, resume, resync, reconnect or remove an account, reply to a conversation, mark it as read or run a LinkedIn search with a specific account. These actions run directly for the connecting member. Saving a search or importing people into Michael Mail still needs approval.
+For social accounts on that connection, Remie can edit, pause, resume, resync, reconnect or remove an account, reply to a conversation, mark it as read or run a LinkedIn search with a specific account. These actions run directly for the connecting member. Saving a search or importing people into Sidago Mail still needs approval.
 
 For [GraphKit mailboxes](./mailbox-import.mdx#link-a-graphkit-workspace), a signed-in member with mailbox management access can ask Remie to link, import, edit settings, change warmup or disconnect in chat without another approval card. Remie can also turn automatic imports on or off. Direct edits, warmup and disconnects apply only to mailboxes imported through GraphKit, including batches of up to 100. Remie should ask which workspace or addresses you mean if the request is unclear. Starting or resuming warmup sends real email. A disconnect stops sending and keeps the GraphKit subscription in place.
 
-These Michael Mail actions still ask for approval and have no **Always allow** option.
+These Sidago Mail actions still ask for approval and have no **Always allow** option.
 
 - sending a reply or a new email, and placement tests
 - starting or stopping a campaign, enabling an automation, starting warmup outside the GraphKit flow, releasing a hold and adding leads to a campaign
@@ -154,13 +154,13 @@ These Michael Mail actions still ask for approval and have no **Always allow** o
 
 Inviting or removing a member, changing a member's role, creating or editing an API key or a webhook endpoint, and rotating a webhook signing secret also need the same recent confirmation as doing it in Settings: if you have not confirmed it is you in the last five minutes, Remie stops and asks you to confirm in the dashboard first. From Slack, do these in the dashboard.
 
-A send's card shows the sending mailbox, the recipient, the subject, and the plain and HTML bodies, and only that exact message goes out, from that mailbox, to that recipient. A reply also carries the message it answers [quoted underneath](./unibox.mdx#quoting-the-message-you-answer), the way a mail client quotes it. The card in Michael Mail shows that quote, and the reply carries it only exactly as shown: if the message can no longer be read the same way, the reply goes out without it. A reply Remie prepares in Slack goes out without the quote, since a card there cannot show it to everyone who can approve it. If the conversation gets a newer message before you approve a reply, the reply is refused and Remie asks again. It refuses suppressed addresses.
+A send's card shows the sending mailbox, the recipient, the subject, and the plain and HTML bodies, and only that exact message goes out, from that mailbox, to that recipient. A reply also carries the message it answers [quoted underneath](./unibox.mdx#quoting-the-message-you-answer), the way a mail client quotes it. The card in Sidago Mail shows that quote, and the reply carries it only exactly as shown: if the message can no longer be read the same way, the reply goes out without it. A reply Remie prepares in Slack goes out without the quote, since a card there cannot show it to everyone who can approve it. If the conversation gets a newer message before you approve a reply, the reply is refused and Remie asks again. It refuses suppressed addresses.
 
 Each approval decides one specific action: approving a card that is no longer waiting (because it was already decided, in another tab or in Slack) does nothing.
 
 Settings > Workspace > Remie lists every action that is always allowed, who allowed it and when. A member with Manage settings can **Revoke** one, after which it asks again.
 
-**Drafts stay drafts.** Creating a draft leaves it inactive until you or an authorized agent launch the campaign or enable the automation; you get a button to open them in the real editor. Copy it writes is grounded in your workspace [voice profile](./unibox.mdx) and follows the same human-writing rules as the rest of Michael Mail.
+**Drafts stay drafts.** Creating a draft leaves it inactive until you or an authorized agent launch the campaign or enable the automation; you get a button to open them in the real editor. Copy it writes is grounded in your workspace [voice profile](./unibox.mdx) and follows the same human-writing rules as the rest of Sidago Mail.
 
 </Fold>
 

@@ -16,7 +16,7 @@ import (
 	"michaelmail/internal/app/apikey"
 )
 
-// apiClient talks to a Michael Mail instance's public REST API with an API key.
+// apiClient talks to a Sidago Mail instance's public REST API with an API key.
 // It is how the CLI drives a running instance, including a hosted one, where
 // the database commands cannot reach. The DB commands stay for recovery; this
 // path is for day-to-day operation, which makes it the surface agents script.
@@ -47,7 +47,7 @@ func newAPIClient() (*apiClient, error) {
 		return nil, errors.New("MICHAELMAIL_API_KEY is not set, so there is no key to call the API with.\nCreate one under Settings > API keys (or `michaelmailctl api keys` on an instance you can already reach), then:\n  export MICHAELMAIL_API_KEY=wmbly_...\n  export MICHAELMAIL_API_URL=https://api.your-instance.com   # omit for the hosted service")
 	}
 	if !strings.HasPrefix(key, apikey.KeyPrefix) {
-		return nil, fmt.Errorf("MICHAELMAIL_API_KEY does not look like a Michael Mail API key: it should start with %q.", apikey.KeyPrefix)
+		return nil, fmt.Errorf("MICHAELMAIL_API_KEY does not look like a Sidago Mail API key: it should start with %q.", apikey.KeyPrefix)
 	}
 	return &apiClient{
 		base:  apiEndpoint(),
@@ -251,7 +251,7 @@ func runAPI(ctx context.Context, args []string) error {
 }
 
 func apiUsage(w *os.File) {
-	fmt.Fprint(w, `Call the public REST API of a Michael Mail instance directly.
+	fmt.Fprint(w, `Call the public REST API of a Sidago Mail instance directly.
 
 Usage:
   michaelmailctl api <get|post|patch|put|delete> <path> [--data JSON] [--idempotency-key KEY]

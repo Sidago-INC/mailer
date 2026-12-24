@@ -27,7 +27,7 @@ func TestAppWebsite(t *testing.T) {
 }
 
 func TestAppNameRefusesThePlatformName(t *testing.T) {
-	for _, bad := range []string{"Michael Mail", "Michael Mail Support", "HubSpot for michaelmail", "M i c h a e l M a i l", "Michael-Mail", "MichaeIMaiI", "Michae1 Mai1", "Ｍｉｃｈａｅｌ Ｍａｉｌ"} {
+	for _, bad := range []string{"Sidago Mail", "Sidago Mail Support", "HubSpot for michaelmail", "M i c h a e l M a i l", "Michael-Mail", "MichaeIMaiI", "Michae1 Mai1", "Ｍｉｃｈａｅｌ Ｍａｉｌ"} {
 		if _, err := appName(bad, ""); err == nil {
 			t.Errorf("appName(%q) accepted", bad)
 		}
@@ -37,10 +37,10 @@ func TestAppNameRefusesThePlatformName(t *testing.T) {
 			t.Errorf("appName(%q) refused: %v", ok, err)
 		}
 	}
-	if _, err := appName("Michael Mail Sync", "Michael Mail Sync"); err != nil {
+	if _, err := appName("Sidago Mail Sync", "Sidago Mail Sync"); err != nil {
 		t.Errorf("an unchanged existing name was refused: %v", err)
 	}
-	if _, err := appName("Michael Mail Sync 2", "Michael Mail Sync"); err == nil {
+	if _, err := appName("Sidago Mail Sync 2", "Sidago Mail Sync"); err == nil {
 		t.Error("a changed name naming the platform was accepted")
 	}
 }
@@ -48,11 +48,11 @@ func TestAppNameRefusesThePlatformName(t *testing.T) {
 func TestDCRClientNameDropsThePlatformName(t *testing.T) {
 	cases := map[string]string{
 		"Claude Code (michaelmail)":   "Claude Code",
-		"Cursor [Michael Mail prod]":  "Cursor",
+		"Cursor [Sidago Mail prod]":  "Cursor",
 		"Cursor":                      "Cursor",
 		"Claude Code (work)":          "Claude Code (work)",
-		"Michael Mail Support":        dcrFallbackName,
-		"Michael Mail (Claude Code)":  dcrFallbackName,
+		"Sidago Mail Support":        dcrFallbackName,
+		"Sidago Mail (Claude Code)":  dcrFallbackName,
 		"":                            dcrFallbackName,
 		"https://michaelmail.example": dcrFallbackName,
 	}
@@ -61,7 +61,7 @@ func TestDCRClientNameDropsThePlatformName(t *testing.T) {
 			t.Errorf("dcrClientName(%q) = %q, want %q", in, got, want)
 		}
 	}
-	if got := ImportedName("Michael Mail Sync"); got != "Imported app" {
+	if got := ImportedName("Sidago Mail Sync"); got != "Imported app" {
 		t.Errorf("ImportedName kept the platform name: %q", got)
 	}
 }

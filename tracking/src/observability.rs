@@ -6,7 +6,7 @@
 //! Two backends exist and either, both or neither can be on: PostHog
 //! (`POSTHOG_KEY`), which is the default, and Sentry (`SENTRY_DSN`), kept for
 //! an operator who already runs it. Reporting is optional, like it is in every
-//! other Michael Mail service: with neither configured no SDK is initialised, no
+//! other Sidago Mail service: with neither configured no SDK is initialised, no
 //! host is contacted, and the failure is only written to the log.
 
 use crate::posthog;

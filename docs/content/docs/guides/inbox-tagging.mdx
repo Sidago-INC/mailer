@@ -125,7 +125,7 @@ So every notification is also asked one question: does it tell the recipient abo
 - it sorts with the replies due today when the inbox is sorted by relevance
 - members who can both manage mailboxes and use the inbox get a **Mail that needs action** [notification](./notifications.mdx), by email too unless they turned it off. It names the mailbox and links to the conversation but never quotes the message, since mail that claims an account is suspended is also what phishing looks like. It is tied to the message, so reading the message reads the notification
 
-The notification is titled **Message to review in [mailbox]**. It reports an unverified claim made by incoming mail, not a Michael Mail connection error or a verified account problem. The label does not authenticate the sender. Review the message and check any claimed problem through the service's official app or website before acting.
+The notification is titled **Message to review in [mailbox]**. It reports an unverified claim made by incoming mail, not a Sidago Mail connection error or a verified account problem. The label does not authenticate the sender. Review the message and check any claimed problem through the service's official app or website before acting.
 
 Routine notices are not affected: a sign-in code, a receipt, a newsletter or a "your settings were changed" confirmation still goes to Automated. Archive the conversation once the problem is dealt with. The label is an ordinary label: removing it takes the conversation out of the **Action required** view but leaves it in the inbox.
 
@@ -157,7 +157,7 @@ A thread you wrote to recently wears nothing: there is nothing to do yet, and th
 
 A successful reply clears task labels. An hourly check can put **Follow up** or **Gone quiet** back when the next reminder is due. Syncing an old send leaves an already due reminder in place.
 
-When Michael Mail records a conversation being archived, it clears task labels and skips reminders even if a Sent copy remains. Archives from before the upgrade have no such record, so a remaining Sent copy can still become due. When a conversation resumes, a new automatic reminder replaces the previous one. Turning off automatic clearing for a label keeps it on reply or archive. It can still be replaced by a later reminder. Choose which labels to clear in [workspace settings](./unibox.mdx#labels).
+When Sidago Mail records a conversation being archived, it clears task labels and skips reminders even if a Sent copy remains. Archives from before the upgrade have no such record, so a remaining Sent copy can still become due. When a conversation resumes, a new automatic reminder replaces the previous one. Turning off automatic clearing for a label keeps it on reply or archive. It can still be replaced by a later reminder. Choose which labels to clear in [workspace settings](./unibox.mdx#labels).
 
 Every conversation with activity in the last 90 days is checked, however many there are. A large workspace is checked a page at a time: each hourly pass spends a few minutes at most and picks up where the previous one stopped, including after a restart. An older conversation therefore gets its label within one full sweep of the workspace after its day comes, which is one pass for most workspaces and several for a very large one. Each pass first checks every conversation that received mail or had a reply classified since the previous pass, whatever date the message carries, so a reply that synced late still clears its label on the next pass.
 
@@ -175,7 +175,7 @@ michaelmailctl inbox-tag follow-ups --org you@example.com
 
 Each message gets a score from 0 to 100, and a priority of `now`, `today`, `whenever` or `ignore`. Sorting the inbox by relevance puts the person who said yes above the person who is thinking about it, above a bounce.
 
-The score is arithmetic over the answers, computed in Michael Mail rather than asked. Asking for a single "how relevant is this" rating hides four independent judgments inside one question, and the model correctly refuses those: it returns a flat distribution at zero confidence.
+The score is arithmetic over the answers, computed in Sidago Mail rather than asked. Asking for a single "how relevant is this" rating hides four independent judgments inside one question, and the model correctly refuses those: it returns a flat distribution at zero confidence.
 
 </Fold>
 
@@ -262,7 +262,7 @@ Three other features reuse a stored verdict rather than paying for a second judg
 
 When an [out-of-office reply holds a lead](./campaigns.mdx#out-of-office-and-pausing-one-lead), the day it resumes comes from rules that read the return date out of the away message. Rules can pick the wrong date near a cue: `ab dem 4.9. nicht im Büro` names the first day away, not the last. So when tagging is on and the hold is on, an away message whose date the rules read is asked one more yes/no question: whether the phrase the date came from (`ab dem 4.9.`, `bis KW 41`, `until 12 September`) says when the sender will be back.
 
-The question is about the phrase as written, never a date Michael Mail worked out from it. Turning `bis einschließlich 18.9.` into "back on the 19th", or a calendar week into its Monday, stays with the rules, because date arithmetic is what the model is worst at.
+The question is about the phrase as written, never a date Sidago Mail worked out from it. Turning `bis einschließlich 18.9.` into "back on the 19th", or a calendar week into its Monday, stays with the rules, because date arithmetic is what the model is worst at.
 
 Below `0.40` the hold uses the workspace's fallback instead of the date. That is the mirror of the `0.60` a signal needs: the rules already reached this date, so an unsure answer is no evidence against it, and only a model fairly sure the date is wrong overrules them. An unsure answer or a failed call keeps the date, as before the question existed. The answer never changes a label.
 
@@ -284,7 +284,7 @@ That floor is not caution for its own sake. A low-confidence answer is not merel
 
 ## What it never asks
 
-Anything Michael Mail already knows is established in code and never sent as a question: which direction a message travelled, which mailbox it belongs to, which campaign it answers, whether the sender is already suppressed.
+Anything Sidago Mail already knows is established in code and never sent as a question: which direction a message travelled, which mailbox it belongs to, which campaign it answers, whether the sender is already suppressed.
 
 The campaign is what separates a reply to your outreach from someone pitching you, so it is resolved from every fact the mailbox holds: a Message-ID the reply names, your sent copy in the thread, and on Gmail the conversation the send landed in. Gmail can replace the Message-ID a message is sent with by its own, so the thread is what still ties a Gmail reply to its campaign.
 
@@ -298,7 +298,7 @@ Common out-of-office subject prefixes and automated sender addresses are checked
 
 ## Follow-ups without TypeSafe
 
-With no `TYPESAFE_API_KEY`, Michael Mail can still compute **Follow up** locally from sent-message dates. It makes no external call. **Needs reply** and **Gone quiet** also need a trusted stored classification so an automated message is not mistaken for a person and a weak intent is not treated as interest, and without classification nothing leaves the inbox as automated.
+With no `TYPESAFE_API_KEY`, Sidago Mail can still compute **Follow up** locally from sent-message dates. It makes no external call. **Needs reply** and **Gone quiet** also need a trusted stored classification so an automated message is not mistaken for a person and a weak intent is not treated as interest, and without classification nothing leaves the inbox as automated.
 
 The key and switch add message classification. When both are unset, automatic inbox tagging sends no message content to TypeSafe. Other optional AI features use their separately configured provider; see [data control](../development/data-control.mdx).
 

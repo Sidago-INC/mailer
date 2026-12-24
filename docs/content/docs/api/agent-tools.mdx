@@ -1,9 +1,9 @@
 ---
 title: Agent tools (REST)
-description: Use Michael Mail's AI tool registry from any function-calling agent, no MCP client required. List the tools your credentials allow, export OpenAI and Hermes format manifests, and execute tools over plain HTTP.
+description: Use Sidago Mail's AI tool registry from any function-calling agent, no MCP client required. List the tools your credentials allow, export OpenAI and Hermes format manifests, and execute tools over plain HTTP.
 ---
 
-Not every agent speaks MCP. Hermes-style models, OpenAI-compatible frameworks, LangChain agents, and plain scripts all do function calling over ordinary HTTP, so Michael Mail exposes the same tool registry as the [MCP server](./mcp.mdx) through two REST endpoints: one that lists the tools your credentials allow (in the manifest format your agent framework expects), and one that executes a tool.
+Not every agent speaks MCP. Hermes-style models, OpenAI-compatible frameworks, LangChain agents, and plain scripts all do function calling over ordinary HTTP, so Sidago Mail exposes the same tool registry as the [MCP server](./mcp.mdx) through two REST endpoints: one that lists the tools your credentials allow (in the manifest format your agent framework expects), and one that executes a tool.
 
 Each tool checks its own permissions. Dedicated send tools require a workspace member API key or OAuth token, `SEND_CAMPAIGNS`, the tool’s own scope and the matching [agent permission](../guides/agent-autonomy.mdx). Campaigns, warmup and connected GraphKit tools can also send messages.
 
@@ -83,7 +83,7 @@ This is a side-effectful POST, so `Idempotency-Key` is honored like everywhere e
 
 ## Wiring a Hermes agent
 
-Hermes-format models (and anything served with an OpenAI-compatible tool-calling API) take the function schemas in the system prompt or the `tools` array, then emit tool calls you execute and answer. The loop against Michael Mail:
+Hermes-format models (and anything served with an OpenAI-compatible tool-calling API) take the function schemas in the system prompt or the `tools` array, then emit tool calls you execute and answer. The loop against Sidago Mail:
 
 1. `GET /ai/tools?format=hermes` once at session start and give the `data` array to the model as its available tools.
 2. When the model emits a tool call `{ "name": ..., "arguments": ... }`, `POST /ai/tools/{name}/call` with the arguments object as the body.

@@ -20,7 +20,7 @@ import (
 )
 
 // Sign in with Slack (OpenID Connect) proves which Slack account the person on
-// the link page controls, so a link can be made when the Slack and Michael Mail
+// the link page controls, so a link can be made when the Slack and Sidago Mail
 // emails differ or Slack does not share the email.
 
 const (

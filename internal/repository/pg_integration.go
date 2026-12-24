@@ -116,7 +116,7 @@ type IntegrationRepository interface {
 	// counter after too many consecutive AI-credit failures.
 	DisableAutomationForCredits(ctx context.Context, id uuid.UUID) error
 
-	// Field mappings (Michael Mail field -> provider field). ListFieldMappings returns
+	// Field mappings (Sidago Mail field -> provider field). ListFieldMappings returns
 	// every mapping for a connection; ReplaceConnectionFieldMappings swaps the
 	// connection-default (unscoped) push map for one object atomically.
 	ListFieldMappings(ctx context.Context, orgID, connID uuid.UUID) ([]models.IntegrationFieldMapping, error)

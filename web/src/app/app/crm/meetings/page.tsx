@@ -2,7 +2,7 @@
 //
 // Two sources feed this page:
 //   1. Manual — meetings the user schedules/logs here with "New meeting"
-//      (source "manual"); created instantly in Michael Mail, no external site.
+//      (source "manual"); created instantly in Sidago Mail, no external site.
 //   2. Auto — calls a prospect self-books through a connected Calendly / Cal.com
 //      link, captured over that provider's inbound webhook.
 //
@@ -120,7 +120,7 @@ function downloadICS(m: MeetingBooking) {
     const lines = [
         "BEGIN:VCALENDAR",
         "VERSION:2.0",
-        "PRODID:-//Michael Mail//Meetings//EN",
+        "PRODID:-//Sidago Mail//Meetings//EN",
         "BEGIN:VEVENT",
         `UID:${m.id}@michaelmail`,
         m.scheduled_for ? `DTSTART:${gcalStamp(m.scheduled_for)}` : "",
@@ -294,7 +294,7 @@ function MeetingRow({ m }: { m: MeetingBooking }) {
     const del = useDeleteMeeting();
 
     const remove = () =>
-        confirm.show("Delete this meeting? This only removes it from Michael Mail.", async () => {
+        confirm.show("Delete this meeting? This only removes it from Sidago Mail.", async () => {
             await del.mutateAsync(m.id);
             toast.success("Meeting deleted");
         });

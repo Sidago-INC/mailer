@@ -4,7 +4,7 @@ import "strings"
 
 // External verification vocabularies. A customer who verified a list with
 // another service brings a status column along; these tables read the words
-// each service writes and fold them into Michael Mail's four statuses, so nobody
+// each service writes and fold them into Sidago Mail's four statuses, so nobody
 // has to pick a provider or translate a column by hand.
 
 // ExternalVerdict is one recognised external status.
@@ -130,7 +130,7 @@ var vocabularies = map[string]map[string]ExternalVerdict{
 		"ipblocked":           {Status: StatusUnknown},
 		"servicenotavailable": {Status: StatusUnknown},
 	},
-	// Michael Mail's own statuses, so a Michael Mail export re-imports losslessly.
+	// Sidago Mail's own statuses, so a Sidago Mail export re-imports losslessly.
 	ProviderBuiltin: {
 		"valid":   {Status: StatusValid},
 		"risky":   {Status: StatusRisky},
@@ -165,7 +165,7 @@ var vocabProviderAliases = map[string]string{
 
 // providerLabels are the names a member reads for each verifier.
 var providerLabels = map[string]string{
-	ProviderBuiltin:         "Michael Mail's built-in check",
+	ProviderBuiltin:         "Sidago Mail's built-in check",
 	ProviderMillionVerifier: "MillionVerifier",
 	ProviderCleanMyList:     "CleanMyList",
 	ProviderMailVeri:        "MailVeri",

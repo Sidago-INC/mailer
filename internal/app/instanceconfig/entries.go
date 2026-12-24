@@ -1044,7 +1044,7 @@ var table = []Entry{
 	},
 	{
 		Key: "TRACKING_SCANNER_BUILTINS", Group: GroupTracking, RuntimeChangeable: ChangeBootOnly,
-		Effect:     "Loads the known-scanner network catalogue shipped with Michael Mail. Off leaves only the networks you name.",
+		Effect:     "Loads the known-scanner network catalogue shipped with Sidago Mail. Off leaves only the networks you name.",
 		DocsAnchor: docsAddresses,
 		Resolve:    boolOr("TRACKING_SCANNER_BUILTINS", true),
 	},
@@ -1108,7 +1108,7 @@ var table = []Entry{
 	// Updates.
 	{
 		Key: "UPDATE_CHECK_ENABLED", Group: GroupUpdates, RuntimeChangeable: ChangeBootOnly,
-		Effect:     "Polls GitHub Releases for a newer Michael Mail and shows it in the admin panel's top bar and on Setup and health.",
+		Effect:     "Polls GitHub Releases for a newer Sidago Mail and shows it in the admin panel's top bar and on Setup and health.",
 		DocsAnchor: docsUpdates,
 		Resolve:    boolOr("UPDATE_CHECK_ENABLED", true),
 	},
@@ -1126,7 +1126,7 @@ var table = []Entry{
 	},
 	{
 		Key: "RELEASES_GITHUB_REPO", Group: GroupUpdates, RuntimeChangeable: ChangeBootOnly,
-		Effect:     "The owner/repo whose releases count as Michael Mail versions. Point a fork's instance at the fork.",
+		Effect:     "The owner/repo whose releases count as Sidago Mail versions. Point a fork's instance at the fork.",
 		DocsAnchor: docsUpdates,
 		Resolve:    envOr("RELEASES_GITHUB_REPO", "michaelmail/michaelmail"),
 	},

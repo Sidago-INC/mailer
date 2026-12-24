@@ -37,18 +37,18 @@
     ],
     "labels": {
       "en": {
-        "actionName": "Add to Michael Mail campaign",
-        "actionDescription": "Enroll the contact in a Michael Mail campaign. Contacts new to Michael Mail are created from their HubSpot record; opted-out contacts are skipped.",
-        "appDisplayName": "Michael Mail",
-        "actionCardContent": "Add to Michael Mail campaign",
+        "actionName": "Add to Sidago Mail campaign",
+        "actionDescription": "Enroll the contact in a Sidago Mail campaign. Contacts new to Sidago Mail are created from their HubSpot record; opted-out contacts are skipped.",
+        "appDisplayName": "Sidago Mail",
+        "actionCardContent": "Add to Sidago Mail campaign",
         "inputFieldLabels": {
           "campaign": "Campaign"
         },
         "outputFieldLabels": {
-          "michaelmail_result": "Michael Mail result"
+          "michaelmail_result": "Sidago Mail result"
         },
         "inputFieldDescriptions": {
-          "campaign": "The Michael Mail campaign to add the contact to. Campaigns that have finished are not listed."
+          "campaign": "The Sidago Mail campaign to add the contact to. Campaigns that have finished are not listed."
         }
       }
     }

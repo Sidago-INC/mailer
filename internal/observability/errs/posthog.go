@@ -11,7 +11,7 @@ import (
 )
 
 // posthogSink reports to PostHog's error tracking, which is the default backend
-// for a Michael Mail instance: the project key an operator may already have set for
+// for a Sidago Mail instance: the project key an operator may already have set for
 // product analytics is the same key error events are captured with, so there is
 // one vendor and one place to look instead of two.
 //

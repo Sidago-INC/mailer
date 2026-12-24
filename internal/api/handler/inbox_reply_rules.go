@@ -61,7 +61,7 @@ func (h *Handler) authorizeInboxReplies(c *gin.Context, orgID uuid.UUID, req *mo
 			return xerr
 		}
 		if !rules.HasStage(pipeline) {
-			return errx.New(errx.BadRequest, "Choose an open stage in a Michael Mail pipeline.")
+			return errx.New(errx.BadRequest, "Choose an open stage in a Sidago Mail pipeline.")
 		}
 	}
 	req.InboxReplyAuthorizedBy = &userID

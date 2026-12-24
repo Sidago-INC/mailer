@@ -1,6 +1,6 @@
 import Request from "../../Request";
 
-// The opt-in code Michael Mail appends to every warmup email a mailbox receives, so
+// The opt-in code Sidago Mail appends to every warmup email a mailbox receives, so
 // its owner can filter warmup out in Gmail, Outlook or another inbox tool.
 export interface WarmupFilterTag {
     tag: string | null;

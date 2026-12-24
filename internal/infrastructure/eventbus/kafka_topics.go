@@ -14,7 +14,7 @@ import (
 )
 
 // Kafka has no equivalent of a NATS subject: a topic must exist before anything
-// can be produced to it. Most of Michael Mail's topics are fixed, but a worker's
+// can be produced to it. Most of Sidago Mail's topics are fixed, but a worker's
 // command topic is named after the node id it was given at join time, so the
 // set is not knowable in advance and cannot be created by hand.
 //

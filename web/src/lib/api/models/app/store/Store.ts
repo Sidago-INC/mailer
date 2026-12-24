@@ -1,4 +1,4 @@
-// The store: domains and Google Workspace / Microsoft 365 mailboxes bought inside Michael Mail. Money is micro-USD.
+// The store: domains and Google Workspace / Microsoft 365 mailboxes bought inside Sidago Mail. Money is micro-USD.
 import type Pagination from "@/lib/api/models/app/Pagination";
 
 export type StoreProvider = "google" | "microsoft";
@@ -192,7 +192,7 @@ export type ConnectionStatus = "pending" | "active" | "moved" | "expired";
 export interface DnsProvider {
     id: string;
     name: string;
-    /** "cloudflare" when Michael Mail can write the records through the workspace's Cloudflare account. */
+    /** "cloudflare" when Sidago Mail can write the records through the workspace's Cloudflare account. */
     connect: "cloudflare" | null;
     /** The provider's guide to adding a DNS record. */
     help_url: string | null;
@@ -274,7 +274,7 @@ export interface StoreDomain {
     dns_conflicts: DnsConflict[];
     owner_verification: { status: "pending" | "verified" | string; email: string; deadline: Date | string | null } | null;
     transfer: { status: "requested" | string; requested_at: Date | string; auto_approve_at: Date | string | null } | null;
-    /** The open and click tracking host Michael Mail set up; "" until set. */
+    /** The open and click tracking host Sidago Mail set up; "" until set. */
     tracking_host: string;
 }
 
@@ -289,7 +289,7 @@ export interface DnsRecord {
     ttl: number;
     /** MX and SRV only. */
     priority: number | null;
-    /** Kept by Michael Mail for mail and forwarding: locked. */
+    /** Kept by Sidago Mail for mail and forwarding: locked. */
     managed: boolean;
     /** mx, spf, dkim, dmarc, verification, forwarding, ownership, imported, tracking, or "". */
     purpose: string;
@@ -330,11 +330,11 @@ export interface StoreMailbox {
     after_first_year_monthly_micros?: number;
     paid_through: Date | string | null;
     cancels_at: Date | string | null;
-    /** When the ended mailbox was switched off in Michael Mail; its history stays until it is disconnected. */
+    /** When the ended mailbox was switched off in Sidago Mail; its history stays until it is disconnected. */
     cancelled_at?: Date | string | null;
     email_account_id: string | null;
     connect_state: ConnectState;
-    /** The step only a person can take before it connects: the Microsoft 365 administrator approving Michael Mail. */
+    /** The step only a person can take before it connects: the Microsoft 365 administrator approving Sidago Mail. */
     action_required?: "microsoft_consent" | null;
     /** Why the automatic approval with the domain's admin mailbox left that step to a person. */
     action_reason?: ConsentReason | null;
@@ -349,10 +349,10 @@ export interface StoreMailbox {
     photo?: "none" | "pending" | "set";
 }
 
-/** What stopped Michael Mail approving itself in Microsoft 365 with the domain's admin mailbox. */
+/** What stopped Sidago Mail approving itself in Microsoft 365 with the domain's admin mailbox. */
 export type ConsentReason = "mfa_required" | "wrong_password" | "not_admin" | "wrong_tenant" | "sign_in_blocked" | "no_admin_sign_in" | "failed";
 
-/** Where the domain's Microsoft 365 administrator approves Michael Mail; url is null when nothing is left to approve. */
+/** Where the domain's Microsoft 365 administrator approves Sidago Mail; url is null when nothing is left to approve. */
 export interface MicrosoftConsentLink {
     url: string | null;
     expires_at?: Date | string;

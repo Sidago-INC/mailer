@@ -200,7 +200,7 @@ type AttachInput struct {
 	Connection              AttachConnection `json:"connection"`
 }
 
-// AttachConnection is how Michael Mail signs in to the mailbox.
+// AttachConnection is how Sidago Mail signs in to the mailbox.
 type AttachConnection struct {
 	Method      string              `json:"method"`
 	Credentials *MailboxCredentials `json:"credentials"`
@@ -461,7 +461,7 @@ func (s *Service) insertMailbox(ctx context.Context, row *models.PartnerMailbox)
 	return nil
 }
 
-// adopt puts an existing mailbox under the partner's id, converting the row it was connected under inside Michael Mail.
+// adopt puts an existing mailbox under the partner's id, converting the row it was connected under inside Sidago Mail.
 func (s *Service) adopt(ctx context.Context, c *Caller, row *models.PartnerMailbox, accountID uuid.UUID) *errx.Error {
 	current, err := s.mb.Repo.PartnerMailboxForAccount(ctx, accountID)
 	if err != nil {

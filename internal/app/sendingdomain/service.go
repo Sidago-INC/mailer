@@ -561,11 +561,11 @@ func (s *Service) check(ctx context.Context, r *models.DomainRedirect, force boo
 		// Tracking forgets a miss within a minute, so one that outlasts that is a real answer: this tracking service has no redirect for the name.
 		if got.Hint == models.RedirectHintSettling && r.Verified && r.VerifiedAt != nil && time.Since(*r.VerifiedAt) > settleGrace {
 			got = models.RedirectReach{Status: models.RedirectReachNotReaching, Hint: models.RedirectHintNotRouted, Proxy: got.Proxy,
-				Detail: "Michael Mail's tracking service answers for " + r.Domain + " but serves no redirect for it, so the domain may point at a different Michael Mail instance."}
+				Detail: "Sidago Mail's tracking service answers for " + r.Domain + " but serves no redirect for it, so the domain may point at a different Sidago Mail instance."}
 		}
 		if got.Hint == models.RedirectHintEdgeInactive {
 			if s.edge.Enabled() {
-				got.Detail += " Michael Mail activates a verified domain there by itself within a few minutes."
+				got.Detail += " Sidago Mail activates a verified domain there by itself within a few minutes."
 			} else {
 				got.Detail += " Cloudflare only serves names its own zone knows, so point the domain's records straight at this server, or add the domain to that zone as a custom hostname."
 			}

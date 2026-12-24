@@ -7,7 +7,7 @@ import (
 	"github.com/google/uuid"
 )
 
-// SalesforceRecordLink ties a Michael Mail contact to the Lead or Contact it is in
+// SalesforceRecordLink ties a Sidago Mail contact to the Lead or Contact it is in
 // one connected Salesforce org.
 type SalesforceRecordLink struct {
 	ID               uuid.UUID       `json:"id"`
@@ -74,7 +74,7 @@ type SalesforceActivityPage struct {
 }
 
 // SalesforceImportSource is a saved list view or Salesforce Campaign that feeds
-// contacts into Michael Mail.
+// contacts into Sidago Mail.
 type SalesforceImportSource struct {
 	ID              uuid.UUID            `json:"id"`
 	OrganizationID  uuid.UUID            `json:"organization_id"`

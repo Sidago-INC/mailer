@@ -228,7 +228,7 @@ export function LeadsStep({
             <div className="mt-5 border-t border-slate-200 pt-5">
                 <OutreachLimits maxPerCompany={draft.maxPerCompany} excludeContacted={draft.excludeContacted} onChange={patch} />
                 {(draft.maxPerCompany > 0 || draft.excludeContacted) && (
-                    <p className="mt-3 text-xs text-slate-500">The plan counts all selected leads. Michael Mail checks these limits again before each send.</p>
+                    <p className="mt-3 text-xs text-slate-500">The plan counts all selected leads. Sidago Mail checks these limits again before each send.</p>
                 )}
             </div>
         </div>

@@ -4,7 +4,7 @@
 // egress_kind) and placement was a filter: find a worker whose labels match
 // the mailbox's labels. That model assumed the worker's IP was the sending
 // identity, the way it is for a platform that talks to recipient MXs directly.
-// Michael Mail doesn't. A worker authenticates to the customer's own mailbox
+// Sidago Mail doesn't. A worker authenticates to the customer's own mailbox
 // provider and that provider delivers from its own outbound pool, so:
 //
 //   - the worker IP is invisible to recipient spam filtering (Google strips

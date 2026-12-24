@@ -243,7 +243,7 @@ func (s *Service) PrepareGraphKitLink(ctx context.Context, orgID, workspaceID uu
 		return nil, errGraphKitUnavailable
 	}
 	if pair != nil && pair.WorkspaceID != workspaceID {
-		return nil, errx.New(errx.Conflict, "Choose the GraphKit workspace paired with this Michael Mail workspace.")
+		return nil, errx.New(errx.Conflict, "Choose the GraphKit workspace paired with this Sidago Mail workspace.")
 	}
 	if api == nil {
 		if xerr := s.ensureGraphKitAccount(ctx, orgID); xerr != nil {
@@ -388,7 +388,7 @@ func (s *Service) SetAutoAdd(ctx context.Context, orgID, id uuid.UUID, on bool) 
 	return s.get(ctx, orgID, id)
 }
 
-// authorizeLinked gets a linked mailbox onto a grant: GraphKit has authorized Michael Mail on its domain, so a Google
+// authorizeLinked gets a linked mailbox onto a grant: GraphKit has authorized Sidago Mail on its domain, so a Google
 // one mints through GraphKit and a Microsoft one through this instance's consented app. Pending until then.
 func (s *Service) authorizeLinked(ctx context.Context, r mailboximport.VendorAuthorizeRequest, c *models.VendorConnection) DomainAuthorization {
 	client, xerr := s.client(ctx, c)
@@ -421,12 +421,12 @@ func (s *Service) authorizeLinked(ctx context.Context, r mailboximport.VendorAut
 		return DomainAuthorization{Message: "This mailbox is " + m.Status + " at GraphKit, so it cannot be connected."}
 	}
 	if m.NoAccess {
-		return DomainAuthorization{Message: "GraphKit cannot authorize Michael Mail on this mailbox's domain, so it cannot connect through the link. Connect it with its own sign-in instead."}
+		return DomainAuthorization{Message: "GraphKit cannot authorize Sidago Mail on this mailbox's domain, so it cannot connect through the link. Connect it with its own sign-in instead."}
 	}
 	if m.Authorizing {
-		note := "GraphKit is authorizing Michael Mail in this domain's Google Workspace. It connects on its own once that is done."
+		note := "GraphKit is authorizing Sidago Mail in this domain's Google Workspace. It connects on its own once that is done."
 		if r.Provider == models.GrantProviderMicrosoft {
-			note = "GraphKit is approving Michael Mail's app in this domain's Microsoft 365 tenant. It connects on its own once that is done."
+			note = "GraphKit is approving Sidago Mail's app in this domain's Microsoft 365 tenant. It connects on its own once that is done."
 		}
 		return DomainAuthorization{Pending: true, Vendor: graphKitLabel, Stage: "authorizing", Note: note, Domain: true}
 	}
@@ -441,7 +441,7 @@ func (s *Service) authorizeLinked(ctx context.Context, r mailboximport.VendorAut
 		switch {
 		case gerr.ResponseCode() == "microsoft_tenant_consent_required":
 			return DomainAuthorization{Pending: true, Vendor: graphKitLabel, Stage: "consent", Domain: true,
-				Note: "Waiting for this domain's Microsoft 365 tenant to approve Michael Mail's app. GraphKit asks for it; it connects on its own once approved."}
+				Note: "Waiting for this domain's Microsoft 365 tenant to approve Sidago Mail's app. GraphKit asks for it; it connects on its own once approved."}
 		case gerr.Code == errx.Internal || gerr.Code == errx.ServiceUnavailable:
 			return DomainAuthorization{Pending: true, Vendor: graphKitLabel}
 		}

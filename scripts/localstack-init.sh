@@ -1,5 +1,5 @@
 #!/usr/bin/env sh
-# LocalStack bootstrap: provisions the AWS resources Michael Mail expects in dev.
+# LocalStack bootstrap: provisions the AWS resources Sidago Mail expects in dev.
 #
 # Idempotent — re-running is safe. Each step:
 #   1. KMS key + alias/master-key-dev for envelope encryption
@@ -17,7 +17,7 @@ log() { printf '[localstack-init] %s\n' "$*"; }
 log "ensuring KMS alias alias/master-key-dev"
 if ! $AWS kms describe-key --key-id alias/master-key-dev >/dev/null 2>&1; then
   KEY_ID="$($AWS kms create-key \
-    --description "Michael Mail dev master key" \
+    --description "Sidago Mail dev master key" \
     --key-usage ENCRYPT_DECRYPT \
     --key-spec SYMMETRIC_DEFAULT \
     --query 'KeyMetadata.KeyId' --output text)"

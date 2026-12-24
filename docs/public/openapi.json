@@ -1,11 +1,11 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Michael Mail API",
+    "title": "Sidago Mail API",
     "version": "1.0.0",
-    "description": "The Michael Mail API lets you drive mailboxes, campaigns, contacts, the unibox, CRM, and more programmatically. Send an API key or an OAuth access token as a Bearer token. All paths are relative to the versioned base URL.",
+    "description": "The Sidago Mail API lets you drive mailboxes, campaigns, contacts, the unibox, CRM, and more programmatically. Send an API key or an OAuth access token as a Bearer token. All paths are relative to the versioned base URL.",
     "contact": {
-      "name": "Michael Mail",
+      "name": "Sidago Mail",
       "url": "https://docs.michaelmail.invalid"
     },
     "license": {
@@ -3596,7 +3596,7 @@
       "put": {
         "operationId": "mailboxes_sync_update",
         "summary": "Set skipped folders",
-        "description": "Replaces the folders an IMAP mailbox's sync leaves alone. Names are matched as the mail server lists them, without regard to case, and each covers its subfolders. Mail already stored from a newly skipped folder is removed from Michael Mail (never from the mailbox), and the mailbox is re-shipped to its worker so the change applies on the next pass. The body is the desired state, so the call is naturally idempotent. INBOX and the sent, drafts, spam, trash and archive folders cannot be skipped.",
+        "description": "Replaces the folders an IMAP mailbox's sync leaves alone. Names are matched as the mail server lists them, without regard to case, and each covers its subfolders. Mail already stored from a newly skipped folder is removed from Sidago Mail (never from the mailbox), and the mailbox is re-shipped to its worker so the change applies on the next pass. The body is the desired state, so the call is naturally idempotent. INBOX and the sent, drafts, spam, trash and archive folders cannot be skipped.",
         "tags": [
           "mailboxes"
         ],
@@ -3916,7 +3916,7 @@
             }
           },
           "400": {
-            "description": "Invalid id, a provider with no send-as list (mailbox_send_as_unsupported), or a signature larger than Michael Mail stores (mailbox_signature_too_large).",
+            "description": "Invalid id, a provider with no send-as list (mailbox_send_as_unsupported), or a signature larger than Sidago Mail stores (mailbox_signature_too_large).",
             "content": {
               "application/json": {
                 "schema": {
@@ -11901,7 +11901,7 @@
       "patch": {
         "operationId": "unibox_move_folder",
         "summary": "Move conversations between folders",
-        "description": "Re-files messages into Inbox, Archive or Trash, org-wide. Name them with `email_ids`, whole conversations with `thread_ids`, or both; up to 500 of each. Prefer `thread_ids`: filing part of a conversation leaves it listed.\n\nThe move is then relayed to each mailbox with `relay_folder_moves` on (the default): after the response and best-effort, the provider's copy is archived, moved to its trash, or put back in its inbox. A later sync will not undo a filing either way: Michael Mail tracks the provider's own placement separately and follows it only when the provider itself moves the message. `sent`, `drafts` and `spam` are placements the provider reaches, so they are rejected here with a `400`.",
+        "description": "Re-files messages into Inbox, Archive or Trash, org-wide. Name them with `email_ids`, whole conversations with `thread_ids`, or both; up to 500 of each. Prefer `thread_ids`: filing part of a conversation leaves it listed.\n\nThe move is then relayed to each mailbox with `relay_folder_moves` on (the default): after the response and best-effort, the provider's copy is archived, moved to its trash, or put back in its inbox. A later sync will not undo a filing either way: Sidago Mail tracks the provider's own placement separately and follows it only when the provider itself moves the message. `sent`, `drafts` and `spam` are placements the provider reaches, so they are rejected here with a `400`.",
         "tags": [
           "unibox"
         ],
@@ -17412,7 +17412,7 @@
             }
           },
           "503": {
-            "description": "Michael Mail Cloud did not open the test.",
+            "description": "Sidago Mail Cloud did not open the test.",
             "content": {
               "application/json": {
                 "schema": {
@@ -19452,7 +19452,7 @@
       "get": {
         "operationId": "integrations_catalog_list",
         "summary": "List the integration catalog",
-        "description": "Static metadata for every provider Michael Mail supports, annotated with whether each OAuth provider has server-side credentials wired (`configured`).",
+        "description": "Static metadata for every provider Sidago Mail supports, annotated with whether each OAuth provider has server-side credentials wired (`configured`).",
         "tags": [
           "integrations"
         ],
@@ -20203,7 +20203,7 @@
       "post": {
         "operationId": "integrations_event_subscriptions_create",
         "summary": "Create an event subscription",
-        "description": "Routes a Michael Mail event to a provider action on this connection. Requires `manage_settings` for JWT callers.",
+        "description": "Routes a Sidago Mail event to a provider action on this connection. Requires `manage_settings` for JWT callers.",
         "tags": [
           "integrations"
         ],
@@ -20886,7 +20886,7 @@
       "get": {
         "operationId": "integrations_webhook_secret_get",
         "summary": "Get the connection webhook secret",
-        "description": "Returns (generating on first call) the HMAC signing secret for an automation connection so you can verify Michael Mail's outbound webhook signatures. Requires `manage_settings` for JWT callers, who also need a recent confirmation (`POST /auth/reauth`); without one it answers 403 with code `reauth_required`.",
+        "description": "Returns (generating on first call) the HMAC signing secret for an automation connection so you can verify Sidago Mail's outbound webhook signatures. Requires `manage_settings` for JWT callers, who also need a recent confirmation (`POST /auth/reauth`); without one it answers 403 with code `reauth_required`.",
         "tags": [
           "integrations"
         ],
@@ -27024,7 +27024,7 @@
       "post": {
         "operationId": "mailbox_vendors_graphkit_link_prepare",
         "summary": "Prepare a GraphKit mailbox link",
-        "description": "Use the GraphKit workspace ID from workspace_context. Pass session_id and organization_id to GraphKit link_michaelmail_mailboxes as sessionId and michaelmailOrganizationId, then complete in this Michael Mail workspace. No browser token is issued. Scope WRITE_EMAILS, org permission manage_emails. Requires workspace-wide access.",
+        "description": "Use the GraphKit workspace ID from workspace_context. Pass session_id and organization_id to GraphKit link_michaelmail_mailboxes as sessionId and michaelmailOrganizationId, then complete in this Sidago Mail workspace. No browser token is issued. Scope WRITE_EMAILS, org permission manage_emails. Requires workspace-wide access.",
         "tags": [
           "mailboxes"
         ],
@@ -27129,7 +27129,7 @@
             }
           },
           "409": {
-            "description": "Choose the GraphKit workspace paired with this Michael Mail workspace.",
+            "description": "Choose the GraphKit workspace paired with this Sidago Mail workspace.",
             "content": {
               "application/json": {
                 "schema": {
@@ -28202,7 +28202,7 @@
       "get": {
         "operationId": "mailbox_grants_signin_migration",
         "summary": "List mailboxes on per-mailbox Google sign-in",
-        "description": "The workspace's mailboxes still connected with per-mailbox Google sign-in, which is being retired, grouped by domain with where each moves: an admin grant (workspace) or an app password (personal). Mailboxes whose sign-in Michael Mail Cloud holds are not listed. Scope READ_EMAILS, org permission manage_emails. A key limited to some mailboxes is refused.",
+        "description": "The workspace's mailboxes still connected with per-mailbox Google sign-in, which is being retired, grouped by domain with where each moves: an admin grant (workspace) or an app password (personal). Mailboxes whose sign-in Sidago Mail Cloud holds are not listed. Scope READ_EMAILS, org permission manage_emails. A key limited to some mailboxes is refused.",
         "tags": [
           "mailboxes"
         ],
@@ -29235,7 +29235,7 @@
                       "instance",
                       "cloud"
                     ],
-                    "description": "Where a redirect no vendor forwards is served from: this instance, or Michael Mail Cloud on a self-hosted instance linked to it. Omitted keeps each domain's current choice."
+                    "description": "Where a redirect no vendor forwards is served from: this instance, or Sidago Mail Cloud on a self-hosted instance linked to it. Omitted keeps each domain's current choice."
                   }
                 }
               }
@@ -29499,7 +29499,7 @@
       "put": {
         "operationId": "sending_domains_set_redirect",
         "summary": "Set a root redirect",
-        "description": "Records the redirect and checks it once: DNS, then a visit to the domain once DNS verifies, or Michael Mail Cloud's verdict when Cloud serves it. Idempotent: a repeat keeps the same ownership value. Scope WRITE_EMAILS, org permission manage_emails. A key limited to some mailboxes is refused.",
+        "description": "Records the redirect and checks it once: DNS, then a visit to the domain once DNS verifies, or Sidago Mail Cloud's verdict when Cloud serves it. Idempotent: a repeat keeps the same ownership value. Scope WRITE_EMAILS, org permission manage_emails. A key limited to some mailboxes is refused.",
         "tags": [
           "mailboxes"
         ],
@@ -29542,7 +29542,7 @@
                       "instance",
                       "cloud"
                     ],
-                    "description": "Where the redirect is served from: this instance, or Michael Mail Cloud on a self-hosted instance linked to it. Omitted keeps the current choice; a new redirect is served by this instance."
+                    "description": "Where the redirect is served from: this instance, or Sidago Mail Cloud on a self-hosted instance linked to it. Omitted keeps the current choice; a new redirect is served by this instance."
                   }
                 }
               }
@@ -58523,7 +58523,7 @@
       "post": {
         "operationId": "store_connect_domain",
         "summary": "Connect a domain",
-        "description": "Adds a domain registered elsewhere and answers with it, dns included. Nothing is charged. cloudflare has Michael Mail write the records in the workspace's Cloudflare account (cloudflare_account_id) and is active at once; nameservers copies the records the domain serves today. manual (records added by hand) is no longer offered from 2026-12-17, for every client version with no transition window: 422 cloudflare_connect_required when the DNS is in Cloudflare, otherwise 422 connect_method_unavailable. Send nameservers or cloudflare instead. Domains connected that way before keep working. Scope MANAGE_STORE, org permission manage_emails.",
+        "description": "Adds a domain registered elsewhere and answers with it, dns included. Nothing is charged. cloudflare has Sidago Mail write the records in the workspace's Cloudflare account (cloudflare_account_id) and is active at once; nameservers copies the records the domain serves today. manual (records added by hand) is no longer offered from 2026-12-17, for every client version with no transition window: 422 cloudflare_connect_required when the DNS is in Cloudflare, otherwise 422 connect_method_unavailable. Send nameservers or cloudflare instead. Domains connected that way before keep working. Scope MANAGE_STORE, org permission manage_emails.",
         "tags": [
           "store"
         ],
@@ -58676,7 +58676,7 @@
       "post": {
         "operationId": "store_check_domain_connection",
         "summary": "Check a connection now",
-        "description": "Looks for the nameservers or records now and answers with the domain. Michael Mail also checks on its own. Scope MANAGE_STORE, org permission manage_emails.",
+        "description": "Looks for the nameservers or records now and answers with the domain. Sidago Mail also checks on its own. Scope MANAGE_STORE, org permission manage_emails.",
         "tags": [
           "store"
         ],
@@ -59238,7 +59238,7 @@
       "post": {
         "operationId": "store_start_microsoft_consent",
         "summary": "Get a Microsoft 365 approval link",
-        "description": "A single-use page where the domain's Microsoft 365 administrator approves Michael Mail for the mailboxes waiting with action_required microsoft_consent. The browser returns to this dashboard. When the approval already works it answers url null and consented true. Nothing changes until the administrator approves. Scope MANAGE_STORE, org permission manage_emails.",
+        "description": "A single-use page where the domain's Microsoft 365 administrator approves Sidago Mail for the mailboxes waiting with action_required microsoft_consent. The browser returns to this dashboard. When the approval already works it answers url null and consented true. Nothing changes until the administrator approves. Scope MANAGE_STORE, org permission manage_emails.",
         "tags": [
           "store"
         ],
@@ -60191,11 +60191,11 @@
                     },
                     "social_paused": {
                       "type": "boolean",
-                      "description": "True when Michael Mail has paused social access on a stored two-way or separate link."
+                      "description": "True when Sidago Mail has paused social access on a stored two-way or separate link."
                     },
                     "social_only": {
                       "type": "boolean",
-                      "description": "Michael Mail currently permits access through a separate social connection. Check GET /social/status for availability and whether the result is stale."
+                      "description": "Sidago Mail currently permits access through a separate social connection. Check GET /social/status for availability and whether the result is stale."
                     },
                     "connected_at": {
                       "type": "string",
@@ -60681,7 +60681,7 @@
       "get": {
         "operationId": "social_get_status",
         "summary": "Get the social add-on status",
-        "description": "Whether social accounts are available, the workspace's mode (managed seats or a linked GraphKit workspace), whether it can buy, the price and the connected account count. Answers available false when neither the workspace nor the instance has a GraphKit connection. A temporary refresh failure sets stale to true and returns saved information. If GraphKit returns 401, 403 or social_unavailable, Michael Mail returns available false without the saved workspace or a stale flag. Scope READ_SOCIAL, org permission manage_emails.",
+        "description": "Whether social accounts are available, the workspace's mode (managed seats or a linked GraphKit workspace), whether it can buy, the price and the connected account count. Answers available false when neither the workspace nor the instance has a GraphKit connection. A temporary refresh failure sets stale to true and returns saved information. If GraphKit returns 401, 403 or social_unavailable, Sidago Mail returns available false without the saved workspace or a stale flag. Scope READ_SOCIAL, org permission manage_emails.",
         "tags": [
           "social"
         ],
@@ -61101,7 +61101,7 @@
             }
           },
           "409": {
-            "description": "social_mode_conflict: accounts Michael Mail bills are connected.",
+            "description": "social_mode_conflict: accounts Sidago Mail bills are connected.",
             "content": {
               "application/json": {
                 "schema": {
@@ -61135,7 +61135,7 @@
       "delete": {
         "operationId": "social_unlink",
         "summary": "Unlink the GraphKit workspace",
-        "description": "Removes the linked accounts from Michael Mail, leaving them in GraphKit. Scope MANAGE_SOCIAL, org permission manage_emails and manage_billing.",
+        "description": "Removes the linked accounts from Sidago Mail, leaving them in GraphKit. Scope MANAGE_SOCIAL, org permission manage_emails and manage_billing.",
         "tags": [
           "social"
         ],
@@ -61294,7 +61294,7 @@
             }
           },
           "409": {
-            "description": "social_mode_conflict: accounts Michael Mail bills are connected.",
+            "description": "social_mode_conflict: accounts Sidago Mail bills are connected.",
             "content": {
               "application/json": {
                 "schema": {
@@ -61429,7 +61429,7 @@
       "post": {
         "operationId": "social_create_connection",
         "summary": "Start connecting a social account",
-        "description": "Starts a connect or reconnect session. A new account Michael Mail bills needs accept true and a paid plan, and charges its first month now from the balance and the saved card; a session that ends failed, cancelled or expired refunds it in full. Send an Idempotency-Key so a retry never charges twice. Scope MANAGE_SOCIAL, org permission manage_emails and manage_billing. A session needs a recent confirmation (POST /auth/reauth); API keys and OAuth tokens skip it.",
+        "description": "Starts a connect or reconnect session. A new account Sidago Mail bills needs accept true and a paid plan, and charges its first month now from the balance and the saved card; a session that ends failed, cancelled or expired refunds it in full. Send an Idempotency-Key so a retry never charges twice. Scope MANAGE_SOCIAL, org permission manage_emails and manage_billing. A session needs a recent confirmation (POST /auth/reauth); API keys and OAuth tokens skip it.",
         "tags": [
           "social"
         ],
@@ -64853,7 +64853,7 @@
       "post": {
         "operationId": "social_mark_conversation_read",
         "summary": "Mark a social conversation read",
-        "description": "Marks the conversation read at GraphKit and in Michael Mail. Scope READ_SOCIAL, org permission access_unibox.",
+        "description": "Marks the conversation read at GraphKit and in Sidago Mail. Scope READ_SOCIAL, org permission access_unibox.",
         "tags": [
           "social"
         ],
@@ -65134,7 +65134,7 @@
       "get": {
         "operationId": "store_lookup_domain",
         "summary": "Look a domain up before connecting it",
-        "description": "The domain's nameservers, the DNS provider they belong to and the recommended method: cloudflare when the DNS is in Cloudflare, otherwise nameservers. Nothing is created. Scope MANAGE_STORE, org permission manage_emails. Needs a paid Michael Mail plan (402 plan_required) and is refused while buying is paused (503 store_sales_paused).",
+        "description": "The domain's nameservers, the DNS provider they belong to and the recommended method: cloudflare when the DNS is in Cloudflare, otherwise nameservers. Nothing is created. Scope MANAGE_STORE, org permission manage_emails. Needs a paid Sidago Mail plan (402 plan_required) and is refused while buying is paused (503 store_sales_paused).",
         "tags": [
           "store"
         ],
@@ -65758,7 +65758,7 @@
       "bearerAuth": {
         "type": "http",
         "scheme": "bearer",
-        "description": "Send a Michael Mail API key (wmbly_...) or OAuth access token (wmat_...) in the Authorization header using the Bearer scheme. Verifying or removing a GraphKit-managed webhook requires the owning connection's OAuth access token."
+        "description": "Send a Sidago Mail API key (wmbly_...) or OAuth access token (wmat_...) in the Authorization header using the Bearer scheme. Verifying or removing a GraphKit-managed webhook requires the owning connection's OAuth access token."
       }
     },
     "parameters": {
@@ -66347,7 +66347,7 @@
           },
           "issuer": {
             "type": "string",
-            "description": "Issuer shown in the authenticator (\"Michael Mail\")."
+            "description": "Issuer shown in the authenticator (\"Sidago Mail\")."
           },
           "account": {
             "type": "string",
@@ -66899,7 +66899,7 @@
           },
           "warmup_folder": {
             "type": "string",
-            "description": "Folder (Gmail label) warmup mail is filed into when warmup_placement is \"folder\". Empty means the instance default, \"Michael Mail\"."
+            "description": "Folder (Gmail label) warmup mail is filed into when warmup_placement is \"folder\". Empty means the instance default, \"Sidago Mail\"."
           },
           "warmup_retention_days": {
             "type": "integer",
@@ -66912,7 +66912,7 @@
                 "maximum": 3650
               }
             ],
-            "description": "How many days warmup mail stays in this mailbox before Michael Mail deletes it, wherever warmup_placement keeps it. 0 means the instance setting (30 days by default)."
+            "description": "How many days warmup mail stays in this mailbox before Sidago Mail deletes it, wherever warmup_placement keeps it. 0 means the instance setting (30 days by default)."
           },
           "timezone": {
             "type": "string"
@@ -67136,7 +67136,7 @@
                 "maximum": 3650
               }
             ],
-            "description": "How many days warmup mail stays in this mailbox before Michael Mail deletes it, wherever warmup_placement keeps it: 3 to 3650, or 0 to follow the instance setting."
+            "description": "How many days warmup mail stays in this mailbox before Sidago Mail deletes it, wherever warmup_placement keeps it: 3 to 3650, or 0 to follow the instance setting."
           },
           "tags": {
             "type": "array",
@@ -69652,7 +69652,7 @@
                   "array",
                   "null"
                 ],
-                "description": "The languages the workspace's mail is written in, for inbox tagging. Each is named to the classifier, and where Michael Mail has its vocabulary, tagging also cuts that language's quoted history and recognises its away messages and bounce notices before asking. Nothing about a language is used until it is listed. Empty reads with the default set only.",
+                "description": "The languages the workspace's mail is written in, for inbox tagging. Each is named to the classifier, and where Sidago Mail has its vocabulary, tagging also cuts that language's quoted history and recognises its away messages and bounce notices before asking. Nothing about a language is used until it is listed. Empty reads with the default set only.",
                 "items": {
                   "type": "string",
                   "enum": [
@@ -69911,7 +69911,7 @@
             "properties": {
               "hide_michaelmail_marked": {
                 "type": "boolean",
-                "description": "Hide mail carrying a Michael Mail warmup marker this instance cannot verify."
+                "description": "Hide mail carrying a Sidago Mail warmup marker this instance cannot verify."
               },
               "tags": {
                 "type": "array",
@@ -75106,7 +75106,7 @@
           },
           "event_types": {
             "type": "array",
-            "description": "Every event Michael Mail can emit, for building a picker.",
+            "description": "Every event Sidago Mail can emit, for building a picker.",
             "items": {
               "$ref": "#/components/schemas/WebhookEventType"
             }
@@ -76588,7 +76588,7 @@
             "enum": [
               "cloud"
             ],
-            "description": "Present as cloud when Michael Mail Cloud warms the mailbox for a linked self-hosted instance and reported this standing."
+            "description": "Present as cloud when Sidago Mail Cloud warms the mailbox for a linked self-hosted instance and reported this standing."
           },
           "state": {
             "type": "string",
@@ -76935,7 +76935,7 @@
             "items": {
               "type": "string"
             },
-            "description": "Michael Mail events this provider can react to."
+            "description": "Sidago Mail events this provider can react to."
           },
           "action_types": {
             "type": "array",
@@ -77355,7 +77355,7 @@
       },
       "IntegrationEventSubscription": {
         "type": "object",
-        "description": "Routes a Michael Mail event to a provider (or native) action on a connection.",
+        "description": "Routes a Sidago Mail event to a provider (or native) action on a connection.",
         "required": [
           "id",
           "connection_id",
@@ -77380,7 +77380,7 @@
           },
           "event_type": {
             "type": "string",
-            "description": "The Michael Mail event to react to (e.g. email.replied)."
+            "description": "The Sidago Mail event to react to (e.g. email.replied)."
           },
           "action": {
             "type": "string",
@@ -77439,7 +77439,7 @@
         "properties": {
           "event_type": {
             "type": "string",
-            "description": "The Michael Mail event to react to (e.g. email.replied)."
+            "description": "The Sidago Mail event to react to (e.g. email.replied)."
           },
           "action": {
             "type": "string",
@@ -77560,7 +77560,7 @@
                 },
                 "michaelmail_field": {
                   "type": "string",
-                  "description": "Source Michael Mail field. Required unless transform is 'static'."
+                  "description": "Source Sidago Mail field. Required unless transform is 'static'."
                 },
                 "transform": {
                   "type": "string",
@@ -80202,7 +80202,7 @@
           },
           "is_default": {
             "type": "boolean",
-            "description": "The identity the provider composes from by default. Reported, not followed: which alias Michael Mail sends from is the workspace's own choice."
+            "description": "The identity the provider composes from by default. Reported, not followed: which alias Sidago Mail sends from is the workspace's own choice."
           },
           "verified": {
             "type": "boolean",
@@ -80972,7 +80972,7 @@
           },
           "via_connection": {
             "type": "boolean",
-            "description": "True when this Michael Mail mailbox was imported through this vendor connection."
+            "description": "True when this Sidago Mail mailbox was imported through this vendor connection."
           },
           "email_account_id": {
             "type": "string",
@@ -81196,7 +81196,7 @@
           },
           "upgrade": {
             "type": "boolean",
-            "description": "The user's mailbox is already in the workspace on its own sign-in with the same provider (not held by Michael Mail Cloud). Connecting it moves that mailbox onto the grant in place, keeping its history, campaigns and warmup; all: true includes it."
+            "description": "The user's mailbox is already in the workspace on its own sign-in with the same provider (not held by Sidago Mail Cloud). Connecting it moves that mailbox onto the grant in place, keeping its history, campaigns and warmup; all: true includes it."
           }
         }
       },
@@ -81308,7 +81308,7 @@
               },
               "proxy": {
                 "type": "string",
-                "description": "The web server that answered in Michael Mail's place, when it named itself: traefik, nginx, caddy, apache, cloudflare, iis or litespeed."
+                "description": "The web server that answered in Sidago Mail's place, when it named itself: traefik, nginx, caddy, apache, cloudflare, iis or litespeed."
               },
               "checked_at": {
                 "type": "string",
@@ -83237,7 +83237,7 @@
                   "dns",
                   "cloud"
                 ],
-                "description": "vendor when the vendor forwards the root, dns when this instance serves the redirect once DNS proves the domain, cloud when Michael Mail Cloud serves it for this linked instance."
+                "description": "vendor when the vendor forwards the root, dns when this instance serves the redirect once DNS proves the domain, cloud when Sidago Mail Cloud serves it for this linked instance."
               },
               "verified": {
                 "type": "boolean"
@@ -86282,7 +86282,7 @@
       },
       "ToolMigrationTarget": {
         "type": "object",
-        "description": "One source workspace brought into one Michael Mail workspace.",
+        "description": "One source workspace brought into one Sidago Mail workspace.",
         "required": [
           "id",
           "migration_id",
@@ -89952,7 +89952,7 @@
           },
           "managed": {
             "type": "boolean",
-            "description": "Kept by Michael Mail for mail and forwarding, so locked."
+            "description": "Kept by Sidago Mail for mail and forwarding, so locked."
           },
           "purpose": {
             "type": "string",
@@ -90426,7 +90426,7 @@
               "microsoft_consent",
               null
             ],
-            "description": "microsoft_consent while the domain's Microsoft 365 administrator has not approved Michael Mail. Treat an unknown value as a step to show."
+            "description": "microsoft_consent while the domain's Microsoft 365 administrator has not approved Sidago Mail. Treat an unknown value as a step to show."
           },
           "action_reason": {
             "type": [
@@ -90775,7 +90775,7 @@
           },
           "stale": {
             "type": "boolean",
-            "description": "True only when a temporary refresh failure leaves Michael Mail using saved information. Omitted on a 401, 403 or social_unavailable response from GraphKit."
+            "description": "True only when a temporary refresh failure leaves Sidago Mail using saved information. Omitted on a 401, 403 or social_unavailable response from GraphKit."
           },
           "mode": {
             "type": "string",
@@ -90784,7 +90784,7 @@
               "managed",
               "linked"
             ],
-            "description": "managed: accounts Michael Mail bills. linked: a linked GraphKit workspace."
+            "description": "managed: accounts Sidago Mail bills. linked: a linked GraphKit workspace."
           },
           "linked_workspace": {
             "type": [
@@ -91044,7 +91044,7 @@
           },
           "accept": {
             "type": "boolean",
-            "description": "Accepts the charge of a new account Michael Mail bills."
+            "description": "Accepts the charge of a new account Sidago Mail bills."
           },
           "acknowledged": {
             "type": "boolean",
@@ -92877,7 +92877,7 @@
               "cloudflare",
               null
             ],
-            "description": "cloudflare when Michael Mail can write the records through the workspace's Cloudflare account."
+            "description": "cloudflare when Sidago Mail can write the records through the workspace's Cloudflare account."
           },
           "help_url": {
             "type": [

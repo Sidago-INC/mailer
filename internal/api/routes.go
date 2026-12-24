@@ -90,7 +90,7 @@ func Run(
 	// HubSpot app webhooks: one URL for every portal, authenticated by the
 	// X-HubSpot-Signature-v3 HMAC over the client secret.
 	r.POST("/api/v1/integrations/hubspot/webhooks", h.HubSpotWebhook)
-	// The Michael Mail card on HubSpot records and the "Add to Michael Mail campaign"
+	// The Sidago Mail card on HubSpot records and the "Add to Sidago Mail campaign"
 	// workflow action, all signed by HubSpot with the app's client secret.
 	r.POST("/api/v1/integrations/hubspot/app/card", h.HubSpotCard)
 	r.POST("/api/v1/integrations/hubspot/app/enroll", h.HubSpotCardEnroll)
@@ -100,7 +100,7 @@ func Run(
 	// Pipedrive webhooks, one URL per connection, authenticated by a Basic auth
 	// password derived from the connection and the app's client secret.
 	r.POST("/api/v1/integrations/pipedrive/webhooks/:connectionId", h.PipedriveWebhook)
-	// The Michael Mail panel on Pipedrive person and deal pages and its two modals,
+	// The Sidago Mail panel on Pipedrive person and deal pages and its two modals,
 	// each signed by Pipedrive with a JWT over the app's client secret.
 	r.GET("/api/v1/integrations/pipedrive/app/panel", h.PipedrivePanel)
 	r.POST("/api/v1/integrations/pipedrive/app/panel", h.PipedrivePanel)
@@ -737,7 +737,7 @@ func Run(
 			}
 
 			// Mailbox imports and administrator grants, for a session, an API key or an OAuth app.
-			// Anything that hands Michael Mail a credential or connects mailboxes takes CONNECT_EMAILS;
+			// Anything that hands Sidago Mail a credential or connects mailboxes takes CONNECT_EMAILS;
 			// they reach the whole workspace, so a key held to some mailboxes is refused.
 			sourceRead := m.RequireAccess(models.PermManageEmails, models.APIPermReadEmails)
 			sourceWrite := m.RequireAccess(models.PermManageEmails, models.APIPermWriteEmails)
@@ -810,7 +810,7 @@ func Run(
 				storeRoutes.POST("/domains/connect", manage, h.ConnectStoreDomain)
 				storeRoutes.GET("/domains/lookup", manage, h.LookupStoreDomain)
 				storeRoutes.POST("/domains/:id/connection", manage, h.ChangeStoreDomainConnection)
-				// The workspace's Cloudflare accounts, where Michael Mail writes a connected domain's records itself.
+				// The workspace's Cloudflare accounts, where Sidago Mail writes a connected domain's records itself.
 				storeRoutes.GET("/cloudflare-accounts", manage, h.ListStoreCloudflareAccounts)
 				storeRoutes.POST("/cloudflare-accounts", manage, h.ConnectStoreCloudflareAccount)
 				storeRoutes.POST("/cloudflare-accounts/sign-in", manage, h.StartStoreCloudflareSignIn)
@@ -944,7 +944,7 @@ func Run(
 			}
 
 			// Inbox vendor accounts (InboxKit, Zapmail, ...) the workspace imports from. Saving a
-			// vendor key is handing Michael Mail a credential, so it takes CONNECT_EMAILS.
+			// vendor key is handing Sidago Mail a credential, so it takes CONNECT_EMAILS.
 			mailboxVendors := protected.Group("/emails/vendors")
 			mailboxVendors.Use(m.RequireOrganization(), h.RefuseMailboxLimitedKey(), m.RateLimitMiddleware(models.RateLimitWrite))
 			{
@@ -1848,7 +1848,7 @@ func Run(
 					taskTypes.DELETE("/:id", m.RequireAccess(models.PermManageContacts, models.APIPermWriteCRM), h.DeleteTaskType)
 				}
 
-				// CRM mode: Michael Mail's own CRM or a connected one (HubSpot, Pipedrive).
+				// CRM mode: Sidago Mail's own CRM or a connected one (HubSpot, Pipedrive).
 				// Every member reads the mode; changing it is a settings change.
 				crmRead := m.RequireAccess(models.PermViewContacts, models.APIPermReadCRM)
 				crmWrite := m.RequireAccess(models.PermManageContacts, models.APIPermWriteCRM)

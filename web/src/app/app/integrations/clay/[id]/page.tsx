@@ -1,5 +1,5 @@
 // Clay page: the URL a Clay table posts rows to, what those rows become, and
-// which Michael Mail events are sent back to a Clay table.
+// which Sidago Mail events are sent back to a Clay table.
 
 "use client";
 
@@ -182,7 +182,7 @@ function InboundCard({ connectionId, minted }: { connectionId: string; minted: b
     return (
         <SettingsCard
             title="Send rows from Clay"
-            description="Add an HTTP API column to a Clay table and point it at this URL. Each row it runs becomes a Michael Mail contact, created or updated by email address."
+            description="Add an HTTP API column to a Clay table and point it at this URL. Each row it runs becomes a Sidago Mail contact, created or updated by email address."
         >
             <CardRow className="space-y-2">
                 <Label>Your Clay URL</Label>

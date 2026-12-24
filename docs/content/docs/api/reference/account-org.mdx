@@ -903,8 +903,8 @@ Auth: Session only (not available to API keys).
 ```json
 {
   "secret": "JBSWY3DPEHPK3PXP",
-  "otpauth_uri": "otpauth://totp/Michael Mail:alex@acme.com?secret=JBSWY3DPEHPK3PXP&issuer=Michael Mail&algorithm=SHA1&digits=6&period=30",
-  "issuer": "Michael Mail",
+  "otpauth_uri": "otpauth://totp/Sidago Mail:alex@acme.com?secret=JBSWY3DPEHPK3PXP&issuer=Sidago Mail&algorithm=SHA1&digits=6&period=30",
+  "issuer": "Sidago Mail",
   "account": "alex@acme.com",
   "algorithm": "SHA1",
   "digits": 6,
@@ -2158,7 +2158,7 @@ The price must belong to a public plan, or to a private plan the workspace holds
 
 `GET /subscription/offers`
 
-Lists the private plans Michael Mail has offered this workspace and that are still open. See [plans offered to a workspace](../../guides/billing.mdx#plans-offered-to-a-workspace).
+Lists the private plans Sidago Mail has offered this workspace and that are still open. See [plans offered to a workspace](../../guides/billing.mdx#plans-offered-to-a-workspace).
 
 Auth: Session only (not available to API keys). Requires a selected organization.
 
@@ -2450,7 +2450,7 @@ The workspace balance in US dollars: the plan's monthly allowance plus money the
 |-------|------|----------|-------------|
 | `amount_usd` | number | yes | From `5` to `5000`, rounded to whole cents. |
 
-Charges the saved card now, billed as a Stripe invoice, and answers `200` with `{"status": "paid", "amount_usd": 25, "charged_usd": 25.75, "balance_usd": 46.4375, "charge_in_progress": false}`. The card is charged `amount_usd` plus the processing fee of `top_up.fee_bps` basis points (3%), rounded half up to the cent and billed as its own invoice line; `amount_usd` is what the balance gains and `charged_usd` what the card paid. While the payment is still going through (the card network has not confirmed, or Stripe did not answer and Michael Mail retries it in the background) it answers `202` with `status` `processing` and `charge_in_progress` `true`; the money is added when the payment lands. Needs an active paid plan (`403` otherwise). Send an `Idempotency-Key` to retry the call safely; without one, a retry while the first payment is pending answers `409` `charge_in_progress` rather than charging twice.
+Charges the saved card now, billed as a Stripe invoice, and answers `200` with `{"status": "paid", "amount_usd": 25, "charged_usd": 25.75, "balance_usd": 46.4375, "charge_in_progress": false}`. The card is charged `amount_usd` plus the processing fee of `top_up.fee_bps` basis points (3%), rounded half up to the cent and billed as its own invoice line; `amount_usd` is what the balance gains and `charged_usd` what the card paid. While the payment is still going through (the card network has not confirmed, or Stripe did not answer and Sidago Mail retries it in the background) it answers `202` with `status` `processing` and `charge_in_progress` `true`; the money is added when the payment lands. Needs an active paid plan (`403` otherwise). Send an `Idempotency-Key` to retry the call safely; without one, a retry while the first payment is pending answers `409` `charge_in_progress` rather than charging twice.
 
 | Status | Code | Meaning |
 |--------|------|---------|

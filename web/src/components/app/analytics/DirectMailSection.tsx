@@ -7,7 +7,7 @@
 // Two cards, never blended. Volume comes from the synced mailbox, so it covers
 // everything the mailbox sent, including mail written elsewhere, and it covers
 // history. Opens and clicks come from the send records, so they only cover mail
-// sent through Michael Mail by a mailbox that opted in, from the moment it opted in.
+// sent through Sidago Mail by a mailbox that opted in, from the moment it opted in.
 // One combined "open rate" would divide opens we can see by sends we never
 // measured, so the denominator is stated on the card instead.
 
@@ -138,7 +138,7 @@ export default function DirectMailSection({ period, unfiltered = false }: { peri
             ) : (tr?.mailboxes_opted_in ?? 0) === 0 ? (
                 <EmptyBlock
                     title="No mailbox is tracking direct mail"
-                    body="Open a mailbox and turn on 'Track opens and clicks on direct mail' to measure opens and clicks on messages you send from Michael Mail. It is off by default, and it only applies to mail sent after you switch it on."
+                    body="Open a mailbox and turn on 'Track opens and clicks on direct mail' to measure opens and clicks on messages you send from Sidago Mail. It is off by default, and it only applies to mail sent after you switch it on."
                 />
             ) : (tr?.tracked_sent ?? 0) === 0 ? (
                 <EmptyBlock

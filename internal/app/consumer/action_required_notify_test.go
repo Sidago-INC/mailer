@@ -65,8 +65,8 @@ func TestNotifyActionRequiredReachesMailboxManagers(t *testing.T) {
 	if strings.Contains(got.title+got.body, "evil.example") {
 		t.Fatalf("the sender's subject reached the notification: %+v", got)
 	}
-	if !strings.Contains(got.body, "unverified") || !strings.Contains(got.body, "not a Michael Mail connection check") {
-		t.Fatalf("the notification must distinguish an incoming claim from Michael Mail's own diagnosis: %+v", got)
+	if !strings.Contains(got.body, "unverified") || !strings.Contains(got.body, "not a Sidago Mail connection check") {
+		t.Fatalf("the notification must distinguish an incoming claim from Sidago Mail's own diagnosis: %+v", got)
 	}
 }
 

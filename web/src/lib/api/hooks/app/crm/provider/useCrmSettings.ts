@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import getCrmSettings from "@/lib/api/client/app/crm/provider/getCrmSettings";
 
 // The workspace's CRM mode. Every CRM surface reads it to decide whether it
-// shows Michael Mail's own records or HubSpot's.
+// shows Sidago Mail's own records or HubSpot's.
 export default function useCrmSettings(enabled = true) {
     return useQuery({
         queryKey: ["crm", "settings"],

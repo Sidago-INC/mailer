@@ -1,6 +1,6 @@
 ---
 title: Unsubscribe and suppression
-description: How recipients opt out of campaign email, what Michael Mail does when they do, and how the suppression list works.
+description: How recipients opt out of campaign email, what Sidago Mail does when they do, and how the suppression list works.
 ---
 
 Every campaign email gives its recipient a way to stop hearing from you. Every opt-out is honoured automatically across the whole workspace.
@@ -55,7 +55,7 @@ Every campaign email gives its recipient a way to stop hearing from you, and eve
 
 ## What a recipient sees
 
-Michael Mail appends an opt-out to every campaign email, after the signature. There are three modes, set for the workspace under **Settings > Sending > Unsubscribe** and overridable per campaign under **Preferences**:
+Sidago Mail appends an opt-out to every campaign email, after the signature. There are three modes, set for the workspace under **Settings > Sending > Unsubscribe** and overridable per campaign under **Preferences**:
 
 | Mode | What is appended | Default |
 | --- | --- | --- |
@@ -69,7 +69,7 @@ The wording of the sentence and of the link text is yours to change.
 
 The opt-out line goes last: after the body, after any hand-placed content, and after the mailbox signature.
 
-In an email laid out in HTML, last means inside the email, not under it. A designed message is a column of content centred on the page, and an opt-out appended after that column renders against the left edge of the window, on the page background, with none of the styling the rest of the message carries. Michael Mail places the line inside the container the email was built in, so it picks up the same width, padding and alignment as the copy above it. A message built as a stack of full-width rows (what a drag-and-drop builder exports) has no single container to sit in, so the line is centred on the same width as the rows instead. The same applies to the mailbox signature.
+In an email laid out in HTML, last means inside the email, not under it. A designed message is a column of content centred on the page, and an opt-out appended after that column renders against the left edge of the window, on the page background, with none of the styling the rest of the message carries. Sidago Mail places the line inside the container the email was built in, so it picks up the same width, padding and alignment as the copy above it. A message built as a stack of full-width rows (what a drag-and-drop builder exports) has no single container to sit in, so the line is centred on the same width as the rows instead. The same applies to the mailbox signature.
 
 An email written in the visual composer has no layout of its own, and the line is simply appended to the end of it.
 
@@ -93,7 +93,7 @@ Unsubscribe links travel with a [workspace export](./workspace-export-import.mdx
 
 You can also place the link inside your own copy instead of the footer: insert the **Unsubscribe link** variable from the variable menu, or type `{{.UnsubscribeLink}}`.
 
-Dropped into your copy on its own, the variable becomes a real link in the HTML message, labelled with the same **Link text** the footer uses ("Unsubscribe" by default). The recipient reads a word, not the address. To choose the wording yourself, select the text first and then pick **Unsubscribe link** from the variable menu, or press the link button and use the **Unsubscribe** shortcut next to the address field: the selected text becomes the link and Michael Mail fills in the address at send time.
+Dropped into your copy on its own, the variable becomes a real link in the HTML message, labelled with the same **Link text** the footer uses ("Unsubscribe" by default). The recipient reads a word, not the address. To choose the wording yourself, select the text first and then pick **Unsubscribe link** from the variable menu, or press the link button and use the **Unsubscribe** shortcut next to the address field: the selected text becomes the link and Sidago Mail fills in the address at send time.
 
 Two things follow from that. The plain-text alternative of the message has nowhere to hide a URL, so it carries the address in full when you place the variable on its own, and only your wording when you wrap your own link around it. And click tracking never rewrites the link either way, so an opt-out is never counted as a click.
 
@@ -111,7 +111,7 @@ The answer there is the header. It is not visible copy, it works the same on a p
 
 Independently of the body, each campaign can attach the `List-Unsubscribe` and `List-Unsubscribe-Post` headers (RFC 8058). Mail clients that recognise them show their own **Unsubscribe** control next to the sender's name, and pressing it opts the recipient out with no page at all. The toggle is **Preferences > Unsubscribe header**, on by default.
 
-Two things to know. Gmail only shows its button for mail it already classes as bulk, so a one-to-one style cold email from a Workspace mailbox usually does not get one. And Google and Yahoo require the header only above roughly five thousand messages a day to their consumer inboxes, which no mailbox at Michael Mail's default limits approaches. The header costs nothing and is worth leaving on; it is not a substitute for the opt-out line.
+Two things to know. Gmail only shows its button for mail it already classes as bulk, so a one-to-one style cold email from a Workspace mailbox usually does not get one. And Google and Yahoo require the header only above roughly five thousand messages a day to their consumer inboxes, which no mailbox at Sidago Mail's default limits approaches. The header costs nothing and is worth leaving on; it is not a substitute for the opt-out line.
 
 </Fold>
 
@@ -119,7 +119,7 @@ Two things to know. Gmail only shows its button for mail it already classes as b
 
 ## Replies that ask to stop
 
-Michael Mail reads every reply to a campaign email. One that asks to stop, in wording such as "unsubscribe", "remove me", "stop emailing me", "opt out" or "do not contact", puts the sender on the suppression list immediately. Replies in every tagging language are read the same way, whatever languages the workspace tags in: "bitte austragen", "désinscrivez-moi", "denme de baja", "wypiszcie mnie", "отпишите меня" or "配信停止" opt the sender out too. The quoted history is cut in each of those languages as well, so a campaign that carries its own opt-out line in German or Japanese does not opt out everyone who answers it. Only the new text of the reply is read: the quoted history below it carries your own opt-out wording and is ignored. Phrases match on whole words, so "stop by our booth" does not opt anyone out.
+Sidago Mail reads every reply to a campaign email. One that asks to stop, in wording such as "unsubscribe", "remove me", "stop emailing me", "opt out" or "do not contact", puts the sender on the suppression list immediately. Replies in every tagging language are read the same way, whatever languages the workspace tags in: "bitte austragen", "désinscrivez-moi", "denme de baja", "wypiszcie mnie", "отпишите меня" or "配信停止" opt the sender out too. The quoted history is cut in each of those languages as well, so a campaign that carries its own opt-out line in German or Japanese does not opt out everyone who answers it. Only the new text of the reply is read: the quoted history below it carries your own opt-out wording and is ignored. Phrases match on whole words, so "stop by our booth" does not opt anyone out.
 
 A reply that is nothing but the command opts out too: "STOP", "Stop.", "stop please", "Remove", "Unsubscribe", "opt out", and the single-word "Stopp", "Abmelden", "Austragen", "Afmelden" or "Baja", in any case and with any punctuation. A greeting above the word is ignored, and so is what a client or a person adds below it: a sign-off such as "Thanks," or "Best regards, Jane", a name line (with pronouns if you like), a signature block below a "-- " line, or a mobile footer such as "Sent from my iPhone". Any other line below the command means the reply is read as a reply, not an opt-out. The word counts only when it is the whole message: "Stop by tomorrow", "I can't stop thinking about this" and "remove the attachment" opt nobody out, and neither does "Stop" followed by a sentence.
 

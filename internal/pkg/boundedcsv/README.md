@@ -52,7 +52,7 @@ concurrency budget.
 
 ## Maintenance
 
-Michael Mail backend maintainers own this derivative alongside `attachmenttype`.
+Sidago Mail backend maintainers own this derivative alongside `attachmenttype`.
 On each supported Go toolchain update, review upstream CSV reader fixes, compare
 `reader.go` against the pinned tag, and rebase only the local additions listed
 above. Copy the new upstream reader tests unchanged, retain its license, update

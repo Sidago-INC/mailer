@@ -248,9 +248,9 @@ func chargeDescription(c *models.SavedCardCharge) string {
 		return fitDescription(c.Description, stripeDescriptionMax)
 	}
 	if c.Kind == models.SavedCardAutoReload {
-		return fmt.Sprintf("Michael Mail balance, automatic reload of $%.2f", c.Amount.USD())
+		return fmt.Sprintf("Sidago Mail balance, automatic reload of $%.2f", c.Amount.USD())
 	}
-	return fmt.Sprintf("Michael Mail balance, $%.2f added", c.Amount.USD())
+	return fmt.Sprintf("Sidago Mail balance, $%.2f added", c.Amount.USD())
 }
 
 // fitDescription keeps a store charge's description within max characters. A store order lists
@@ -324,7 +324,7 @@ func (s *stripeService) CreateBalanceCheckout(ctx context.Context, userID, orgID
 		Params:          stripe.Params{Context: ctx},
 		Mode:            stripe.String(string(stripe.CheckoutSessionModePayment)),
 		InvoiceCreation: &stripe.CheckoutSessionInvoiceCreationParams{Enabled: stripe.Bool(true)},
-		LineItems:       businesscheckout.TopUpLineItems("Michael Mail balance", amount.Cents()),
+		LineItems:       businesscheckout.TopUpLineItems("Sidago Mail balance", amount.Cents()),
 		PaymentIntentData: &stripe.CheckoutSessionPaymentIntentDataParams{
 			SetupFutureUsage: stripe.String("off_session"),
 			Metadata:         meta,

@@ -31,7 +31,7 @@ Open the Preview to check it renders as expected, with no leftover `{{...}}` tok
 
 ## Copy shared with GraphKit
 
-Use Michael Mail's Go template syntax for campaign copy in both apps. Start a field with a dot. For a custom field, match the saved name and capitalization, as in `{{.industry}}`. The sender's fields start with `.Sender.`.
+Use Sidago Mail's Go template syntax for campaign copy in both apps. Start a field with a dot. For a custom field, match the saved name and capitalization, as in `{{.industry}}`. The sender's fields start with `.Sender.`.
 
 ```text
 {Hi|Hey} {{.FirstName | default "there"}},
@@ -124,7 +124,7 @@ Hi {{.FirstName}}, I noticed {{.Company}} is hiring and wanted to reach out.
 Campaign copy also accepts the snake_case, camelCase and lowercase spellings of every built-in field, with or without the dot: `{{first_name}}`, `{{.firstName}}`, `{{firstname}}`, `{{last_name}}`, `{{email}}`, `{{company}}`, `{{company_name}}`, `{{phone}}`, `{{unsubscribe_link}}`, and `{{.Sender.first_name}}` for sender fields. They work inside conditions and helpers as well (`{{if first_name}}`, `{{first_name | default "there"}}`). A spelling without the dot always reads the built-in field, in the preview and in the sent email, and is saved in canonical form (`{{first_name}}` is stored as `{{.FirstName}}`); sender fields are saved under their canonical names. A dotted spelling such as `{{.first_name}}` is kept as written, and a contact's own custom field with that name keeps its value. `{{.FIRSTNAME}}` is not one of them.
 </Callout>
 
-**Custom fields** work the same way with a dot: `{{.industry}}`, `{{.account_owner}}`. Names containing spaces or dashes also work as written (`{{if .job title}}...{{end}}`) and resolve everywhere, including inside conditions and helpers, because Michael Mail rewrites them to an `index` lookup for you.
+**Custom fields** work the same way with a dot: `{{.industry}}`, `{{.account_owner}}`. Names containing spaces or dashes also work as written (`{{if .job title}}...{{end}}`) and resolve everywhere, including inside conditions and helpers, because Sidago Mail rewrites them to an `index` lookup for you.
 
 A field that holds several lines, such as a block of paragraphs from a multiline spreadsheet cell, keeps its line breaks. In the HTML body each one becomes a line break, so blank lines between paragraphs stay blank; the plain-text part keeps them as they are. Placed inside a link or an attribute, the value is encoded for that place instead.
 

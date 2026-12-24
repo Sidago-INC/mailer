@@ -122,7 +122,7 @@ test("set three senders once, buy two domains with a mailbox per sender, and wat
   await expect(reauth.or(track)).toBeVisible({ timeout: 30_000 });
   if (await reauth.isVisible()) {
     await reauth.getByRole("textbox", { name: "Password" }).pressSequentially(env.password, { delay: 40 });
-    await proof.shot("reauth", { caption: "Paying asks for a fresh sign-in, like every money change in Michael Mail" });
+    await proof.shot("reauth", { caption: "Paying asks for a fresh sign-in, like every money change in Sidago Mail" });
     await reauth.getByRole("button", { name: "Confirm" }).click();
   }
   await expect(page.getByRole("list", { name: "Setup steps" })).toBeVisible({ timeout: 30_000 });

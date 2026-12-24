@@ -45,7 +45,7 @@ export function trackingState(d: SendingDomain): TrackingState {
 /** "vendor": the vendor forwards the root; "live" / "pending": the DNS redirect; "blocked": DNS is in place, visitors still do not get it. */
 export type RedirectState = "live" | "blocked" | "vendor" | "pending" | "none";
 
-/** The web servers the redirect check names when one answers in Michael Mail's place. */
+/** The web servers the redirect check names when one answers in Sidago Mail's place. */
 export const PROXY_NAMES: Record<string, string> = {
     traefik: "Traefik",
     nginx: "nginx",
@@ -149,7 +149,7 @@ export function trackingPill(d: SendingDomain): PillInfo {
             };
         }
         case "pending":
-            return { tone: "amber", label: "Waiting for DNS", title: `${primary || "The tracking host"} does not resolve to Michael Mail yet.` };
+            return { tone: "amber", label: "Waiting for DNS", title: `${primary || "The tracking host"} does not resolve to Sidago Mail yet.` };
         default:
             return { tone: "slate", label: "Shared host", title: "Links use the shared tracking host." };
     }
@@ -160,7 +160,7 @@ export const REDIRECT_NOT_OWN_DOMAIN = "redirect_target_not_own_domain";
 
 /** Where a redirect may point, shown under every destination field. */
 export const OWN_DOMAIN_HINT =
-    "Usually your main website. If you do not send from its domain, Michael Mail asks for one TXT record there once, to confirm the website is yours.";
+    "Usually your main website. If you do not send from its domain, Sidago Mail asks for one TXT record there once, to confirm the website is yours.";
 
 /** The redirect waits for its website's TXT record before it is served. */
 export function websiteUnproved(r: DomainRedirect | null | undefined): boolean {

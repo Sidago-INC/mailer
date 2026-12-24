@@ -175,7 +175,7 @@ export type IntegrationAction =
     | "close.upsert_lead"
     | "webhook.ping"
     | "clay.send_row"
-    // Native (Michael Mail built-in) automation actions — no external connection.
+    // Native (Sidago Mail built-in) automation actions — no external connection.
     | "michaelmail.add_tag"
     | "michaelmail.remove_tag"
     | "michaelmail.create_task"
@@ -319,7 +319,7 @@ export const REPLY_INTENT_OPTIONS: { value: string; label: string }[] = [
     { value: "automated", label: "Automated" },
 ];
 
-// Human labels for the Michael Mail event vocabulary (subset surfaced as triggers).
+// Human labels for the Sidago Mail event vocabulary (subset surfaced as triggers).
 export const EVENT_LABELS: Record<string, string> = {
     "campaign.reply_received": "Prospect replies",
     "thread.archived": "Conversation archived",

@@ -14,7 +14,7 @@ import (
 )
 
 // Inside Pipedrive: a JSON panel on person and deal pages showing the
-// person's Michael Mail outreach, and JSON modals that add them to a campaign or
+// person's Sidago Mail outreach, and JSON modals that add them to a campaign or
 // pause and resume them. Pipedrive signs every call with a JWT over the app's
 // client secret; its company picks the workspace and its user the member.
 
@@ -93,12 +93,12 @@ func (s *Service) companyOrg(ctx context.Context, companyID string) (*org, *errx
 	}
 	if len(ids) == 0 {
 		return nil, errx.NewWithIdentifier(errx.NotFound, "crm_not_connected",
-			"This Pipedrive company is not connected to a Michael Mail workspace in Pipedrive mode.")
+			"This Pipedrive company is not connected to a Sidago Mail workspace in Pipedrive mode.")
 	}
 	// A company must name exactly one workspace, or nothing is chosen for it.
 	if len(ids) > 1 {
 		return nil, errx.New(errx.Conflict,
-			"This Pipedrive company is connected to more than one Michael Mail workspace in Pipedrive mode. Keep Pipedrive mode on in one of them.")
+			"This Pipedrive company is connected to more than one Sidago Mail workspace in Pipedrive mode. Keep Pipedrive mode on in one of them.")
 	}
 	o, err := s.resolve(ctx, ids[0])
 	if err != nil || o == nil {
@@ -116,10 +116,10 @@ func (s *Service) appMember(ctx context.Context, o *org, userID string, perm mod
 	}
 	if member == nil {
 		return "", errx.New(errx.Forbidden,
-			"Your Pipedrive user is not matched to a Michael Mail member. Ask a workspace admin to match you under Users on the Pipedrive page in Michael Mail.")
+			"Your Pipedrive user is not matched to a Sidago Mail member. Ask a workspace admin to match you under Users on the Pipedrive page in Sidago Mail.")
 	}
 	if !perms.HasPermission(perm) {
-		return "", errx.New(errx.Forbidden, "Your Michael Mail role does not allow this. Ask a workspace admin for access.")
+		return "", errx.New(errx.Forbidden, "Your Sidago Mail role does not allow this. Ask a workspace admin for access.")
 	}
 	return member.String(), nil
 }
@@ -141,8 +141,8 @@ func (s *Service) appPerson(ctx context.Context, o *org, call AppCall) (int64, e
 	return *d.PersonID, nil
 }
 
-// appContact finds the Michael Mail contact behind a Pipedrive person, linking it
-// by email when Michael Mail has the address. person is read when it had to be.
+// appContact finds the Sidago Mail contact behind a Pipedrive person, linking it
+// by email when Sidago Mail has the address. person is read when it had to be.
 func (s *Service) appContact(ctx context.Context, o *org, personID int64) (*models.Contact, *Person, error) {
 	if rec, err := s.d.Repo.GetContactRecordByExternal(ctx, o.ID, provider, id(personID)); err != nil {
 		return nil, nil, err
@@ -201,7 +201,7 @@ type Panel struct {
 	ExternalLink *PanelExternalLink `json:"external_link,omitempty"`
 }
 
-// PanelExternalLink is the panel's "Open in Michael Mail".
+// PanelExternalLink is the panel's "Open in Sidago Mail".
 type PanelExternalLink struct {
 	URL   string `json:"url"`
 	Label string `json:"label"`
@@ -250,7 +250,7 @@ func (s *Service) AppPanel(ctx context.Context, call AppCall) (*Panel, *errx.Err
 	}
 	link := s.contactLink(c.ID)
 	if link != "" {
-		out.ExternalLink = &PanelExternalLink{URL: link, Label: "Open in Michael Mail"}
+		out.ExternalLink = &PanelExternalLink{URL: link, Label: "Open in Sidago Mail"}
 	}
 	var states []models.ContactCampaignState
 	if s.d.Leads != nil {
@@ -261,12 +261,12 @@ func (s *Service) AppPanel(ctx context.Context, call AppCall) (*Panel, *errx.Err
 		status = rec.Properties[statusKey]
 	}
 	summary := PanelRow{
-		ID: 1, Header: "Michael Mail",
+		ID: 1, Header: "Sidago Mail",
 		Status:   &PanelLabel{Color: firstNonEmpty(statusColors[status], "grey"), Label: status},
 		Progress: campaignCount(len(states)),
 	}
 	if link != "" {
-		summary.Open = &PanelLink{Label: "Open in Michael Mail", Value: link, External: true}
+		summary.Open = &PanelLink{Label: "Open in Sidago Mail", Value: link, External: true}
 	}
 	out.Data = append(out.Data, summary)
 	for i, st := range states {
@@ -347,7 +347,7 @@ func (s *Service) EnrollChoices(ctx context.Context, call AppCall) ([]ModalItem,
 }
 
 // AppEnroll adds the person to a campaign as the matched member, creating the
-// Michael Mail contact from the Pipedrive person when it is new. It returns the
+// Sidago Mail contact from the Pipedrive person when it is new. It returns the
 // campaign's name for the confirmation.
 func (s *Service) AppEnroll(ctx context.Context, call AppCall, campaignID string) (string, *errx.Error) {
 	o, xerr := s.companyOrg(ctx, call.CompanyID)
@@ -476,7 +476,7 @@ func (s *Service) AppSetPaused(ctx context.Context, call AppCall, paused bool) *
 		return s.userError(ctx, o, err)
 	}
 	if c == nil {
-		return errx.New(errx.NotFound, "This person is not in Michael Mail.")
+		return errx.New(errx.NotFound, "This person is not in Sidago Mail.")
 	}
 	if paused {
 		if s.d.Holds != nil {

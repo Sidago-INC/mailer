@@ -108,7 +108,7 @@ export function useLeaveGuard(dirty: boolean, message: string) {
     }, []);
 }
 
-// The page's CRM pipelines mirrored into Michael Mail; the rest are Michael Mail's own.
+// The page's CRM pipelines mirrored into Sidago Mail; the rest are Sidago Mail's own.
 export function useProviderPipelines(): { pipelines: Pipeline[]; loading: boolean } {
     const crm = usePageCrm();
     const q = usePipelines();

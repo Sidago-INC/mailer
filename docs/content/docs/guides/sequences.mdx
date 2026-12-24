@@ -186,7 +186,7 @@ None of it blocks a send. It is there because writing email HTML means writing f
 
 Every HTML email ships with a plain-text alternative beside it, and inbox providers read it.
 
-For a step written in HTML in the dashboard, Michael Mail stores no plain-text half and renders one when the email sends: headings and paragraphs keep their line breaks, list items are bulleted, table rows become lines, each link keeps its destination in brackets after its text, and the stylesheet and any hidden preheader are left out. The mailbox's plain-text signature and the opt-out line follow it. The Preview tab shows the result, so you can read what a text-only client gets.
+For a step written in HTML in the dashboard, Sidago Mail stores no plain-text half and renders one when the email sends: headings and paragraphs keep their line breaks, list items are bulleted, table rows become lines, each link keeps its destination in brackets after its text, and the stylesheet and any hidden preheader are left out. The mailbox's plain-text signature and the opt-out line follow it. The Preview tab shows the result, so you can read what a text-only client gets.
 
 A step written in the visual editor gets its plain-text half as you type, and it keeps the same things: an image stands in as its alt text in brackets, and a link, a linked image and a button all keep their destination in brackets after the label. Without that a text-only reader gets a button with nowhere to go.
 
@@ -316,7 +316,7 @@ Each email step has a **Reply in thread** switch, on by default. Turn it off for
 - When the campaign [rotates follow-ups](./campaigns.mdx#follow-ups-from-other-mailboxes), a follow-up from another mailbox carries the same headers and subject. Most mail apps use those to keep it in the conversation, but how a thread is grouped is up to the recipient's app. The Gmail thread in your own Sent folder is only joined when the same mailbox sent the previous email.
 
 <Callout type="info" title="A follow-up waits for the email it replies to">
-The reply headers point at the message id the sending provider put on the wire, which Michael Mail learns when the worker reports the send. Until every earlier email to the contact is confirmed, a step that replies in the thread waits and looks again every couple of minutes, so it never arrives as a new conversation ahead of the email it follows. Action and wait steps wait the same way, so an email that turns out never to have been sent is not skipped past. If an earlier email is still unconfirmed 30 minutes after it was handed off, the campaign's activity log says so. When the email just before it turns out never to have been sent, that email is offered again first and the follow-up comes after it on its usual schedule. When an older email was never sent, the follow-up goes out and replies to the latest email the contact did receive. Emails sent before Michael Mail recorded send outcomes never hold a follow-up; when one of them has no confirmed message id, the follow-up goes out as its own conversation.
+The reply headers point at the message id the sending provider put on the wire, which Sidago Mail learns when the worker reports the send. Until every earlier email to the contact is confirmed, a step that replies in the thread waits and looks again every couple of minutes, so it never arrives as a new conversation ahead of the email it follows. Action and wait steps wait the same way, so an email that turns out never to have been sent is not skipped past. If an earlier email is still unconfirmed 30 minutes after it was handed off, the campaign's activity log says so. When the email just before it turns out never to have been sent, that email is offered again first and the follow-up comes after it on its usual schedule. When an older email was never sent, the follow-up goes out and replies to the latest email the contact did receive. Emails sent before Sidago Mail recorded send outcomes never hold a follow-up; when one of them has no confirmed message id, the follow-up goes out as its own conversation.
 </Callout>
 
 </Fold>
@@ -343,9 +343,9 @@ Once the step has sent, a **Results by contact** table under the split shows eve
 - Automated opens (Apple Mail Privacy Protection, security scanners) are not counted.
 - Arms are recorded as each email is sent, so contacts sent before a step had variants, or before this feature existed, are not counted.
 
-**Winner.** Michael Mail ranks arms on the winning rule from outreach settings (**reply rate** by default). It names a winner only when every arm that has sent reached the minimum sample (`30` delivered contacts by default) and the leader beats each other arm in a two-proportion z-test at 95% confidence, corrected for the number of comparisons (Bonferroni). At 99% the confidence reads high. The winning row gets a trophy.
+**Winner.** Sidago Mail ranks arms on the winning rule from outreach settings (**reply rate** by default). It names a winner only when every arm that has sent reached the minimum sample (`30` delivered contacts by default) and the leader beats each other arm in a two-proportion z-test at 95% confidence, corrected for the number of comparisons (Bonferroni). At 99% the confidence reads high. The winning row gets a trophy.
 
-**Auto-promote.** Turn on **Promote the winner automatically** under Settings > Sending (or set `ab_testing.auto_promote_winner` through the [outreach settings API](../api/reference/deliverability-ops.mdx)) and Michael Mail hands each step to its winner once the winner is significant, checking about every 15 minutes: new contacts at that step all get the winning arm and the other arms are paused, including the Original when a variant won. The results table marks the step as promoted and the change is recorded in the audit log. A step is promoted once: resume any arm to split traffic again (the Original has a **Resume** button in the results table), and auto-promote leaves that step alone from then on.
+**Auto-promote.** Turn on **Promote the winner automatically** under Settings > Sending (or set `ab_testing.auto_promote_winner` through the [outreach settings API](../api/reference/deliverability-ops.mdx)) and Sidago Mail hands each step to its winner once the winner is significant, checking about every 15 minutes: new contacts at that step all get the winning arm and the other arms are paused, including the Original when a variant won. The results table marks the step as promoted and the change is recorded in the audit log. A step is promoted once: resume any arm to split traffic again (the Original has a **Resume** button in the results table), and auto-promote leaves that step alone from then on.
 
 </Fold>
 
@@ -360,7 +360,7 @@ A branch routes contacts by condition. Press **+** under a step and pick **If / 
 | `always` | Right after the wait, unconditionally |
 | `if opened` / `if clicked` | Did it within an N-day window (1 to 60) |
 | `if replied` | Replied |
-| `if didn't open` / `didn't click` / `didn't reply` | Michael Mail waits the full window, then takes the path only if it still hasn't happened |
+| `if didn't open` / `didn't click` / `didn't reply` | Sidago Mail waits the full window, then takes the path only if it still hasn't happened |
 | `if replied: positive` / `negative` / `neutral` | Reply intent, checked once, no day window |
 | `if auto-reply / out of office` | Reply was automated, not human |
 | `if reply intent is…` | The intent [automatic inbox tagging](./inbox-tagging.mdx) read from the human reply: agreed, wants info, wants pricing, not now, not interested, wrong person, opt out, scheduling, in progress, question answered, or unclear. Set only when inbox tagging is on and the classifier was at least 70% sure; an untagged reply takes the otherwise path. Checked once, no day window |
@@ -408,10 +408,10 @@ By default a reply stops only the campaign it answered. A contact who is also a 
 
 The hold works like any other: it shows on each campaign's **Leads** tab with the reason "replied to another campaign", and **Resume now** lifts it. It never shortens or replaces a pause a member set by hand. The setting is `reply_intent.stop_all_campaigns_on_reply` in the [outreach settings](../api/reference/deliverability-ops.mdx).
 
-When an upgrade repairs a reply marker that was provably created by a synchronized Sent message, the contact resumes at the next due step and the campaign reply totals update with it. An upgrade also restores provable human replies that were received by one campaign mailbox but referenced a thread started by another mailbox in the workspace. Michael Mail recalculates address verification from the corrected delivery, open, click, reply, and bounce evidence. It leaves ambiguous historical replies untouched.
+When an upgrade repairs a reply marker that was provably created by a synchronized Sent message, the contact resumes at the next due step and the campaign reply totals update with it. An upgrade also restores provable human replies that were received by one campaign mailbox but referenced a thread started by another mailbox in the workspace. Sidago Mail recalculates address verification from the corrected delivery, open, click, reply, and bounce evidence. It leaves ambiguous historical replies untouched.
 
 <Callout type="warn" title="Turn on stop on reply">
-With it off and more than one step, Michael Mail warns you on the canvas: replies that don't match a reply branch would otherwise keep receiving cold follow-ups. Turning it on still runs your reply branches, so it is strictly safer.
+With it off and more than one step, Sidago Mail warns you on the canvas: replies that don't match a reply branch would otherwise keep receiving cold follow-ups. Turning it on still runs your reply branches, so it is strictly safer.
 </Callout>
 
 ## Stop on meeting booked

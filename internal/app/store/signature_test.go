@@ -91,7 +91,7 @@ func TestSignatureIsSetInMichaelMailAndOnTheGmailAccountWhenAGoogleMailboxConnec
 	if m.SignatureSetAt == nil || m.SignatureProviderAt == nil {
 		t.Fatalf("stamps = %v %v", m.SignatureSetAt, m.SignatureProviderAt)
 	}
-	// Set once: a later pass leaves an edit made in Michael Mail or Gmail alone.
+	// Set once: a later pass leaves an edit made in Sidago Mail or Gmail alone.
 	h.clock.advance(time.Hour)
 	h.settle(t)
 	if len(mm.signatures[*m.EmailAccountID]) != 1 || len(h.delegator.signatures) != 1 {
@@ -145,7 +145,7 @@ func TestReconcilerRetriesAGmailSignatureWithoutRewritingMichaelMails(t *testing
 		t.Fatalf("the reconciler did not retry Gmail: %q", h.delegator.signatures)
 	}
 	if got := mm.signatures[*m.EmailAccountID]; len(got) != 1 {
-		t.Fatalf("Michael Mail's copy was written %d times", len(got))
+		t.Fatalf("Sidago Mail's copy was written %d times", len(got))
 	}
 	if fresh := h.repo.mailboxes[m.ID]; fresh.SignatureProviderAt == nil {
 		t.Fatal("the retried set was not recorded")

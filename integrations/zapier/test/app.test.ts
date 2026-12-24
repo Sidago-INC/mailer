@@ -16,7 +16,7 @@ const placeholder = (v: any): any => {
   return v;
 };
 
-describe('Michael Mail Zapier app', () => {
+describe('Sidago Mail Zapier app', () => {
   it('passes Zapier schema validation', () => {
     const results = schema.validateAppDefinition(placeholder(App));
     expect(results.errors).toHaveLength(0);

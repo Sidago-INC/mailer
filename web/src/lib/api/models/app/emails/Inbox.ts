@@ -71,7 +71,7 @@ export default interface Inbox {
     auth_failing_since?: Date | null;
     warmup?: Date | null;
     warmup_paused_at?: Date | null;
-    /** "auto": Michael Mail runs the recommended ramp and gives live campaigns the send slots they need. "manual": the ramp numbers apply as set. */
+    /** "auto": Sidago Mail runs the recommended ramp and gives live campaigns the send slots they need. "manual": the ramp numbers apply as set. */
     warmup_volume_mode?: "auto" | "manual";
     warmup_base: number;
     warmup_max: number;
@@ -100,10 +100,10 @@ export default interface Inbox {
      * "archive" takes it out of the inbox without a folder of its own.
      */
     warmup_placement?: "folder" | "inbox" | "archive";
-    /** Folder (Gmail label) for warmup mail. Empty = the default, "Michael Mail". */
+    /** Folder (Gmail label) for warmup mail. Empty = the default, "Sidago Mail". */
     warmup_folder?: string;
     /**
-     * Days warmup mail stays in this mailbox before Michael Mail deletes it from
+     * Days warmup mail stays in this mailbox before Sidago Mail deletes it from
      * the warmup folder. 0 = the instance setting (30 days by default).
      */
     warmup_retention_days?: number;

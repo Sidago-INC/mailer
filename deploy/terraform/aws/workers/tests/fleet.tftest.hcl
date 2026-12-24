@@ -148,8 +148,8 @@ run "fleet_without_public_ipv4" {
     error_message = "The fleet holds average memory at 65% and average CPU at 60%."
   }
   assert {
-    condition     = aws_autoscaling_policy.fleet_memory[0].target_tracking_configuration[0].customized_metric_specification[0].namespace == "Michael Mail/Fleet" && aws_autoscaling_policy.fleet_memory[0].target_tracking_configuration[0].customized_metric_specification[0].metric_name == "WorkerMemoryPercent" && aws_autoscaling_policy.fleet_memory[0].target_tracking_configuration[0].customized_metric_specification[0].statistic == "Average" && aws_autoscaling_policy.fleet_memory[0].target_tracking_configuration[0].customized_metric_specification[0].metric_dimension[0].value == "michaelmail-production"
-    error_message = "Memory is read from Michael Mail/Fleet WorkerMemoryPercent with the deployment name as its Fleet dimension."
+    condition     = aws_autoscaling_policy.fleet_memory[0].target_tracking_configuration[0].customized_metric_specification[0].namespace == "Sidago Mail/Fleet" && aws_autoscaling_policy.fleet_memory[0].target_tracking_configuration[0].customized_metric_specification[0].metric_name == "WorkerMemoryPercent" && aws_autoscaling_policy.fleet_memory[0].target_tracking_configuration[0].customized_metric_specification[0].statistic == "Average" && aws_autoscaling_policy.fleet_memory[0].target_tracking_configuration[0].customized_metric_specification[0].metric_dimension[0].value == "michaelmail-production"
+    error_message = "Memory is read from Sidago Mail/Fleet WorkerMemoryPercent with the deployment name as its Fleet dimension."
   }
   assert {
     condition     = aws_cloudwatch_metric_alarm.fleet_scale_in[0].evaluation_periods == 36 && aws_cloudwatch_metric_alarm.fleet_scale_in[0].treat_missing_data == "notBreaching"
@@ -168,7 +168,7 @@ run "fleet_without_public_ipv4" {
     error_message = "Mailbox utilization is informational; no scaling decision reads it."
   }
   assert {
-    condition     = output.fleet.metric.namespace == "Michael Mail/Fleet" && output.fleet.metric.names.memory == "WorkerMemoryPercent" && output.fleet.metric.names.memory_max == "WorkerMemoryMaxPercent" && output.fleet.metric.names.utilization == "WorkerUtilizationPercent"
+    condition     = output.fleet.metric.namespace == "Sidago Mail/Fleet" && output.fleet.metric.names.memory == "WorkerMemoryPercent" && output.fleet.metric.names.memory_max == "WorkerMemoryMaxPercent" && output.fleet.metric.names.utilization == "WorkerUtilizationPercent"
     error_message = "The fleet output documents all three published metric names."
   }
   assert {

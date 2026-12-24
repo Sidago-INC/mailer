@@ -17,7 +17,7 @@ printf '%s\n' 'MICHAELMAIL_IMAGE_REF=${image}' > /var/lib/michaelmail/image-ref
 chmod 600 /var/lib/michaelmail/image-ref
 cat > /etc/systemd/system/michaelmail-worker.service <<'UNIT'
 [Unit]
-Description=Michael Mail worker
+Description=Sidago Mail worker
 After=docker.service network-online.target
 Requires=docker.service
 ConditionPathExists=/etc/michaelmail/node.env

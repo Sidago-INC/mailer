@@ -1,5 +1,5 @@
-// Package salesforce is Michael Mail's native Salesforce sync: the REST client, the
-// link between a Michael Mail contact and its Lead or Contact, the activity outbox
+// Package salesforce is Sidago Mail's native Salesforce sync: the REST client, the
+// link between a Sidago Mail contact and its Lead or Contact, the activity outbox
 // that logs campaign events as Tasks, the pull loop that keeps linked records
 // current, and imports from list views and Salesforce Campaigns.
 package salesforce

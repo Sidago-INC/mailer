@@ -96,7 +96,7 @@ function SocialAccounts() {
             : canAdd
               ? undefined
               : s.buy_blocked_reason === "plan_required"
-                ? "Adding a social account needs a Michael Mail plan, or a linked GraphKit workspace."
+                ? "Adding a social account needs a Sidago Mail plan, or a linked GraphKit workspace."
                 : "Your partner adds social accounts for this workspace.";
 
     const openConnect = (reconnect: SocialAccount | null = null, channel: SocialChannel | null = null) => setConnect({ open: true, reconnect, channel });
@@ -593,7 +593,7 @@ function Unavailable({ status, completing }: { status: SocialStatus; completing:
                 </>
             ) : !workspace.isPending && !workspace.isError && (
                 <>
-                    <p className="mt-3 text-[14px] font-medium text-slate-800">Bring your social accounts into Michael Mail</p>
+                    <p className="mt-3 text-[14px] font-medium text-slate-800">Bring your social accounts into Sidago Mail</p>
                     <p className="mt-1 text-[12px] text-slate-500 max-w-[46ch] leading-relaxed">
                         Use accounts from your own GraphKit plan or add new ones after connecting. This works on a self-hosted instance, too.
                     </p>

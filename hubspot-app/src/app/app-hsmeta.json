@@ -2,8 +2,8 @@
   "uid": "michaelmail",
   "type": "app",
   "config": {
-    "name": "Michael Mail",
-    "description": "Cold email and warmup that runs on your HubSpot CRM: every send and reply logged as a HubSpot email, deals and tasks in sync both ways, campaigns that stop when a deal opens, and a Michael Mail card on every contact.",
+    "name": "Sidago Mail",
+    "description": "Cold email and warmup that runs on your HubSpot CRM: every send and reply logged as a HubSpot email, deals and tasks in sync both ways, campaigns that stop when a deal opens, and a Sidago Mail card on every contact.",
     "distribution": "marketplace",
     "auth": {
       "type": "oauth",

@@ -34,7 +34,7 @@ func (h *Handler) storeCaller(c *gin.Context) (uuid.UUID, uuid.UUID, bool) {
 	return *orgID, userID, true
 }
 
-// storeError answers a store failure in Michael Mail's error shape.
+// storeError answers a store failure in Sidago Mail's error shape.
 func storeError(c *gin.Context, err error) {
 	rid := c.GetString("request_id")
 	var (
@@ -790,7 +790,7 @@ func (h *Handler) GetAgencyStore(c *gin.Context) {
 }
 
 // StartStoreMicrosoftConsent is POST /v1/store/domains/:id/microsoft-consent: where the domain's Microsoft 365
-// administrator approves Michael Mail, landing back on this dashboard. It changes nothing until they do.
+// administrator approves Sidago Mail, landing back on this dashboard. It changes nothing until they do.
 func (h *Handler) StartStoreMicrosoftConsent(c *gin.Context) {
 	orgID, userID, ok := h.storeCaller(c)
 	if !ok {

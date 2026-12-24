@@ -651,7 +651,7 @@ func (s *Service) applyPriceChange(ctx context.Context, row *models.StoreMailbox
 	if m.NextPeriodMonthlyMicros == nil {
 		return
 	}
-	// GraphKit includes the anniversary increase in both totals. Michael Mail applies it once at renewal.
+	// GraphKit includes the anniversary increase in both totals. Sidago Mail applies it once at renewal.
 	currentBase := m.MonthlyMicros - m.MonthlySurchargeMicros
 	nextBase := *m.NextPeriodMonthlyMicros - m.NextPeriodSurchargeMicros
 	if nextBase <= currentBase {
@@ -678,17 +678,17 @@ func (s *Service) applyPriceChange(ctx context.Context, row *models.StoreMailbox
 		mailboxesLink, "store_mailbox_price_"+row.ID.String())
 }
 
-// UncollectedMailbox is one mailbox GraphKit bills a period for that Michael Mail did not collect.
+// UncollectedMailbox is one mailbox GraphKit bills a period for that Sidago Mail did not collect.
 type UncollectedMailbox struct {
 	ID             uuid.UUID `json:"id"`
 	OrganizationID uuid.UUID `json:"organization_id"`
 	Email          string    `json:"email"`
-	// PeriodEnd is GraphKit's current period end; PaidThrough is how far Michael Mail collected.
+	// PeriodEnd is GraphKit's current period end; PaidThrough is how far Sidago Mail collected.
 	PeriodEnd   time.Time `json:"period_end"`
 	PaidThrough time.Time `json:"paid_through"`
 }
 
-// Uncollected is the reconciliation of GraphKit's periods against what Michael Mail collected.
+// Uncollected is the reconciliation of GraphKit's periods against what Sidago Mail collected.
 func (s *Service) Uncollected(ctx context.Context) ([]UncollectedMailbox, error) {
 	out := []UncollectedMailbox{}
 	if !s.Enabled() {

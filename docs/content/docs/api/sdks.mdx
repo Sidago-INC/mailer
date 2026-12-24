@@ -1,9 +1,9 @@
 ---
 title: SDKs
-description: Official Michael Mail client libraries for JavaScript, Python, and Go.
+description: Official Sidago Mail client libraries for JavaScript, Python, and Go.
 ---
 
-Michael Mail publishes official, fully typed SDKs for JavaScript and TypeScript, Python, and Go. Each one wraps the same surface: the REST API, the OAuth2 authorization flows, and the realtime gateway. You get typed resources, auto-pagination, automatic retries, and a live event stream without hand-rolling HTTP. All three are open source and track the `v1` API.
+Sidago Mail publishes official, fully typed SDKs for JavaScript and TypeScript, Python, and Go. Each one wraps the same surface: the REST API, the OAuth2 authorization flows, and the realtime gateway. You get typed resources, auto-pagination, automatic retries, and a live event stream without hand-rolling HTTP. All three are open source and track the `v1` API.
 
 ## Official libraries
 
@@ -76,9 +76,9 @@ Create an API key in the dashboard under Settings, expose it as `MICHAELMAIL_API
 <Tab value="javascript">
 
 ```ts
-import { Michael Mail } from "michaelmail";
+import { Sidago Mail } from "michaelmail";
 
-const michaelmail = new Michael Mail({ apiKey: process.env.MICHAELMAIL_API_KEY });
+const michaelmail = new Sidago Mail({ apiKey: process.env.MICHAELMAIL_API_KEY });
 
 // List campaigns (auto-paginated)
 for await (const campaign of await michaelmail.campaigns.list()) {
@@ -92,15 +92,15 @@ for await (const campaign of await michaelmail.campaigns.list()) {
 
 ```python
 import os
-from michaelmail import Michael Mail
+from michaelmail import Sidago Mail
 
-client = Michael Mail(api_key=os.environ["MICHAELMAIL_API_KEY"])
+client = Sidago Mail(api_key=os.environ["MICHAELMAIL_API_KEY"])
 
 for key in client.api_keys.list():
     print(key.name, key.status)
 ```
 
-`Michael Mail()` reads `MICHAELMAIL_API_KEY` from the environment on its own, and every method has an awaitable twin on `AsyncMichaelMail`.
+`Sidago Mail()` reads `MICHAELMAIL_API_KEY` from the environment on its own, and every method has an awaitable twin on `AsyncMichaelMail`.
 
 </Tab>
 
@@ -150,13 +150,13 @@ Every SDK takes a bearer credential, and both credential types run through the s
 
 ```ts
 // michaelmail-js
-new Michael Mail({ apiKey: "wmbly_..." });       // API key
-new Michael Mail({ accessToken: "wmat_..." });   // OAuth access token
+new Sidago Mail({ apiKey: "wmbly_..." });       // API key
+new Sidago Mail({ accessToken: "wmat_..." });   // OAuth access token
 ```
 
 ```python
 # michaelmail-py (falls back to MICHAELMAIL_API_KEY when omitted; any bearer token works)
-Michael Mail(api_key="wmbly_...")
+Sidago Mail(api_key="wmbly_...")
 ```
 
 ```go
@@ -179,7 +179,7 @@ For the full authorization-code and client-credentials flows (PKCE and automatic
 
 ## No-code and automation
 
-Prefer a visual builder? Michael Mail also ships a community [n8n](https://n8n.io) node, [`n8n-nodes-michaelmail`](https://github.invalid/michaelmail/n8n-nodes-michaelmail), and has first-class [Zapier](../guides/zapier.mdx) and [Make](../guides/make.mdx) guides.
+Prefer a visual builder? Sidago Mail also ships a community [n8n](https://n8n.io) node, [`n8n-nodes-michaelmail`](https://github.invalid/michaelmail/n8n-nodes-michaelmail), and has first-class [Zapier](../guides/zapier.mdx) and [Make](../guides/make.mdx) guides.
 
 ## See also
 

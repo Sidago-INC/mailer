@@ -180,7 +180,7 @@ func (s *Service) Catalog() []Vendor {
 func vendorError(label string, err error) *errx.Error {
 	if label == graphKitLabel && errors.Is(err, mailvendor.ErrUnauthorized) {
 		return errx.NewWithIdentifier(errx.BadRequest, mailboximport.ErrIDVendorUnauthorized,
-			"Link this GraphKit workspace again from your connected Michael Mail plan or Mailboxes > Add mailboxes > From a vendor.")
+			"Link this GraphKit workspace again from your connected Sidago Mail plan or Mailboxes > Add mailboxes > From a vendor.")
 	}
 	switch {
 	case errors.Is(err, mailvendor.ErrUnauthorized):

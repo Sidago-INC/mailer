@@ -415,8 +415,8 @@ func (w *WorkerService) failSend(ctx context.Context, sendEmail models.SendEmail
 
 // Fixed reasons for a send the worker could not open; they never carry the underlying error.
 const (
-	sendReasonKeyUnavailable = "Nothing was sent because Michael Mail could not load this workspace's encryption key just now. This is a problem on Michael Mail's side, not with the mailbox or the recipient. A campaign tries the step again on its own; send a single email again in a few minutes. If it keeps happening, contact Michael Mail support, or your instance's operator if Michael Mail is self-hosted."
-	sendReasonUndecryptable  = "Nothing was sent because Michael Mail could not read the stored message. This is a problem on Michael Mail's side, not with the mailbox or the recipient. Contact Michael Mail support, or your instance's operator if Michael Mail is self-hosted, and mention when it failed."
+	sendReasonKeyUnavailable = "Nothing was sent because Sidago Mail could not load this workspace's encryption key just now. This is a problem on Sidago Mail's side, not with the mailbox or the recipient. A campaign tries the step again on its own; send a single email again in a few minutes. If it keeps happening, contact Sidago Mail support, or your instance's operator if Sidago Mail is self-hosted."
+	sendReasonUndecryptable  = "Nothing was sent because Sidago Mail could not read the stored message. This is a problem on Sidago Mail's side, not with the mailbox or the recipient. Contact Sidago Mail support, or your instance's operator if Sidago Mail is self-hosted, and mention when it failed."
 )
 
 var (

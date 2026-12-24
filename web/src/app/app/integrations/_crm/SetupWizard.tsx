@@ -68,13 +68,13 @@ function steps(crm: CrmInfo): { key: StepKey; label: string; title: string; desc
             key: "switch",
             label: crm.name,
             title: `Use ${crm.name} as your CRM`,
-            description: `Michael Mail stops keeping its own CRM records and works on ${crm.name}'s instead.`,
+            description: `Sidago Mail stops keeping its own CRM records and works on ${crm.name}'s instead.`,
         },
         {
             key: "contacts",
             label: pd ? "People" : "Contacts",
             title: pd ? "People and fields" : "Contacts and fields",
-            description: `How Michael Mail contacts and ${crm.name} ${crm.words.contacts} stay in step.`,
+            description: `How Sidago Mail contacts and ${crm.name} ${crm.words.contacts} stay in step.`,
         },
         {
             key: "people",
@@ -87,8 +87,8 @@ function steps(crm: CrmInfo): { key: StepKey; label: string; title: string; desc
             label: "Activity",
             title: `What shows up in ${crm.name}`,
             description: pd
-                ? "Choose which Michael Mail events are logged as activities on the Pipedrive person."
-                : "Choose which Michael Mail events are logged on the HubSpot contact timeline.",
+                ? "Choose which Sidago Mail events are logged as activities on the Pipedrive person."
+                : "Choose which Sidago Mail events are logged on the HubSpot contact timeline.",
         },
         {
             key: "rules",
@@ -101,14 +101,14 @@ function steps(crm: CrmInfo): { key: StepKey; label: string; title: string; desc
 
 const CHANGES: Record<ExternalCrm, string[]> = {
     hubspot: [
-        "Deals, tasks, notes and pipelines become HubSpot's. Changes made in Michael Mail write straight through to HubSpot.",
+        "Deals, tasks, notes and pipelines become HubSpot's. Changes made in Sidago Mail write straight through to HubSpot.",
         "Sends, replies, bounces and meetings are logged on the HubSpot timeline as real emails.",
         "Owner, Lifecycle stage and Lead status show on every contact and inbox thread.",
         "Campaigns stop for a contact when HubSpot says they moved on, like a new deal.",
         "Contacts can be imported straight from HubSpot lists.",
     ],
     pipedrive: [
-        "Deals, notes and pipelines become Pipedrive's, and tasks become Pipedrive activities. Changes made in Michael Mail write straight through to Pipedrive.",
+        "Deals, notes and pipelines become Pipedrive's, and tasks become Pipedrive activities. Changes made in Sidago Mail write straight through to Pipedrive.",
         "Sends, replies, bounces and meetings are logged as activities on the person, their organization and open deal.",
         "Owner, label and organization show on every contact and inbox thread.",
         "Campaigns stop for a person when a deal opens or they are labeled a customer in Pipedrive.",
@@ -262,7 +262,7 @@ export default function SetupWizard({
             if (want.deals || want.tasks || want.notes) {
                 try {
                     await startBackfill.mutateAsync(want);
-                    toast.success(`${crm.name} is your CRM now. Copying your Michael Mail records into ${crm.name}.`);
+                    toast.success(`${crm.name} is your CRM now. Copying your Sidago Mail records into ${crm.name}.`);
                 } catch (err) {
                     toast.error(`Setup is done, but copying records did not start: ${errMessage(err, `try again from ${crm.name} settings`)}`);
                 }
@@ -292,7 +292,7 @@ export default function SetupWizard({
 
     function cancelSetup() {
         confirm.show(
-            `Stop setting up ${crm.name}? Your workspace goes back to Michael Mail's own CRM. Nothing is deleted in Michael Mail or in ${crm.name}.`,
+            `Stop setting up ${crm.name}? Your workspace goes back to Sidago Mail's own CRM. Nothing is deleted in Sidago Mail or in ${crm.name}.`,
             async () => {
                 setBusy("cancel");
                 try {
@@ -302,7 +302,7 @@ export default function SetupWizard({
                     setDirection(-1);
                     setStep(0);
                     setReached(0);
-                    toast.success("Back on Michael Mail's own CRM");
+                    toast.success("Back on Sidago Mail's own CRM");
                 } catch (err) {
                     toast.error(errMessage(err, "Could not switch back"));
                 } finally {
@@ -554,7 +554,7 @@ function SwitchStep({
                 <div className="rounded-md border border-emerald-200 bg-emerald-50/60 px-3 py-2.5 flex items-start gap-2">
                     <CheckCircle2Icon className="w-3.5 h-3.5 text-emerald-600 mt-0.5 shrink-0" />
                     <p className="text-[12px] text-emerald-800 leading-relaxed">
-                        {crm.name} is your CRM. Michael Mail is pulling your {crm.words.owners}, pipelines, deals and {crm.words.tasks} now.
+                        {crm.name} is your CRM. Sidago Mail is pulling your {crm.words.owners}, pipelines, deals and {crm.words.tasks} now.
                     </p>
                 </div>
             ) : (
@@ -573,7 +573,7 @@ function SwitchStep({
                     <AlertCircleIcon className="w-3.5 h-3.5 text-amber-600 mt-0.5 shrink-0" />
                     <p className="text-[12px] text-amber-800 leading-relaxed">
                         {replacing.name} runs this workspace's CRM now. Switching makes {crm.name} the CRM instead:{" "}
-                        {replacing.name}'s records stay in Michael Mail, nothing is deleted in {replacing.name}, and activity stops
+                        {replacing.name}'s records stay in Sidago Mail, nothing is deleted in {replacing.name}, and activity stops
                         being logged there. {replacing.name} stays connected for automations.
                     </p>
                 </div>
@@ -616,9 +616,9 @@ function SwitchStep({
                     <div className="flex items-start gap-2">
                         <SparklesIcon className="w-3.5 h-3.5 text-sky-600 mt-0.5 shrink-0" />
                         <div>
-                            <p className="text-[12.5px] font-medium text-slate-900">Bring your Michael Mail CRM along</p>
+                            <p className="text-[12.5px] font-medium text-slate-900">Bring your Sidago Mail CRM along</p>
                             <p className="text-[11.5px] text-slate-500 leading-relaxed">
-                                You have {joinList(items.map(([k, one]) => plural(preview?.[k] ?? 0, one)))} in Michael Mail's own CRM.
+                                You have {joinList(items.map(([k, one]) => plural(preview?.[k] ?? 0, one)))} in Sidago Mail's own CRM.
                                 Copy them into {crm.name} once, so nothing is left behind.
                             </p>
                         </div>
@@ -636,7 +636,7 @@ function SwitchStep({
                         ))}
                     </div>
                     <p className="pl-5.5 text-[10.5px] text-slate-400">
-                        Copying starts when you finish setup. The records stay in Michael Mail either way.
+                        Copying starts when you finish setup. The records stay in Sidago Mail either way.
                     </p>
                 </div>
             )}

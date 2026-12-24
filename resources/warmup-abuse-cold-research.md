@@ -1,4 +1,4 @@
-# Michael Mail Deliverability and Abuse Engineering Report: Warmup, Fraud Detection, and Cold Send
+# Sidago Mail Deliverability and Abuse Engineering Report: Warmup, Fraud Detection, and Cold Send
 
 ## Executive summary
 
@@ -17,7 +17,7 @@
 
 ### Where we are today
 
-Michael Mail's warmup is unusually mature and most of CLAUDE.md is genuinely implemented, not aspirational. Verified:
+Sidago Mail's warmup is unusually mature and most of CLAUDE.md is genuinely implemented, not aspirational. Verified:
 
 - The banded health state machine (healthy/watch/throttled/quarantined/blocked) is real (`internal/app/warmup/service.go:29-68` for thresholds, `:637-787` for `evaluateMetrics`) and drives warmup pool selection, cold-send throttling, and risk-band -> worker-pool segregation.
 - Spam-folder placement is measured on arrival via `containsSpamFlag` and segmented per recipient provider/domain into `warmup_spam_reports` (`internal/app/consumer/event_new_email.go:158-164`).
@@ -96,7 +96,7 @@ The warmup is strong at **protecting** reputation (quarantining bad mailboxes) b
 
 ### Where we are today
 
-Michael Mail has strong mailbox/sending-reputation defenses but almost nothing at the human/account layer, which is where signup/trial/payment fraud lives. Verified:
+Sidago Mail has strong mailbox/sending-reputation defenses but almost nothing at the human/account layer, which is where signup/trial/payment fraud lives. Verified:
 
 - Signup is gated ONLY by Turnstile + password policy + a per-email send cap. `RegistrationStart` receives `ipaddr` and discards it; the only email check is `mail.ParseAddress` (`internal/app/auth/registration.go:17-88`). No disposable/MX check, no normalization.
 - Trials auto-grant with zero abuse coupling: `RegistrationConfirm` unconditionally calls `StartFreeTrialWithOrg`, which only checks `users.free_trial_used` per user (`internal/app/trial/service.go:51-97`). A fresh email = a fresh trial.

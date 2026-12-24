@@ -126,7 +126,7 @@ func (s *Service) PushDealCreate(ctx context.Context, orgID uuid.UUID, deal *mod
 }
 
 // PushDealUpdate writes a deal edit to Pipedrive before it lands locally. Won
-// and lost are a deal's status in Pipedrive, as in Michael Mail, so the edit
+// and lost are a deal's status in Pipedrive, as in Sidago Mail, so the edit
 // passes through unchanged.
 func (s *Service) PushDealUpdate(ctx context.Context, orgID uuid.UUID, before *models.Deal, data *models.UpdateDeal) (*models.UpdateDeal, *errx.Error) {
 	o, xerr := s.mustResolve(ctx, orgID)
@@ -289,7 +289,7 @@ func (s *Service) pushDelete(ctx context.Context, orgID uuid.UUID, objectType st
 	return nil
 }
 
-// activityBody is a Michael Mail task as a Pipedrive activity.
+// activityBody is a Sidago Mail task as a Pipedrive activity.
 func (s *Service) activityBody(ctx context.Context, o *org, t *models.CRMTask) map[string]any {
 	body := map[string]any{
 		"subject": t.Title,
@@ -360,7 +360,7 @@ func (s *Service) PushTaskCreate(ctx context.Context, orgID uuid.UUID, task *mod
 }
 
 // PushTaskUpdate writes a task edit to Pipedrive before it lands locally.
-// Priority stays Michael Mail's: Pipedrive activities carry none by default.
+// Priority stays Sidago Mail's: Pipedrive activities carry none by default.
 func (s *Service) PushTaskUpdate(ctx context.Context, orgID uuid.UUID, before *models.CRMTask, data *models.UpdateCRMTask) *errx.Error {
 	o, xerr := s.mustResolve(ctx, orgID)
 	if xerr != nil {

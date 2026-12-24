@@ -115,7 +115,7 @@ export default function SendingDomainsPage() {
     const counts: Record<Filter, number> = { all: stats.domains, attention: stats.attention, vendor: stats.vendor, purchased: purchasedCount };
     const tabs = showPurchased ? FILTERS : FILTERS.filter((f) => f.key !== "purchased");
     const onPurchased = filter === "purchased" && showPurchased;
-    // Michael Mail sets up the tracking host and redirect of a store domain itself, so the nudge never names one.
+    // Sidago Mail sets up the tracking host and redirect of a store domain itself, so the nudge never names one.
     const storeDomains = purchased.data?.data;
     const todo = React.useMemo(() => {
         const managed = new Set((storeDomains ?? []).map((d) => d.name.toLowerCase()));

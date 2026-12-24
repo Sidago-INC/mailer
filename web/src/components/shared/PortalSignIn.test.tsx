@@ -48,8 +48,8 @@ describe("PortalSignIn", () => {
     });
 
     it("keeps the attribution the plan requires", () => {
-        show(brand({}, { powered_by: { name: "Michael Mail", url: "https://michaelmail.test" } }));
-        expect(screen.getByRole("link", { name: "Powered by Michael Mail" })).toHaveAttribute("href", "https://michaelmail.test");
+        show(brand({}, { powered_by: { name: "Sidago Mail", url: "https://michaelmail.test" } }));
+        expect(screen.getByRole("link", { name: "Powered by Sidago Mail" })).toHaveAttribute("href", "https://michaelmail.test");
     });
 
     it("draws the uploaded image as an image element, and the accent when there is none", () => {

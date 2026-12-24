@@ -1,5 +1,5 @@
 [Unit]
-Description=Michael Mail backend API
+Description=Sidago Mail backend API
 Documentation=https://docs.michaelmail.invalid/development/bare-metal/
 After=network-online.target postgresql.service redis.service nats.service
 Wants=network-online.target

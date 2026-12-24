@@ -140,7 +140,7 @@ const FIELDS_BY_PROVIDER: Record<string, FieldDef[]> = {
 
 // What to do right after connecting, said in one line.
 const NEXT_STEP: Record<string, string> = {
-    slack: "Mention @Michael Mail in any channel or message it to ask about your outreach. Pick where notifications and inbox replies go in setup.",
+    slack: "Mention @Sidago Mail in any channel or message it to ask about your outreach. Pick where notifications and inbox replies go in setup.",
     hubspot: "Finish the CRM setup: what syncs, and in which direction.",
     pipedrive: "Finish the CRM setup: what syncs, and in which direction.",
     salesforce: "Finish the setup: sync rules, field mapping and the first import.",
@@ -150,7 +150,7 @@ const NEXT_STEP: Record<string, string> = {
     outscraper: "Open the Lead finder and pick Outscraper as the source.",
     companyenrich: "Research companies and people, or fill empty fields on an existing contact.",
     jina: "Enrich leads in the Lead finder; blocked sites are read through Jina Reader.",
-    discord: "Choose which Michael Mail events post to the channel.",
+    discord: "Choose which Sidago Mail events post to the channel.",
 };
 
 type SalesforceEnv = "production" | "sandbox" | "custom";
@@ -396,8 +396,8 @@ export default function ConnectDialog({
 
                                     {isAutomation && (
                                         <p className="text-[12px] text-slate-500 leading-relaxed">
-                                            No key needed. After connecting, add an automation that sends Michael Mail events to your{" "}
-                                            {entry.name} webhook URL. For {entry.name} to call Michael Mail back, create a scoped key under
+                                            No key needed. After connecting, add an automation that sends Sidago Mail events to your{" "}
+                                            {entry.name} webhook URL. For {entry.name} to call Sidago Mail back, create a scoped key under
                                             Settings → API keys.
                                         </p>
                                     )}
@@ -430,7 +430,7 @@ export default function ConnectDialog({
                                             )}
                                             <p className="text-[11px] text-slate-400 leading-relaxed">
                                                 The user you sign in as needs API access. Your Salesforce admin may need to approve the
-                                                Michael Mail connected app first.
+                                                Sidago Mail connected app first.
                                             </p>
                                         </div>
                                     )}
@@ -473,14 +473,14 @@ export default function ConnectDialog({
                                             </AnimatePresence>
                                             <p className="mt-2 flex items-center gap-1.5 text-[11px] text-slate-400">
                                                 <LockIcon className="w-3 h-3 shrink-0" />
-                                                Tokens are encrypted with your workspace key. Michael Mail never sees your password.
+                                                Tokens are encrypted with your workspace key. Sidago Mail never sees your password.
                                             </p>
                                         </div>
                                     )}
 
                                     {notConfigured && (
                                         <p className="rounded-md bg-amber-50 px-3 py-2 text-[12px] text-amber-800 leading-relaxed">
-                                            {entry.name} is not set up on this Michael Mail instance yet. An admin needs to add the {entry.name}{" "}
+                                            {entry.name} is not set up on this Sidago Mail instance yet. An admin needs to add the {entry.name}{" "}
                                             app credentials first.
                                         </p>
                                     )}
@@ -519,7 +519,7 @@ export default function ConnectDialog({
 
                             {phase === "done" && (
                                 <p className="rounded-md border border-slate-200 bg-slate-50/60 px-3 py-2.5 text-[12.5px] text-slate-600 leading-relaxed">
-                                    {NEXT_STEP[entry.provider] ?? `Next, choose what ${entry.name} receives from Michael Mail.`}
+                                    {NEXT_STEP[entry.provider] ?? `Next, choose what ${entry.name} receives from Sidago Mail.`}
                                 </p>
                             )}
                         </motion.div>
@@ -625,7 +625,7 @@ export default function ConnectDialog({
     );
 }
 
-// Michael Mail and the provider side by side, joined by a line that runs while
+// Sidago Mail and the provider side by side, joined by a line that runs while
 // waiting and turns into a check once connected.
 function PairMark({ provider, name, phase }: { provider: string; name: string; phase: Phase }) {
     const done = phase === "done";

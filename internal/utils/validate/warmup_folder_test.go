@@ -3,7 +3,7 @@ package validate
 import "testing"
 
 func TestWarmupFolder(t *testing.T) {
-	for _, ok := range []string{"", "Michael Mail", "Warm up", "Réputation", "  Michael Mail  "} {
+	for _, ok := range []string{"", "Sidago Mail", "Warm up", "Réputation", "  Sidago Mail  "} {
 		if err := WarmupFolder(ok); err != nil {
 			t.Errorf("WarmupFolder(%q) refused: %v", ok, err)
 		}

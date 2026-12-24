@@ -18,7 +18,7 @@ export function ServerUrl() {
         <div className="mb-5 grid min-w-0 gap-2 rounded-lg border border-slate-200 px-4 py-3">
             <p className="text-[13px] font-medium text-slate-900">Connect GraphKit or an MCP client</p>
             <p className="text-[12.5px] leading-relaxed text-slate-600">
-                Paste this URL into your app and approve access in Michael Mail. You can skip app registration and API keys.
+                Paste this URL into your app and approve access in Sidago Mail. You can skip app registration and API keys.
             </p>
             <div className="flex min-w-0 flex-wrap items-center gap-2">
                 <code className="min-w-0 select-all break-all text-[12px] text-slate-700">{serverUrl}</code>

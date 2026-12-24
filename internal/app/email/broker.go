@@ -103,7 +103,7 @@ func (s *emailService) oauthConnectWithCode(ctx context.Context, userID string, 
 	if strings.TrimSpace(tok.RefreshToken) == "" {
 		return nil, errx.New(errx.BadRequest,
 			"The provider did not return a long-lived token for this mailbox, so it would stop working within the hour. "+
-				"Remove Michael Mail's access in your account settings and connect it again.")
+				"Remove Sidago Mail's access in your account settings and connect it again.")
 	}
 
 	owner, xerr := fetchInboxOwner(ctx, provider, tok.AccessToken)

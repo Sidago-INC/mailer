@@ -95,7 +95,7 @@ const BASE_FIELDS: Record<string, string> = {
     phone: "Phone",
 };
 
-// The Michael Mail contact fields a CRM property can map to (email is the match key).
+// The Sidago Mail contact fields a CRM property can map to (email is the match key).
 export const MAPPABLE_FIELDS = ["first_name", "last_name", "company", "phone"];
 
 export function michaelmailFieldLabel(key: string): string {
@@ -106,8 +106,8 @@ export function michaelmailFieldLabel(key: string): string {
 export function directionOptions(name: string): { value: CRMFieldDirection; label: string; hint: string }[] {
     return [
         { value: "both", label: "Most recent", hint: "Two-way. The latest edit on either side wins." },
-        { value: "push", label: "Michael Mail wins", hint: `Michael Mail writes to ${name} and ignores ${name} edits.` },
-        { value: "pull", label: `${name} wins`, hint: `${name} writes to Michael Mail and Michael Mail never overwrites it.` },
+        { value: "push", label: "Sidago Mail wins", hint: `Sidago Mail writes to ${name} and ignores ${name} edits.` },
+        { value: "pull", label: `${name} wins`, hint: `${name} writes to Sidago Mail and Sidago Mail never overwrites it.` },
     ];
 }
 

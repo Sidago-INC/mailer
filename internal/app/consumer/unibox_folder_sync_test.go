@@ -9,7 +9,7 @@ import (
 )
 
 // A folder the provider reports is resolved against where the provider last
-// had the message, so Gmail's own moves land and Michael Mail's filing survives.
+// had the message, so Gmail's own moves land and Sidago Mail's filing survives.
 func TestFolderUpdateFollowsOnlyProviderMoves(t *testing.T) {
 	for _, tc := range []struct {
 		name           string
@@ -21,7 +21,7 @@ func TestFolderUpdateFollowsOnlyProviderMoves(t *testing.T) {
 		{"archived in Gmail", models.FolderInbox, models.FolderInbox, models.FolderArchive, models.FolderArchive},
 		{"trashed in Gmail", models.FolderInbox, models.FolderInbox, models.FolderTrash, models.FolderTrash},
 		{"moved back to the inbox in Gmail", models.FolderArchive, models.FolderArchive, models.FolderInbox, models.FolderInbox},
-		{"filed in Michael Mail, still in the Gmail inbox", models.FolderArchive, models.FolderInbox, models.FolderInbox, ""},
+		{"filed in Sidago Mail, still in the Gmail inbox", models.FolderArchive, models.FolderInbox, models.FolderInbox, ""},
 		{"unknown folder", models.FolderInbox, models.FolderInbox, "elsewhere", ""},
 	} {
 		t.Run(tc.name, func(t *testing.T) {

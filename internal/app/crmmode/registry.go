@@ -96,7 +96,7 @@ func (r *Registry) active(ctx context.Context, orgID uuid.UUID) Provider {
 }
 
 // For is the provider running the workspace's CRM, or the refusal a caller
-// in Michael Mail's own CRM gets.
+// in Sidago Mail's own CRM gets.
 func (r *Registry) For(ctx context.Context, orgID uuid.UUID) (Provider, *errx.Error) {
 	if p := r.active(ctx, orgID); p != nil {
 		return p, nil

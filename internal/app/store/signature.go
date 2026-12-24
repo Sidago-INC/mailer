@@ -16,7 +16,7 @@ import (
 	"michaelmail/internal/pkg/graphkit"
 )
 
-// A signature Google or Michael Mail did not take is retried at the reconciler's pace, for about a day.
+// A signature Google or Sidago Mail did not take is retried at the reconciler's pace, for about a day.
 const (
 	signatureRetryAfter  = 10 * time.Minute
 	signatureMaxAttempts = 144
@@ -86,7 +86,7 @@ func (s *Service) adoptOrderSignature(ctx context.Context, row *models.StoreMail
 	}()
 }
 
-// applySignature sets a connected mailbox's chosen signature in Michael Mail, then at its provider where one has an API.
+// applySignature sets a connected mailbox's chosen signature in Sidago Mail, then at its provider where one has an API.
 // Each half is stamped once done, so a retry never overwrites an edit made since. True once both are done.
 func (s *Service) applySignature(ctx context.Context, m *models.StoreMailbox) bool {
 	if m.SignatureHTML == nil || m.EmailAccountID == nil || !liveStatus(m.Status) {
@@ -133,8 +133,8 @@ func (s *Service) applySignature(ctx context.Context, m *models.StoreMailbox) bo
 	return false
 }
 
-// providerSignature sets the Gmail send-as signature of a Google mailbox Michael Mail reaches by token. Microsoft
-// has no signature API and a mailbox connected by password has no token, so those sign in Michael Mail only.
+// providerSignature sets the Gmail send-as signature of a Google mailbox Sidago Mail reaches by token. Microsoft
+// has no signature API and a mailbox connected by password has no token, so those sign in Sidago Mail only.
 func (s *Service) providerSignature(ctx context.Context, m *models.StoreMailbox) (bool, error) {
 	if *m.SignatureHTML == "" || m.Provider != graphkit.ProviderGoogle || s.Delegator == nil {
 		return true, nil

@@ -545,11 +545,11 @@ describe("mailbox status while account and Cloud checks settle", () => {
         }
     });
 
-    it("says why Michael Mail switched off a mailbox whose server stayed unreachable", async () => {
+    it("says why Sidago Mail switched off a mailbox whose server stayed unreachable", async () => {
         const original = rows[0].status;
         rows[0].status = "inactive";
         try {
-            const notice = { id: "notice", error_code: "MAILBOX_UNREACHABLE", severity: "CRITICAL", title: "Switched off: server unreachable", message: "Michael Mail could not connect to this mailbox's mail server for 3 days.", action_required: "Switch the mailbox back on once its server accepts connections", created_at: new Date() };
+            const notice = { id: "notice", error_code: "MAILBOX_UNREACHABLE", severity: "CRITICAL", title: "Switched off: server unreachable", message: "Sidago Mail could not connect to this mailbox's mail server for 3 days.", action_required: "Switch the mailbox back on once its server accepts connections", created_at: new Date() };
             statusState.data = [{ ...measuredStatus(rows[0]), errors: [notice] }];
             await renderPage();
             const mailbox = within(screen.getByText(rows[0].email).closest("tr")!);

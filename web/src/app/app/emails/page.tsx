@@ -206,7 +206,7 @@ export default function AddressesPage() {
     const featureStatus = useFeatureStatus();
     const canWarmup = featureStatus.data?.can_use_warmup !== false;
 
-    // Self-hosted instances can hand warmup to the Michael Mail pool; the banner,
+    // Self-hosted instances can hand warmup to the Sidago Mail pool; the banner,
     // row badges and menu items below key off this.
     const cloud = useCloudPool();
     const { connected: cloudConnected, rowFor: cloudRowFor, unavailable: cloudUnavailable } = cloud;
@@ -339,7 +339,7 @@ export default function AddressesPage() {
             ? "Cloud-managed mailboxes stop warmup sending and receiving, but their mailbox, sign-in and history stay on Cloud."
             : "";
         const purchasedNote = selected.some((id) => { const b = boxOf(id); return !!b && purchaseState(b).kind === "live"; })
-            ? "Mailboxes bought through Michael Mail are kept; cancel them under Subscription in their settings instead."
+            ? "Mailboxes bought through Sidago Mail are kept; cancel them under Subscription in their settings instead."
             : "";
         confirm.show(
             `Remove ${n} mailbox${n > 1 ? "es" : ""}? This deletes ${n > 1 ? "their" : "its"} imported mail and warmup history on this instance. ${managedNote} ${purchasedNote} ${bulkRevocationNote(providers)} It cannot be undone. Switch ${n > 1 ? "them" : "it"} off instead to just stop sending.`,
@@ -966,9 +966,9 @@ export default function AddressesPage() {
 // endpoint for removing a single application, so all we can truthfully claim
 // there is that our copy of the tokens is destroyed.
 function revocationNote(provider?: string): string {
-    if (provider === "gmail") return "Michael Mail's access to the Google account is revoked.";
+    if (provider === "gmail") return "Sidago Mail's access to the Google account is revoked.";
     if (provider === "outlook")
-        return "The stored Microsoft tokens are destroyed; remove Michael Mail itself from your Microsoft account privacy settings.";
+        return "The stored Microsoft tokens are destroyed; remove Sidago Mail itself from your Microsoft account privacy settings.";
     return "The stored credentials are destroyed.";
 }
 
@@ -980,9 +980,9 @@ function bulkRevocationNote(providers: Set<string>): string {
     const outlook = providers.has("outlook");
     if (providers.size === 1 && (gmail || outlook)) return revocationNote(gmail ? "gmail" : "outlook");
     if (gmail && outlook)
-        return "Google access is revoked; the Microsoft tokens are destroyed here, and Michael Mail is removed from a Microsoft account by you.";
+        return "Google access is revoked; the Microsoft tokens are destroyed here, and Sidago Mail is removed from a Microsoft account by you.";
     if (outlook)
-        return "The stored credentials are destroyed; remove Michael Mail itself from your Microsoft account privacy settings.";
+        return "The stored credentials are destroyed; remove Sidago Mail itself from your Microsoft account privacy settings.";
     if (gmail) return "The stored credentials are destroyed, and Google access is revoked.";
     // No OAuth mailbox in the selection, so there is no grant to mention.
     return "The stored credentials are destroyed.";
@@ -1459,8 +1459,8 @@ const MailboxRow = React.memo(function MailboxRow({
                                                     : cloud?.independent_smtp || cloud?.cloud?.managed
                                                     ? `Disconnect Cloud warmup for ${box.email}? Its Cloud mailbox, credentials and warmup history stay on Cloud. Campaigns here keep their existing app-password connection. Cloud warmup sending and receiving stop until you restart them there.`
                                                     : cloud?.executor === "instance"
-                                                    ? `Stop warming ${box.email} in the Michael Mail pool? Its credential never left this server.`
-                                                    : `Stop warming ${box.email} in the Michael Mail pool? The cloud deletes its credential right away.`,
+                                                    ? `Stop warming ${box.email} in the Sidago Mail pool? Its credential never left this server.`
+                                                    : `Stop warming ${box.email} in the Sidago Mail pool? The cloud deletes its credential right away.`,
                                                 async () => {
                                                     await cloudRun(() => actions.cloudUnenroll(box.id), cloud?.managed ? `${box.email} removed from this instance` : `${box.email} removed from the pool`);
                                                 },
@@ -1776,7 +1776,7 @@ function MailboxStatusPill({ box, status, stale, historicalIssue, warmup, compac
     let problem: { label: string; text: string; Icon: LucideIcon; title: string } | null = null;
     if (box.status === "revoked") problem = { label: "Reconnect", text: "text-rose-600", Icon: UnplugIcon, title: "Access was revoked at the provider. Reconnect the mailbox to send and warm again." };
     else if (box.status !== "active") {
-        // Michael Mail switches off a mailbox whose server stayed unreachable or refused its sign-in; say so rather than imply a person did.
+        // Sidago Mail switches off a mailbox whose server stayed unreachable or refused its sign-in; say so rather than imply a person did.
         const unreachable = status?.errors?.find((e) => e.error_code === "MAILBOX_UNREACHABLE" || e.error_code === "INVALID_CREDENTIALS");
         const why = unreachable ? `${unreachable.message} ${unreachable.action_required ?? ""}`.trim() : "Switched off on this instance: campaign sending, local warmup and sync are stopped.";
         problem = { label: "Off", text: "text-slate-500", Icon: CircleSlashIcon, title: `${why} ${warmup.source === "cloud" ? `Hosted Cloud: ${warmupActivityLabel[warmup.activity]}.` : unreachable ? "" : "Switch it back on from the row's menu or its Settings tab."}`.trim() };

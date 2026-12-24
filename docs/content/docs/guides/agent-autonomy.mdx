@@ -16,7 +16,7 @@ In **Permissions for**, choose Remie, Slack, the dashboard REST tools, Advisor, 
 
 In the three new modes, Remie asks for review on other writes and external tools block them. This includes arbitrary `api_write` calls, credential changes and deleting a campaign. Approval in Remie covers one action. Existing role, scope, billing, recent sign-in, recipient suppression and provider checks still apply. A client can also ask for its own confirmation.
 
-**Pause agents** stops new agent tool writes, including automatic replies and Advisor changes. Read access continues. It does not recall accepted sends, pause campaigns or stop existing automations. Use the campaign and queue controls for those. The policy covers Michael Mail's agent tools, including calls to connected GraphKit tools. Direct REST endpoints and external services retain their own authorization. Limit credentials at the source, including the scopes of tools that can send, spend or delete in GraphKit.
+**Pause agents** stops new agent tool writes, including automatic replies and Advisor changes. Read access continues. It does not recall accepted sends, pause campaigns or stop existing automations. Use the campaign and queue controls for those. The policy covers Sidago Mail's agent tools, including calls to connected GraphKit tools. Direct REST endpoints and external services retain their own authorization. Limit credentials at the source, including the scopes of tools that can send, spend or delete in GraphKit.
 
 ## Give an agent a job
 
@@ -46,7 +46,7 @@ After a timeout, call `get_operation_status` with `{"request_id":"your-uuid"}`. 
 
 The monthly agent budget starts at $0. It covers automatic store orders and paid placement tools across the workspace. A quote costs nothing. Supply the quoted `expected_due_now_micros` for an order or `max_spend_micros` for placement, which defaults to zero. Call `estimate_cost` with the tool name and `amount_micros` first. One dollar is 1,000,000 micros. An estimate reserves nothing.
 
-Michael Mail reserves the full amount before execution, counting concurrent requests together. Reservations stay through the UTC calendar month even when a tool fails, spends less or has an uncertain outcome. A reservation is not a charge. Review the store or balance for actual charges. Card top-ups, recurring renewals, manually approved purchases, AI usage, direct API access and GraphKit spending have separate controls. Check those before allowing a purchase.
+Sidago Mail reserves the full amount before execution, counting concurrent requests together. Reservations stay through the UTC calendar month even when a tool fails, spends less or has an uncertain outcome. A reservation is not a charge. Review the store or balance for actual charges. Card top-ups, recurring renewals, manually approved purchases, AI usage, direct API access and GraphKit spending have separate controls. Check those before allowing a purchase.
 
 ## Upgrade notes
 

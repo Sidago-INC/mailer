@@ -15,7 +15,7 @@ import (
 
 const sweepBatch = 200
 
-// SyncMailboxes keeps partners current on their workspaces' mailboxes: one connected inside Michael Mail gets a
+// SyncMailboxes keeps partners current on their workspaces' mailboxes: one connected inside Sidago Mail gets a
 // row (off) and mailbox.created, a removed one mailbox.deleted, and a change of status, enablement or
 // warmup state mailbox.updated, each announced once.
 func (s *Service) SyncMailboxes(ctx context.Context) error {

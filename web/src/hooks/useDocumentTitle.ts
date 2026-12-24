@@ -4,9 +4,9 @@ import { useCurrentOrg, useUnseenCount } from "@/stores";
 import { setFaviconBadge } from "@/lib/faviconBadge";
 import { currentPortal, portalBrandName } from "@/lib/portal";
 
-// "Section | Michael Mail" from the deepest route's `staticData.title` in router.tsx; a portal names its agency instead.
+// "Section | Sidago Mail" from the deepest route's `staticData.title` in router.tsx; a portal names its agency instead.
 
-const brand = () => portalBrandName(currentPortal(), "Michael Mail");
+const brand = () => portalBrandName(currentPortal(), "Sidago Mail");
 
 function titleForMatches(title: string | undefined, notFound: boolean): string {
   const BRAND = brand();
@@ -15,8 +15,8 @@ function titleForMatches(title: string | undefined, notFound: boolean): string {
 }
 
 // Fold the current workspace in as context, before the brand:
-//   "Mailboxes | Michael Mail"  ->  "Mailboxes · Acme | Michael Mail"
-//   "Michael Mail"              ->  "Acme | Michael Mail"
+//   "Mailboxes | Sidago Mail"  ->  "Mailboxes · Acme | Sidago Mail"
+//   "Sidago Mail"              ->  "Acme | Sidago Mail"
 function withOrg(base: string, org?: string): string {
   if (!org) return base;
   const BRAND = brand();

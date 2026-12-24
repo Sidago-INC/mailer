@@ -231,7 +231,7 @@ func (h *Handler) renderOAuthCallback(c *gin.Context, provider string) {
 		}
 	}
 	if strings.HasPrefix(state, delegation.GoogleStatePrefix) {
-		data.Status = "Signed in. Finishing in Michael Mail… this window will close."
+		data.Status = "Signed in. Finishing in Sidago Mail… this window will close."
 	}
 	if providerErr != "" {
 		data.Status = "Connection cancelled."
@@ -272,7 +272,7 @@ var noticePage = template.Must(template.New("oauth-notice").Parse(`<!doctype htm
 func renderAdminApproval(c *gin.Context, approved bool) {
 	data := struct{ Title, Body string }{
 		Title: "Approved",
-		Body:  "People in your organization can now connect their Microsoft mailboxes to Michael Mail. You can close this window.",
+		Body:  "People in your organization can now connect their Microsoft mailboxes to Sidago Mail. You can close this window.",
 	}
 	if !approved {
 		data.Title = "Not approved"
@@ -321,7 +321,7 @@ func (h *Handler) finishVendorConsent(c *gin.Context, provider, code, state, pro
 		h.AuditService.LogAction(c.Request.Context(), *acc.OrganizationID, res.ActorID, action, models.AuditEntityEmailAccount, &acc.ID,
 			c.ClientIP(), c.Request.UserAgent(), nil, map[string]string{"provider": acc.Provider, "email": acc.Email, "via": "vendor_consent"})
 	}
-	renderNotice(c, http.StatusOK, "Connected", "The mailbox is connected to Michael Mail. You can close this window.")
+	renderNotice(c, http.StatusOK, "Connected", "The mailbox is connected to Sidago Mail. You can close this window.")
 }
 
 // finishPurchasedConsent moves a tenant consent on: to the administrator's sign-in, then back where it started.

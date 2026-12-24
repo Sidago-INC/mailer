@@ -48,7 +48,7 @@ describe("parsePortalInfo", () => {
             portal: true,
             host: "portal.northwind.test",
             agency_id: "a1",
-            brand: { name: "Northwind", logo_url: "https://cdn.test/l.png", powered_by: { name: "Michael Mail", url: "https://michaelmail.test" } },
+            brand: { name: "Northwind", logo_url: "https://cdn.test/l.png", powered_by: { name: "Sidago Mail", url: "https://michaelmail.test" } },
             main_url: "https://app.michaelmail.test/",
             captcha_frame: true,
         });
@@ -56,7 +56,7 @@ describe("parsePortalInfo", () => {
             portal: true,
             host: "portal.northwind.test",
             agency_id: "a1",
-            brand: { name: "Northwind", logo_url: "https://cdn.test/l.png", accent_color: undefined, website_url: undefined, theme: {}, powered_by: { name: "Michael Mail", url: "https://michaelmail.test" } },
+            brand: { name: "Northwind", logo_url: "https://cdn.test/l.png", accent_color: undefined, website_url: undefined, theme: {}, powered_by: { name: "Sidago Mail", url: "https://michaelmail.test" } },
             main_url: "https://app.michaelmail.test",
             captcha_frame: true,
             sign_in: "portal",
@@ -129,8 +129,8 @@ describe("portal filters", () => {
 
 describe("names and notes", () => {
     it("uses the agency's name on a portal", () => {
-        expect(portalBrandName(portal, "Michael Mail")).toBe("Northwind");
-        expect(portalBrandName(NO_PORTAL, "Michael Mail")).toBe("Michael Mail");
+        expect(portalBrandName(portal, "Sidago Mail")).toBe("Northwind");
+        expect(portalBrandName(NO_PORTAL, "Sidago Mail")).toBe("Sidago Mail");
         expect(mainHost(portal)).toBe("app.michaelmail.test");
         expect(mainHost({ ...portal, main_url: "" })).toBe("the main address");
     });

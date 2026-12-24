@@ -25,7 +25,7 @@ var (
 	filterRE = regexp.MustCompile(`^[a-z_]+(\s*:.*)?$`)
 )
 
-// liquidFilters are Liquid filters that change a value's form; Michael Mail has no
+// liquidFilters are Liquid filters that change a value's form; Sidago Mail has no
 // equivalent, so they are dropped and the value is used as it is.
 var liquidFilters = map[string]bool{
 	"capitalize": true, "downcase": true, "upcase": true, "strip": true, "lstrip": true,
@@ -34,7 +34,7 @@ var liquidFilters = map[string]bool{
 	"replace": true, "remove": true, "strip_html": true, "url_encode": true, "date": true,
 }
 
-// prefixes QuickMail puts on lead fields, longest first; Michael Mail's custom
+// prefixes QuickMail puts on lead fields, longest first; Sidago Mail's custom
 // fields carry the bare name.
 var prefixes = []string{"lead.custom.", "prospect.custom.", "lead.", "prospect."}
 
@@ -43,7 +43,7 @@ type translated struct {
 	notes []string
 }
 
-// translate rewrites QuickMail copy into Michael Mail's template syntax.
+// translate rewrites QuickMail copy into Sidago Mail's template syntax.
 func translate(s string) translated {
 	var out translated
 	s = spinRE.ReplaceAllStringFunc(s, func(m string) string {
@@ -55,7 +55,7 @@ func translate(s string) translated {
 	})
 	if dayRE.MatchString(s) {
 		s = dayRE.ReplaceAllString(s, "")
-		out.notes = append(out.notes, "QuickMail's day of the week attributes have no Michael Mail equivalent and were removed.")
+		out.notes = append(out.notes, "QuickMail's day of the week attributes have no Sidago Mail equivalent and were removed.")
 	}
 	if strings.Contains(s, "{%") {
 		out.notes = append(out.notes, "QuickMail's Liquid conditions are kept as written and need rewriting by hand.")
@@ -95,7 +95,7 @@ func translate(s string) translated {
 	}
 	t := outreachsource.Translate(s, dialect)
 	if len(t.Dropped) > 0 {
-		out.notes = append(out.notes, "The inbox signature token was removed; Michael Mail adds the mailbox signature itself.")
+		out.notes = append(out.notes, "The inbox signature token was removed; Sidago Mail adds the mailbox signature itself.")
 	}
 	out.text = t.Text
 	return out

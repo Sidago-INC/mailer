@@ -44,14 +44,14 @@ export default function ReauthCompletePage() {
                 {message.error && !ok && <p className="mt-1 text-[12.5px] text-rose-600 leading-relaxed">{message.error}</p>}
                 <p className="mt-1 text-[12.5px] text-slate-500 leading-relaxed">
                     {!delivered
-                        ? "This window could not reach your Michael Mail tab. Close it and try again from there."
+                        ? "This window could not reach your Sidago Mail tab. Close it and try again from there."
                         : ok
-                            ? "Finishing in your Michael Mail tab. This window closes on its own; if it stays open, close it and go back to that tab."
-                            : "This window closes on its own. Go back to your Michael Mail tab to try again."}
+                            ? "Finishing in your Sidago Mail tab. This window closes on its own; if it stays open, close it and go back to that tab."
+                            : "This window closes on its own. Go back to your Sidago Mail tab to try again."}
                 </p>
                 {!delivered && (
                     <Link to="/app" className="mt-4 inline-flex h-8 px-3 items-center rounded-md bg-slate-900 text-white text-[12.5px] font-medium">
-                        Back to Michael Mail
+                        Back to Sidago Mail
                     </Link>
                 )}
             </div>

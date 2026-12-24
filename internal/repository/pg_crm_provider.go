@@ -395,7 +395,7 @@ func upsertLink(ctx context.Context, db interface {
 		l.OrganizationID, l.Provider, l.ObjectType, l.LocalID, l.ExternalID, raw).Scan(&id)
 }
 
-// ClaimLink links a record Michael Mail just created in the provider. Under the
+// ClaimLink links a record Sidago Mail just created in the provider. Under the
 // same lock as the mirror, so a pull that met the new record first and
 // mirrored it as a second local row has that row removed.
 func (r *crmProviderRepository) ClaimLink(ctx context.Context, l *models.CRMExternalLink) error {
@@ -543,7 +543,7 @@ func (r *crmProviderRepository) ContactIDsByEmail(ctx context.Context, orgID uui
 	return out, rows.Err()
 }
 
-// UpdateContactFields writes provider values onto a Michael Mail contact: the
+// UpdateContactFields writes provider values onto a Sidago Mail contact: the
 // standard columns named in fields and keys merged into custom_fields.
 func (r *crmProviderRepository) UpdateContactFields(ctx context.Context, orgID, contactID uuid.UUID, fields map[string]string, custom map[string]string) error {
 	cols := map[string]string{"first_name": "first_name", "last_name": "last_name", "company": "company", "phone": "phone"}
@@ -1184,7 +1184,7 @@ func (r *crmProviderRepository) PrunePipelines(ctx context.Context, orgID uuid.U
 }
 
 // MirrorDeal upserts a provider deal by its external id and reports whether it
-// was new to Michael Mail.
+// was new to Sidago Mail.
 func (r *crmProviderRepository) MirrorDeal(ctx context.Context, in *MirrorDeal) (uuid.UUID, bool, error) {
 	tx, err := r.db.Begin(ctx)
 	if err != nil {

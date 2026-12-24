@@ -47,7 +47,7 @@ func Catalog() []models.IntegrationCatalogEntry {
 			DocsURL:    "https://docs.michaelmail.invalid/guides/hubspot/",
 			Highlights: []string{
 				"Sends and replies logged as real HubSpot emails",
-				"HubSpot deals, tasks, notes and owners right inside Michael Mail",
+				"HubSpot deals, tasks, notes and owners right inside Sidago Mail",
 				"Campaigns stop when a deal opens or a contact becomes a customer",
 				"Import leads from any HubSpot list",
 			},
@@ -81,7 +81,7 @@ func Catalog() []models.IntegrationCatalogEntry {
 			AuthMethod: string(models.IntegrationAuthOAuth),
 			DocsURL:    "https://docs.michaelmail.invalid/guides/pipedrive/",
 			Highlights: []string{
-				"Deals, activities, notes and pipelines are Pipedrive's, edited from Michael Mail",
+				"Deals, activities, notes and pipelines are Pipedrive's, edited from Sidago Mail",
 				"Sends, replies and meetings logged as activities on the person and deal",
 				"Interested replies label the person, open a deal or add a lead",
 				"Campaigns stop when a deal opens or a person is labeled a customer",
@@ -112,7 +112,7 @@ func Catalog() []models.IntegrationCatalogEntry {
 			Category:    models.IntegrationCategoryAutomation,
 			AuthMethod:  string(models.IntegrationAuthAPIKey),
 			DocsURL:     "https://zapier.com/apps",
-			Highlights:  []string{"Authenticate Zapier with a scoped Michael Mail API key", "Fan events to a Zap webhook URL"},
+			Highlights:  []string{"Authenticate Zapier with a scoped Sidago Mail API key", "Fan events to a Zap webhook URL"},
 			Events:      notifyEvents,
 			ActionTypes: []string{string(models.IntegrationActionGenericWebhookPing)},
 		},
@@ -123,7 +123,7 @@ func Catalog() []models.IntegrationCatalogEntry {
 			Category:    models.IntegrationCategoryAutomation,
 			AuthMethod:  string(models.IntegrationAuthAPIKey),
 			DocsURL:     "https://www.make.com/en/integrations",
-			Highlights:  []string{"Authenticate Make with a scoped Michael Mail API key", "Fan events to a Make webhook URL"},
+			Highlights:  []string{"Authenticate Make with a scoped Sidago Mail API key", "Fan events to a Make webhook URL"},
 			Events:      notifyEvents,
 			ActionTypes: []string{string(models.IntegrationActionGenericWebhookPing)},
 		},
@@ -134,7 +134,7 @@ func Catalog() []models.IntegrationCatalogEntry {
 			Category:    models.IntegrationCategoryAutomation,
 			AuthMethod:  string(models.IntegrationAuthAPIKey),
 			DocsURL:     "https://docs.n8n.io",
-			Highlights:  []string{"Authenticate n8n with a scoped Michael Mail API key", "Fan events to an n8n webhook URL"},
+			Highlights:  []string{"Authenticate n8n with a scoped Sidago Mail API key", "Fan events to an n8n webhook URL"},
 			Events:      notifyEvents,
 			ActionTypes: []string{string(models.IntegrationActionGenericWebhookPing)},
 		},
@@ -151,7 +151,7 @@ func Catalog() []models.IntegrationCatalogEntry {
 				"One-click OAuth into your workspace",
 				"Ping a channel the moment a prospect replies",
 				"Warn the team when warmup health or deliverability dips",
-				"Ask the Michael Mail assistant and contact support from Slack",
+				"Ask the Sidago Mail assistant and contact support from Slack",
 			},
 			Events:      notifyEvents,
 			ActionTypes: []string{string(models.IntegrationActionSlackNotify)},
@@ -233,7 +233,7 @@ func Catalog() []models.IntegrationCatalogEntry {
 		{
 			Provider:   models.IntegrationClay,
 			Name:       "Clay",
-			Tagline:    "Send enriched rows from a Clay table into Michael Mail, and replies back to Clay.",
+			Tagline:    "Send enriched rows from a Clay table into Sidago Mail, and replies back to Clay.",
 			Category:   models.IntegrationCategoryData,
 			AuthMethod: string(models.IntegrationAuthWebhook),
 			DocsURL:    "https://docs.michaelmail.invalid/guides/clay/",
@@ -255,7 +255,7 @@ func Catalog() []models.IntegrationCatalogEntry {
 			DocsURL:    "https://docs.michaelmail.invalid/guides/lead-finder/",
 			Highlights: []string{
 				"Ratings, review counts, hours, phone numbers and websites",
-				"Billed to your Google Maps Platform account, not your Michael Mail balance",
+				"Billed to your Google Maps Platform account, not your Sidago Mail balance",
 				"Up to 60 places per search, inside the area you draw",
 			},
 		},
@@ -268,7 +268,7 @@ func Catalog() []models.IntegrationCatalogEntry {
 			DocsURL:    "https://docs.michaelmail.invalid/guides/lead-finder/",
 			Highlights: []string{
 				"Categories, chains, socials, ratings and hours",
-				"Billed to your Foursquare account, not your Michael Mail balance",
+				"Billed to your Foursquare account, not your Sidago Mail balance",
 				"Up to 50 places a page, paged as far as the area goes",
 			},
 		},
@@ -282,7 +282,7 @@ func Catalog() []models.IntegrationCatalogEntry {
 			Highlights: []string{
 				"Google Maps listings with ratings, reviews and hours",
 				"Emails and social profiles found from each business's domain",
-				"Billed to your Outscraper account, not your Michael Mail balance",
+				"Billed to your Outscraper account, not your Sidago Mail balance",
 			},
 		},
 		{
@@ -295,7 +295,7 @@ func Catalog() []models.IntegrationCatalogEntry {
 			Highlights: []string{
 				"Jina Reader fetches a page a site answered 403 or 429 to",
 				"Jina Search finds the website of a lead whose listing has none",
-				"Billed to your Jina account, not your Michael Mail balance",
+				"Billed to your Jina account, not your Sidago Mail balance",
 			},
 		},
 

@@ -15,9 +15,9 @@ const sections: [string, string][] = [
 export async function GET() {
   const pages = source.getPages();
   const lines: string[] = [
-    '# Michael Mail documentation',
+    '# Sidago Mail documentation',
     '',
-    '> Michael Mail is an open-source (Apache 2.0) cold email and email warmup platform, hosted at michaelmail.invalid or self-hosted. These docs cover the product, deliverability fundamentals, the REST API, MCP server and CLI, and running your own instance. Each link below is the page as markdown; drop `/llms.mdx/docs` and `.mdx` for the HTML page.',
+    '> Sidago Mail is an open-source (Apache 2.0) cold email and email warmup platform, hosted at michaelmail.invalid or self-hosted. These docs cover the product, deliverability fundamentals, the REST API, MCP server and CLI, and running your own instance. Each link below is the page as markdown; drop `/llms.mdx/docs` and `.mdx` for the HTML page.',
     '',
     `- Everything in one file: ${origin}/llms-full.txt`,
     `- OpenAPI: ${origin}/openapi.json`,

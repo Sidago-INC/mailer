@@ -1,4 +1,4 @@
-// Michael Mail for Slack: the Slack-only tabs of the connection drawer. The status
+// Sidago Mail for Slack: the Slack-only tabs of the connection drawer. The status
 // endpoint drives all of it: whether the operator set the app up, whether the
 // assistant can run, which channels notifications go to, and who is linked.
 
@@ -133,7 +133,7 @@ export function SlackStatusBanner({ onReconnect, reconnecting }: { onReconnect: 
         return (
             <Banner tone="amber" icon={RefreshCwIcon} title="Reconnect to turn on the newest features">
                 <span className="block">
-                    This install predates some permissions Michael Mail now uses. Reconnecting grants them.
+                    This install predates some permissions Sidago Mail now uses. Reconnecting grants them.
                 </span>
                 <span className="mt-1.5 flex flex-wrap gap-1">
                     {missing.map((m) => (
@@ -251,10 +251,10 @@ function useSaveSettings(current: SlackSettings) {
 }
 
 const CAPABILITIES: { icon: LucideIcon; title: string; body: string }[] = [
-    { icon: MessageSquareIcon, title: "Direct message", body: "Message the Michael Mail app and ask anything about your workspace." },
-    { icon: AtSignIcon, title: "Mention in a channel", body: "Mention @Michael Mail in a thread and it answers there, with the thread as context." },
-    { icon: PanelRightIcon, title: "Assistant pane", body: "Open Michael Mail from Slack's assistant side panel, with suggested prompts." },
-    { icon: QuoteIcon, title: "Ask about a message", body: "Pick Ask Michael Mail about this on any message to start a thread about it." },
+    { icon: MessageSquareIcon, title: "Direct message", body: "Message the Sidago Mail app and ask anything about your workspace." },
+    { icon: AtSignIcon, title: "Mention in a channel", body: "Mention @Sidago Mail in a thread and it answers there, with the thread as context." },
+    { icon: PanelRightIcon, title: "Assistant pane", body: "Open Sidago Mail from Slack's assistant side panel, with suggested prompts." },
+    { icon: QuoteIcon, title: "Ask about a message", body: "Pick Ask Sidago Mail about this on any message to start a thread about it." },
 ];
 
 function AssistantTab({ status, canManage }: { status: SlackStatus; canManage: boolean }) {
@@ -281,7 +281,7 @@ function AssistantTab({ status, canManage }: { status: SlackStatus; canManage: b
                     ))}
                 </div>
                 <p className="text-[11px] text-slate-400 leading-relaxed">
-                    The assistant acts as the Michael Mail member linked to the Slack account asking, with that member's
+                    The assistant acts as the Sidago Mail member linked to the Slack account asking, with that member's
                     permissions. Anything that sends or changes data waits for an Approve click, and AI use is
                     charged to the workspace balance as in the dashboard. It never answers in channels shared with other companies.
                 </p>
@@ -330,7 +330,7 @@ const INBOX_ACTIONS: { icon: LucideIcon; label: string }[] = [
     { icon: SparklesIcon, label: "Draft a reply with AI" },
     { icon: ThumbsUpIcon, label: "Mark the lead interested or not interested" },
     { icon: UserPlusIcon, label: "Assign the conversation to a teammate" },
-    { icon: ExternalLinkIcon, label: "Open it in Michael Mail" },
+    { icon: ExternalLinkIcon, label: "Open it in Sidago Mail" },
 ];
 
 const INBOX_SCOPES: { value: SlackInboxScope; label: string; hint: string }[] = [
@@ -439,7 +439,7 @@ function NotificationsTab({ status, canManage }: { status: SlackStatus; canManag
                 </div>
                 <p className="text-[11.5px] text-slate-500 leading-relaxed">
                     Workspace notifications post here unless a category below has its own channel. To use a private
-                    channel, invite @Michael Mail to it first.
+                    channel, invite @Sidago Mail to it first.
                 </p>
                 <ChannelPicker
                     value={settings.channel ?? ""}
@@ -570,7 +570,7 @@ function MembersTab({ status, canManage }: { status: SlackStatus; canManage: boo
                         <p className="text-[11.5px] text-slate-500 leading-relaxed">
                             {status.interactive_configured ? (
                                 <>
-                                    Mention @Michael Mail or message it in Slack, and it sends you a link. Linking lets the
+                                    Mention @Sidago Mail or message it in Slack, and it sends you a link. Linking lets the
                                     assistant act as you and lets you get notifications as DMs.
                                 </>
                             ) : (
@@ -732,7 +732,7 @@ function ChannelPicker({
                                 </div>
                             ) : channels.length === 0 && !results.isFetching ? (
                                 <div className="px-3 py-3 text-[11.5px] text-slate-400 text-center">
-                                    {q ? "No channel matches." : "No channels visible to Michael Mail."}
+                                    {q ? "No channel matches." : "No channels visible to Sidago Mail."}
                                 </div>
                             ) : (
                                 channels.map((c) => (

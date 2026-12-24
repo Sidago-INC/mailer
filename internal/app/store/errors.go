@@ -17,7 +17,7 @@ import (
 )
 
 // Response codes the store answers with. Every GraphKit refusal maps to one
-// of these with Michael Mail's own message; its codes and wording never pass through.
+// of these with Sidago Mail's own message; its codes and wording never pass through.
 const (
 	CodeDisabled              = "store_disabled"
 	CodeSalesPaused           = "store_sales_paused"
@@ -87,7 +87,7 @@ func domainUnavailable(reason string) *errx.Error {
 	case "already_added":
 		msg = "This domain is already in your workspace."
 	case "registered":
-		msg = "This domain was bought through Michael Mail by another workspace."
+		msg = "This domain was bought through Sidago Mail by another workspace."
 	case "connected_elsewhere":
 		msg = "Another workspace is already connecting this domain."
 	}
@@ -175,7 +175,7 @@ func unavailable() *errx.Error {
 	return e
 }
 
-// upstream maps a GraphKit failure to a Michael Mail error and logs the real cause.
+// upstream maps a GraphKit failure to a Sidago Mail error and logs the real cause.
 // op names the call ("dns.add", "domain.remove", ...), since GraphKit's
 // generic refusals mean different things to the workspace per operation.
 func (s *Service) upstream(_ context.Context, op string, err error) *errx.Error {
@@ -207,9 +207,9 @@ func (s *Service) upstream(_ context.Context, op string, err error) *errx.Error 
 		if !dnsOp {
 			return id(errx.Conflict, CodeDNSRecordConflict, "Records on this domain clash with the mail records it needs. Remove them first.")
 		}
-		return id(errx.Conflict, CodeDNSRecordConflict, "This record clashes with one Michael Mail keeps for mail. Change its name or type.")
+		return id(errx.Conflict, CodeDNSRecordConflict, "This record clashes with one Sidago Mail keeps for mail. Change its name or type.")
 	case graphkit.CodeDNSRecordManaged:
-		return id(errx.Conflict, CodeDNSRecordManaged, "Michael Mail keeps this record for mail delivery, so it can't be changed here.")
+		return id(errx.Conflict, CodeDNSRecordManaged, "Sidago Mail keeps this record for mail delivery, so it can't be changed here.")
 	case graphkit.CodeCredentialsUnavailable:
 		return id(errx.Conflict, CodeSignInUnavailable, "This mailbox has no sign-in to show.")
 	case graphkit.CodeStateConflict:
@@ -330,11 +330,11 @@ func cleanForwarding(raw string) (string, *errx.Error) {
 // PurchasedMailboxPaused refuses removing a purchased mailbox while GraphKit is not configured, when it cannot be cancelled either.
 func PurchasedMailboxPaused() *errx.Error {
 	return errx.NewWithIdentifier(errx.Forbidden, CodePurchasedMailbox,
-		"This mailbox was bought through Michael Mail and is still billed by its provider. It can be cancelled once your instance operator reconnects the store.")
+		"This mailbox was bought through Sidago Mail and is still billed by its provider. It can be cancelled once your instance operator reconnects the store.")
 }
 
 // PurchasedMailboxLocked refuses removing or reconnecting a purchased mailbox the workspace still pays for.
 func PurchasedMailboxLocked() *errx.Error {
 	return errx.NewWithIdentifier(errx.Forbidden, CodePurchasedMailbox,
-		"This mailbox was bought through Michael Mail and stays billed while you have it. Cancel it under Subscription in its settings to stop it at the end of the paid month, or switch it off to pause it.")
+		"This mailbox was bought through Sidago Mail and stays billed while you have it. Cancel it under Subscription in its settings to stop it at the end of the paid month, or switch it off to pause it.")
 }

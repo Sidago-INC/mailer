@@ -18,7 +18,7 @@
 // Google and Microsoft each open a method chooser. Google splits Workspace
 // (sign in each mailbox once the admin trusts the app; delegation only for
 // grants already held) from personal Gmail (app password). Per-mailbox Google sign-in requires the
-// frontend's opt-in and either a confirmed backend capability or a Michael Mail
+// frontend's opt-in and either a confirmed backend capability or a Sidago Mail
 // Cloud connection; a personal Gmail address is always sent to app passwords.
 //
 // Every path can run into the workspace's mailbox allowance; that answer
@@ -601,7 +601,7 @@ function ProviderNotConfigured({ provider }: { provider: OAuthProvider }) {
                         <p className="text-[12.5px] text-amber-800 mt-1">
                             Connecting these mailboxes needs an OAuth client. Add both values to
                             the <code className="bg-white/70 px-1 rounded">.env</code> at the root of
-                            your Michael Mail install, then restart with{" "}
+                            your Sidago Mail install, then restart with{" "}
                             <code className="bg-white/70 px-1 rounded">make up</code>.
                         </p>
                         <ul className="mt-2 space-y-1">
@@ -759,7 +759,7 @@ function MethodChooser({
                 title: "Sign in with Google",
                 sub: viaCloud
                     ? "One mailbox at a time, through Hosted Cloud."
-                    : "Your Workspace admin marks Michael Mail as a trusted app once, then each mailbox signs in with Google.",
+                    : "Your Workspace admin marks Sidago Mail as a trusted app once, then each mailbox signs in with Google.",
                 pill: { label: "Recommended", tone: "sky" },
                 section: WORKSPACE_SECTION,
             });
@@ -771,7 +771,7 @@ function MethodChooser({
                 view: "grant_google",
                 icon: <Building2Icon className="w-4 h-4 text-slate-700" />,
                 title: "Whole Workspace domain",
-                sub: "Your Workspace admin authorizes Michael Mail for domain-wide delegation once, then every mailbox on the domain connects without a sign-in.",
+                sub: "Your Workspace admin authorizes Sidago Mail for domain-wide delegation once, then every mailbox on the domain connects without a sign-in.",
                 section: WORKSPACE_SECTION,
             });
         } else if (grantConfig.data?.google_enabled && orphanedGoogleGrant) {
@@ -799,7 +799,7 @@ function MethodChooser({
                 view: "grant_microsoft",
                 icon: <Building2Icon className="w-4 h-4 text-slate-700" />,
                 title: "Whole organization",
-                sub: "A Global Administrator approves Michael Mail once, then you pick the mailboxes. No passwords.",
+                sub: "A Global Administrator approves Sidago Mail once, then you pick the mailboxes. No passwords.",
                 pill: { label: "Recommended", tone: "sky" },
             });
         }
@@ -819,7 +819,7 @@ function MethodChooser({
             <div className="flex items-center gap-2.5 pb-1">
                 <ProviderLogo id={provider} size="lg" />
                 <div className="min-w-0">
-                    <p className="text-[13px] font-medium text-slate-900">How should Michael Mail connect?</p>
+                    <p className="text-[13px] font-medium text-slate-900">How should Sidago Mail connect?</p>
                     <p className="text-[11.5px] text-slate-500">
                         {provider === "google" ? (gmailOAuth ? "Workspace mailboxes sign in with Google. Personal Gmail uses an app password." : "Personal @gmail.com? Use an app password.") : "Personal @outlook.com or @hotmail.com? Sign in one mailbox."}
                     </p>

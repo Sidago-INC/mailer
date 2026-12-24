@@ -37,7 +37,7 @@ type Tokens interface {
 	MergeConnectionDisplay(ctx context.Context, connID uuid.UUID, patch map[string]any) error
 }
 
-// Contacts reads Michael Mail contacts.
+// Contacts reads Sidago Mail contacts.
 type Contacts interface {
 	GetByIDsAndOrganization(ctx context.Context, organizationID uuid.UUID, ids []uuid.UUID) ([]models.Contact, *errx.Error)
 	GetByEmailAndOrganization(ctx context.Context, organizationID uuid.UUID, email string) (*models.Contact, *errx.Error)
@@ -76,7 +76,7 @@ type Deps struct {
 	Leads    Leads
 	Realtime Realtime
 	Cache    *cache.Cache
-	// AppURL is the dashboard origin, for the "Open in Michael Mail" field.
+	// AppURL is the dashboard origin, for the "Open in Sidago Mail" field.
 	AppURL string
 	// PublicURL is the backend's public origin, where Pipedrive delivers webhooks.
 	PublicURL string
@@ -231,7 +231,7 @@ func (s *Service) orgFor(ctx context.Context, orgID uuid.UUID, conn *models.Inte
 	return o
 }
 
-// discoverDomain finds the company host of a connection made before Michael Mail
+// discoverDomain finds the company host of a connection made before Sidago Mail
 // recorded it, and remembers it on the connection.
 func (s *Service) discoverDomain(ctx context.Context, orgID uuid.UUID, conn *models.IntegrationConnection) (string, bool) {
 	const fallback = "https://api.pipedrive.com"
@@ -297,7 +297,7 @@ func (s *Service) userError(ctx context.Context, o *org, err error) *errx.Error 
 					"Pipedrive refused the token: reconnect required")
 			}
 			return errx.NewWithIdentifier(errx.Conflict, "crm_reauth_required",
-				"Reconnect Pipedrive: Michael Mail's access was revoked.")
+				"Reconnect Pipedrive: Sidago Mail's access was revoked.")
 		case ae.Status == 403:
 			return errx.NewWithIdentifier(errx.Conflict, "crm_reauth_required",
 				"Pipedrive refused this for the connected user. Reconnect Pipedrive as a user who can do it, or ask a Pipedrive admin.")
@@ -313,7 +313,7 @@ func (s *Service) userError(ctx context.Context, o *org, err error) *errx.Error 
 		}
 	}
 	if strings.Contains(err.Error(), "token refresh failed") || strings.Contains(err.Error(), "connection not found") {
-		return errx.NewWithIdentifier(errx.Conflict, "crm_reauth_required", "Reconnect Pipedrive: Michael Mail's access was revoked.")
+		return errx.NewWithIdentifier(errx.Conflict, "crm_reauth_required", "Reconnect Pipedrive: Sidago Mail's access was revoked.")
 	}
 	log.Warn().Err(err).Msg("pipedrive: call failed")
 	return errx.NewWithIdentifier(errx.ServiceUnavailable, "crm_unavailable", "Pipedrive did not answer. Try again in a moment.")

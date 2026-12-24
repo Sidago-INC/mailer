@@ -34,7 +34,7 @@ func TestMCPServerNamesItself(t *testing.T) {
 		t.Fatal(err)
 	}
 	info := initialized.Result.ServerInfo
-	if info.Name != "michaelmail" || info.Title != "Michael Mail" || len(info.Icons) == 0 || !strings.HasPrefix(info.Icons[0].Src, "https://") {
+	if info.Name != "michaelmail" || info.Title != "Sidago Mail" || len(info.Icons) == 0 || !strings.HasPrefix(info.Icons[0].Src, "https://") {
 		t.Fatalf("serverInfo %+v", info)
 	}
 
@@ -48,7 +48,7 @@ func TestMCPServerNamesItself(t *testing.T) {
 	if err := json.Unmarshal(w.Body.Bytes(), &metadata); err != nil {
 		t.Fatal(err)
 	}
-	if metadata.ResourceName != "Michael Mail" {
+	if metadata.ResourceName != "Sidago Mail" {
 		t.Fatalf("resource_name %q", metadata.ResourceName)
 	}
 }

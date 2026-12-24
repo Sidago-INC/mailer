@@ -68,7 +68,7 @@ export interface AdminStoreOrder {
     organization_id: string;
     organization_name: string;
     status: StoreOrderStatus;
-    /** Empty, or a Michael Mail code. Upstream wording never reaches the panel. */
+    /** Empty, or a Sidago Mail code. Upstream wording never reaches the panel. */
     failure_code: string;
     due_now_micros: number;
     charged_micros: number;
@@ -174,7 +174,7 @@ export interface StoreHealth {
     billing: StoreLoopStatus | null;
     counts: StoreHealthCounts;
     alerts: { code: string; title: string; at: string }[];
-    /** Mailboxes whose GraphKit period started without Michael Mail having collected it. Should stay empty. */
+    /** Mailboxes whose GraphKit period started without Sidago Mail having collected it. Should stay empty. */
     uncollected?: StoreUncollectedMailbox[];
 }
 
@@ -184,7 +184,7 @@ export interface StoreUncollectedMailbox {
     email: string;
     /** GraphKit's current period end. */
     period_end: string;
-    /** How far Michael Mail collected. */
+    /** How far Sidago Mail collected. */
     paid_through: string;
 }
 

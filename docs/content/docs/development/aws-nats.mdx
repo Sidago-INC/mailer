@@ -4,7 +4,7 @@ description: Choose managed or private JetStream and migrate through compatible 
 ---
 
 <Callout>
-The hosted Michael Mail deployment completed this migration: it runs NATS with JSON
+The hosted Sidago Mail deployment completed this migration: it runs NATS with JSON
 only, and its Confluent Kafka cluster and Schema Registry were retired on
 2026-11-25. The steps below remain for self-hosted instances still on Kafka.
 </Callout>
@@ -24,7 +24,7 @@ management feature named Private Link does not establish AWS PrivateLink support
 for a shared cloud account. Its managed Platform offering supports private cloud
 deployments under a separate contract.
 
-Michael Mail continues to own scheduled tasks and execution state in its configured
+Sidago Mail continues to own scheduled tasks and execution state in its configured
 database and task provider. Changing the event bus does not replace that scheduler.
 
 ## Connect a managed service
@@ -41,7 +41,7 @@ For Synadia Cloud, the documented default endpoint is
 and [placement tags](https://docs.synadia.com/cloud/resources/placement-tags)
 before provisioning. Pre-create the stream with the approved placement because
 connecting to a regional endpoint alone does not enforce storage placement.
-Michael Mail preserves an existing stream's placement when applying its limits.
+Sidago Mail preserves an existing stream's placement when applying its limits.
 
 Use a dedicated account and the `michaelmail` file stream with subjects `michaelmail.>`,
 limits retention, seven-day maximum age, three replicas and `DiscardNew`.

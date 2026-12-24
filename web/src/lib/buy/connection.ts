@@ -1,4 +1,4 @@
-// A domain the customer already owns, connected to Michael Mail: what to show while its DNS moves over.
+// A domain the customer already owns, connected to Sidago Mail: what to show while its DNS moves over.
 import type { DnsRecord, StoreDomain } from "@/lib/api/models/app/store/Store";
 import type { OwnedDomain } from "./cart";
 

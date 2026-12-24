@@ -19,7 +19,7 @@ var ErrSlackLinkCodeInvalid = errors.New("slack link code invalid")
 var ErrSlackLinkNotMember = errors.New("not a member of the code's organization")
 
 // ErrSlackLinkEmailMismatch means the Slack account's email is not the
-// redeeming user's Michael Mail email.
+// redeeming user's Sidago Mail email.
 var ErrSlackLinkEmailMismatch = errors.New("slack email does not match the user's email")
 
 // SlackRepository persists the Slack app's member links, pending link codes and
@@ -48,7 +48,7 @@ type SlackRepository interface {
 	// member's email is slackEmail, the code's Slack account's email.
 	ConsumeLinkCode(ctx context.Context, codeHash []byte, userID uuid.UUID, slackEmail string, verified bool) (*models.SlackUserLink, error)
 	PurgeExpiredLinkCodes(ctx context.Context) (int64, error)
-	// LinkInstaller links a Michael Mail member to a Slack account (the installer,
+	// LinkInstaller links a Sidago Mail member to a Slack account (the installer,
 	// or a member matched by email) when neither is linked yet, the member is
 	// an accepted member of the org, and slackEmail is the member's email.
 	// Nil when nothing was written.

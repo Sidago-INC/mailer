@@ -45,7 +45,7 @@ type routeFacts struct {
 	ThreadMapped bool
 	// OwnerIsAuthor: the session belongs to the linked author of the message.
 	OwnerIsAuthor bool
-	// SameOrg: the thread's session belongs to the author's Michael Mail workspace.
+	// SameOrg: the thread's session belongs to the author's Sidago Mail workspace.
 	SameOrg   bool
 	ExtShared bool
 	Settings  models.SlackSettings
@@ -85,13 +85,13 @@ func decideRoute(f routeFacts) msgRoute {
 func refusalText(r msgRoute) string {
 	switch r {
 	case routeRefuseExternal:
-		return "Michael Mail does not answer in channels shared with other organizations. Message me directly instead."
+		return "Sidago Mail does not answer in channels shared with other organizations. Message me directly instead."
 	case routeRefuseDisabled:
-		return "The Michael Mail assistant is turned off for this Slack workspace. A Michael Mail admin can turn it on in Settings > Integrations > Slack."
+		return "The Sidago Mail assistant is turned off for this Slack workspace. A Sidago Mail admin can turn it on in Settings > Integrations > Slack."
 	case routeRefuseDMOnly:
-		return "In this workspace Michael Mail answers in direct messages only. Message me directly or open the Michael Mail app."
+		return "In this workspace Sidago Mail answers in direct messages only. Message me directly or open the Sidago Mail app."
 	case routeRefuseNotOwner:
-		return "This thread is someone else's conversation with Michael Mail. Start a new thread to ask your own question."
+		return "This thread is someone else's conversation with Sidago Mail. Start a new thread to ask your own question."
 	}
 	return ""
 }

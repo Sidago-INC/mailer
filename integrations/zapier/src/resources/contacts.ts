@@ -47,7 +47,7 @@ const newContact = {
   noun: 'Contact',
   display: {
     label: 'New Contact',
-    description: 'Triggers when a contact is added to your Michael Mail workspace.',
+    description: 'Triggers when a contact is added to your Sidago Mail workspace.',
   },
   operation: {
     perform: (z: ZObject) => searchContacts('created_at')(z),

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Structural validator for the Michael Mail Make.com Custom App.
+// Structural validator for the Sidago Mail Make.com Custom App.
 // IML is interpreted by Make (no compiler), so this is the CI gate: it checks
 // the manifest, JSON validity, code-file references, codeFiles keys, component
 // enums, and that nothing is orphaned. Exits non-zero on any problem.

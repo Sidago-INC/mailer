@@ -199,7 +199,7 @@ type Deliverability struct {
 
 // MailboxSignin holds how mailboxes change the way they sign in.
 type MailboxSignin struct {
-	// AutoVendorReconnect has an inbox vendor that can sign in for Michael Mail reconnect its Google mailboxes
+	// AutoVendorReconnect has an inbox vendor that can sign in for Sidago Mail reconnect its Google mailboxes
 	// that lack full mail access, with no click. Off leaves the reconnect to a member.
 	AutoVendorReconnect bool `json:"auto_vendor_reconnect"`
 }

@@ -9,7 +9,7 @@ export interface CreateConnectionEventInput {
     enabled?: boolean;
 }
 
-// Wires a Michael Mail event (e.g. campaign.reply_received) to a provider action
+// Wires a Sidago Mail event (e.g. campaign.reply_received) to a provider action
 // (e.g. slack.notify) on a connection.
 export default async function createConnectionEvent(
     input: CreateConnectionEventInput,

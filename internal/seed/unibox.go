@@ -108,8 +108,8 @@ func seedUnibox(ctx context.Context, pool *pgxpool.Pool, _ *Result) error {
 		{
 			id: UniboxOwnerWelcomeID, userID: UserOwnerID, emailID: EmailOwnerSelfID,
 			threadID: "seed-thread-owner-welcome", messageID: "<seed-owner-welcome@michaelmail.local>",
-			uid: 401, flags: []string{}, from: []string{"Michael Mail <team@michaelmail.invalid>"},
-			to: []string{"Owner Inbox <owner@michaelmail.local>"}, subject: "Welcome to Michael Mail",
+			uid: 401, flags: []string{}, from: []string{"Sidago Mail <team@michaelmail.invalid>"},
+			to: []string{"Owner Inbox <owner@michaelmail.local>"}, subject: "Welcome to Sidago Mail",
 			snippet:      "Your account is ready. Connect another mailbox or start a campaign whenever you are.",
 			seen:         false,
 			internalDate: "2026-05-30T07:00:00Z",
@@ -117,7 +117,7 @@ func seedUnibox(ctx context.Context, pool *pgxpool.Pool, _ *Result) error {
 		{
 			id: UniboxOwnerDigestID, userID: UserOwnerID, emailID: EmailOwnerSelfID,
 			threadID: "seed-thread-owner-digest", messageID: "<seed-owner-digest@michaelmail.local>",
-			uid: 402, flags: []string{"\\Seen"}, from: []string{"Michael Mail Digest <team@michaelmail.invalid>"},
+			uid: 402, flags: []string{"\\Seen"}, from: []string{"Sidago Mail Digest <team@michaelmail.invalid>"},
 			to: []string{"Owner Inbox <owner@michaelmail.local>"}, subject: "Your weekly deliverability digest",
 			snippet:      "Inbox placement held steady across both connected mailboxes this week. No complaints, no hard bounces.",
 			seen:         true,

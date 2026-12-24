@@ -533,7 +533,7 @@ func (s *Service) collect(ctx context.Context, orgID uuid.UUID, due int64, key, 
 	return nil
 }
 
-// errCode is the Michael Mail code behind err, "" when it is not an errx error.
+// errCode is the Sidago Mail code behind err, "" when it is not an errx error.
 func errCode(err error) string {
 	var xerr *errx.Error
 	if errors.As(err, &xerr) {
@@ -754,7 +754,7 @@ func (s *Service) notifyOrderDone(ctx context.Context, row *models.StoreOrder, s
 	switch status {
 	case models.StoreOrderCompleted:
 		s.notifyMailboxes(ctx, row.OrganizationID, models.NotifBillingAlert, "Your new domains and mailboxes are ready",
-			"Everything in your order is set up. Purchased mailboxes connect to Michael Mail on their own and start warming up."+renewal, link, "store_order_"+row.ID.String())
+			"Everything in your order is set up. Purchased mailboxes connect to Sidago Mail on their own and start warming up."+renewal, link, "store_order_"+row.ID.String())
 	case models.StoreOrderPartiallyFailed:
 		s.notifyMailboxes(ctx, row.OrganizationID, models.NotifBillingAlert, "Part of your order could not be set up",
 			"Some items in your order could not be set up and were refunded to your balance. The rest is ready."+renewal+domainInUseNote(inUse), link, "store_order_"+row.ID.String())

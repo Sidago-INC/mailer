@@ -1,6 +1,6 @@
 // Package store sells domains and Google Workspace / Microsoft 365 mailboxes
-// inside Michael Mail, fulfilled through the instance's GraphKit partner account.
-// Everything a workspace sees is Michael Mail's: its ids, its codes, its copy, its
+// inside Sidago Mail, fulfilled through the instance's GraphKit partner account.
+// Everything a workspace sees is Sidago Mail's: its ids, its codes, its copy, its
 // balance and ledger. GraphKit ids and wording stay inside this package.
 package store
 
@@ -325,7 +325,7 @@ func (s *Service) requireBuyer(ctx context.Context, orgID uuid.UUID) error {
 		return err
 	}
 	if !ok {
-		return errx.NewWithIdentifier(errx.PaymentRequired, CodePlanRequired, "Buying domains and mailboxes needs a Michael Mail plan. Choose a plan to continue.")
+		return errx.NewWithIdentifier(errx.PaymentRequired, CodePlanRequired, "Buying domains and mailboxes needs a Sidago Mail plan. Choose a plan to continue.")
 	}
 	return nil
 }
@@ -703,7 +703,7 @@ func (s *Service) Search(ctx context.Context, query string, tlds []string, exact
 	return out, nil
 }
 
-// offerReason names why a domain cannot be bought, in Michael Mail's terms.
+// offerReason names why a domain cannot be bought, in Sidago Mail's terms.
 func offerReason(o graphkit.DomainOffer) *string {
 	if o.Available && !o.Premium {
 		return nil

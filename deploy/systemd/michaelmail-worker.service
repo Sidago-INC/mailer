@@ -1,5 +1,5 @@
 [Unit]
-Description=Michael Mail worker (send and sync executor)
+Description=Sidago Mail worker (send and sync executor)
 Documentation=https://docs.michaelmail.invalid/development/bare-metal/
 After=network-online.target
 Wants=network-online.target

@@ -63,7 +63,7 @@ type LinkPreview struct {
 	OrganizationID   uuid.UUID `json:"organization_id"`
 	OrganizationName string    `json:"organization_name"`
 	IsMember         bool      `json:"is_member"`
-	// UserEmail is the signed-in Michael Mail account the link would be made for.
+	// UserEmail is the signed-in Sidago Mail account the link would be made for.
 	UserEmail string `json:"user_email"`
 	// VerifyAvailable: Sign in with Slack can confirm the link when the
 	// emails do not match.
@@ -158,7 +158,7 @@ func profileFrom(u *slackUser) linkProfile {
 }
 
 // slackProfile reads the code's Slack account. An install without the users
-// scopes yields an empty profile, which no Michael Mail email matches.
+// scopes yields an empty profile, which no Sidago Mail email matches.
 func (s *Service) slackProfile(ctx context.Context, c *models.SlackLinkCode) (linkProfile, *errx.Error) {
 	token, err := s.integ.SlackBotToken(ctx, c.OrganizationID, c.ConnectionID)
 	if err != nil {
@@ -244,7 +244,7 @@ func (s *Service) linkInstaller(ctx context.Context, conn *models.IntegrationCon
 	if err != nil {
 		return
 	}
-	// The same rule as a link button: only the Michael Mail account with the Slack
+	// The same rule as a link button: only the Sidago Mail account with the Slack
 	// account's email is linked; anyone else links by asking the bot.
 	u, err := s.client.UserInfo(ctx, token, slackUserID)
 	if err != nil {
@@ -265,11 +265,11 @@ func (s *Service) linkInstaller(ctx context.Context, conn *models.IntegrationCon
 	s.sendLinkConfirmation(ctx, link, false)
 }
 
-// autoLinkMissTTL is how long a Slack member with no matching Michael Mail
+// autoLinkMissTTL is how long a Slack member with no matching Sidago Mail
 // account is left alone before their email is looked up again.
 const autoLinkMissTTL = 10 * time.Minute
 
-// autoLink links an unlinked Slack member to the Michael Mail account with their
+// autoLink links an unlinked Slack member to the Sidago Mail account with their
 // Slack email in any workspace connected to the team, so a member whose
 // emails match never sees a link page. A miss is remembered for a while.
 func (s *Service) autoLink(ctx context.Context, a *actor) bool {
@@ -339,8 +339,8 @@ func (s *Service) sendAutoLinkNotice(ctx context.Context, a *actor) {
 	if err != nil {
 		return
 	}
-	text := s.linkedLine(ctx, a) + " Your Slack email matches your Michael Mail account, so I linked them for you. Unlink any time from my Home tab."
-	if _, err := s.client.PostMessage(ctx, a.token, Message{Channel: dm, Text: "You're linked to Michael Mail", Blocks: blocks(sectionBlock(text))}); err != nil {
+	text := s.linkedLine(ctx, a) + " Your Slack email matches your Sidago Mail account, so I linked them for you. Unlink any time from my Home tab."
+	if _, err := s.client.PostMessage(ctx, a.token, Message{Channel: dm, Text: "You're linked to Sidago Mail", Blocks: blocks(sectionBlock(text))}); err != nil {
 		log.Warn().Err(err).Msg("slack: auto-link notice DM failed")
 	}
 }
@@ -363,15 +363,15 @@ func (s *Service) sendLinkConfirmation(ctx context.Context, link *models.SlackUs
 	if err != nil {
 		return
 	}
-	orgName := "your Michael Mail workspace"
+	orgName := "your Sidago Mail workspace"
 	if org, xerr := s.orgs.Get(ctx, link.OrganizationID); xerr == nil && org != nil && org.Name != "" {
 		orgName = "*" + escapeMrkdwn(org.Name) + "*"
 	}
-	text := "You're linked to " + orgName + ". Ask me anything about your outreach right here, or mention @Michael Mail in any channel I'm in."
+	text := "You're linked to " + orgName + ". Ask me anything about your outreach right here, or mention @Sidago Mail in any channel I'm in."
 	if resuming {
 		text = "You're linked to " + orgName + ". I'm answering your question now."
 	}
-	if _, err := s.client.PostMessage(ctx, token, Message{Channel: dm, Text: "You're linked to Michael Mail", Blocks: blocks(sectionBlock(text))}); err != nil {
+	if _, err := s.client.PostMessage(ctx, token, Message{Channel: dm, Text: "You're linked to Sidago Mail", Blocks: blocks(sectionBlock(text))}); err != nil {
 		log.Warn().Err(err).Msg("slack: link confirmation DM failed")
 	}
 }
@@ -409,7 +409,7 @@ func (s *Service) RemoveLink(ctx context.Context, orgID, linkID uuid.UUID) (*mod
 }
 
 func (s *Service) linkedLine(ctx context.Context, a *actor) string {
-	org := "your Michael Mail workspace"
+	org := "your Sidago Mail workspace"
 	if o, xerr := s.orgs.Get(ctx, a.link.OrganizationID); xerr == nil && o != nil && o.Name != "" {
 		org = "*" + escapeMrkdwn(o.Name) + "*"
 	}

@@ -1,4 +1,4 @@
-// BrandMark — the mark at the top of the dashboard: Michael Mail's, or for a client
+// BrandMark — the mark at the top of the dashboard: Sidago Mail's, or for a client
 // member of a branded workspace, that workspace's logo and name in its accent.
 
 import { Logo } from "@/components/svg";
@@ -21,7 +21,7 @@ export default function BrandMark({
             <>
                 <Logo className={logoClassName} />
                 <span style={{ fontFamily: "var(--font-display)" }} className={cn("font-extrabold tracking-tight text-slate-900", wordmarkClassName)}>
-                    Michael Mail
+                    Sidago Mail
                 </span>
             </>
         );

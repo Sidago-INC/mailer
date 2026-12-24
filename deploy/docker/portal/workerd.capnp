@@ -1,4 +1,4 @@
-# The portal service (portal/worker) under workerd on a self-host. Michael Mail Cloud runs the same two modules as
+# The portal service (portal/worker) under workerd on a self-host. Sidago Mail Cloud runs the same two modules as
 # a Worker (deploy/cloudflare/portal/wrangler.jsonc); this file is the self-host's only difference from it.
 using Workerd = import "/workerd/workerd.capnp";
 

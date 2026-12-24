@@ -1,5 +1,5 @@
 // HubSpot or Pipedrive mode, after setup: health, the same choices as the
-// wizard as cards that save on their own, and the way back to Michael Mail's own CRM.
+// wizard as cards that save on their own, and the way back to Sidago Mail's own CRM.
 
 import React from "react";
 import { Link } from "@tanstack/react-router";
@@ -141,11 +141,11 @@ export default function CrmSettings({
 
     function stopUsingCrm() {
         confirm.show(
-            `Stop using ${crm.name} as your CRM? Michael Mail goes back to its own deals, tasks and notes. Records already mirrored stay in Michael Mail, nothing is deleted in ${crm.name}, and activity stops being logged there.`,
+            `Stop using ${crm.name} as your CRM? Sidago Mail goes back to its own deals, tasks and notes. Records already mirrored stay in Sidago Mail, nothing is deleted in ${crm.name}, and activity stops being logged there.`,
             async () => {
                 try {
                     await update.mutateAsync({ provider: "native" });
-                    toast.success("Back on Michael Mail's own CRM");
+                    toast.success("Back on Sidago Mail's own CRM");
                 } catch (err) {
                     toast.error(errMessage(err, "Could not switch back"));
                 }
@@ -242,7 +242,7 @@ export default function CrmSettings({
                                     ? `Nothing reaches ${crm.name} until it is connected again.`
                                     : account?.missing_scopes?.length
                                       ? `${crm.name} has not granted every permission CRM mode needs. Reconnect and approve the request.`
-                                      : `${crm.name} stopped accepting Michael Mail's access. Reconnect to pick up where it left off.`}
+                                      : `${crm.name} stopped accepting Sidago Mail's access. Reconnect to pick up where it left off.`}
                             </p>
                         </div>
                         <button
@@ -277,7 +277,7 @@ export default function CrmSettings({
                         )}
                         <Card
                             title={pd ? "People and fields" : "Contacts and fields"}
-                            description={`How Michael Mail contacts and ${crm.name} ${crm.words.contacts} stay in step.`}
+                            description={`How Sidago Mail contacts and ${crm.name} ${crm.words.contacts} stay in step.`}
                             badge={<CrmBadge provider={crm.id} />}
                         >
                             <ContactsEditor config={draft} patch={patch} disabled={disabled} />
@@ -304,8 +304,8 @@ export default function CrmSettings({
                             title="Activity"
                             description={
                                 pd
-                                    ? "Which Michael Mail events are logged as activities on the Pipedrive person."
-                                    : "Which Michael Mail events are logged on the HubSpot contact timeline."
+                                    ? "Which Sidago Mail events are logged as activities on the Pipedrive person."
+                                    : "Which Sidago Mail events are logged on the HubSpot contact timeline."
                             }
                         >
                             <ActivityEditor config={draft} patch={patch} disabled={disabled} />
@@ -335,12 +335,12 @@ export default function CrmSettings({
                         <div className="grid md:grid-cols-2 gap-4">
                             <Card
                                 title="Pipelines to mirror"
-                                description={`The ${crm.name} deal pipelines that show up in Michael Mail. Leave it on all pipelines unless some belong to another team.`}
+                                description={`The ${crm.name} deal pipelines that show up in Sidago Mail. Leave it on all pipelines unless some belong to another team.`}
                             >
                                 <PipelinesEditor config={draft} patch={patch} metadata={metadata.data} disabled={disabled} />
                             </Card>
                             <Card
-                                title="Contact properties shown in Michael Mail"
+                                title="Contact properties shown in Sidago Mail"
                                 description={
                                     pd
                                         ? "Extra Pipedrive fields shown on contacts and inbox threads, next to Owner, Label and Organization."
@@ -366,8 +366,8 @@ export default function CrmSettings({
                             <div className="min-w-0 flex-1">
                                 <h3 className="text-[12.5px] font-semibold text-rose-700">Stop using {crm.name} as your CRM</h3>
                                 <p className="text-[11.5px] text-slate-500 mt-0.5 leading-relaxed">
-                                    Michael Mail goes back to its own deals, tasks and notes. Everything already mirrored stays in
-                                    Michael Mail, and nothing is deleted in {crm.name}. {crm.name} stays connected for automations.
+                                    Sidago Mail goes back to its own deals, tasks and notes. Everything already mirrored stays in
+                                    Sidago Mail, and nothing is deleted in {crm.name}. {crm.name} stays connected for automations.
                                 </p>
                             </div>
                             <button
@@ -376,7 +376,7 @@ export default function CrmSettings({
                                 disabled={update.isPending}
                                 className="h-7 px-3 rounded-md border border-rose-200 text-[12px] font-medium text-rose-600 hover:bg-rose-50 hover:border-rose-300 inline-flex items-center gap-1.5 shrink-0 transition-colors disabled:opacity-60"
                             >
-                                Switch back to Michael Mail CRM
+                                Switch back to Sidago Mail CRM
                             </button>
                         </div>
                     </section>
@@ -392,7 +392,7 @@ export default function CrmSettings({
     );
 }
 
-// Records created in Michael Mail's own CRM (before the switch, or while it was
+// Records created in Sidago Mail's own CRM (before the switch, or while it was
 // off) can be copied into the connected CRM at any time.
 function BackfillCard() {
     const crm = usePageCrm();
@@ -422,8 +422,8 @@ function BackfillCard() {
 
     return (
         <Card
-            title="Michael Mail-only records"
-            description={`${joinList(items.map(([k, one]) => plural(p?.[k] ?? 0, one)))} exist only in Michael Mail. Copy them into ${crm.name} once; nothing is copied twice.`}
+            title="Sidago Mail-only records"
+            description={`${joinList(items.map(([k, one]) => plural(p?.[k] ?? 0, one)))} exist only in Sidago Mail. Copy them into ${crm.name} once; nothing is copied twice.`}
             actions={
                 <button
                     type="button"

@@ -25,7 +25,7 @@ async function mockPreview(page: Page, code: string, overrides: Partial<typeof p
 }
 
 async function reviewVisible(page: Page) {
-  await expect(page.getByRole("heading", { name: "Connect Slack to Michael Mail" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Connect Slack to Sidago Mail" })).toBeVisible();
   await expect(page.getByText("Alex Morgan", { exact: true })).toBeVisible();
   await expect(page.getByText("Acme Slack", { exact: true })).toBeVisible();
   await expect(page.getByText("dev@michaelmail.invalid", { exact: true })).toBeVisible();
@@ -70,7 +70,7 @@ test("matching Slack email connects the account on the standalone page", async (
   await page.goto("/slack/link?code=proof-matching");
   await reviewVisible(page);
   await expect(page.getByRole("button", { name: "Connect account", exact: true })).toBeEnabled();
-  await expect(page.getByText("Your Slack and Michael Mail emails match.")).toBeVisible();
+  await expect(page.getByText("Your Slack and Sidago Mail emails match.")).toBeVisible();
   await proof.chapter("Matching emails", "Fixture preview: check both identities, then connect");
   await proof.dwell();
   await proof.shot("review-matching-email", { caption: "Stubbed Slack preview: matching email permits Connect account" });
@@ -106,7 +106,7 @@ test("mismatched Slack email offers verification and adapts to mobile", async ({
   await page.goto("/slack/link?code=proof-unavailable");
   await reviewVisible(page);
   await expect(page.getByRole("button", { name: "Connect account", exact: true })).toBeDisabled();
-  await expect(page.getByText("Your Slack email is not the one you use for Michael Mail. Sign in to Michael Mail with the email on your Slack profile to link.")).toBeVisible();
+  await expect(page.getByText("Your Slack email is not the one you use for Sidago Mail. Sign in to Sidago Mail with the email on your Slack profile to link.")).toBeVisible();
   await proof.chapter("Verification unavailable", "Fixture preview: disabled action explains how to proceed");
   await proof.dwell();
   await proof.shot("review-verification-unavailable", { caption: "Stubbed unavailable verification: disabled Connect account and recovery instructions" });

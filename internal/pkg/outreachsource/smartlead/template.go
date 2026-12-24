@@ -14,7 +14,7 @@ import (
 var dialect = source.Dialect{Fields: source.CommonFields()}
 
 // percentTokens are Smartlead's sender placeholders, written %name%.
-// An empty value is removed: Michael Mail adds a signature itself, and has no
+// An empty value is removed: Sidago Mail adds a signature itself, and has no
 // sender domain or source campaign id to put there.
 var percentTokens = map[string]string{
 	"%sender-name%":      "{{.Sender.Name}}",
@@ -33,12 +33,12 @@ var (
 	ifRE = regexp.MustCompile(`^#(if|unless)\s+([^\s']+)(?:\s+'([^']+)'\s+(.+))?$`)
 )
 
-// translated is a template in Michael Mail's syntax plus what did not carry over.
+// translated is a template in Sidago Mail's syntax plus what did not carry over.
 type translated struct {
 	Text    string
 	Fields  []string
 	Dropped []string
-	// Kept are logic tokens Michael Mail cannot read, left as written.
+	// Kept are logic tokens Sidago Mail cannot read, left as written.
 	Kept []string
 }
 

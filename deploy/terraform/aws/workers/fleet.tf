@@ -8,7 +8,7 @@ variable "fleet_enabled" {
 }
 
 variable "fleet_instance_url" {
-  description = "HTTPS address of the Michael Mail instance the fleet joins, the --url given to join.sh"
+  description = "HTTPS address of the Sidago Mail instance the fleet joins, the --url given to join.sh"
   type        = string
   default     = null
   validation {
@@ -211,7 +211,7 @@ locals {
   # Resolved at each launch, so new workers boot a current AMI without a template change refreshing the fleet.
   al2023_arm64 = "resolve:ssm:/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-arm64"
   fleet_metric = {
-    namespace = "Michael Mail/Fleet"
+    namespace = "Sidago Mail/Fleet"
     dimension = { Fleet = var.name }
     # Memory drives scaling; utilization is mailboxes over planned capacity and is published for reading only.
     names = { memory = "WorkerMemoryPercent", memory_max = "WorkerMemoryMaxPercent", utilization = "WorkerUtilizationPercent" }

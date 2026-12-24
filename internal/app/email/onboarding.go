@@ -260,7 +260,7 @@ func (s *emailService) createOAuthMailbox(ctx context.Context, userID string, or
 			errs.Tag("provider", string(provider)))
 		return nil, errx.New(errx.BadRequest,
 			"The provider did not return a long-lived token for this mailbox, so it would stop working within the hour. "+
-				"Remove Michael Mail's access in your account settings and connect it again.")
+				"Remove Sidago Mail's access in your account settings and connect it again.")
 	}
 
 	name := strings.TrimSpace(owner.Name)
@@ -703,7 +703,7 @@ func checkGrantedScopes(ctx context.Context, provider models.InboxProvider, want
 		errs.Extra("missing", strings.Join(missing, " ")))
 
 	return errx.New(errx.BadRequest, fmt.Sprintf(
-		"Michael Mail was not given every permission it needs for this mailbox. Missing: %s. Connect it again and leave all the permissions ticked.",
+		"Sidago Mail was not given every permission it needs for this mailbox. Missing: %s. Connect it again and leave all the permissions ticked.",
 		strings.Join(labels, ", ")))
 }
 

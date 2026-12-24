@@ -61,8 +61,8 @@ func (h *Handler) AdminSendTestEmail(c *gin.Context) {
 		return
 	}
 
-	const subject = "Michael Mail test email"
-	body := `<p>This is a test message from your Michael Mail deployment.</p>` +
+	const subject = "Sidago Mail test email"
+	body := `<p>This is a test message from your Sidago Mail deployment.</p>` +
 		`<p>If you are reading it in your inbox, login codes, password resets and team invitations will reach your users.</p>` +
 		`<p>Transport: ` + transport.Description + `</p>`
 

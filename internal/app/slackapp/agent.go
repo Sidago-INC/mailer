@@ -32,7 +32,7 @@ const (
 	reactWorking     = "eyes"
 	reactDone        = "white_check_mark"
 	// The dashboard gates the assistant on use_ai; Slack answers to the same rule.
-	errNoAIAnswer = "Your Michael Mail role does not include the AI assistant. Ask a workspace admin for AI access."
+	errNoAIAnswer = "Your Sidago Mail role does not include the AI assistant. Ask a workspace admin for AI access."
 )
 
 // agentTurn is one assistant run inside a Slack thread.
@@ -120,7 +120,7 @@ func strictThread(dm, quotesOthers bool) bool {
 // runTurn answers one message in a thread, one run per thread at a time.
 func (s *Service) runTurn(ctx context.Context, t agentTurn) {
 	if s.agent == nil {
-		s.say(ctx, t.token, t.channel, t.threadTS, "The Michael Mail assistant is not available on this Michael Mail instance.")
+		s.say(ctx, t.token, t.channel, t.threadTS, "The Sidago Mail assistant is not available on this Sidago Mail instance.")
 		return
 	}
 	if !t.inv.OrgPerms.HasPermission(models.PermUseAI) {
@@ -342,7 +342,7 @@ type pendingApprovalInfo struct {
 func riskLabel(risk string) string {
 	switch risk {
 	case riskWrite:
-		return "Changes data in Michael Mail"
+		return "Changes data in Sidago Mail"
 	case "send":
 		return "Sends email"
 	}
@@ -418,9 +418,9 @@ func approvalDetails(a pendingApprovalInfo) ([]Block, bool) {
 		out = append(out, sectionBlock("*From:* "+escapeMrkdwn(p.From)+"\n*To:* "+escapeMrkdwn(strings.Join(p.To, ", "))+"\n*Subject:* "+escapeMrkdwn(p.Subject)))
 		add("Message", p.Body)
 		add("HTML body", p.BodyHTML)
-		// The quoted message stays in Michael Mail: a channel card can reach people without inbox access.
+		// The quoted message stays in Sidago Mail: a channel card can reach people without inbox access.
 		if strings.TrimSpace(p.Quoted) != "" {
-			out = append(out, contextBlock("_Quotes the message it answers. Open the approval in Michael Mail to read the quote._"))
+			out = append(out, contextBlock("_Quotes the message it answers. Open the approval in Sidago Mail to read the quote._"))
 		}
 	}
 	add("All arguments", a.Arguments)
@@ -441,8 +441,8 @@ func approvalCard(channel, threadTS string, rowID, sessionID uuid.UUID, a pendin
 	details, truncated := approvalDetails(a)
 	bl := append([]Block{sectionBlock(text)}, details...)
 	if truncated {
-		bl = append(bl, contextBlock("Some of this is cut off here. Open the conversation in Michael Mail to read all of it before you decide."))
-		btns = append(btns, urlButton("Open in Michael Mail", sessionURL(sessionID)))
+		bl = append(bl, contextBlock("Some of this is cut off here. Open the conversation in Sidago Mail to read all of it before you decide."))
+		btns = append(btns, urlButton("Open in Sidago Mail", sessionURL(sessionID)))
 	}
 	bl = append(bl, actionsBlock(btns...))
 	return Message{
@@ -727,14 +727,14 @@ func (r *renderer) build() Message {
 		}
 	}
 	if r.final && truncated {
-		bl = append(bl, buttonsBlock(urlButton("Continue in Michael Mail", sessionURL(r.sessionID))))
+		bl = append(bl, buttonsBlock(urlButton("Continue in Sidago Mail", sessionURL(r.sessionID))))
 	}
 	fallback := toMrkdwn(answer)
 	if fallback == "" {
 		fallback = r.errMsg
 	}
 	if fallback == "" {
-		fallback = "Michael Mail is thinking…"
+		fallback = "Sidago Mail is thinking…"
 	}
 	return Message{Text: truncateRunes(fallback, maxFallbackText), Blocks: blocks(bl...)}
 }

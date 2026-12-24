@@ -1,9 +1,9 @@
 ---
 title: Self-hosting
-description: A step-by-step guide to running the whole Michael Mail platform yourself, from one Docker command to a distributed worker fleet.
+description: A step-by-step guide to running the whole Sidago Mail platform yourself, from one Docker command to a distributed worker fleet.
 ---
 
-Michael Mail self-hosts with **no cloud account of any kind**: no AWS, no GCP, no Stripe, no Kafka. One `docker-compose.yml` runs everything on local, open-source pieces, and every external dependency is an environment variable you can flip later.
+Sidago Mail self-hosts with **no cloud account of any kind**: no AWS, no GCP, no Stripe, no Kafka. One `docker-compose.yml` runs everything on local, open-source pieces, and every external dependency is an environment variable you can flip later.
 
 Using **Coolify**? Follow [Deploy on Coolify](./coolify.mdx) for an image-only Compose stack, exact domain/port mappings, and setup without running an installer on the host.
 
@@ -55,7 +55,7 @@ The first build compiles Go, Rust, and Elixir services and builds two frontends.
 
 That is the whole list. No SMTP relay, no captcha keys, no cloud account, and no `.env` to write before the first run.
 
-Two things come from outside Michael Mail, and both can wait until after you have it running:
+Two things come from outside Sidago Mail, and both can wait until after you have it running:
 
 - **An SMTP relay** for password resets, invitations and digests. Without one those messages go to the backend logs, and signing in never needs them. See [platform email](#platform-email).
 - **OAuth clients** if you want to connect Gmail, Google Workspace or Microsoft 365 mailboxes. Plain SMTP and IMAP mailboxes need nothing. See [connect mailboxes](#connect-mailboxes).
@@ -277,7 +277,7 @@ SMTP_HOST=smtp.example.com
 SMTP_USERNAME=
 SMTP_PASSWORD=
 SMTP_SECURITY=starttls               # starttls (587) | tls (465) | none (25)
-EMAIL_NAME=Michael Mail
+EMAIL_NAME=Sidago Mail
 EMAIL_ADDRESS=noreply@example.com
 
 # ── Auth ──────────────────────────────────────────────────────────
@@ -403,7 +403,7 @@ MAIL_TRANSPORT=smtp
 SMTP_HOST=smtp.example.com
 SMTP_USERNAME=apikey
 SMTP_PASSWORD=...
-EMAIL_NAME=Michael Mail
+EMAIL_NAME=Sidago Mail
 EMAIL_ADDRESS=noreply@example.com
 ```
 
@@ -431,7 +431,7 @@ Mail from a self-hosted instance is subject to the same rules as any other sende
 
 ### Branding
 
-Transactional email carries Michael Mail's name and legal footer by default. Override it with the `EMAIL_BRAND_*` variables, which is worth doing on an instance your own users receive mail from:
+Transactional email carries Sidago Mail's name and legal footer by default. Override it with the `EMAIL_BRAND_*` variables, which is worth doing on an instance your own users receive mail from:
 
 ```bash
 EMAIL_BRAND_NAME=Acme
@@ -444,7 +444,7 @@ Every emailed link (password reset, invitation, the dashboard button in the welc
 
 ## Connect mailboxes
 
-This is the first thing you will actually want to do after installing, and the only part that needs credentials from outside Michael Mail.
+This is the first thing you will actually want to do after installing, and the only part that needs credentials from outside Sidago Mail.
 
 There are several ways to attach a sending mailbox. Only the OAuth and whole-domain ones need setup.
 
@@ -456,7 +456,7 @@ There are several ways to attach a sending mailbox. Only the OAuth and whole-dom
 | A whole Microsoft 365 organization, or a Google Workspace domain grant a workspace already holds | The Outlook app above, with three application permissions, for Microsoft; the existing Google Cloud service account for Google, which takes no new domains. See [whole-domain mailbox connects](./whole-domain-connect.mdx) | `GOOGLE_WORKSPACE_DELEGATION_KEY_FILE` (or `GOOGLE_WORKSPACE_DELEGATION_KEY`), `BOX_OUTLOOK_CLIENT_ID`, `BOX_OUTLOOK_CLIENT_SECRET` |
 
 <Callout type="warn" title="These are not the sign-in variables">
-`BOX_GOOGLE_*` connects **mailboxes you send from**. `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` (no `BOX_` prefix) are a different thing entirely: they enable "Sign in with Google" for logging into Michael Mail. You can set either, both, or neither, and one never substitutes for the other. The one overlap: a Google Workspace administrator proving a domain for a [whole-domain connect](./whole-domain-connect.mdx#proving-the-domain) signs in through the `GOOGLE_CLIENT_ID` client when it is set, and through the `BOX_GOOGLE_*` client otherwise.
+`BOX_GOOGLE_*` connects **mailboxes you send from**. `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` (no `BOX_` prefix) are a different thing entirely: they enable "Sign in with Google" for logging into Sidago Mail. You can set either, both, or neither, and one never substitutes for the other. The one overlap: a Google Workspace administrator proving a domain for a [whole-domain connect](./whole-domain-connect.mdx#proving-the-domain) signs in through the `GOOGLE_CLIENT_ID` client when it is set, and through the `BOX_GOOGLE_*` client otherwise.
 </Callout>
 
 ### SMTP and IMAP
@@ -476,7 +476,7 @@ In the [Google Cloud console](https://console.cloud.google.com/), create (or pic
 <Step>
 Configure the OAuth consent screen. For your own Workspace domain only, choose **Internal** to skip Google's verification review; an Internal client is exempt from the 100-user cap ([Google's help](https://support.google.com/cloud/answer/13464323)). To connect mailboxes on other Workspace domains you need **External**: until Google verifies the app it is limited to 100 new users, except on domains whose administrator marks the client ID Trusted under **Security > API Controls > App Access Control**. Personal Gmail never signs in this way; it connects with an app password.
 
-Under **Data access**, add the two scopes Michael Mail requests: `https://mail.google.com/` and `https://www.googleapis.com/auth/gmail.settings.basic`. Full mail access is what lets a mailbox run its warmup engagement over IMAP; a mailbox connected earlier under `gmail.modify` keeps working on the Gmail API until it is re-authorized. Workers reach `imap.gmail.com` on port `993` for that, so allow it outbound wherever workers have an egress allowlist.
+Under **Data access**, add the two scopes Sidago Mail requests: `https://mail.google.com/` and `https://www.googleapis.com/auth/gmail.settings.basic`. Full mail access is what lets a mailbox run its warmup engagement over IMAP; a mailbox connected earlier under `gmail.modify` keeps working on the Gmail API until it is re-authorized. Workers reach `imap.gmail.com` on port `993` for that, so allow it outbound wherever workers have an egress allowlist.
 </Step>
 
 <Step>
@@ -488,7 +488,7 @@ https://api.example.com/addresses/google/callback
 
 On a stock local install that is `http://localhost:8080/addresses/google/callback`.
 
-The base Michael Mail actually sends is `API_PUBLIC_URL`, so it has to match what you register here. Behind a reverse proxy that means the public API host, not the address the container binds to. Leave `API_PUBLIC_URL` unset and the base falls back to `http://localhost:8080`, which is right for a local install and wrong for every proxied one.
+The base Sidago Mail actually sends is `API_PUBLIC_URL`, so it has to match what you register here. Behind a reverse proxy that means the public API host, not the address the container binds to. Leave `API_PUBLIC_URL` unset and the base falls back to `http://localhost:8080`, which is right for a local install and wrong for every proxied one.
 </Step>
 
 <Step>
@@ -542,7 +542,7 @@ None of the four permissions above is admin-only, but whether an ordinary user m
 - **An unverified app.** Microsoft's risk-based step-up consent treats a multitenant app registered after November 2020 with no verified publisher as risky when it asks for mail permissions, and sends every user to an administrator. [Verify the publisher](https://learn.microsoft.com/entra/identity-platform/publisher-verification-overview) of the app registration (a free Microsoft AI Cloud Partner Program account) and users of organizations with the default consent settings can approve it themselves.
 - **An organization that allows no user consent**, or only for permissions its administrator classified as low impact. Nothing on your side changes that.
 
-Either way, an administrator approves once for the whole organization and every mailbox in it then signs in on its own. The **Sign in one mailbox** panel shows a member the approval link to send them after a first try, and an administrator can also use **Enterprise applications > your app > Permissions > Grant admin consent**. Michael Mail's authorize request asks for `prompt=select_account`, never `prompt=consent`, so that grant is honoured for everyone afterwards.
+Either way, an administrator approves once for the whole organization and every mailbox in it then signs in on its own. The **Sign in one mailbox** panel shows a member the approval link to send them after a first try, and an administrator can also use **Enterprise applications > your app > Permissions > Grant admin consent**. Sidago Mail's authorize request asks for `prompt=select_account`, never `prompt=consent`, so that grant is honoured for everyone afterwards.
 </Callout>
 
 <Callout type="warn" title="Workers need these too">
@@ -568,7 +568,7 @@ APPLE_REDIRECT_URI=https://api.example.com/v1/auth/apple/callback
 ```
 
 <Callout type="warn" title="The redirect URI belongs to the API, not the dashboard">
-The provider returns the browser to a route the **backend** serves, which is why the default derives from `API_PUBLIC_URL`. Registering `https://app.example.com/auth/google/callback` at the provider gives you a correctly configured OAuth client and a sign-in button that lands on a dashboard route that does not exist. Michael Mail logs the exact URI to register at boot: `Sign in with Google enabled (redirect ...)`.
+The provider returns the browser to a route the **backend** serves, which is why the default derives from `API_PUBLIC_URL`. Registering `https://app.example.com/auth/google/callback` at the provider gives you a correctly configured OAuth client and a sign-in button that lands on a dashboard route that does not exist. Sidago Mail logs the exact URI to register at boot: `Sign in with Google enabled (redirect ...)`.
 </Callout>
 
 Register that URI as an authorized redirect URI on a **Web application** client in the Google Cloud console, and as a Return URL on the Services ID in the Apple developer console. Apple additionally requires HTTPS, so Sign in with Apple cannot run against a plain-http local install.
@@ -733,7 +733,7 @@ The join script handles this for you: it records the node id the control plane a
 
 ### Adding a machine
 
-Every Michael Mail process that runs on a machine you own is a node. Adding one is two commands: issue a join token, then run one command on the machine.
+Every Sidago Mail process that runs on a machine you own is a node. Adding one is two commands: issue a join token, then run one command on the machine.
 
 ```bash
 # On the instance
@@ -852,7 +852,7 @@ Apply the additive migration and roll out the API and consumer before updating t
 
 Only upgraded API and consumer instances queue new `thread.archived` events, reply label cleanup and draft refreshes. The updated backend processes these queues in Postgres. Unstarted work survives a rollback and resumes when an updated backend is running again. Wait until older servers have drained before relying on archive triggers and the new protection for labels applied by automations. Older writers leave no record distinguishing those labels from automatic classifications.
 
-An archive action that started before shutdown may already have reached its destination. Michael Mail saves a known outcome without repeating the action. If the outcome is unknown, the run shows an interruption error. Check run history and the destination before retrying.
+An archive action that started before shutdown may already have reached its destination. Sidago Mail saves a known outcome without repeating the action. If the outcome is unknown, the run shows an interruption error. Check run history and the destination before retrying.
 
 Label changes commit before the backend publishes the live refresh. Pending refreshes retry until the event bus accepts them. A browser that missed the update while disconnected can reload the conversation to see the saved state.
 

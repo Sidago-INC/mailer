@@ -1,6 +1,6 @@
-# Michael Mail for Zapier
+# Sidago Mail for Zapier
 
-The Michael Mail Zapier integration, built with the [Zapier Platform CLI](https://platform.zapier.com/) (TypeScript). It exposes Michael Mail triggers, actions, and searches over the public API at `https://api.michaelmail.invalid/v1`, authenticated with OAuth2.
+The Sidago Mail Zapier integration, built with the [Zapier Platform CLI](https://platform.zapier.com/) (TypeScript). It exposes Sidago Mail triggers, actions, and searches over the public API at `https://api.michaelmail.invalid/v1`, authenticated with OAuth2.
 
 The customer-facing guide lives at [docs.michaelmail.invalid/guides/zapier](https://docs.michaelmail.invalid/guides/zapier/).
 
@@ -15,7 +15,7 @@ Code is organized by **resource**: each file in `src/resources/` owns that resou
 
 ### Why triggers poll instead of using webhooks
 
-Michael Mail's webhook subscriptions created by an OAuth app must echo a verification challenge back on a server-to-server `webhook.test` POST (see `internal/app/webhook/service.go`). Zapier's catch-hook URL returns `200` but cannot echo an arbitrary challenge token, so an OAuth-created REST Hook would never verify and never receive events. Polling is therefore the reliable mechanism: each trigger reads a list endpoint on Zapier's schedule and Zapier dedupes by `id`.
+Sidago Mail's webhook subscriptions created by an OAuth app must echo a verification challenge back on a server-to-server `webhook.test` POST (see `internal/app/webhook/service.go`). Zapier's catch-hook URL returns `200` but cannot echo an arbitrary challenge token, so an OAuth-created REST Hook would never verify and never receive events. Polling is therefore the reliable mechanism: each trigger reads a list endpoint on Zapier's schedule and Zapier dedupes by `id`.
 
 Instant (webhook) triggers are possible with a small additive backend change: an authenticated `POST /v1/webhooks/:id/confirm` that lets the credential owner verify the endpoint without the async echo. See the integration design notes / PR description.
 
@@ -34,7 +34,7 @@ The robust fix for all three is instant webhook triggers (see above). For typica
 
 ## Prerequisites
 
-1. Register an OAuth application in the Michael Mail dashboard (`POST /v1/oauth/applications`, or Settings → Developer → OAuth apps). Set the redirect URI to Zapier's callback:
+1. Register an OAuth application in the Sidago Mail dashboard (`POST /v1/oauth/applications`, or Settings → Developer → OAuth apps). Set the redirect URI to Zapier's callback:
    ```
    https://zapier.com/dashboard/auth/oauth/return/App<APP_ID>CLIAPI/
    ```

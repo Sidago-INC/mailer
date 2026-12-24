@@ -79,8 +79,8 @@ func Manifest(backendURL, oauthRedirect string) map[string]any {
 	}
 	return map[string]any{
 		"display_information": map[string]any{
-			"name":             "Michael Mail",
-			"description":      "Ask Michael Mail about your outreach, work inbox replies and get notified, all from Slack.",
+			"name":             "Sidago Mail",
+			"description":      "Ask Sidago Mail about your outreach, work inbox replies and get notified, all from Slack.",
 			"background_color": "#0c4a6e",
 		},
 		"features": map[string]any{
@@ -90,19 +90,19 @@ func Manifest(backendURL, oauthRedirect string) map[string]any {
 				"messages_tab_read_only_enabled": false,
 			},
 			"bot_user": map[string]any{
-				"display_name":  "Michael Mail",
+				"display_name":  "Sidago Mail",
 				"always_online": true,
 			},
 			"assistant_view": map[string]any{
-				"assistant_description": "Ask about your campaigns, replies, contacts and mailboxes. Michael Mail answers as you, with your workspace permissions.",
+				"assistant_description": "Ask about your campaigns, replies, contacts and mailboxes. Sidago Mail answers as you, with your workspace permissions.",
 				"suggested_prompts":     prompts,
 			},
 			"shortcuts": []any{
 				map[string]any{
-					"name":        "Ask Michael Mail about this",
+					"name":        "Ask Sidago Mail about this",
 					"type":        "message",
 					"callback_id": CallbackMessageShortcut,
-					"description": "Start a Michael Mail assistant thread about this message",
+					"description": "Start a Sidago Mail assistant thread about this message",
 				},
 			},
 		},

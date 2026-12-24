@@ -32,7 +32,7 @@ func gmailFolders(except ...string) []models.Mailbox {
 		{Name: "[Gmail]/Spam", Attrs: []string{`\Junk`}},
 		{Name: "[Gmail]/All Mail", Attrs: []string{`\All`}},
 		{Name: "[Gmail]/Important", Attrs: []string{`\Important`}},
-		{Name: "Michael Mail"},
+		{Name: "Sidago Mail"},
 	}
 	return slices.DeleteFunc(all, func(b models.Mailbox) bool { return slices.Contains(except, b.Name) })
 }
@@ -91,13 +91,13 @@ func (d *gmailDialer) mail() *wmail.WMail {
 
 func gmailAction(placement string, actions ...string) models.WarmupEmailAction {
 	return models.WarmupEmailAction{EmailID: uuid.New(), GmailID: "gm-1", RFCMessageID: "<warm@test>",
-		Placement: placement, TargetFolder: "Michael Mail", Actions: actions}
+		Placement: placement, TargetFolder: "Sidago Mail", Actions: actions}
 }
 
 func TestGmailRescueOverIMAPFollowsThePlacement(t *testing.T) {
 	for placement, dst := range map[string]string{
 		models.WarmupPlacementInbox:   "INBOX",
-		models.WarmupPlacementFolder:  "Michael Mail",
+		models.WarmupPlacementFolder:  "Sidago Mail",
 		models.WarmupPlacementArchive: "[Gmail]/All Mail",
 	} {
 		s := &gmailSession{folders: gmailFolders(), held: map[string]uint32{"[Gmail]/Spam": 7}}
@@ -135,7 +135,7 @@ func TestGmailRescueOutcomes(t *testing.T) {
 }
 
 func TestGmailEngagementSetsSeenStarAndImportantOverIMAP(t *testing.T) {
-	s := &gmailSession{folders: gmailFolders(), held: map[string]uint32{"[Gmail]/All Mail": 9, "Michael Mail": 2}}
+	s := &gmailSession{folders: gmailFolders(), held: map[string]uint32{"[Gmail]/All Mail": 9, "Sidago Mail": 2}}
 	acts := []string{models.WarmupActionMarkRead, models.WarmupActionStar, models.WarmupActionMarkImportant}
 	settled := (&WorkerService{}).runGmailIMAPEngagement(context.Background(), (&gmailDialer{session: s}).mail(),
 		gmailAction(models.WarmupPlacementFolder, acts...), nil)

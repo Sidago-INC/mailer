@@ -1,9 +1,9 @@
 ---
 title: Updates
-description: How a self-hosted instance learns about a new Michael Mail version, what the indicator in the admin panel means, and how Update and restart pulls, rebuilds and restarts the stack for you.
+description: How a self-hosted instance learns about a new Sidago Mail version, what the indicator in the admin panel means, and how Update and restart pulls, rebuilds and restarts the stack for you.
 ---
 
-A self-hosted Michael Mail checks for a newer version on its own and shows it in the admin panel. Applying it is one button when the updater runs next to the stack: the new version is fetched, the services that changed are recreated, and the panel reconnects once the backend answers again. Nothing in flight is lost: sending and syncing pause for the restart and resume from the database on the other side.
+A self-hosted Sidago Mail checks for a newer version on its own and shows it in the admin panel. Applying it is one button when the updater runs next to the stack: the new version is fetched, the services that changed are recreated, and the panel reconnects once the backend answers again. Nothing in flight is lost: sending and syncing pause for the restart and resume from the database on the other side.
 
 How "fetched" happens depends on how the instance was installed, and the updater has a mode for each:
 
@@ -176,7 +176,7 @@ Backend:
 | `UPDATE_CHECK_ENABLED` | Polls GitHub Releases and shows a newer version in the panel | `true` |
 | `UPDATE_CHECK_INTERVAL` | How often the release check runs; minimum `5m` | `30m` |
 | `UPDATE_CHANNEL` | `stable` follows releases; `dev` also offers prereleases | `stable` |
-| `RELEASES_GITHUB_REPO` | The `owner/repo` whose releases are Michael Mail versions. Point a fork's instance at the fork | `michaelmail/michaelmail` |
+| `RELEASES_GITHUB_REPO` | The `owner/repo` whose releases are Sidago Mail versions. Point a fork's instance at the fork | `michaelmail/michaelmail` |
 | `RELEASES_GITHUB_TOKEN` | Optional; only raises the GitHub API rate limit | unset |
 | `UPDATER_URL` | The updater. Unset, or `none`, leaves the panel report-only | `http://updater:8095` under compose |
 | `UPDATER_TOKEN` | Bearer token presented to the updater. Give it its own value; the one-command installer generates one | `INTERNAL_API_TOKEN` |

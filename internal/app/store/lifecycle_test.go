@@ -14,12 +14,12 @@ import (
 	"michaelmail/internal/pkg/graphkit"
 )
 
-// memMailboxes records the statuses the store sets on Michael Mail mailboxes.
+// memMailboxes records the statuses the store sets on Sidago Mail mailboxes.
 type memMailboxes struct {
 	mu       sync.Mutex
 	status   map[uuid.UUID]string
 	tracking map[uuid.UUID]string
-	// lifecycle is each warmup action asked for; signatures each signature written, by Michael Mail mailbox.
+	// lifecycle is each warmup action asked for; signatures each signature written, by Sidago Mail mailbox.
 	lifecycle  []string
 	signatures map[uuid.UUID][]string
 }
@@ -120,7 +120,7 @@ func TestCancelledMailboxIsSwitchedOffAndNeverReconnected(t *testing.T) {
 		t.Fatalf("mailbox = %+v, want cancelled with its date", got)
 	}
 	if mm.get(account) != "inactive" {
-		t.Fatalf("Michael Mail mailbox status = %q, want switched off", mm.get(account))
+		t.Fatalf("Sidago Mail mailbox status = %q, want switched off", mm.get(account))
 	}
 	if n := h.count(m.Email + " was cancelled and switched off"); n != 1 {
 		t.Fatalf("switch-off notices = %d, want 1", n)

@@ -126,8 +126,8 @@ func (h *Handler) SetMailboxVendorAutoAdd(c *gin.Context) {
 }
 
 var graphKitSandboxPage = template.Must(template.New("link").Parse(`<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Connect Michael Mail to GraphKit</title></head>
-<body><h1>Connect Michael Mail to GraphKit</h1>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Connect Sidago Mail to GraphKit</title></head>
+<body><h1>Connect Sidago Mail to GraphKit</h1>
 <p>This is the development simulator's stand-in for GraphKit's approval page. Allowing links "Acme Outreach" and its sample mailboxes.</p>
 <form method="post"><button name="decision" value="allow">Allow</button> <button name="decision" value="cancel">Cancel</button></form>
 </body></html>`))

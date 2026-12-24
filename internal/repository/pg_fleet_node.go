@@ -11,7 +11,7 @@ import (
 	"michaelmail/internal/models"
 )
 
-// FleetNodeRepository is the registry every Michael Mail process on a machine you
+// FleetNodeRepository is the registry every Sidago Mail process on a machine you
 // own registers into. Placement-specific worker state lives in
 // WorkerRepository; this is the machine half, shared by every role.
 type FleetNodeRepository interface {

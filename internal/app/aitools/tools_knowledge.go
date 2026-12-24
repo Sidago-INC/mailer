@@ -23,7 +23,7 @@ const apiResultBudget = 24000
 func (d Deps) registerKnowledgeTools(r *Registry) {
 	r.Register(Tool{
 		Name: "search_docs",
-		Description: "Search Michael Mail's documentation for how a feature works: settings, limits, defaults, health bands, warmup, " +
+		Description: "Search Sidago Mail's documentation for how a feature works: settings, limits, defaults, health bands, warmup, " +
 			"deliverability, sequences, the inbox, CRM, integrations, billing, the API and self-hosting. Returns matching " +
 			"sections with a snippet; read one in full with read_doc. Use it before explaining product behavior you are not sure about.",
 		InputSchema: objectSchema(map[string]any{
@@ -36,7 +36,7 @@ func (d Deps) registerKnowledgeTools(r *Registry) {
 	})
 	r.Register(Tool{
 		Name:        "read_doc",
-		Description: "Read a Michael Mail docs page found with search_docs, whole or one section. Long pages come in chunks; pass next_offset to continue.",
+		Description: "Read a Sidago Mail docs page found with search_docs, whole or one section. Long pages come in chunks; pass next_offset to continue.",
 		InputSchema: objectSchema(map[string]any{
 			"page":    strProp("Page path from search_docs, such as guides/warmup, or its docs.michaelmail.invalid URL."),
 			"section": strProp("Optional: only the sections whose heading contains this text."),
@@ -47,7 +47,7 @@ func (d Deps) registerKnowledgeTools(r *Registry) {
 	})
 	r.Register(Tool{
 		Name: "find_api",
-		Description: "Find Michael Mail API endpoints by keywords, covering everything the dashboard can do: mailboxes, warmup, domains, " +
+		Description: "Find Sidago Mail API endpoints by keywords, covering everything the dashboard can do: mailboxes, warmup, domains, " +
 			"campaigns, A/B variants, sequences, contacts, imports, leads, segments, CRM, the inbox, templates, forms, " +
 			"integrations, automations, placement, analytics and more. Use it when no dedicated tool covers a task, then " +
 			"describe_api for the parameters and body, then api_read or api_write. With no query it lists the API's areas.",
@@ -71,7 +71,7 @@ func (d Deps) registerKnowledgeTools(r *Registry) {
 	})
 	r.Register(Tool{
 		Name: "api_read",
-		Description: "Call a read-only Michael Mail API endpoint (any GET, or a POST that only searches or previews) as the current user, " +
+		Description: "Call a read-only Sidago Mail API endpoint (any GET, or a POST that only searches or previews) as the current user, " +
 			"with their permissions. Look the endpoint up with find_api and describe_api first. Returns the JSON response.",
 		InputSchema: objectSchema(map[string]any{
 			"method": enumProp("GET, or POST for a search or preview endpoint.", "GET", "POST"),
@@ -85,7 +85,7 @@ func (d Deps) registerKnowledgeTools(r *Registry) {
 	})
 	r.Register(Tool{
 		Name: "api_write",
-		Description: "Call a Michael Mail API endpoint that changes data (POST, PUT, PATCH or DELETE) as the current user, with their " +
+		Description: "Call a Sidago Mail API endpoint that changes data (POST, PUT, PATCH or DELETE) as the current user, with their " +
 			"permissions. Prefer a dedicated tool when one exists. Look the endpoint up with find_api and describe_api first " +
 			"and send exactly the documented body. Sending mail and starting campaigns are not available here; use their own tools.",
 		InputSchema: objectSchema(map[string]any{

@@ -23,7 +23,7 @@ var errSocialOff = func() *errx.Error {
 	return e
 }()
 
-// socialError answers a social failure in Michael Mail's error shape; payment failures take the store's codes.
+// socialError answers a social failure in Sidago Mail's error shape; payment failures take the store's codes.
 func socialError(c *gin.Context, err error) {
 	rid := c.GetString("request_id")
 	var (

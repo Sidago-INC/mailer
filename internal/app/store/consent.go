@@ -18,7 +18,7 @@ type ConsentRequest struct {
 	OrderID string `json:"order_id"`
 }
 
-// ConsentLink is where a purchased domain's Microsoft 365 administrator approves Michael Mail, or Consented when nothing is left to approve.
+// ConsentLink is where a purchased domain's Microsoft 365 administrator approves Sidago Mail, or Consented when nothing is left to approve.
 type ConsentLink struct {
 	URL       *string    `json:"url"`
 	ExpiresAt *time.Time `json:"expires_at,omitempty"`

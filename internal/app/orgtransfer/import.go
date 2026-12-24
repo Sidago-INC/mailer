@@ -1125,7 +1125,7 @@ func indexEntries(zr *zip.Reader) map[string]*zip.File {
 func readManifest(entries map[string]*zip.File) (*Manifest, error) {
 	entry, ok := entries[manifestPath]
 	if !ok {
-		return nil, errors.New("archive has no manifest.json, so it is not a Michael Mail organization archive")
+		return nil, errors.New("archive has no manifest.json, so it is not a Sidago Mail organization archive")
 	}
 	rc, err := entry.Open()
 	if err != nil {

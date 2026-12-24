@@ -272,7 +272,7 @@ export interface OutreachSettings {
 
 // Warmup another service sends through these mailboxes, kept out of the inbox.
 export interface ExternalWarmupSettings {
-    /** Hide mail carrying a Michael Mail warmup marker this instance cannot verify. */
+    /** Hide mail carrying a Sidago Mail warmup marker this instance cannot verify. */
     hide_michaelmail_marked: boolean;
     /** Codes other warmup services put in every warmup email, matched case-insensitively. */
     tags: string[];

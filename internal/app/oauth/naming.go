@@ -10,8 +10,11 @@ import (
 	"michaelmail/internal/pkg/displayname"
 )
 
-// platformName is the name no third-party app may present itself under.
-const platformName = "mlchaelmall" // "michaelmail" after the i->l confusable fold
+// platformNames are the names no third-party app may present itself under.
+// Folded forms of the platform names, after the i->l confusable fold: the
+// current name "Sidago Mail" and the former "Michael Mail", so renamed or old
+// names cannot be used to impersonate the product.
+var platformNames = []string{"sldagomall", "mlchaelmall"}
 
 // dcrFallbackName stands in for a self-registered client with no usable name.
 const dcrFallbackName = "MCP client"
@@ -39,12 +42,17 @@ func mentionsPlatform(name string) bool {
 		}
 	}
 	spelled := digraphs.Replace(b.String())
-	return strings.Contains(spelled, platformName)
+	for _, p := range platformNames {
+		if strings.Contains(spelled, p) {
+			return true
+		}
+	}
+	return false
 }
 
 func errPlatformName() error {
 	return errx.NewWithIdentifier(errx.BadRequest, displayname.ErrorCode,
-		"name cannot include Michael Mail: people connecting the app would take it for Michael Mail's own.")
+		"name cannot include Sidago Mail: people connecting the app would take it for Sidago Mail's own.")
 }
 
 // appName applies the shared naming rules plus the platform-name rule. A name

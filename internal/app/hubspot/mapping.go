@@ -14,7 +14,7 @@ import (
 	"michaelmail/internal/pkg/freemail"
 )
 
-// The "Michael Mail" property group on contacts: what HubSpot users filter lists,
+// The "Sidago Mail" property group on contacts: what HubSpot users filter lists,
 // build reports and trigger workflows on.
 const (
 	propGroup         = "michaelmail"
@@ -41,8 +41,8 @@ const (
 )
 
 var michaelmailProperties = []PropertyDef{
-	{Name: propStatus, Label: "Michael Mail status", Type: "enumeration", FieldType: "select", GroupName: propGroup,
-		Description: "Where this contact stands in Michael Mail outreach.",
+	{Name: propStatus, Label: "Sidago Mail status", Type: "enumeration", FieldType: "select", GroupName: propGroup,
+		Description: "Where this contact stands in Sidago Mail outreach.",
 		Options: []PropertyOption{
 			{Label: "Contacted", Value: statusContacted, DisplayOrder: 0},
 			{Label: "Replied", Value: statusReplied, DisplayOrder: 1},
@@ -52,19 +52,19 @@ var michaelmailProperties = []PropertyDef{
 			{Label: "Bounced", Value: statusBounced, DisplayOrder: 5},
 			{Label: "Unsubscribed", Value: statusUnsubscribed, DisplayOrder: 6},
 		}},
-	{Name: propLastCampaign, Label: "Michael Mail last campaign", Type: "string", FieldType: "text", GroupName: propGroup},
-	{Name: propLastContacted, Label: "Michael Mail last contacted", Type: "datetime", FieldType: "date", GroupName: propGroup},
-	{Name: propLastReplied, Label: "Michael Mail last replied", Type: "datetime", FieldType: "date", GroupName: propGroup},
-	{Name: propReplyIntent, Label: "Michael Mail reply intent", Type: "string", FieldType: "text", GroupName: propGroup,
-		Description: "How Michael Mail classified the contact's latest reply."},
-	{Name: propLastOpened, Label: "Michael Mail last opened", Type: "datetime", FieldType: "date", GroupName: propGroup},
-	{Name: propLastClicked, Label: "Michael Mail last clicked", Type: "datetime", FieldType: "date", GroupName: propGroup},
-	{Name: propUnsubscribed, Label: "Michael Mail unsubscribed", Type: "bool", FieldType: "booleancheckbox", GroupName: propGroup,
+	{Name: propLastCampaign, Label: "Sidago Mail last campaign", Type: "string", FieldType: "text", GroupName: propGroup},
+	{Name: propLastContacted, Label: "Sidago Mail last contacted", Type: "datetime", FieldType: "date", GroupName: propGroup},
+	{Name: propLastReplied, Label: "Sidago Mail last replied", Type: "datetime", FieldType: "date", GroupName: propGroup},
+	{Name: propReplyIntent, Label: "Sidago Mail reply intent", Type: "string", FieldType: "text", GroupName: propGroup,
+		Description: "How Sidago Mail classified the contact's latest reply."},
+	{Name: propLastOpened, Label: "Sidago Mail last opened", Type: "datetime", FieldType: "date", GroupName: propGroup},
+	{Name: propLastClicked, Label: "Sidago Mail last clicked", Type: "datetime", FieldType: "date", GroupName: propGroup},
+	{Name: propUnsubscribed, Label: "Sidago Mail unsubscribed", Type: "bool", FieldType: "booleancheckbox", GroupName: propGroup,
 		Options: []PropertyOption{{Label: "Yes", Value: "true", DisplayOrder: 0}, {Label: "No", Value: "false", DisplayOrder: 1}}},
-	{Name: propLink, Label: "Open in Michael Mail", Type: "string", FieldType: "text", GroupName: propGroup},
+	{Name: propLink, Label: "Open in Sidago Mail", Type: "string", FieldType: "text", GroupName: propGroup},
 }
 
-// ensureProperties creates the Michael Mail property group in the portal. Only a
+// ensureProperties creates the Sidago Mail property group in the portal. Only a
 // success is remembered, so a failed attempt is retried by the next caller.
 func (s *Service) ensureProperties(ctx context.Context, o *org) error {
 	key := "hubspot:propsready:" + o.Portal
@@ -73,7 +73,7 @@ func (s *Service) ensureProperties(ctx context.Context, o *org) error {
 			return nil
 		}
 	}
-	if err := o.Client.EnsureContactProperties(ctx, propGroup, "Michael Mail", michaelmailProperties); err != nil {
+	if err := o.Client.EnsureContactProperties(ctx, propGroup, "Sidago Mail", michaelmailProperties); err != nil {
 		return err
 	}
 	if s.d.Cache != nil {
@@ -115,7 +115,7 @@ func parseHSTime(v string) *time.Time {
 
 type taskTypeOption struct{ value, label string }
 
-// taskTypeOptions are HubSpot's task types as Michael Mail shows them.
+// taskTypeOptions are HubSpot's task types as Sidago Mail shows them.
 var taskTypeOptions = []taskTypeOption{
 	{"TODO", "To-do"}, {"CALL", "Call"}, {"EMAIL", "Email"}, {"LINKED_IN", "LinkedIn"},
 }
@@ -290,7 +290,7 @@ var (
 	reBlank = regexp.MustCompile(`\n{3,}`)
 )
 
-// htmlToText flattens HubSpot rich text (notes, task bodies) for Michael Mail.
+// htmlToText flattens HubSpot rich text (notes, task bodies) for Sidago Mail.
 func htmlToText(s string) string {
 	s = reBreak.ReplaceAllString(s, "\n")
 	s = reTag.ReplaceAllString(s, "")
@@ -299,7 +299,7 @@ func htmlToText(s string) string {
 	return strings.TrimSpace(reBlank.ReplaceAllString(s, "\n\n"))
 }
 
-// textToHTML renders Michael Mail plain text for HubSpot's rich text fields.
+// textToHTML renders Sidago Mail plain text for HubSpot's rich text fields.
 func textToHTML(s string) string {
 	lines := strings.Split(strings.ReplaceAll(s, "\r\n", "\n"), "\n")
 	for i, l := range lines {

@@ -69,7 +69,7 @@ func (h *Handler) requireIntegrationActor(c *gin.Context, requirePaid bool) (org
 }
 
 // ListIntegrationCatalog returns the static metadata for every integration
-// Michael Mail supports, annotated with whether each OAuth provider is wired.
+// Sidago Mail supports, annotated with whether each OAuth provider is wired.
 func (h *Handler) ListIntegrationCatalog(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"catalog": h.IntegrationService.Catalog(c.Request.Context())})
 }
@@ -672,7 +672,7 @@ func (h *Handler) ReplaceConnectionFieldMappings(c *gin.Context) {
 				return
 			}
 		} else if strings.TrimSpace(m.MichaelMailField) == "" {
-			errx.JSON(c, errx.New(errx.BadRequest, "mapping for "+m.ExternalField+" needs a Michael Mail field"))
+			errx.JSON(c, errx.New(errx.BadRequest, "mapping for "+m.ExternalField+" needs a Sidago Mail field"))
 			return
 		}
 		mappings = append(mappings, models.IntegrationFieldMapping{

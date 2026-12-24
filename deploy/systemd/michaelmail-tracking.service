@@ -1,5 +1,5 @@
 [Unit]
-Description=Michael Mail tracking service (open pixels and click redirects)
+Description=Sidago Mail tracking service (open pixels and click redirects)
 Documentation=https://docs.michaelmail.invalid/development/bare-metal/
 After=network-online.target nats.service michaelmail-backend.service
 Wants=network-online.target

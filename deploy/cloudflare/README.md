@@ -1,7 +1,7 @@
 # Hosted static edge
 
 This optional Worker serves public frontend files from explicitly mapped HTTPS
-Pages origins. The browser-facing custom domain belongs to the Michael Mail zone and
+Pages origins. The browser-facing custom domain belongs to the Sidago Mail zone and
 uses that zone's certificate and cipher configuration. Pages remains the release
 artifact store, so existing release uploads continue to update the upstream.
 Self-hosted deployments do not use this Worker.
@@ -126,7 +126,7 @@ pnpm dlx wrangler@4.45.0 deploy --config deploy/cloudflare/portal/wrangler.jsonc
 Rebuild and redeploy whenever a release changes `portal/`. Like the static edge,
 no workflow deploys this Worker; a deploy is a reviewed manual step.
 
-## Setting it up on Michael Mail Cloud
+## Setting it up on Sidago Mail Cloud
 
 1. Enable Cloudflare for SaaS on the zone `PORTAL_DOMAIN` lives on. Create the
    fallback origin as a proxied record (an `AAAA` to `100::` is enough, because
@@ -151,7 +151,7 @@ no workflow deploys this Worker; a deploy is a reviewed manual step.
      which answers `404` for them. Set `CLOUDFLARE_SAAS_PORTAL_WORKER` to the
      Worker's name in the next step instead, and the backend adds a route
      `<domain>/*` for each portal domain as it registers it and removes it with
-     the domain. This is how Michael Mail Cloud runs.
+     the domain. This is how Sidago Mail Cloud runs.
    - **The zone holds portal domains only.** Add one route `*/*` on the zone,
      plus routes with no Worker for the zone's own names (`michaelmail.invalid/*`,
      `*.michaelmail.invalid/*`) so they keep their current handling.

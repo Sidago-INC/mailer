@@ -144,7 +144,7 @@ type StoreMailbox struct {
 	// UnpaidCancel is a cancellation the store sent because the month went unpaid.
 	UnpaidCancel bool
 	CancelsAt    *time.Time
-	// CancelledAt is when the cancellation was applied here: the Michael Mail mailbox switched off.
+	// CancelledAt is when the cancellation was applied here: the Sidago Mail mailbox switched off.
 	CancelledAt     *time.Time
 	EmailAccountID  *uuid.UUID
 	ConnectMethod   string

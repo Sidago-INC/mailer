@@ -7,7 +7,7 @@
 //              sent (including mail written in Gmail or on a phone) and it
 //              covers history from before tracking existed.
 //   tracking — from the send records, so it covers only mail sent through
-//              Michael Mail by a mailbox with tracking switched on, and only since
+//              Sidago Mail by a mailbox with tracking switched on, and only since
 //              it was switched on.
 //
 // The UI keeps them in separate cards for that reason. Blending them into one

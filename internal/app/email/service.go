@@ -159,7 +159,7 @@ type EmailService interface {
 	// waiting for someone to sign in as that mailbox.
 	WireImportSignin(r ImportSigninResolver)
 	// VendorConsentApp, VendorConsentURL and FinishVendorConsent let an inbox
-	// vendor sign in as an import row's Google mailbox with no Michael Mail session.
+	// vendor sign in as an import row's Google mailbox with no Sidago Mail session.
 	// WireOAuthApps lets a workspace's own OAuth client carry its sign-ins and refreshes.
 	WireOAuthApps(apps OAuthApps, gate PartnershipGate)
 	// RequireOwnOAuthApp refuses a flow that only this deployment's client can serve on the Partnership plan.
@@ -168,7 +168,7 @@ type EmailService interface {
 	WorkspaceGrantToken(ctx context.Context, accountID uuid.UUID) (*oauth2.Token, bool, *errx.Error)
 	// ConnectWithGrant connects, or renews, the mailbox a sign-in the workspace's own app completed belongs to.
 	ConnectWithGrant(ctx context.Context, userID string, orgID uuid.UUID, g models.MailboxOAuthGrant, allow func(uuid.UUID) bool) (*models.Email, bool, *errx.Error)
-	// LinkSigninURL and LinkSigninFinish carry a sign-in link's round trip, with no Michael Mail session.
+	// LinkSigninURL and LinkSigninFinish carry a sign-in link's round trip, with no Sidago Mail session.
 	LinkSigninURL(ctx context.Context, orgID uuid.UUID, provider models.InboxProvider, state, verifier, loginHint string) (string, *uuid.UUID, *errx.Error)
 	LinkSigninFinish(ctx context.Context, userID string, orgID uuid.UUID, provider models.InboxProvider, appID *uuid.UUID, code, verifier, expectedEmail string) (*models.Email, *errx.Error)
 	VendorConsentApp() (clientID, appName string, ok bool)

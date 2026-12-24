@@ -17,7 +17,7 @@ const (
 	CRMProviderPipedrive CRMProvider = "pipedrive"
 )
 
-// External reports a provider other than Michael Mail's own CRM.
+// External reports a provider other than Sidago Mail's own CRM.
 func (p CRMProvider) External() bool {
 	return p == CRMProviderHubSpot || p == CRMProviderPipedrive
 }
@@ -49,7 +49,7 @@ const (
 	CRMJobBackfill      = "backfill"
 )
 
-// CRMActivityLog chooses which Michael Mail activity is written to the provider's
+// CRMActivityLog chooses which Sidago Mail activity is written to the provider's
 // timeline. Opens and clicks default off: machine opens make them noise.
 type CRMActivityLog struct {
 	Sent         bool `json:"sent"`
@@ -96,12 +96,12 @@ type CRMEnrollmentGuards struct {
 // with defaults that work without changing anything.
 type CRMProviderConfig struct {
 	Activity CRMActivityLog `json:"activity"`
-	// CreateContacts lets Michael Mail create a provider contact for someone it emails
+	// CreateContacts lets Sidago Mail create a provider contact for someone it emails
 	// who is not in the CRM yet.
 	CreateContacts bool `json:"create_contacts"`
 	// CreateCompanies creates and associates a company from the contact's domain.
 	CreateCompanies bool `json:"create_companies"`
-	// WriteProperties keeps the "Michael Mail" property group on contacts current.
+	// WriteProperties keeps the "Sidago Mail" property group on contacts current.
 	WriteProperties bool                `json:"write_properties"`
 	PositiveReply   CRMReplyOutcome     `json:"positive_reply"`
 	ExitRules       CRMExitRules        `json:"exit_rules"`
@@ -111,7 +111,7 @@ type CRMProviderConfig struct {
 	DealPipelines []string `json:"deal_pipelines"`
 	// DisplayProperties are extra contact properties shown in the dashboard.
 	DisplayProperties []string `json:"display_properties"`
-	// FieldMap maps a Michael Mail contact field (first_name, company, custom:x) to
+	// FieldMap maps a Sidago Mail contact field (first_name, company, custom:x) to
 	// a provider property; FieldDirection says which side wins per field.
 	FieldMap       map[string]string `json:"field_map"`
 	FieldDirection map[string]string `json:"field_direction"`
@@ -130,8 +130,8 @@ func (c *CRMProviderConfig) BelongsTo(p CRMProvider) bool {
 
 // Field directions for CRMProviderConfig.FieldDirection.
 const (
-	CRMFieldPush = "push" // Michael Mail writes the provider
-	CRMFieldPull = "pull" // the provider writes Michael Mail
+	CRMFieldPush = "push" // Sidago Mail writes the provider
+	CRMFieldPull = "pull" // the provider writes Sidago Mail
 	CRMFieldBoth = "both" // the most recent change wins
 )
 
@@ -213,7 +213,7 @@ func (c *CRMProviderConfig) Validate() error {
 	}
 	for k, v := range c.FieldMap {
 		if !validCRMField(k) {
-			return fmt.Errorf("unknown Michael Mail field %q", k)
+			return fmt.Errorf("unknown Sidago Mail field %q", k)
 		}
 		if !validProviderProperty(v) {
 			return fmt.Errorf("invalid property name %q", v)
@@ -248,7 +248,7 @@ func (c *CRMProviderConfig) Validate() error {
 	return nil
 }
 
-// CRMContactFields are the Michael Mail contact fields a provider property can map to.
+// CRMContactFields are the Sidago Mail contact fields a provider property can map to.
 var CRMContactFields = []string{"first_name", "last_name", "email", "company", "phone"}
 
 func validCRMField(k string) bool {
@@ -313,7 +313,7 @@ type UpdateCRMSettings struct {
 	CompleteSetup bool `json:"complete_setup,omitempty"`
 }
 
-// CRMExternalRef says where a CRM record lives outside Michael Mail. Attached to
+// CRMExternalRef says where a CRM record lives outside Sidago Mail. Attached to
 // deals, tasks, notes and pipelines read in provider mode.
 type CRMExternalRef struct {
 	Provider   CRMProvider `json:"provider"`
@@ -335,7 +335,7 @@ type CRMExternalLink struct {
 	SyncedAt       time.Time
 }
 
-// CRMContactRecord is the provider's view of one Michael Mail contact.
+// CRMContactRecord is the provider's view of one Sidago Mail contact.
 type CRMContactRecord struct {
 	OrganizationID    uuid.UUID         `json:"organization_id"`
 	ContactID         uuid.UUID         `json:"contact_id"`
@@ -489,7 +489,7 @@ type CRMProperty struct {
 	ReadOnly  bool   `json:"read_only"`
 }
 
-// CRMList is a provider contact list Michael Mail can import from.
+// CRMList is a provider contact list Sidago Mail can import from.
 type CRMList struct {
 	ExternalID string `json:"external_id"`
 	Name       string `json:"name"`
@@ -544,7 +544,7 @@ type CRMImportResult struct {
 	Preview  CRMImportPreview `json:"preview"`
 }
 
-// CRMBackfillRequest copies Michael Mail's own CRM data into the provider once,
+// CRMBackfillRequest copies Sidago Mail's own CRM data into the provider once,
 // when a workspace switches.
 type CRMBackfillRequest struct {
 	Deals bool `json:"deals"`

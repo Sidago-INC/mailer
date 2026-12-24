@@ -1,4 +1,4 @@
-// Checkout for a private plan Michael Mail offered this workspace (the Partnership
+// Checkout for a private plan Sidago Mail offered this workspace (the Partnership
 // plan). Same anatomy as WarmupPlanDialog: what is being bought, for which
 // workspace, how often it is billed. The price comes from /subscription/offers
 // and the server resolves the Stripe price, so nothing here decides a charge.
@@ -150,8 +150,8 @@ export default function OfferedPlanDialog({
                             </div>
                             <p className="mt-1.5 text-[12.5px] text-slate-500 leading-snug">
                                 {offer.warmup_only
-                                    ? "Offered to this workspace by Michael Mail: the Regular warmup pool for every mailbox, with no mailbox cap."
-                                    : "Offered to this workspace by Michael Mail."}
+                                    ? "Offered to this workspace by Sidago Mail: the Regular warmup pool for every mailbox, with no mailbox cap."
+                                    : "Offered to this workspace by Sidago Mail."}
                             </p>
 
                             <div className="mt-4 flex items-baseline gap-1.5">
@@ -181,7 +181,7 @@ export default function OfferedPlanDialog({
                             {!available && (
                                 <div className="mt-4 rounded-md border border-amber-200 bg-amber-50 px-3 py-2.5">
                                     <p className="text-[12px] text-amber-900">
-                                        This plan has no price set yet, so it cannot be bought here. Michael Mail will let you know when it can.
+                                        This plan has no price set yet, so it cannot be bought here. Sidago Mail will let you know when it can.
                                     </p>
                                 </div>
                             )}

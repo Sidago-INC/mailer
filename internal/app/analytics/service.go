@@ -387,7 +387,7 @@ func describeAccountErrors(email *models.Email, errs []models.AccountError) {
 			operation = "sync connection failed"
 		}
 		e.Title = connectionProviderName(email.Provider) + " " + operation
-		action := "Michael Mail retries automatically while this mailbox is switched on. This is the last reported failure, not proof that it is still occurring. A successful retry for the affected operation confirms recovery. Reconnecting is only needed if a sign-in error is also reported."
+		action := "Sidago Mail retries automatically while this mailbox is switched on. This is the last reported failure, not proof that it is still occurring. A successful retry for the affected operation confirms recovery. Reconnecting is only needed if a sign-in error is also reported."
 		if email.Status != "active" {
 			action = "This mailbox is switched off, so automatic retries are paused. Check any sign-in errors, then switch the mailbox back on to retry."
 		}
@@ -507,19 +507,19 @@ func sendRecoveryHoldMessage(hold repository.SendRecoveryHold, provider models.I
 	switch hold.Reason {
 	case "unknown":
 		if hold.Campaign {
-			return "Michael Mail is checking an unconfirmed campaign send automatically. When safe, it isolates that email so this mailbox can continue sending to other contacts. The affected contact waits for confirmation, and the uncertain email is never retried. No action is needed."
+			return "Sidago Mail is checking an unconfirmed campaign send automatically. When safe, it isolates that email so this mailbox can continue sending to other contacts. The affected contact waits for confirmation, and the uncertain email is never retried. No action is needed."
 		}
 		if hold.Warmup {
-			return "Sending is paused after an unconfirmed warmup send. Michael Mail checks it automatically and, when safe, retires that message so new sends can resume. The uncertain message is never retried."
+			return "Sending is paused after an unconfirmed warmup send. Sidago Mail checks it automatically and, when safe, retires that message so new sends can resume. The uncertain message is never retried."
 		}
-		return "Sending is briefly paused because Michael Mail cannot yet tell whether an earlier email went out. That email is never retried, so nothing is sent twice. The pause clears on its own, usually within 30 minutes, even if that email's outcome stays unknown. No action is needed."
+		return "Sending is briefly paused because Sidago Mail cannot yet tell whether an earlier email went out. That email is never retried, so nothing is sent twice. The pause clears on its own, usually within 30 minutes, even if that email's outcome stays unknown. No action is needed."
 	case "authentication":
 		return "Sending is paused because the mail server refused this mailbox's login when it last sent. Reconnect the mailbox (re-authorize it, or enter its current password or app password); once the server accepts the login, sending resumes unless another send safety hold is still pending."
 	case "permanent":
 		if provider == models.InboxProviderGoogle || provider == models.InboxProviderOutlook {
-			return "Sending is paused because the provider refused this mailbox when it last sent, for example while the account or workspace was suspended. Once the mailbox syncs again, Michael Mail resumes sending on its own, usually within minutes. If the provider refused the last attempt to resume, the next one waits up to 6 hours. Reconnecting the mailbox resumes sending sooner. The refused email was not sent, so nothing is sent twice."
+			return "Sending is paused because the provider refused this mailbox when it last sent, for example while the account or workspace was suspended. Once the mailbox syncs again, Sidago Mail resumes sending on its own, usually within minutes. If the provider refused the last attempt to resume, the next one waits up to 6 hours. Reconnecting the mailbox resumes sending sooner. The refused email was not sent, so nothing is sent twice."
 		}
-		return "Sending is paused because the mail server refused this mailbox when it last sent. Fix the account with your mail provider, then choose Resume sending (or reconnect the mailbox). Michael Mail also tries one send on its own after 3 hours, then waits longer after each refusal, up to a day. The refused email was not sent, so nothing is sent twice."
+		return "Sending is paused because the mail server refused this mailbox when it last sent. Fix the account with your mail provider, then choose Resume sending (or reconnect the mailbox). Sidago Mail also tries one send on its own after 3 hours, then waits longer after each refusal, up to a day. The refused email was not sent, so nothing is sent twice."
 	case "domain_auth":
 		return "Sending is paused because a receiving mail server refused this mailbox's mail: the sending domain failed its SPF, DKIM or DMARC check. Fix the domain's DNS records, then choose Resume sending; a domain whose check was failing also resumes on its own once it passes. Reconnecting the mailbox does not fix this. The refused email was not sent, so nothing is sent twice."
 	default:
@@ -544,7 +544,7 @@ func warmupHealthState(h *models.WarmupHealthInfo) models.WarmupHealthState {
 const warmupDiversityWindow = 7 * 24 * time.Hour
 
 // warmupHealthFromParticipant maps a resolved participant row into the API
-// shape, adding the partner-diversity read-out, and falls back to the Michael Mail
+// shape, adding the partner-diversity read-out, and falls back to the Sidago Mail
 // Cloud standing for a mailbox in no pool. Returns nil when there is neither;
 // health surfacing must never break status. A mailbox is in at most one pool
 // (migration 000097), so the single participant row resolves its reputation.

@@ -1,6 +1,6 @@
-# Michael Mail Realtime
+# Sidago Mail Realtime
 
-WebSocket gateway for real-time events in Michael Mail. Built with Phoenix Channels and Google Pub/Sub.
+WebSocket gateway for real-time events in Sidago Mail. Built with Phoenix Channels and Google Pub/Sub.
 
 ## Architecture
 

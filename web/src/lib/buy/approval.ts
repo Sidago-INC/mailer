@@ -41,7 +41,7 @@ export function approvalOutcome(status: string | null, domain: string | null): {
     }
 }
 
-/** One line on why Michael Mail could not approve itself in the background, naming the admin mailbox when it is known. */
+/** One line on why Sidago Mail could not approve itself in the background, naming the admin mailbox when it is known. */
 export function approvalReason(reason: ConsentReason | null, domain: string, admin: string | undefined): string {
     const who = admin ?? `the admin mailbox of ${domain}`;
     switch (reason) {
@@ -56,7 +56,7 @@ export function approvalReason(reason: ConsentReason | null, domain: string, adm
         case "sign_in_blocked":
             return `Microsoft does not allow a background sign-in for ${who}.`;
         case "no_admin_sign_in":
-            return `Michael Mail could not read the sign-in for ${who}.`;
+            return `Sidago Mail could not read the sign-in for ${who}.`;
         default:
             return `Microsoft did not finish the approval in the background for ${domain}.`;
     }

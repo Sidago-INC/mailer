@@ -37,7 +37,7 @@ export interface FlyTarget {
 interface Props {
     styleUrl: string;
     dark: boolean;
-    // themed lays Michael Mail's palette over the style; off keeps the style's own colors.
+    // themed lays Sidago Mail's palette over the style; off keeps the style's own colors.
     themed: boolean;
     controls?: React.RefObject<MapControls | null>;
     points: LeadPoint[];

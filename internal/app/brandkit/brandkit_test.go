@@ -11,13 +11,13 @@ import (
 	"michaelmail/internal/models"
 )
 
-var deployment = Brand{Name: "Michael Mail", WebsiteURL: "https://michaelmail.invalid", PoweredBy: &PoweredBy{Name: "Michael Mail", URL: "https://michaelmail.invalid"}}
+var deployment = Brand{Name: "Sidago Mail", WebsiteURL: "https://michaelmail.invalid", PoweredBy: &PoweredBy{Name: "Sidago Mail", URL: "https://michaelmail.invalid"}}
 
 func TestComposePrecedence(t *testing.T) {
 	ws := &models.BrandSettings{DisplayName: "Client Co", AccentColor: "#112233"}
 	agency := &models.AgencyBrand{AgencyID: uuid.New(), BrandSettings: models.BrandSettings{DisplayName: "Agency", LogoURL: "https://cdn/x.png"}}
 
-	if got := Compose(deployment, nil, nil, false); got.Source != SourceDeployment || got.Brand.Name != "Michael Mail" || got.Custom() {
+	if got := Compose(deployment, nil, nil, false); got.Source != SourceDeployment || got.Brand.Name != "Sidago Mail" || got.Custom() {
 		t.Fatalf("no brands: %+v", got)
 	}
 	if got := Compose(deployment, nil, agency, false); got.Source != SourceAgency || got.Brand.Name != "Agency" || got.Brand.LogoURL != "https://cdn/x.png" {

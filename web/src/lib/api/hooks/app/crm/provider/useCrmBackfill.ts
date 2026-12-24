@@ -3,7 +3,7 @@ import type { CRMBackfillRequest } from "@/lib/api/models/app/crm/CRMProvider";
 import getCrmBackfill from "@/lib/api/client/app/crm/provider/getCrmBackfill";
 import startCrmBackfill from "@/lib/api/client/app/crm/provider/startCrmBackfill";
 
-// How many Michael Mail-only deals, tasks and notes a switch to HubSpot would copy.
+// How many Sidago Mail-only deals, tasks and notes a switch to HubSpot would copy.
 export function useCrmBackfillPreview(enabled = true) {
     return useQuery({
         queryKey: ["crm", "backfill"],

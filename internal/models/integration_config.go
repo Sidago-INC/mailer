@@ -10,12 +10,12 @@ import (
 type SyncDirection string
 
 const (
-	SyncDirectionPush SyncDirection = "push" // Michael Mail -> provider (the default)
-	SyncDirectionPull SyncDirection = "pull" // provider -> Michael Mail (Phase Later)
+	SyncDirectionPush SyncDirection = "push" // Sidago Mail -> provider (the default)
+	SyncDirectionPull SyncDirection = "pull" // provider -> Sidago Mail (Phase Later)
 	SyncDirectionBoth SyncDirection = "both"
 )
 
-// FieldTransform names a value transform applied while projecting a Michael Mail
+// FieldTransform names a value transform applied while projecting a Sidago Mail
 // field onto a provider field.
 type FieldTransform string
 
@@ -36,7 +36,7 @@ const (
 	WritePolicyUpdateOnly   WritePolicy = "update_only"
 )
 
-// FieldMapEntry maps one Michael Mail source field to one provider destination field.
+// FieldMapEntry maps one Sidago Mail source field to one provider destination field.
 // A "custom:<key>" MichaelMailField reads from the contact's custom_fields map.
 type FieldMapEntry struct {
 	MichaelMailField string         `json:"michaelmail_field"`
@@ -116,7 +116,7 @@ func (c AutomationConfig) Validate(pc *ProviderCapability, action IntegrationAct
 				return fmt.Errorf("the static mapping for %q needs a value", fm.ExternalField)
 			}
 		} else if fm.MichaelMailField == "" {
-			return fmt.Errorf("the mapping for %q is missing a Michael Mail field", fm.ExternalField)
+			return fmt.Errorf("the mapping for %q is missing a Sidago Mail field", fm.ExternalField)
 		}
 	}
 	if pc == nil {

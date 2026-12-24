@@ -81,7 +81,7 @@ var NodeEnvKeys = []string{
 // consumerEnvKeys reach a consumer and never a worker. A consumer runs the
 // integration actions, refreshes their OAuth tokens and drains the CRM outbox,
 // so it reads the integration client credentials (integration.NewOAuthManager),
-// APP_URL (the "Open in Michael Mail" link written to the CRM) and the backend's
+// APP_URL (the "Open in Sidago Mail" link written to the CRM) and the backend's
 // public URL (where it registers Pipedrive's webhooks).
 //
 // The instance credential key and the local KMS master key are consumer-only

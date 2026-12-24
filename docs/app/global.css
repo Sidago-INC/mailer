@@ -2,7 +2,7 @@
 @import 'fumadocs-ui/css/neutral.css';
 @import 'fumadocs-ui/css/preset.css';
 
-/* Michael Mail brand theme, the same as site/: slate type and hairlines, sky accents,
+/* Sidago Mail brand theme, the same as site/: slate type and hairlines, sky accents,
    light by default. Unlayered rules here win over the preset's layered ones. */
 :root {
   --color-fd-background: #ffffff;

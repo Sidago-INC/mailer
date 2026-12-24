@@ -1,4 +1,4 @@
-// VersionPill: the running Michael Mail version, for self-hosted instances only.
+// VersionPill: the running Sidago Mail version, for self-hosted instances only.
 //
 // Everyone in the workspace sees it, so nobody has to ask which version the
 // server runs, and it turns amber when a newer release exists. Only a platform
@@ -86,15 +86,15 @@ export function VersionPill() {
     let tone = available ? "bg-amber-50 text-amber-800 border-amber-200" : "bg-white/70 text-slate-500 border-slate-200";
     let title = available
         ? isAdmin
-            ? `Michael Mail ${latest ?? "newer"} is available; this instance runs ${running}. Click to update.`
+            ? `Sidago Mail ${latest ?? "newer"} is available; this instance runs ${running}. Click to update.`
             : needsMFA
-              ? `Michael Mail ${latest ?? "newer"} is available; this instance runs ${running}. Updating needs a session with two-factor authentication.`
-              : `Michael Mail ${latest ?? "newer"} is available; this instance runs ${running}. Ask a platform admin to update.`
+              ? `Sidago Mail ${latest ?? "newer"} is available; this instance runs ${running}. Updating needs a session with two-factor authentication.`
+              : `Sidago Mail ${latest ?? "newer"} is available; this instance runs ${running}. Ask a platform admin to update.`
         : isAdmin
-          ? `Michael Mail ${running}, up to date. Click for details.`
+          ? `Sidago Mail ${running}, up to date. Click for details.`
           : needsMFA
-            ? `Michael Mail ${running}, up to date. Update details need a session with two-factor authentication.`
-            : `Michael Mail ${running}, up to date.`;
+            ? `Sidago Mail ${running}, up to date. Update details need a session with two-factor authentication.`
+            : `Sidago Mail ${running}, up to date.`;
 
     if (isAdmin && (updating || restarting)) {
         label = restarting ? "Reconnecting" : "Updating";

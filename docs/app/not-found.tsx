@@ -26,13 +26,13 @@ const sections = [
     href: '/api/',
     icon: Braces,
     title: 'API Reference',
-    description: 'Authenticate and drive Michael Mail programmatically.',
+    description: 'Authenticate and drive Sidago Mail programmatically.',
   },
   {
     href: '/development/architecture/',
     icon: Wrench,
     title: 'Development',
-    description: 'Self-host, deploy, and develop Michael Mail.',
+    description: 'Self-host, deploy, and develop Sidago Mail.',
   },
 ];
 

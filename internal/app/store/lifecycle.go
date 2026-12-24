@@ -29,7 +29,7 @@ func (s *Service) MailboxLocked(ctx context.Context, orgID, emailAccountID uuid.
 	return !endedStatus(m.Status), nil
 }
 
-// retire switches off the Michael Mail mailbox of a purchase that ended, keeping its
+// retire switches off the Sidago Mail mailbox of a purchase that ended, keeping its
 // history, and says so once. A failed switch-off leaves the row for the sweep.
 func (s *Service) retire(ctx context.Context, row *models.StoreMailbox) *models.StoreMailbox {
 	if row == nil || !endedStatus(row.Status) || row.CancelledAt != nil {
@@ -54,7 +54,7 @@ func (s *Service) retire(ctx context.Context, row *models.StoreMailbox) *models.
 	}
 	if switched && row.Status == graphkit.MailboxCancelled {
 		s.notify(ctx, row.OrganizationID, row.Email+" was cancelled and switched off",
-			"Its subscription ended and the mailbox no longer exists, so we switched it off: sending, syncing and warmup stopped. Its history stays in Michael Mail; disconnect it to delete that too.",
+			"Its subscription ended and the mailbox no longer exists, so we switched it off: sending, syncing and warmup stopped. Its history stays in Sidago Mail; disconnect it to delete that too.",
 			mailboxesLink, "store_mailbox_ended_"+row.ID.String())
 	}
 	fresh, err := s.Repo.GetMailbox(ctx, row.OrganizationID, row.ID)

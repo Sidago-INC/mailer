@@ -324,7 +324,7 @@ const (
 )
 
 // ContactVerificationWrite is a verdict to store on a contact, already
-// normalised into Michael Mail's vocabulary.
+// normalised into Sidago Mail's vocabulary.
 type ContactVerificationWrite struct {
 	Status    string
 	SubStatus string
@@ -823,7 +823,7 @@ type AddContact struct {
 	Social ContactSocialPatch `json:"social,omitempty"`
 
 	// VerificationStatus is a verdict the caller already holds for this
-	// address, in Michael Mail's vocabulary or any provider's the platform knows
+	// address, in Sidago Mail's vocabulary or any provider's the platform knows
 	// (ZeroBounce, MillionVerifier, NeverBounce, ...). VerificationProvider
 	// optionally names that vocabulary; without it the value is recognised by
 	// itself. An unrecognised value is a 400. Stored as an imported verdict,

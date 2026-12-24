@@ -59,7 +59,7 @@ func (s *Service) CompleteLink(ctx context.Context, orgID uuid.UUID, sessionID s
 	return s.Status(ctx, orgID)
 }
 
-// Unlink ends the link to the customer's GraphKit workspace; its accounts stay there and leave Michael Mail.
+// Unlink ends the link to the customer's GraphKit workspace; its accounts stay there and leave Sidago Mail.
 func (s *Service) Unlink(ctx context.Context, orgID uuid.UUID) error {
 	if handled, err := s.Workspace.Unlink(ctx, orgID, repository.GraphKitSocial, opKey("unlink")); handled {
 		if err != nil {

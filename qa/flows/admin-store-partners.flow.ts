@@ -41,7 +41,7 @@ test("operators run the store and partners from the admin panel", async ({ page,
   await dialog.locator("#new-partner-slug").fill("graphkit");
   await dialog.locator("#new-partner-name").fill("GraphKit");
   await dialog.locator("#new-partner-hosts").fill("app.graphkit.com");
-  await proof.chapter("Partners", "Resellers that create and manage Michael Mail workspaces for their own customers");
+  await proof.chapter("Partners", "Resellers that create and manage Sidago Mail workspaces for their own customers");
   await proof.shot("admin-partner-new", { caption: "A new reseller partner: its name, the display name customers see and the hosts it may send people back to" });
   await dialog.getByRole("button", { name: "Create partner" }).click();
   await expect(page.getByText("GraphKit").first()).toBeVisible({ timeout: 20_000 });
